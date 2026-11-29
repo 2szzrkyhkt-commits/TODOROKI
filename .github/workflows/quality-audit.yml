@@ -106,6 +106,27 @@ jobs:
         env:
           MODE: ${{ steps.cadence.outputs.mode }}
         run: |
+          # GitHub's container HOME can belong to pwuser even when this step
+          # runs as root. Give browser processes their own disposable home;
+          # do not change ownership of the runner home or its credentials.
+          browser_home="$(mktemp -d)"
+          trap 'rm -rf -- "$browser_home"' EXIT
+          export HOME="$browser_home"
+          if [ "$GITHUB_EVENT_NAME" = pull_request ]; then
+            npx playwright install firefox
+            node --input-type=module - <<'JS'
+          import { firefox } from 'playwright';
+          const browser = await firefox.launch();
+          try {
+            const page = await browser.newPage();
+            await page.setContent('<title>quality audit startup</title>');
+            if (await page.title() !== 'quality audit startup') throw Error('Firefox smoke failed');
+            console.log('Firefox launch smoke passed in the pinned audit image');
+          } finally {
+            await browser.close();
+          }
+          JS
+          fi
           node tools/quality/consent.mjs
           node tools/quality/browser.mjs
           node tools/quality/page-search-browser.mjs
