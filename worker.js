@@ -12,6 +12,44 @@ const PDF_CANONICAL = new Map([
  ['/pdf/社会的選好と情報共有_仕事仲間の協力.pdf','/pdf/社会的選好と情報共有_仕事仲間の協力_改訂版.pdf'],
  ['/pdf/社会的選好と情報共有_仕事仲間の協力_改訂版.pdf','/pdf/社会的選好と情報共有_仕事仲間の協力_改訂版.pdf']
 ]);
+const BULL_VIDEO_PATHS = new Set(['/assets/bull-mobile.mp4', '/todoroki-hero-clean.mp4']);
+
+async function serveBullVideo(request, assets) {
+  const range = request.method === 'GET'
+    ? /^bytes=(\d*)-(\d*)$/i.exec(request.headers.get('Range') || '')
+    : null;
+  if (!range || (!range[1] && !range[2])) return assets.fetch(request);
+
+  const assetHeaders = new Headers(request.headers);
+  assetHeaders.delete('Range');
+  assetHeaders.delete('If-Range');
+  assetHeaders.set('Accept-Encoding', 'identity');
+  const response = await assets.fetch(new Request(request, { headers: assetHeaders }));
+  if (response.status !== 200) return response;
+  const ifRange = request.headers.get('If-Range');
+  const etag = response.headers.get('ETag');
+  if (ifRange && (!etag || etag.startsWith('W/') || ifRange !== etag)) return response;
+
+  const bytes = await response.arrayBuffer();
+  const size = bytes.byteLength;
+  const start = range[1] ? Number(range[1]) : Math.max(0, size - Number(range[2]));
+  const end = range[2] && range[1] ? Math.min(Number(range[2]), size - 1) : size - 1;
+  const headers = new Headers(response.headers);
+  headers.set('Accept-Ranges', 'bytes');
+  headers.set('Cache-Control', 'no-store');
+  headers.delete('Content-Encoding');
+
+  if (start >= size || end < start) {
+    headers.set('Content-Range', `bytes */${size}`);
+    headers.set('Content-Length', '0');
+    return new Response(null, { status: 416, headers });
+  }
+
+  headers.set('Content-Range', `bytes ${start}-${end}/${size}`);
+  headers.set('Content-Length', String(end - start + 1));
+  return new Response(bytes.slice(start, end + 1), { status: 206, headers });
+}
+
 const SESSION = '__Host-todoroki_session';
 const CHALLENGE = '__Host-todoroki_challenge';
 const encoder = new TextEncoder();
@@ -182,6 +220,7 @@ export default {
   },
   async fetch(request, env) {
     const url = new URL(request.url);
+    if (BULL_VIDEO_PATHS.has(url.pathname)) return serveBullVideo(request, env.ASSETS);
     if (url.pathname === '/api/home-popular') {
       if (request.method !== 'GET') return json({ error: 'Method not allowed' }, 405);
       try {
