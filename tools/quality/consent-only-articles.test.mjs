@@ -6,7 +6,7 @@ import test from 'node:test';
 
 const read = path => fs.readFileSync(new URL('../../' + path, import.meta.url), 'utf8');
 const source = read('assets/privacy-controls.js');
-const pages=['murata-6981-earnings-analysis-2026','sumitomo-rubber-5110-earnings-2026'];
+const pages=['murata-6981-earnings-analysis-2026','sumitomo-rubber-5110-earnings-2026','cyberlinks-3683-valuation-2026','fj-next-8935-valuation-20261201'];
 
 async function execute(pathname, marked, allow, region=true){
   const nodes=new Map(), scriptUrls=[], requestUrls=[], stored=[], focused=[];
