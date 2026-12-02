@@ -8,10 +8,27 @@ const root=fileURLToPath(new URL('../../',import.meta.url));
 const aliases=new Set(['/app','/app/','/app/index.html','/app/index']);
 const ct={'.html':'text/html; charset=utf-8','.js':'application/javascript','.mjs':'application/javascript','.css':'text/css','.png':'image/png','.svg':'image/svg+xml','.webmanifest':'application/manifest+json','.mp4':'video/mp4','.ico':'image/x-icon','.webp':'image/webp'};
 const economyRequests=[];
-const earningsLinks=['/fast-retailing-9983-earnings-valuation-2026','/hks-7219-earnings-valuation-2026','/toto-5332-earnings-valuation-2026'];
+const home=await readFile(resolve(root,'index.html'),'utf8');
+// Calculate test expectations from the separately sourced editorial cards, not the rendered picks.
+const catalog=home.split('id="home-article-catalog">')[1]?.split('</div>')[0]??'';
+const entries=[...catalog.matchAll(/<a href="(\/[a-z0-9-]+)" class="card-link"( data-earnings-analysis)?>([\s\S]*?)<\/a>/g)]
+ .flatMap(([,href,earnings,body])=>{
+  const date=body.match(/<time datetime="(\d{4}-\d{2}-\d{2})">/)?.[1];
+  return date?[{href,date,earnings:!!earnings}]:[];
+ }).sort((a,b)=>b.date.localeCompare(a.date));
+const earningsLinks=[...new Set(entries.filter(entry=>entry.earnings).map(({href})=>href))].slice(0,3);
+assert.equal(earningsLinks.length,3,'fixture has three distinct dated earnings cards');
+const asOf=new Date(entries[0].date+'T02:00:00Z');
+const followingDay=new Date(asOf.getTime()+86400000);
+const followingDate=followingDay.toISOString().slice(0,10);
+const staticPicks=home.match(/<ul class="earnings-picks-list">([\s\S]*?)<\/ul>/)?.[1]??'';
+const staticLinks=[...staticPicks.matchAll(/href="(\/[a-z0-9-]+)"/g)].map(([,href])=>href);
+assert.equal(staticLinks.length,3,'no-script homepage exposes three earnings picks');
+assert.equal(new Set(staticLinks).size,3,'no-script earnings picks are distinct');
+for(const href of staticLinks)assert.ok(entries.some(entry=>entry.earnings&&entry.href===href),'fallback article also appears in the editorial archive: '+href);
 // CTA verification uses articles that actually publish this feature, independent of the latest picks.
 const articleCtaCases=[['/toto-5332-earnings-valuation-2026','5332'],['/smc-6273-earnings-valuation-2026','6273']];
-const fixtureArticlePaths=new Set([...earningsLinks,...articleCtaCases.map(([path])=>path)]);
+const fixtureArticlePaths=new Set([...earningsLinks,...staticLinks,...articleCtaCases.map(([path])=>path)]);
 const server=createServer(async(req,res)=>{
  const p=new URL(req.url,'http://localhost').pathname;
  // Fixture only: production independently verifies exact Cloudflare alias and worker headers.
@@ -53,6 +70,7 @@ try{
   try{
    await context.route(u=>u.origin!==origin,r=>r.fulfill({status:204,body:''}));
    const p=await context.newPage();
+   await p.clock.setFixedTime(asOf);
    const errors=[];p.on('pageerror',e=>errors.push(e.message));
    let res=await p.goto(origin+'/app/',{waitUntil:'domcontentloaded'});
    assert.equal(p.url(),origin+'/');assert.equal(res.status(),200);
@@ -94,7 +112,7 @@ try{
    assert.equal(await archive.getAttribute('open'),null);
    for(const href of earningsLinks)assert.equal(await archive.locator('#home-article-catalog a[href="'+href+'"]').count(),1);
    assert.equal(await p.locator('#latest-articles a[href="/site-map"]').count(),1);
-   assert.ok(await p.locator('#news-ticker a[href="'+earningsLinks[0]+'"]').count()>0,'featured article remains in ticker');
+   await p.locator('#news-ticker a[href="'+entries[0].href+'"][data-article-event="ticker_new_click"]').first().waitFor({state:'attached'});
 
    assert.equal(await p.locator('#latest-earnings + #latest-articles + #articles').count(),1);
    assert.equal(await p.locator('#news-ticker').count(),1);
@@ -181,14 +199,14 @@ try{
  try{
   await noJS.route(u=>u.origin!==origin,r=>r.abort());
   const p=await noJS.newPage();await p.goto(origin,{waitUntil:'domcontentloaded'});
-  assert.deepEqual(await p.locator('#latest-earnings .earnings-picks-list a').evaluateAll(ls=>ls.map(l=>l.getAttribute('href'))),earningsLinks);
+  assert.deepEqual(await p.locator('#latest-earnings .earnings-picks-list a').evaluateAll(ls=>ls.map(l=>l.getAttribute('href'))),staticLinks);
   assert.equal(await p.locator('.hero-actions a').count(),2);
   const lower=await p.locator('#latest-article-shortlist > a').evaluateAll(ls=>ls.map(l=>l.getAttribute('href')));
   assert.equal(lower.length,6);
-  assert.equal(new Set([...earningsLinks,...lower]).size,9);
+  assert.equal(new Set([...staticLinks,...lower]).size,9);
   const archive=p.locator('#latest-articles details');
   await archive.getByText('記事一覧へ',{exact:true}).click();
-  for(const href of earningsLinks)assert.equal(await archive.locator('a[href="'+href+'"]').isVisible(),true);
+  for(const href of staticLinks)assert.equal(await archive.locator('a[href="'+href+'"]').isVisible(),true);
   console.log('No-JavaScript 390px: two native CTAs, disjoint article previews, full archive still opens');
  }finally{await noJS.close();}
  const opted=await browser.newContext();
@@ -218,13 +236,13 @@ try{
  const next=await browser.newContext();
  try{
   await next.route(u=>u.origin!==origin,r=>r.abort());
-  const p=await next.newPage();await p.clock.setFixedTime(new Date('2026-11-28T02:00:00Z'));
+  const p=await next.newPage();await p.clock.setFixedTime(followingDay);
   await p.route(u=>u.href===origin+'/?publish-fixture',async r=>{
    const upstream=await r.fetch(),source=await upstream.text();
    // A genuine editorial earnings card gets a later publication date in this synthetic fixture.
    const pattern=/(href="\/advantest-6857-earnings-analysis-2026" class="card-link" data-earnings-analysis>.*?<time datetime=")2026-11-12(">)[^<]+/s;
    assert.match(source,pattern);
-   await r.fulfill({response:upstream,body:source.replace(pattern,(_,before,after)=>before+'2026-11-28'+after+'2026.11.28')});
+   await r.fulfill({response:upstream,body:source.replace(pattern,(_,before,after)=>before+followingDate+after+followingDate.replaceAll('-','.'))});
   });
   await p.goto(origin+'/?publish-fixture',{waitUntil:'domcontentloaded'});
   const hrefs=selector=>p.locator(selector).evaluateAll(ls=>ls.map(l=>l.getAttribute('href')));
