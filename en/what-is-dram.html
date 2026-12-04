@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>What Is DRAM? How It Works and How to Read Memory Bandwidth | TODOROKI</title>
+  <meta name="description" content="Learn why DRAM needs refreshing, how it differs from NAND storage, and how to convert a per-pin rate in Gbps into memory bandwidth in GB/s.">
+  <link rel="canonical" href="https://todoroki-gold.com/en/what-is-dram">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="What is DRAM, and what does its speed rating tell you?">
+  <meta property="og:description" content="Follow a spreadsheet from storage into working memory, then calculate how much data a 64-bit interface can move.">
+  <meta property="og:url" content="https://todoroki-gold.com/en/what-is-dram">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/assets/literacy-guides.css">
+  <link rel="stylesheet" href="/assets/site-quality.css">
+  <script src="/assets/privacy-controls.js" data-todoroki-consent-only defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <header>
+    <a href="/en/" aria-label="TODOROKI English home">TODOROKI</a>
+    <nav aria-label="Main navigation"><a href="/en/glossary">Glossary</a> <a href="/en/pdf-library">PDF Library</a></nav>
+  </header>
+  <main id="main-content">
+    <article>
+      <h1>What is DRAM, and how do you read its speed rating?</h1>
+      <p><strong>DRAM stands for dynamic random-access memory.</strong> It is the working memory that holds the data a processor needs while it runs a program. Open a spreadsheet saved on an SSD and the program loads data into DRAM. Your edits can stay in memory until you save them back to storage. If power goes out before a save or autosave, the SSD still holds the last saved version.</p>
+
+      <h2>Why does DRAM need refreshing?</h2>
+      <p>A typical DRAM cell holds one bit as electrical charge in a tiny capacitor. A transistor controls access to the cell. Charge gradually leaks away even while the device is on, so the memory periodically restores it. This need for refresh is what makes the memory <em>dynamic</em>. When power is removed, refresh stops. <a href="/en/glossary#term-memory-semiconductors">NAND flash</a>, the storage technology used in most SSDs, retains saved data without power.</p>
+
+      <h2>How many GB/s does a Gbps rating give you?</h2>
+      <p>First check what the rating covers. A lowercase <strong>b</strong> means bits and an uppercase <strong>B</strong> means bytes. A speed in Gbps <em>per data pin</em> describes one pin. To get peak bandwidth for the whole interface, you also need the number of data pins transferring in parallel.</p>
+      <p><strong>Peak GB/s = Gbps per data pin × number of data pins ÷ 8.</strong> The division converts eight bits into one byte. These examples use decimal gigabytes.</p>
+      <table>
+        <caption>Same per-pin speed, two different interface widths</caption>
+        <thead><tr><th scope="col">Per-pin rate</th><th scope="col">Data width</th><th scope="col">Peak bandwidth</th></tr></thead>
+        <tbody>
+          <tr><td>4.8 Gbps</td><td>32 bits</td><td>4.8 × 32 ÷ 8 = 19.2 GB/s</td></tr>
+          <tr><td>4.8 Gbps</td><td>64 bits</td><td>4.8 × 64 ÷ 8 = 38.4 GB/s</td></tr>
+        </tbody>
+      </table>
+      <p>A DDR5-4800 rating means 4,800 million transfers per second (MT/s). Each data pin carries one bit per transfer, giving 4.8 Gbps per pin. Across two active 32-bit subchannels, the combined 64 data bits give the second row above. The advertised transfer rate already counts both clock edges. Doubling it again would overstate the result.</p>
+
+      <h2>Which number matters for your workload?</h2>
+      <p><strong>Capacity (GB)</strong> tells you how much data fits. <strong>Bandwidth (GB/s)</strong> tells you how fast a stream of data can move. <strong>Latency (ns)</strong> measures the wait for a particular access. A 16 GB module with a 38.4 GB/s peak rating still holds 16 GB. The higher number describes traffic, and refresh, access patterns and controller scheduling can reduce the rate an application actually sees.</p>
+      <p>These distinctions also help when reading chipmakers’ specifications. A high-bandwidth memory (HBM) stack moves data over a very wide interface. Comparing an HBM figure for the whole stack with a DDR figure for a single pin mixes two different measurements. Convert both to GB/s for the whole interface first.</p>
+
+      <nav aria-label="Further reading"><p><a href="/pdf/en/dram.pdf">Read the DRAM and memory industry guide (PDF)</a></p></nav>
+    </article>
+  </main>
+  <footer><a href="/en/">English home</a> <a href="/editorial-policy">Editorial policy (Japanese)</a> <a href="/privacy">Privacy (Japanese)</a></footer>
+</body>
+</html>
