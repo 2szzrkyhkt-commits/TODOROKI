@@ -98,6 +98,16 @@ export async function refreshHomePopular(env, scheduledTime) {
     ON CONFLICT(id) DO UPDATE SET start_date = excluded.start_date,
     end_date = excluded.end_date, paths = excluded.paths
     WHERE excluded.end_date >= home_popular.end_date`).bind(startDate, endDate, JSON.stringify(paths)).run();
+
+  // Keep seven-day totals for the internal weekly comparison, including articles
+  // below the public ranking cutoff. The public endpoint still reads only paths.
+  await env.DB.prepare(`CREATE TABLE IF NOT EXISTS home_article_views_week (
+    start_date TEXT NOT NULL, end_date TEXT PRIMARY KEY, article_views TEXT NOT NULL
+  )`).run();
+  await env.DB.prepare(`INSERT INTO home_article_views_week (start_date, end_date, article_views)
+    VALUES (?, ?, ?) ON CONFLICT(end_date) DO UPDATE SET
+    start_date = excluded.start_date, article_views = excluded.article_views`)
+    .bind(startDate, endDate, JSON.stringify(Object.fromEntries(views))).run();
 }
 
 export async function readHomePopular(db, time = Date.now()) {
