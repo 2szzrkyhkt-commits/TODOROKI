@@ -1,0 +1,10 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AIで財務データを読む。抽出の速さと修正時間を同時に測る｜TODOROKI</title><meta name="description" content="AIで決算資料を読むとき、抽出した数字がどの表の何期の値かを照合できる形にする。日本円の百万円表示、通期と半期、連結と単体の取り違えは、その後の計算にも広がる。">
+<link rel="canonical" href="https://todoroki-gold.com/financial-literacy/automation"><link rel="stylesheet" href="/assets/literacy-guides.css">
+<script src="/assets/privacy-controls.js" data-todoroki-consent-only defer></script></head>
+<body><header><a href="/">TODOROKI</a><nav aria-label="記事案内"><a href="/investment-list">投資記事一覧</a><a href="/calculators/">計算ツール</a></nav></header>
+<main><article><p><a href="/financial-literacy/">金融リテラシーと資産形成</a></p><h1>AIで財務データを読む。抽出の速さと修正時間を同時に測る</h1><p>AIで決算資料を読むとき、抽出した数字がどの表の何期の値かを照合できる形にする。日本円の百万円表示、通期と半期、連結と単体の取り違えは、その後の計算にも広がる。</p>
+<h2>検証を含む一件の時間で比べる</h2><p>架空の作業20件を想定する。手作業は1件12分、AI抽出と照合は1件5分。初期設計に80分、再処理が4件で各10分かかる場合を計算する。</p>
+<table><thead><tr><th scope="col">工程</th><th scope="col">合計時間</th></tr></thead><tbody><tr><th scope="row">手作業</th><td>20×12＝240分</td></tr><tr><th scope="row">自動処理の設計・照合・修正</th><td>80＋20×5＋4×10＝220分</td></tr><tr><th scope="row">差</th><td>20分短縮</td></tr></tbody></table>
+<h2>短くなった工程と増えた工程を残す</h2><p>実運用では抽出件数のほか、理由不明の差、未取得、出典ページが追えない件数を記録する。未確認値は空欄のまま戻す。取りこぼしの調査時間も含めた比較が、次の自動化範囲を決める材料になる。</p><p>一つの資料を手計算と自動抽出で照合し、数字、単位、期間、ページの四つを記録する。</p><nav aria-label="関連する学習・計算"><a href="/cash-flow-financial-health">キャッシュフローから財務を読む</a></nav></article></main><footer><a href="/editorial-policy">編集・利用方針</a>　<a href="/privacy">プライバシー</a></footer></body></html>
