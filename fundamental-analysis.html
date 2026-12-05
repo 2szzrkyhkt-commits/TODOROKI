@@ -7,8 +7,8 @@
 
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>ファンダメンタルズ分析とは？｜TODOROKI</title>
-<meta name="description" content="企業の事業、利益、財務、株価を順に調べる基本を解説します。">
+<title>ファンダメンタルズ分析のやり方｜決算書を読む5つの手順｜TODOROKI</title>
+<meta name="description" content="事業・利益・営業CF・財務・株価を読む5つの手順を解説。利益が増えても営業CFが減る架空例から、次に確認する項目を学べます。">
 <link rel="canonical" href="https://todoroki-gold.com/fundamental-analysis">
 <link rel="alternate" hreflang="ja" href="https://todoroki-gold.com/fundamental-analysis">
 <link rel="alternate" hreflang="x-default" href="https://todoroki-gold.com/fundamental-analysis">
@@ -16,10 +16,27 @@
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="TODOROKI">
 <meta property="og:locale" content="ja_JP">
-<meta property="og:title" content="ファンダメンタルズ分析とは？｜TODOROKI">
-<meta property="og:description" content="企業の事業、利益、財務、株価を順に調べる基本を解説します。">
+<meta property="og:title" content="ファンダメンタルズ分析のやり方｜決算書を読む5つの手順｜TODOROKI">
+<meta property="og:description" content="事業・利益・営業CF・財務・株価を読む5つの手順を解説。利益が増えても営業CFが減る架空例から、次に確認する項目を学べます。">
 <meta property="og:url" content="https://todoroki-gold.com/fundamental-analysis">
 <style>:root{color-scheme:dark}*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:#080808;color:#eae6dd;font-family:-apple-system,BlinkMacSystemFont,"Noto Sans JP",sans-serif;line-height:1.95}header{padding:24px 6%;border-bottom:1px solid #302819}.logo{color:#d8b85c;font-weight:800;letter-spacing:3px;text-decoration:none}main{max-width:850px;margin:60px auto 80px;padding:0 24px}a{color:#d8b85c;text-underline-offset:5px}.tag{color:#d8b85c;font-size:12px;font-weight:700;letter-spacing:.08em}h1{font-size:clamp(28px,5vw,42px);line-height:1.5;margin:14px 0 24px}h2{font-size:22px;line-height:1.6;margin:42px 0 14px}p{font-size:16px;margin:0 0 22px}.lead{font-size:18px;color:#bbb}.related{margin-top:48px;padding:24px;border:1px solid #4b3d20;border-radius:12px;background:#12110d}.related h2{margin-top:0}.related ul{padding-left:22px}.related li{margin:12px 0;color:#bbb}.button{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:12px 20px;border:1px solid #d8b85c;border-radius:6px;text-decoration:none}.button:hover{background:#211c10}.navigation{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;margin-top:36px}a:focus-visible{outline:2px solid #fff;outline-offset:4px}#article-top{scroll-margin-top:24px}footer{padding:25px 20px;border-top:1px solid #302819;text-align:center;color:#777;font-size:13px}footer a{margin:0 10px}@media(max-width:600px){main{margin-top:38px}.related{padding:20px}.button{width:100%;text-align:center}}@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}.article-links{list-style:none;padding:0!important}.article-links li{padding:16px 0;border-bottom:1px solid #302819}.article-links li:last-child{border-bottom:0}.article-links a{font-weight:700}.article-links p{font-size:14px;color:#aaa;margin:8px 0 0}</style>
+
+<style>
+.analysis-steps{margin:24px 0;padding:16px 20px;border:1px solid #4b3d20;border-radius:10px;background:#12110d}
+.analysis-steps ol{display:flex;flex-wrap:wrap;gap:8px 28px;margin:0;padding-left:24px}
+.analysis-steps a{display:inline-flex;align-items:center;min-height:44px}
+/* Add to navigation.css's 145px padding and outrank its later [id] rule. */
+.analysis-step[id]{scroll-margin-top:45px}
+.cashflow-example{padding:18px;border:1px solid #554526;border-radius:10px;background:#12110d}
+.cashflow-example h3{margin:0 0 12px;color:#f4d77b;font-size:18px}
+.cashflow-example table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;font-size:15px}
+.cashflow-example caption{text-align:left;margin-bottom:10px;color:#cfc3a2;font-size:14px}
+.cashflow-example th,.cashflow-example td{padding:10px 8px;border-bottom:1px solid #554526;text-align:right}
+.cashflow-example th:first-child{text-align:left}
+.cashflow-example p{margin:18px 0 0}
+.next-checks li,.analysis-checklist li{margin:10px 0}
+@media(max-width:600px){.cashflow-example{padding:14px}.cashflow-example th,.cashflow-example td{padding:9px 6px;font-size:14px}}
+</style>
 <link rel="stylesheet" href="/assets/navigation.css"><link rel="stylesheet" href="/assets/language-picker.css"><link rel="stylesheet" href="/assets/site-header.css"><script src="/assets/language-picker.js" defer></script>
 <link rel="stylesheet" href="/assets/site-quality.css"><link rel="stylesheet" href="/assets/article-ofuse.css"></head>
 <body><a class="skip-link" href="#article-top">本文へ移動</a>
@@ -54,7 +71,65 @@
   </nav>
 </header>
 <main id="article-top">
-<article><p class="tag">INVESTMENT ／ ファンダメンタルズ分析</p><h1>ファンダメンタルズ分析とは？</h1><p class="lead">ファンダメンタルズ分析は、企業の事業や業績、財務状態などを調べ、企業の価値と株価を考える方法です。数字を並べる前に、会社が何で稼いでいるかをつかみましょう。</p><section><h2>まず事業を知る</h2><p>どんな商品やサービスを、誰に提供しているのか。売上の柱、競合、原材料費や為替の影響を確認します。同じ増収でも、値上げによるものか販売数量の増加によるものかで意味が違います。</p></section><section><h2>利益と現金を確認する</h2><p>売上だけでなく、営業利益や利益率が長く維持できているかを見ます。次に営業キャッシュフローを確認し、利益と現金の動きに大きな差があれば、売掛金や在庫、投資などの背景を調べます。</p></section><section><h2>財務と株価を比べる</h2><p>現金、借入金、自己資本などから財務の余裕を確認します。その上でPERやPBRを使い、利益や純資産に対して株価がどの程度かを見ます。数値が低い理由には業績悪化の懸念などもあり、低いだけで割安とは判断できません。</p></section><section><h2>複数年で変化を見る</h2><p>一時的な利益や特殊な費用に左右されないよう、複数年の推移、同業他社、会社の見通しを比較します。将来は不確実なので、前提が外れた場合の影響も考えます。決算短信や有価証券報告書、会社のIR資料が出発点です。</p></section><aside class="article-ofuse" aria-label="記事への任意の応援">
+<article>
+<p class="tag">INVESTMENT ／ ファンダメンタルズ分析</p>
+<h1>ファンダメンタルズ分析のやり方｜決算書を読む5つの手順</h1>
+<p class="lead">企業の事業・利益・営業CF・財務・株価を、5つの手順で確認します。説明用の架空例を使い、利益と現金の動きが違うときに何を調べるかを学びましょう。</p>
+<nav class="analysis-steps" aria-label="5つの確認手順">
+<ol>
+<li><a href="#step-business">事業</a></li>
+<li><a href="#step-profit">利益</a></li>
+<li><a href="#step-cashflow">営業CF</a></li>
+<li><a href="#step-finance">財務</a></li>
+<li><a href="#step-price">株価</a></li>
+</ol>
+</nav>
+<section id="step-business" class="analysis-step" aria-labelledby="business-title" tabindex="-1">
+<h2 id="business-title">1. 事業を知る</h2>
+<p>ファンダメンタルズ分析は、企業の事業や業績、財務状態などを調べ、企業の価値と株価を考える方法です。数字を並べる前に、どんな商品やサービスを誰に提供し、何で稼いでいるかをつかみます。</p>
+<p>売上の柱、競合、原材料費や為替の影響を確認します。同じ増収でも、値上げによるものか販売数量の増加によるものかで意味が違います。</p>
+</section>
+<section id="step-profit" class="analysis-step" aria-labelledby="profit-title" tabindex="-1">
+<h2 id="profit-title">2. 利益を見る</h2>
+<p>売上、営業利益、営業利益率を同じ期間・単位で比べます。通期と半期をそのまま比べず、連結・単体の範囲もそろえましょう。売上が伸びた理由だけでなく、費用や一時的な要因で利益が動いていないかを確認します。</p>
+<p>営業利益率は「営業利益÷売上」で求めます。1年分だけで結論を出さず、複数年で利益率が維持できているかも見ます。</p>
+</section>
+<section id="step-cashflow" class="analysis-step" aria-labelledby="cashflow-title" tabindex="-1">
+<h2 id="cashflow-title">3. 営業CFで現金の動きを見る</h2>
+<p>営業キャッシュフロー（営業CF）は、一定期間の営業活動による現金の増減を表します。売上や利益を計上する時期と、代金を受け取る・支払う時期は一致しないため、利益と営業CFは別々に確認します。</p>
+<div class="cashflow-example">
+<h3>説明用の架空例：利益は増えたのに、営業CFは減った</h3>
+<table>
+<caption>前期・当期とも12か月の通期、単位：億円。実在企業の数値ではありません。</caption>
+<thead><tr><th scope="col">項目</th><th scope="col">前期</th><th scope="col">当期</th></tr></thead>
+<tbody>
+<tr><th scope="row">売上</th><td>100</td><td>120</td></tr>
+<tr><th scope="row">営業利益</th><td>10</td><td>14</td></tr>
+<tr><th scope="row">営業CF</th><td>12</td><td>7</td></tr>
+</tbody>
+</table>
+<p>売上は100→120億円、営業利益は10→14億円に増えました。一方、営業CFは12→7億円に減っています。利益が増えても、営業活動で生み出す現金は減ることがあります。</p>
+<p>ここで減ったのは営業CFです。投資・財務活動も含む会社全体の現金残高が減ったかどうかは、この表だけでは分かりません。</p>
+</div>
+<h3>次に確認するのは、売掛金・在庫・税金</h3>
+<ul class="next-checks">
+<li><strong>売掛金：</strong>売上を計上していても、まだ回収していない代金が増えていないか。</li>
+<li><strong>在庫：</strong>販売前の商品や材料が増え、先に資金を使っていないか。</li>
+<li><strong>税金：</strong>法人税等の支払額や支払時期が前期と変わっていないか。</li>
+</ul>
+<p>売上・営業利益・営業CFの3つの数値だけで、営業CFが減った原因は断定できません。キャッシュフロー計算書の内訳、貸借対照表、注記を確認し、売掛金・在庫・税金以外の変化も調べます。</p>
+</section>
+<section id="step-finance" class="analysis-step" aria-labelledby="finance-title" tabindex="-1">
+<h2 id="finance-title">4. 財務の余裕を見る</h2>
+<p>現金、借入金、自己資本などから財務の余裕を確認します。現金が多いかだけでなく、借入金の返済期限や必要な設備投資を踏まえて、資金が足りるかを考えます。営業CFの変化とあわせて読むと、利益だけでは見えない資金面の負担を確認できます。</p>
+</section>
+<section id="step-price" class="analysis-step" aria-labelledby="price-title" tabindex="-1">
+<h2 id="price-title">5. 株価と比べる</h2>
+<p>事業・利益・現金・財務を確認してから、PERやPBRで株価と企業の数字を比べます。株価の基準日、利益が実績か予想かをそろえ、成長や利益の持続性と合わせて読みます。低い指標には業績悪化への懸念などの理由もあり、数値が低いだけで割安とは判断できません。</p>
+<p>一時的な利益や特殊な費用に左右されないよう、複数年の推移、同業他社、会社の見通しを比較します。将来は不確実なので、前提が外れた場合の影響も考えます。決算短信や有価証券報告書、会社のIR資料が出発点です。</p>
+</section>
+<section><h2>読み終えたら確認する5項目</h2><ul class="analysis-checklist"><li>何を誰に売り、何が売上や費用を動かすかを説明できる。</li><li>売上と営業利益を、同じ期間・単位・集計範囲で比べた。</li><li>営業CFと利益の違いを見つけ、売掛金・在庫・税金など、次に確認する項目を挙げた。</li><li>現金・借入金・自己資本と、今後の資金需要を確認した。</li><li>株価の基準日と利益の前提を確認し、PER・PBRだけで結論を出していない。</li></ul></section>
+<aside class="article-ofuse" aria-label="記事への任意の応援">
   <p id="article-ofuse-intro">記事やツールが役に立ったら、任意で応援できます。</p>
   <a class="article-ofuse-link" href="https://ofuse.me/todoroki_gold" rel="noreferrer" aria-describedby="article-ofuse-intro article-ofuse-external">とどろきを応援する</a>
   <p id="article-ofuse-external" class="article-ofuse-external">OFUSEが開きます</p>
