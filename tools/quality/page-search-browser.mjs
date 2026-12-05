@@ -1,5 +1,6 @@
 import fs from 'node:fs/promises';import path from 'node:path';import http from 'node:http';import assert from 'node:assert/strict';import {chromium} from 'playwright';
-const expectedPages=[...(await fs.readFile('sitemap.xml','utf8')).matchAll(/<loc>/g)].length;
+const siteMapSource=await fs.readFile('site-map.html','utf8');
+const expectedPages=Number(siteMapSource.match(/id="page-search-count"[^>]*>(\d+)ページを掲載/)[1]);
 const root=process.cwd();await fs.mkdir('quality-results',{recursive:true});
 const server=http.createServer(async(req,res)=>{try{let p=new URL(req.url,'http://local').pathname;if(!path.extname(p))p+='.html';const file=path.resolve(root,'.'+p);if(!file.startsWith(root+path.sep))throw Error('outside');res.setHeader('Content-Type',/\.m?js$/.test(p)?'text/javascript':p.endsWith('.css')?'text/css':'text/html');res.end(await fs.readFile(file));}catch{res.writeHead(404).end();}});
 await new Promise(r=>server.listen(0,'127.0.0.1',r));const origin='http://127.0.0.1:'+server.address().port,browser=await chromium.launch(),results=[];
