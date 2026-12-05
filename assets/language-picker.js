@@ -5,7 +5,7 @@ const supported=new Set(['anthropic-ipo-ai-safety-2026','investment','price-valu
 const parts=location.pathname.replace(/\/$/,'').replace(/\.html$/,'').split('/').filter(Boolean);
 const reader=/^pdf-viewer(?:\.html)?$/.test(parts.at(-1)||'');
 const readerLang=new URLSearchParams(location.search).get('lang');
-const current=reader&&locales.some(pair=>pair[0]===readerLang)?readerLang:(prefixes.includes(parts[0])?parts[0]:'ja');
+const current=prefixes.includes(parts[0])?parts[0]:(reader&&locales.some(pair=>pair[0]===readerLang)?readerLang:'ja');
 let slug=current==='ja'?(parts[0]||''):(parts[1]||'');
 if(slug==='index')slug='';
 function alternate(lang){const link=document.querySelector('link[rel="alternate"][hreflang="'+lang+'"]');if(!link)return null;const url=new URL(link.href,location.origin);return url.origin===location.origin||url.origin==='https://todoroki-gold.com'?url.pathname:null;}
@@ -14,6 +14,16 @@ const pdfNames={"米国中間選挙と株価の関係.pdf":"us-midterm-elections
 function filterState(){const source=new URLSearchParams(location.search),state=new URLSearchParams();for(const key of ['q','category'])if(source.get(key))state.set(key,source.get(key));return state;}
 async function changeLanguage(lang){let target=destination(lang);
 const state=filterState();
+const page=/^#page[-=]([1-9]\d*)$/i.exec(location.hash || '');
+const pdfFragment=page?'#page='+page[1]:'';
+const readingFragment=page?'#page-'+page[1]:'';
+if(parts[1]==='pdf-readings' && alternate(lang)){
+ if(lang==='ja' && target.startsWith('/pdf/')){
+  state.set('file',decodeURIComponent(target));state.set('lang','ja');
+  location.assign('/pdf-viewer.html?'+state+pdfFragment);return;
+ }
+ location.assign(target+(state.size?'?'+state:'')+readingFragment);return;
+}
 if(reader){
  target=(lang==='ja'?'/':'/'+lang+'/')+'pdf-library'+(state.size?'?'+state:'');
  try{
@@ -25,16 +35,16 @@ if(reader){
    const peer=row?.[lang];
    if(peer?.startsWith('/pdf/')){
     state.set('file',peer);state.set('lang',lang);
-    location.assign((lang==='ja'?'/':'/'+lang+'/')+'pdf-viewer.html?'+state);return;
+    location.assign((lang==='ja'?'/':'/'+lang+'/')+'pdf-viewer.html?'+state+pdfFragment);return;
    }
-   if(peer?.startsWith('/'+lang+'/pdf-readings/')){location.assign(peer);return;}
+   if(peer?.startsWith('/'+lang+'/pdf-readings/')){location.assign(peer+(state.size?'?'+state:'')+readingFragment);return;}
   }
   const original=path.startsWith('/pdf/')&&path.split('/').length===3?name:Object.keys(pdfNames).find(key=>pdfNames[key]===name);
   const file=lang==='ja'?(original?'/pdf/'+original:null):(original&&pdfNames[original]?'/pdf/'+lang+'/'+pdfNames[original]:null);
   const response=await fetch('/assets/pdf-catalog.json');if(!response.ok)throw new Error('catalog');
   const catalog=await response.json();
   if(source.origin===location.origin&&file&&Object.hasOwn(catalog,file)){
-   state.set('file',file);state.set('lang',lang);target='/pdf-viewer.html?'+state;
+   state.set('file',file);state.set('lang',lang);target=(lang==='ja'?'/':'/'+lang+'/')+'pdf-viewer.html?'+state+pdfFragment;
   }
  }catch(e){}
  location.assign(target);return;

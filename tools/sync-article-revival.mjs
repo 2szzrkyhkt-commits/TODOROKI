@@ -1,6 +1,6 @@
 import fs from 'node:fs/promises';
 import {themes, observedBy, archiveMinAge, evergreenTopics, anchorTargets} from './article-themes.mjs';
-import {archiveSelection} from '../assets/article-ticker.mjs';
+import {archiveSelection, latestSelection} from '../assets/article-ticker.mjs';
 
 const origin = 'https://todoroki-gold.com';
 const read = file => fs.readFile(file, 'utf8');
@@ -13,6 +13,13 @@ const links = html => [...html.matchAll(/<a\b[^>]*\bhref=["']([^"']+)/gi)].map((
     href.startsWith(origin+'/') ? href.slice(origin.length).split(/[?#]/)[0].replace(/\.html$/, '') : '');
 const list = (entries, event) => entries.map(({url, title}) =>
   '<li><a href="'+escape(url)+'"'+(event ? ' data-article-event="'+event+'"' : '')+'>'+escape(title)+'</a></li>').join('');
+function tickerRow(id, label, navigation, entries, event) {
+  const links = list(entries, event).replaceAll(/<\/?li>/g, '');
+  return '<div class="news-ticker" id="'+id+'" aria-label="'+label+'" data-motion="true"'+(entries.length ? '' : ' hidden')+'>'+
+    '<span class="news-ticker-label">'+label+'</span><div class="news-ticker-window">'+
+    '<nav class="news-ticker-track" aria-label="'+navigation+'"><div class="news-ticker-group">'+links+
+    '</div></nav></div></div>';
+}
 const fileFor = url => url.slice(1) + (url.endsWith('/') ? 'index.html' : '.html');
 const region = (html, key, content, insert) => {
   const start = '<!-- article-revival:'+key+' -->';
@@ -39,8 +46,12 @@ export async function synchronizeArticles({write = true, now = Date.now()} = {})
   const index = await read('index.html');
   const catalog = index.split('id="home-article-catalog"')[1]?.split('</details>')[0];
   if (!catalog) throw Error('Missing homepage article catalog');
-  const dated = new Map([...catalog.matchAll(/<a href="(\/[^"]+)"[^>]*><article\b(?:(?!<\/article>)[\s\S])*?<time datetime="(\d{4}-\d{2}-\d{2})"/g)]
-    .map(([, url, date]) => [url, date]));
+  const catalogEntries = [...catalog.matchAll(/<a\b([^>]+)>\s*<article\b[^>]*>([\s\S]*?)<\/article>\s*<\/a>/g)].map(([, attributes, body]) => ({
+    url: attributes.match(/\bhref="([^"]+)"/)?.[1],
+    title: clean(body.match(/<h3\b[^>]*>([\s\S]*?)<\/h3>/)?.[1] ?? ''),
+    date: body.match(/<time\b[^>]*\bdatetime="(\d{4}-\d{2}-\d{2})"/)?.[1],
+  }));
+  const dated = new Map(catalogEntries.filter(entry => entry.date).map(({url, date}) => [url, date]));
   const sitemap = await read('sitemap.xml');
   const urls = [...sitemap.matchAll(/<loc>https:\/\/todoroki-gold\.com(\/[^<]*)<\/loc>/g)].map(([, url]) => url);
   const redirects = await read('_redirects');
@@ -130,23 +141,18 @@ export async function synchronizeArticles({write = true, now = Date.now()} = {})
   const candidates = inventory.filter(article => article.archiveEligible)
     .map(({url,title,published,observedBy}) => ({url,title,date:published ?? observedBy}));
   const payload = JSON.stringify({minAge:archiveMinAge,candidates}).replaceAll('<','\\u003c');
-  const latest = new Set([...dated].sort((a,b) => b[1].localeCompare(a[1])).slice(0,10).map(([url]) => url));
-  const selected = archiveSelection({minAge:archiveMinAge,candidates}, latest, now);
+  const latest = latestSelection(catalogEntries, now);
+  const selected = archiveSelection({minAge:archiveMinAge,candidates}, new Set(latest.map(entry => entry.url)), now);
   const fallback = selected.length ? '<details class="revival-section archive-directory" id="recommended-archive"><summary>過去記事のおすすめ</summary>'+
     '<p>基礎解説を中心に、公開・掲載記録から'+archiveMinAge+'日以上経過した記事を日替わりで紹介します。</p>'+
     '<ul id="archive-recommendations">'+list(selected,'recommended_article_click')+'</ul></details>' : '';
   let homepage = region(index, 'catalog', '<script type="application/json" id="archive-article-data">'+payload+'</script>',
     (html, text) => before(html, '</body>', text));
   homepage = region(homepage, 'directory', fallback, (html, text) => before(html, '<details class="home-article-archive">', text));
-  if (selected.length) {
-    const anchors = list(selected,'ticker_archive_click').replaceAll(/<\/?li>/g, '');
-    homepage = region(homepage, 'archive-row',
-      '<div class="news-ticker" id="archive-ticker" aria-label="過去記事のおすすめ" data-motion="true">'+
-      '<span class="news-ticker-label">おすすめ</span><div class="news-ticker-window">'+
-      '<nav class="news-ticker-track" aria-label="過去記事へのリンク"><div class="news-ticker-group">'+anchors+
-      '</div></nav></div></div>',
-      (html, text) => before(html, '<!-- archive-ticker-slot -->', text));
-  }
+  homepage = region(homepage, 'latest-row', tickerRow('news-ticker','新着記事','新着記事へのリンク',latest,'ticker_new_click'),
+    (html, text) => before(html, '<!-- latest-ticker-slot -->', text));
+  homepage = region(homepage, 'archive-row', tickerRow('archive-ticker','過去記事のおすすめ','過去記事へのリンク',selected,'ticker_archive_click'),
+    (html, text) => before(html, '<!-- archive-ticker-slot -->', text));
   replacements.set('/', homepage);
   for (const [url, html] of replacements) {
     if (write && html !== pages.get(url)) await fs.writeFile(fileFor(url), html);

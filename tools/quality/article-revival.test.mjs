@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import {test} from 'node:test';
-import {archiveSelection} from '../../assets/article-ticker.mjs';
+import {archiveSelection, latestSelection} from '../../assets/article-ticker.mjs';
 import {synchronizeArticles} from '../sync-article-revival.mjs';
 
 const day = 86_400_000;
@@ -8,6 +8,16 @@ const candidates = Array.from({length:60}, (_, index) => ({
   url:'/entry-'+index, title:'Entry '+index, date:'2026-10-23',
 }));
 const data = {minAge:30,candidates};
+
+test('both editions of the latest ticker use catalog order for ties, a JST publication date and only internal article paths', () => {
+  const midnightJST = Date.parse('2026-12-04T15:00:00Z');
+  const recent = Array.from({length:12}, (_, index) => ({url:'/recent-'+index, title:'Recent '+index, date:'2026-12-04'}));
+  const future = {url:'/december-5',title:'December 5',date:'2026-12-05'};
+  const candidates = [future, {...future,url:'https://example.invalid/external'}, {...future,url:'//example.invalid'}, ...recent, recent[0]];
+  assert.deepEqual(latestSelection(candidates,midnightJST-1),recent.slice(0,10));
+  assert.deepEqual(latestSelection(candidates,midnightJST),[future,...recent.slice(0,9)]);
+  assert.equal(archiveSelection({minAge:0,candidates},new Set(recent.map(({url})=>url)),midnightJST+day).some(entry=>entry.url.includes('//')),false);
+});
 
 test('rotates at 04:00 JST, excluding new articles and retaining distinct targets', () => {
   const boundary = Date.parse('2026-11-21T19:00:00Z');

@@ -17,7 +17,7 @@
   const state = new URLSearchParams();
   if (query.get('category') && query.get('category') !== 'all') state.set('category', query.get('category'));
   if (query.get('q')) state.set('q', query.get('q'));
-  // The shared header replaces the original #home anchor before this script runs.
+  // Older pages use the site logo; generated viewers have their own navigation.
   const home = get('home') || document.querySelector('header a.logo');
   if (home) home.href = base;
   get('back').href = base + 'pdf-library.html' + (state.size ? '?' + state : '');
@@ -34,13 +34,15 @@
     const path = decodeURIComponent(url.pathname);
     if (url.origin !== location.origin || url.search || !Object.hasOwn(catalog,path)) throw new Error('file');
     const item = catalog[path];
+    const page = /^#page=([1-9]\d*)$/i.exec(location.hash || url.hash);
+    const fragment = page ? '#page=' + page[1] : '';
     const sourceLink = get('pdf-source-link');
     if (sourceLink) sourceLink.href = base + 'sources?' + new URLSearchParams({file:path});
     get('title').textContent = item.title; document.title = item.title + '｜TODOROKI';
-    for (const id of ['direct','download']) {get(id).href = url.pathname;get(id).hidden = false;}
+    for (const id of ['direct','download']) {get(id).href = url.pathname + (id === 'direct' ? fragment : '');get(id).hidden = false;}
     get('download').download = path.split('/').pop();
     const frame = document.createElement('iframe');
-    frame.title = item.title;frame.src = url.pathname + (path === '/pdf/Amazon輸入ビジネス_価格差と相乗り販売_閲覧用.pdf' ? '?v=2' : '') + '#view=FitH';
+    frame.title = item.title;frame.src = url.pathname + (path === '/pdf/Amazon輸入ビジネス_価格差と相乗り販売_閲覧用.pdf' ? '?v=2' : '') + (fragment || '#view=FitH');
     get('document').append(frame); get('status').textContent = '';
     const articles = {
       'M&Aと資本配分_企業価値を高める再編の見方.pdf':'business-ma.html',

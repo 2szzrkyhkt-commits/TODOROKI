@@ -3,12 +3,26 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import {parse,serialize} from 'parse5';
 import {prepareReferencePage,referenceHref} from './references.mjs';
+import {withLocalizedHeader} from './header.mjs';
 
 const root=new URL('../../',import.meta.url);
 const read=file=>fs.readFileSync(new URL(file,root),'utf8');
 const langs=['en','es','pt','zh-Hans','zh-Hant'];
 const source=JSON.parse(read('assets/source-register.json'));
 const docs=JSON.parse(read('tools/locales/pdf-editions.json'));
+function checkReferenceHeader(html,locale,file) {
+  const source=withLocalizedHeader(html,locale,file);
+  const [head]=source.match(/<header\b[^>]*>[\s\S]*?<\/header>/g)||[];
+  const [main]=source.match(/<main\b[^>]*>[\s\S]*?<\/main>/g)||[];
+  assert.ok(head.includes('data-localized-header'));
+  assert.equal([...head.matchAll(/<select data-todoroki-language/g)].length,1);
+  for(const id of ['home','back']){
+    assert.equal([...source.matchAll(new RegExp('id="'+id+'"','g'))].length,1);
+    assert.ok(main.includes('id="'+id+'"'));
+  }
+  assert.equal([...source.matchAll(/src="\/assets\/language-picker\.js"/g)].length,1);
+  return main;
+}
 for(const lang of langs){
   test(lang+' PDF library, reading editions, glossary and register',()=>{
     const generated=new Map();
@@ -25,6 +39,7 @@ for(const lang of langs){
       const target=lang+'/pdf-readings/'+item.slug+'/index.html';
       assert.ok(library.includes('/'+lang+'/pdf-readings/'+item.slug+'/'));
       const html=generated.get(target);
+      assert.ok(checkReferenceHeader(html,lang,target).includes('id="print-reading"'));
       assert.equal([...html.matchAll(/<section id="page-/g)].length,item.pages.length);
       assert.ok(html.includes('data-localized-content'));
       assert.ok(html.includes('rel="alternate" hreflang="ja"'));
@@ -37,6 +52,8 @@ for(const lang of langs){
     assert.equal([...generated.keys()].filter(p=>p.includes('/pdf-readings/')).length,28);
     assert.equal([...library.matchAll(new RegExp('href="/'+lang+'/pdf-viewer\\.html\\?', 'g'))].length,51);
     assert.ok(generated.get(lang+'/pdf-viewer.html').includes('noindex,follow'));
+    const viewer=checkReferenceHeader(generated.get(lang+'/pdf-viewer.html'),lang,lang+'/pdf-viewer.html');
+    for(const id of ['document','direct','download','article','pdf-source-link'])assert.ok(viewer.includes('id="'+id+'"'));
     assert.equal(referenceHref('/pdf-viewer.html?'+new URLSearchParams({file:'/pdf/'+docs[0].file}),lang),'/'+lang+'/pdf-readings/'+docs[0].slug+'/');
     assert.equal(referenceHref('/pdf/'+encodeURIComponent(docs[0].file)+'#page=2',lang),'/'+lang+'/pdf-readings/'+docs[0].slug+'/#page-2');
     const composed='/pdf/'+encodeURIComponent('グローバル化_黒金PDF.pdf'.normalize('NFD'));

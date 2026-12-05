@@ -484,20 +484,6 @@ footer {
 .section-title{font-size:clamp(15px, 4.2vw, 29px);letter-spacing:0.01em;white-space:nowrap;}
 
 
-/* Homepage latest-article ticker */
- .news-ticker[hidden]{display:none!important}
-.news-ticker{display:flex;align-items:center;background:#100f0b;border-block:1px solid #665225;overflow:hidden;color:#f4d77b}
-.news-ticker-label{flex:none;padding:12px 12px;background:#d4af37;color:#080808;font-size:12px;font-weight:900;white-space:nowrap}
-.news-ticker-window{min-width:0;flex:1;overflow:hidden}
-.news-ticker-track{display:flex;width:max-content;align-items:center}
-.news-ticker-group{display:flex;align-items:center;flex:none;gap:22px;padding-inline:14px;width:max-content}
-.news-ticker-group a{display:block;font-size:13px;font-weight:600;color:#f4d77b}
-.news-ticker-group a:hover{text-decoration:underline;color:#fff}
-.news-ticker-group a:focus-visible{outline:2px solid #fff;outline-offset:-2px}
-.news-ticker-group a::before{content:'◆';font-size:8px;margin-right:10px;color:#b69a50}
-@keyframes todoroki-ticker{from{transform:translateX(0)}to{transform:translateX(var(--ticker-distance,-50%))}}
-@media(max-width:600px){.news-ticker-label{padding-inline:8px;font-size:10px}.news-ticker-group{gap:16px}.news-ticker-group a{font-size:12px}}
-
 #glossary,#pdf-library{scroll-margin-top:150px}.reference-cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}.reference-cards .card{height:100%}@media(max-width:720px){.reference-cards{grid-template-columns:1fr}}
 </style>
 <link rel="stylesheet" href="/assets/language-picker.css"><link rel="stylesheet" href="/assets/site-header.css"><script src="/assets/header-account.js" defer></script><script src="/assets/language-picker.js?v=20261105-header" defer></script><link rel="stylesheet" href="/assets/site-quality.css"><style>#latest-articles [hidden]{display:none!important}</style><style>
@@ -546,9 +532,9 @@ body#page-top > .site-header::before {
 <script src="/assets/economy-mobile-launch.js" defer></script>
 <meta name="apple-mobile-web-app-capable" content="yes">
 
-<link rel="stylesheet" href="/assets/article-revival.css?v=20261128-ticker6">
+<link rel="stylesheet" href="/assets/article-revival.css?v=20261205-ticker7">
 <script defer src="/assets/article-events.js"></script>
-<script type="module" src="/assets/article-ticker.mjs?v=20261128-ticker6"></script>
+<script type="module" src="/assets/article-ticker.mjs?v=20261205-ticker7"></script>
 </head>
 
 <body id="page-top">
@@ -586,7 +572,7 @@ body#page-top > .site-header::before {
       <a href="/#study">学ぶ</a>
       <a href="/#company-analysis">ツール</a>
     </nav>
-    <div class="ofuse-header-slot"><a class="ofuse-header-button" href="https://ofuse.me/todoroki_gold" target="_blank" rel="noopener noreferrer" aria-label="OFUSEでTODOROKIを応援する（外部サイト）"><img src="/assets/todoroki-ofuse-button-3.png" alt="TODOROKIを応援する" width="1209" height="238" decoding="async"></a></div>
+    <div class="ofuse-header-slot"><a id="todoroki-support" class="ofuse-header-button" href="https://ofuse.me/todoroki_gold" target="_blank" rel="noopener noreferrer" aria-label="OFUSEでTODOROKIを応援する（外部サイト）"><img src="/assets/todoroki-ofuse-button-3.png" alt="TODOROKIを応援する" width="1209" height="238" decoding="async"></a></div>
     <label class="todoroki-language-picker">🌐 <select data-todoroki-language aria-label="表示言語 / Language"><option value="ja" selected>日本語</option><option value="en">English</option><option value="es">Español</option><option value="pt">Português</option><option value="zh-Hant">繁體中文</option><option value="zh-Hans">简体中文</option></select></label>
     <div class="header-account" data-header-account>
       <a class="account-link" href="/login" hidden>
@@ -597,7 +583,7 @@ body#page-top > .site-header::before {
         <summary class="account-link">✓ ログイン中 ▾</summary>
         <div class="header-account-panel">
           <button type="button">ログアウト</button>
-          <a data-edinet-connect target="_blank" rel="noopener noreferrer nofollow" style="display:block;margin-top:8px;font-size:12px;color:inherit;">EDINET接続（別途認証）</a>
+          <a id="member-edinet" data-edinet-connect target="_blank" rel="noopener noreferrer nofollow" style="display:block;margin-top:8px;font-size:12px;color:inherit;">EDINET接続（別途認証）</a>
           <p role="status" hidden></p>
         </div>
       </details>
@@ -615,7 +601,9 @@ body#page-top > .site-header::before {
 </header>
 
 <main id="main-content">
-<div class="news-ticker" id="news-ticker" aria-label="新着記事" data-motion="true"><span class="news-ticker-label">LATEST NEWS</span><div class="news-ticker-window"><nav class="news-ticker-track" aria-label="新着記事へのリンク"><div class="news-ticker-group"><a href="/nvidia-jensen-huang-ceo-return-2026">NVIDIA株31.5％急騰｜CEO復帰</a><a href="/nvidia-jensen-huang-spy-allegations-2026">NVIDIAフアン氏辞任｜スパイ疑惑は未立証</a><a href="/nintendo-earnings-analysis-2026-nov">任天堂決算｜49.1%増益でも割高？</a><a href="/us-midterm-election-2026-checks-balances">米国中間選挙で議会が変わる</a><a href="/yen-carry-trade-fx-outlook-2026">円キャリートレードと為替見通し</a><a href="/murder-accountability-and-prison-labor">殺人犯の出所後の生活と刑事責任</a><a href="/monetary-policy-weekly-20261030">金利据え置きでも安心できない？</a><a href="/gasoline-subsidy-outlook-2026">ガソリン補助金が底をつく？</a><a href="/gmo-stock-recovery-data-breach">GMOの株価は戻る？</a><a href="/company-data-leak-prevention">企業の情報漏洩対策15選</a><a href="/ai-bubble-collapse-or-correction">AIバブルは崩壊したのか？</a><a href="/password-copy-paste-security">パスワードのコピペは危険？</a></div><div class="news-ticker-group" aria-hidden="true"><a tabindex="-1" href="/nintendo-earnings-analysis-2026-nov">任天堂決算｜49.1%増益でも割高？</a><a tabindex="-1" href="/us-midterm-election-2026-checks-balances">米国中間選挙で議会が変わる</a><a tabindex="-1" href="/yen-carry-trade-fx-outlook-2026">円キャリートレードと為替見通し</a><a tabindex="-1" href="/murder-accountability-and-prison-labor">殺人犯の出所後の生活と刑事責任</a><a tabindex="-1" href="/monetary-policy-weekly-20261030">金利据え置きでも安心できない？</a><a tabindex="-1" href="/gasoline-subsidy-outlook-2026">ガソリン補助金が底をつく？</a><a tabindex="-1" href="/gmo-stock-recovery-data-breach">GMOの株価は戻る？</a><a tabindex="-1" href="/company-data-leak-prevention">企業の情報漏洩対策15選</a><a tabindex="-1" href="/ai-bubble-collapse-or-correction">AIバブルは崩壊したのか？</a><a tabindex="-1" href="/password-copy-paste-security">パスワードのコピペは危険？</a></div></nav></div></div>
+<!-- article-revival:latest-row --><div class="news-ticker" id="news-ticker" aria-label="新着記事" data-motion="true"><span class="news-ticker-label">新着記事</span><div class="news-ticker-window"><nav class="news-ticker-track" aria-label="新着記事へのリンク"><div class="news-ticker-group"><a href="/fj-next-8935-valuation-20261201" data-article-event="ticker_new_click">FJネクストHD（8935）は割安か？営業利益48.3％増と1,800円の安全域</a><a href="/sansei-6307-valuation-20261201" data-article-event="ticker_new_click">サンセイ（6307）は割安か？自己資本比率79.1％、400円以下の安全域を検証</a><a href="/japex-1662-valuation-20261130" data-article-event="ticker_new_click">石油資源開発（1662）は割安か？1,500円以下で買いを検討する理由</a><a href="/nvidia-jensen-huang-ceo-return-2026" data-article-event="ticker_new_click">NVIDIA株31.5％急騰｜ジェンスン・フアンCEO復帰と日本株13銘柄への影響</a><a href="/ceo-profiles-by-industry" data-article-event="ticker_new_click">分野別・現役社長列伝</a><a href="/fast-retailing-9983-earnings-valuation-2026" data-article-event="ticker_new_click">ファーストリテイリング（9983）決算｜営業利益31.7％増でも期末PER41倍は割安か？</a><a href="/hks-7219-earnings-valuation-2026" data-article-event="ticker_new_click">HKS（7219）割安分析｜期末PER5.9倍、営業利益47％増</a><a href="/toto-5332-earnings-valuation-2026" data-article-event="ticker_new_click">TOTO決算｜営業利益21.2%増でもFCF赤字、割安株価は？</a><a href="/smc-6273-earnings-valuation-2026" data-article-event="ticker_new_click">SMC決算｜営業利益74%増、買い目安はいくら？</a><a href="/taiheiyo-cement-5233-valuation-2026-nov" data-article-event="ticker_new_click">太平洋セメント決算｜PBR0.62倍は割安？買い目安3,500円を検証</a></div></nav></div></div><!-- /article-revival:latest-row -->
+<!-- latest-ticker-slot -->
+<!-- article-revival:archive-row --><div class="news-ticker" id="archive-ticker" aria-label="過去記事のおすすめ" data-motion="true"><span class="news-ticker-label">過去記事のおすすめ</span><div class="news-ticker-window"><nav class="news-ticker-track" aria-label="過去記事へのリンク"><div class="news-ticker-group"><a href="/social-preferences" data-article-event="ticker_archive_click">社会的選好とは｜協力と情報共有の境界を考える</a><a href="/weighted-moving-average" data-article-event="ticker_archive_click">加重移動平均線（WMA）とは？計算方法とSMA・EMAとの違い</a><a href="/business-ma" data-article-event="ticker_archive_click">日本企業はなぜM&amp;A・産業再編を進めるのか</a><a href="/discounted-utility" data-article-event="ticker_archive_click">割引効用理論とは｜将来の利益と今の誘惑をどう比べるか</a><a href="/envelope-basics" data-article-event="ticker_archive_click">エンベロープとは？計算方法・見方とボリンジャーバンドとの違い</a><a href="/human-behavior" data-article-event="ticker_archive_click">人の行動を、感情・環境・選択から考える</a><a href="/inflation" data-article-event="ticker_archive_click">インフレ時代の資産形成</a><a href="/inflation-asset-gap" data-article-event="ticker_archive_click">インフレで差がつくのは「収入」だけではない</a><a href="/interest-rate" data-article-event="ticker_archive_click">金利とは何か？株価と経済への影響</a><a href="/investment" data-article-event="ticker_archive_click">投資とは何か</a><a href="/margin-of-safety" data-article-event="ticker_archive_click">安全域とは何か？グレアムの投資哲学</a><a href="/mbo-investing" data-article-event="ticker_archive_click">MBOを狙う｜企業価値と株価の差を読む</a><a href="/parabolic-sar" data-article-event="ticker_archive_click">パラボリックSARとは？点の見方・計算方法とダマシへの注意点</a><a href="/pivot-points" data-article-event="ticker_archive_click">ピボットとは？計算方法と支持線・抵抗線の見方</a></div></nav></div></div><!-- /article-revival:archive-row -->
 <!-- archive-ticker-slot -->
 
 

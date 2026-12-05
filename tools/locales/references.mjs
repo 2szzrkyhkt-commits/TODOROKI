@@ -34,6 +34,10 @@ const labels = {
   unavailable:['Publication status','Estado de publicación','Situação da publicação','发布状态','發佈狀態']
 };
 const label = (name,lang) => labels[name][locales.indexOf(lang)];
+function referenceNav(locale) {
+  return '<nav class="reference-nav" aria-label="PDF"><a id="home" href="/'+locale+'/">TODOROKI</a>'+
+    '<span aria-hidden="true"> / </span><a id="back" href="/'+locale+'/pdf-library">'+esc(label('library',locale))+'</a></nav>';
+}
 const get = (node,key) => node.attrs?.find(a=>a.name===key)?.value;
 function set(node,key,value) {
   const existing=node.attrs.find(a=>a.name===key);
@@ -113,8 +117,8 @@ function generateReadings(locale,translate,write) {
       ...locales.map(lang=>'<link rel="alternate" hreflang="'+lang+'" href="https://todoroki-gold.com'+readingPath(edition,lang)+'">')].join('\n');
     const result='<!doctype html><html lang="'+locale+'" data-localized-content><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'+
       '<title>'+title+' | TODOROKI</title><meta name="description" content="'+esc(label('full',locale))+' · '+title+'"><link rel="canonical" href="'+canonical+'">'+alternates+
-      '<link rel="stylesheet" href="/assets/reference-reading.css"><script defer src="/assets/reference-reading.js"></script></head><body><header><a href="/'+locale+'/">TODOROKI</a> · <a href="/'+locale+'/pdf-library">'+esc(label('library',locale))+'</a></header>'+
-      '<main><h1>'+title+'</h1><p>'+esc(label('full',locale))+' <span class="source-link">· <a hreflang="ja" href="'+originalLink+'">'+esc(label('original',locale))+'</a></span></p><nav>'+switches+'</nav><button type="button" id="print-reading" hidden>'+esc(label('print',locale))+'</button>'+sections+'</main></body></html>';
+      '<link rel="stylesheet" href="/assets/reference-reading.css"><script defer src="/assets/language-picker.js"></script><script defer src="/assets/reference-reading.js"></script></head><body><header></header>'+
+      '<main id="main-content" class="reference-reading">'+referenceNav(locale)+'<h1>'+title+'</h1><p>'+esc(label('full',locale))+' <span class="source-link">· <a hreflang="ja" href="'+originalLink+'">'+esc(label('original',locale))+'</a></span></p><noscript><nav>'+switches+'</nav></noscript><button type="button" id="print-reading" hidden>'+esc(label('print',locale))+'</button>'+sections+'</main></body></html>';
     write(readingPath(edition,locale).slice(1)+'index.html',result);
   }
 }
@@ -123,11 +127,10 @@ function makeViewer(locale,write) {
   // The shared viewer resolves only catalog files on this origin. The surrounding
   // localized links are first-response HTML and work independently of the embed.
   const status=['Loading PDF…','Cargando PDF…','Carregando PDF…','正在加载 PDF…','正在載入 PDF…'][index];
-  const switcher='<label>🌐 <select data-todoroki-language aria-label="Language">'+['ja',...locales].map((lang,i)=>'<option value="'+lang+'"'+(lang===locale?' selected':'')+'>'+['日本語',...names][i]+'</option>').join('')+'</select></label>';
   const source=['Sources and verification','Fuentes y verificación','Fontes e verificação','资料来源与核对情况','資料來源與查核情況'][index];
   const html='<!doctype html><html lang="'+locale+'" data-localized-content><head><meta charset="utf-8"><meta name="robots" content="noindex,follow"><meta name="viewport" content="width=device-width,initial-scale=1"><title>PDF | TODOROKI</title><link rel="stylesheet" href="/assets/reference-reading.css">'+
-    '<script defer src="/assets/language-picker.js"></script><script defer src="/assets/pdf-viewer.js"></script></head><body><header><a id="home" href="/'+locale+'/">TODOROKI</a> · <a id="back" href="/'+locale+'/pdf-library">'+esc(label('library',locale))+'</a> · '+switcher+'</header>'+
-    '<main><h1 id="title">PDF</h1><p id="help"></p><p id="status" role="status">'+status+'</p><p><a id="direct" hidden></a> <a id="download" hidden></a> <a id="article" hidden></a></p><div id="document"></div><p><a id="pdf-source-link" href="/'+locale+'/sources">'+source+'</a></p></main></body></html>';
+    '<script defer src="/assets/language-picker.js"></script><script defer src="/assets/pdf-viewer.js"></script></head><body><header></header>'+
+    '<main id="main-content" class="reference-viewer">'+referenceNav(locale)+'<h1 id="title">PDF</h1><p id="help"></p><p id="status" role="status">'+status+'</p><p class="reference-actions"><a id="direct" hidden></a> <a id="download" hidden></a> <a id="article" hidden></a></p><div id="document"></div><p><a id="pdf-source-link" href="/'+locale+'/sources">'+source+'</a></p></main></body></html>';
   write(locale+'/pdf-viewer.html',html);
 }
 function setupLibrary(doc,locale,translate,write) {

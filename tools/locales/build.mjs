@@ -7,6 +7,7 @@ import {parse as parseScript} from 'acorn';
 import {prepareReferencePage,referenceHref} from './references.mjs';
 import {localizeLoginErrors} from './login.mjs';
 import {renderContactInstructions} from './contact.mjs';
+import {withLocalizedHeader} from './header.mjs';
 import {keepBookkeepingAnswerKeys} from './bookkeeping.mjs';
 
 const root = fileURLToPath(new URL('../../', import.meta.url));
@@ -32,7 +33,10 @@ const normalizedSources=new Map();
 const read = file => normalizedSources.get(file) ?? fs.readFileSync(path.join(root,file),'utf8');
 const outputs=new Map();
 function write(file,text){
-  if(!inventory)outputs.set(file,text);
+  if(inventory)return;
+  const lang=file.split('/')[0];
+  const result=locales.includes(lang) && file.endsWith('.html') ? withLocalizedHeader(text,lang,file) : text;
+  outputs.set(file,result);
 }
 function flush(){
   for(const [file,text] of outputs){
@@ -73,8 +77,8 @@ function translate(value,locale) {
   return value.replace(/\S[\s\S]*\S|\S/u,()=>result);
 }
 function filename(route) {return route.endsWith('/')? route.slice(1)+'index.html':route.slice(1)+'.html';}
-const routes = new Set([...read('sitemap.xml').matchAll(/<loc>([^<]+)<\/loc>/g)]
-  .map(match=>new URL(match[1]).pathname).filter(route=>!locales.includes(route.split('/')[1])));
+const publishedRoutes=[...read('sitemap.xml').matchAll(/<loc>([^<]+)<\/loc>/g)].map(match=>new URL(match[1]).pathname);
+const routes=new Set(publishedRoutes.filter(route=>!locales.includes(route.split('/')[1])));
 // The sign-in page is reachable from the header and intentionally stays out of the sitemap.
 routes.add('/login');
 function localUrl(raw,route,locale) {
@@ -288,6 +292,13 @@ for(const locale of inventory?['en']:locales){
     write('assets/locales/'+locale+'/'+name, localizedScript(read('assets/'+name),locale,'/',name));
   }
   for(const route of routes)write(locale+'/'+filename(route),localDocument(route,locale));
+}
+// Retain foreign-language articles that have no individual Japanese HTML equivalent.
+if(!inventory){
+  for(const route of publishedRoutes){
+    const file=filename(route);
+    if(locales.includes(route.split('/')[1])&&!outputs.has(file))write(file,read(file));
+  }
 }
 if(inventory)process.stdout.write(JSON.stringify([...units].sort()));
 else if(missing.size)throw Error('Missing translations for '+missing.size+' strings: '+[...missing].slice(0,4).join(' / '));

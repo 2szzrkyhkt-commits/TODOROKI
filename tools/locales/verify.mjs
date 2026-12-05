@@ -77,3 +77,28 @@ for(const lang of locales){
   }
 }
 console.log('Verified '+localized+' localized HTML pages and '+[...paths].filter(s=>s.includes('/pdf-readings/')).length+' PDF reading editions.');
+
+const sectionIds=['latest-articles','articles','themes','pdf-library','study','company-analysis'];
+const byClass=(nodes,token)=>nodes.filter(n=>attr(n,'class')?.split(/\s+/).includes(token));
+let headers=0;
+for(const lang of locales){
+  const peerRoutes=[...paths].filter(route=>route.startsWith('/'+lang+'/'));
+  for(const route of [...peerRoutes,'/'+lang+'/login','/'+lang+'/pdf-viewer']){
+    const nodes=entries(read(route));
+    const header=byClass(nodes,'site-header').filter(n=>n.tagName==='header');
+    assert.equal(header.length,1,route+' shared site header');
+    const controls=entries(header[0]);
+    const expected=sectionIds.map(id=>'/'+lang+'/#'+id);
+    for(const mode of ['desktop-links','mobile-links']){
+      const [nav]=byClass(controls,mode);
+      assert(nav,route+' '+mode);
+      const links=entries(nav).filter(n=>n.tagName==='a').map(n=>attr(n,'href'));
+      assert.deepEqual(links,expected,route+' '+mode+' destinations');
+    }
+    assert(controls.some(n=>n.tagName==='select'&&attr(n,'data-todoroki-language')!==undefined),route+' language picker');
+    assert(controls.some(n=>n.tagName==='a'&&attr(n,'href')==='/'+lang+'/login'),route+' sign-in');
+    assert(controls.some(n=>n.tagName==='a'&&attr(n,'href')==='/#todoroki-support'),route+' existing Japanese support entry');
+    headers++;
+  }
+}
+console.log('Verified shared desktop and mobile navigation on '+headers+' pages.');

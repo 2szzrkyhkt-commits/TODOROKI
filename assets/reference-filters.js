@@ -43,9 +43,9 @@
       for(const {row} of rows){
         const open=row.querySelector('.actions a');if(!open)continue;
         const url=new URL(open.href);
-        if(!/\/pdf-viewer(?:\.html)?$/.test(url.pathname))continue;
+        if(!/\/pdf-viewer(?:\.html)?$|\/pdf-readings\//.test(url.pathname))continue;
         for(const key of ['q','category']){if(state.has(key))url.searchParams.set(key,state.get(key));else url.searchParams.delete(key);}
-        open.href=url.pathname+url.search;
+        open.href=url.pathname+url.search+url.hash;
       }
     }
     input.addEventListener('input',update);category.addEventListener('change',update);

@@ -10,3 +10,79 @@
     row-gap: 4px;
   }
 }
+
+html[data-localized-content] { scroll-padding-top: 7rem; }
+.localized-site-header .header-support {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  min-height: 40px;
+  max-width: 100%;
+  padding: 5px 10px;
+  border: 1px solid #846a32;
+  border-radius: 5px;
+  color: #f4d77b;
+  font: 600 12px/1.35 system-ui, sans-serif;
+  text-align: center;
+}
+.localized-site-header .header-edinet {
+  display: block;
+  margin-top: 8px;
+  color: #f4d77b;
+  font: 400 12px/1.5 system-ui, sans-serif;
+  white-space: normal;
+}
+.localized-site-header .header-account :is(a, details)[hidden] { display: none; }
+.localized-site-header .header-account-panel { z-index: 2; max-width: min(24rem, 85vw); }
+.localized-site-header .header-support:hover { background: #211c10; border-color: #d4af37; }
+.localized-page-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 1rem;
+  margin: 0 0 1rem;
+}
+.localized-page-links a { display: inline-flex; align-items: center; min-height: 44px; }
+
+@media (min-width: 1201px) {
+  .localized-site-header .brand-row { width: min(1220px, 96%); }
+}
+
+@media (max-width: 1200px) {
+  html[data-localized-content] { scroll-padding-top: 10rem; }
+  .localized-site-header .brand-row {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto auto;
+    align-items: center;
+    column-gap: clamp(3px, 2vw, 14px);
+    row-gap: 2px;
+    padding: 4px 0;
+  }
+  .localized-site-header .logo { grid-column: 1; grid-row: 1; }
+  .localized-site-header .todoroki-language-picker { grid-column: 2; grid-row: 1; }
+  .localized-site-header .header-account { grid-column: 3; grid-row: 1; }
+  .localized-site-header .header-support {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    justify-self: center;
+    min-height: 32px;
+  }
+  .localized-site-header .mobile-links { max-width: 100%; }
+}
+
+@media (max-width: 380px) {
+  .localized-site-header .brand-row { width: 96%; }
+  .localized-site-header .account-link { white-space: normal; text-align: center; }
+}
+
+@media print {
+  .localized-site-header { display: none; }
+}
+
+/* Some lesson templates constrain the body itself to a reading column. */
+.site-header.localized-site-header {
+  width: 100vw;
+  max-width: none;
+  margin-inline: calc(50% - 50vw);
+}
