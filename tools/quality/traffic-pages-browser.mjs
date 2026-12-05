@@ -22,7 +22,7 @@ const mime = {'.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.m
 const evidence = {
   scope: 'Local actual HTML/assets and real consent UI; every third-party request is aborted',
   limitations: ['Queued config is not a delivered page_view', 'Production opt-in, automatic GA4 page_view and server receipt remain unverified', 'Live observations are read-only and do not determine local test pass/fail'],
-  baseRef, local: [], live: [], documents: [], network: [], screenshots: [],
+  baseRef, local: [], live: [], documents: [], anchors: [], network: [], screenshots: [],
 };
 let baseline;
 try { baseline = execFileSync('git', ['show', `${baseRef}:index.html`], {cwd: root, encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe']}); }
@@ -113,11 +113,21 @@ async function noOverflow(page, label) {
   assert.ok(size.document <= size.viewport + 1, label + ': document has horizontal overflow ' + JSON.stringify(size));
 }
 async function anchorVisible(page, selector) {
-  await page.waitForFunction(selector => {
-    const target = document.querySelector(selector)?.getBoundingClientRect();
-    const header = document.querySelector('.site-header')?.getBoundingClientRect();
-    return target && target.top >= (header?.bottom ?? 0) - 1 && target.top < innerHeight - 20;
-  }, selector);
+  try {
+    await page.waitForFunction(selector => {
+      const target = document.querySelector(selector)?.getBoundingClientRect();
+      const header = document.querySelector('.site-header')?.getBoundingClientRect();
+      return target && target.top >= (header?.bottom ?? 0) - 1 && target.top < innerHeight - 20;
+    }, selector);
+  } finally {
+    evidence.anchors.push(await page.evaluate(selector => {
+      const target = document.querySelector(selector), rect = target?.getBoundingClientRect();
+      return {path: location.pathname, width: innerWidth, selector, top: rect?.top,
+        headerBottom: document.querySelector('.site-header')?.getBoundingClientRect().bottom,
+        margin: target ? getComputedStyle(target).scrollMarginTop : null,
+        padding: getComputedStyle(document.documentElement).scrollPaddingTop};
+    }, selector));
+  }
 }
 async function keyboardAnchor(page, link, fragment) {
   await link.press('Enter');
