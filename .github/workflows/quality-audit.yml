@@ -92,9 +92,15 @@ jobs:
             weekly|monthly) npx playwright install chromium firefox webkit ;;
             *) echo "Unexpected browser audit mode: $MODE" >&2; exit 1 ;;
           esac
-      - name: Generate production article and ticker markup
+      - name: Generate production article and localized markup
         if: steps.cadence.outputs.mode != 'hourly'
-        run: node tools/sync-article-revival.mjs
+        run: |
+          npm ci --prefix tools/locales --ignore-scripts --no-audit --no-fund
+          node tools/sync-page-discovery.mjs
+          node tools/sync-article-revival.mjs
+          node tools/locales/build.mjs
+          node tools/sync-page-discovery.mjs --xml-only
+          node tools/locales/verify.mjs
       - name: Traffic page source UI regressions
         if: github.event_name == 'pull_request'
         run: node tools/quality/traffic-pages-browser.mjs
