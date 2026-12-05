@@ -257,7 +257,9 @@ try {
           assert.deepEqual(await page.locator('.cashflow-example tbody tr').evaluateAll(rows => rows.map(row => Array.from(row.cells, c => c.textContent.trim()))), [['売上', '100', '120'], ['営業利益', '10', '14'], ['営業CF', '12', '7']]);
           const caption = await page.locator('.cashflow-example caption').textContent();
           assert.match(caption, /12か月の通期/); assert.match(caption, /億円/); assert.match(caption, /実在企業の数値ではありません/);
-          await keyboardAnchor(page, page.locator('.analysis-steps a[href="#step-cashflow"]'), '#step-cashflow');
+          for (const fragment of ['#step-business', '#step-profit', '#step-cashflow', '#step-finance', '#step-price']) {
+            await keyboardAnchor(page, page.locator(`.analysis-steps a[href="${fragment}"]`), fragment);
+          }
           const filename = `traffic-local-fundamental-example-${width}.png`;
           await page.locator('.cashflow-example').screenshot({path: resolve(output, filename)}); evidence.screenshots.push(filename);
         }
@@ -271,20 +273,42 @@ try {
           assert.equal((await calculationEvents(page)).length, 0, 'later refusal stops calculator events');
         }
       }
-      // A separate navigation sequence uses real links and real browser back.
-      // A BFCache return may reuse its document; report persisted, never assume it.
-      await setConsent(page, true);
-      await page.goto(origin + '/', {waitUntil: 'load'}); await ready(page); await page.waitForFunction(() => typeof window.gtag === 'function');
-      const before = await recordDocument(page, `navigation home ${width}`, 1);
-      await Promise.all([page.waitForNavigation({waitUntil: 'load'}), page.locator('main a[href="/investment-list"]').first().click()]);
-      await ready(page); await page.waitForFunction(() => typeof window.gtag === 'function');
-      await recordDocument(page, `navigation investment ${width}`, 1);
-      await page.goBack({waitUntil: 'load'}); await ready(page); await page.waitForFunction(() => typeof window.gtag === 'function');
-      const returned = await recordDocument(page, `browser back ${width}`, 1);
-      evidence.local.push({width, back: {sameDocument: before.id === returned.id, persistedObserved: returned.pageshows.some(e => e.persisted), navigationType: returned.navigationType}});
-      for (const target of targets.slice(1)) {
-        await page.goto(origin + target.path, {waitUntil: 'load'}); await ready(page); await page.waitForFunction(() => typeof window.gtag === 'function');
-        await recordDocument(page, `saved opt-in ${target.path} ${width}`, 1);
+      // Every target page is the starting point of a real link/back journey
+      // under both refused and allowed choices, saved with the actual UI.
+      // A BFCache return may reuse its document; record persisted, never assume it.
+      const journeys = [
+        {from: '/', selector: 'main a[href="/investment-list"]', to: '/investment-list'},
+        {from: '/investment-list', selector: '#fundamental-analysis a[href="/fundamental-analysis"]', to: '/fundamental-analysis'},
+        {from: '/fundamental-analysis', selector: 'nav.navigation a[href="/investment-list#fundamental-analysis"]', to: '/investment-list#fundamental-analysis'},
+        {from: '/compound-interest/', selector: 'header.site-header a[href="/"]', to: '/'},
+      ];
+      for (const allowed of [false, true]) {
+        const consent = allowed ? 'allowed' : 'refused';
+        const expectedConfigs = allowed ? 1 : 0;
+        for (const journey of journeys) {
+          const label = `${journey.from} ${consent} ${width}`;
+          await page.goto(origin + journey.from, {waitUntil: 'load'}); await ready(page);
+          await setConsent(page, allowed);
+          const before = await recordDocument(page, `journey initial ${label}`, expectedConfigs);
+          assert.deepEqual((await commands(page)).filter(command => command[0] === 'event'), [], 'navigation fixture starts without queued events');
+          const link = page.locator(journey.selector);
+          assert.equal(await link.count(), 1, `one existing navigation link for ${label}`);
+          await Promise.all([page.waitForNavigation({waitUntil: 'load'}), link.press('Enter')]);
+          assert.equal(page.url(), origin + journey.to);
+          await ready(page);
+          if (allowed) await page.waitForFunction(() => typeof window.gtag === 'function');
+          await recordDocument(page, `journey navigated ${label}`, expectedConfigs);
+          assert.deepEqual((await commands(page)).filter(command => command[0] === 'event'), [], 'ordinary navigation adds no custom event or input payload');
+          await page.goBack({waitUntil: 'load'}); await ready(page);
+          assert.equal(page.url(), origin + journey.from);
+          if (allowed) await page.waitForFunction(() => typeof window.gtag === 'function');
+          const returned = await recordDocument(page, `journey back ${label}`, expectedConfigs);
+          assert.deepEqual((await commands(page)).filter(command => command[0] === 'event'), [], 'back does not replay custom events');
+          evidence.local.push({path: journey.from, destination: journey.to, width, consent,
+            back: {sameDocument: before.id === returned.id,
+              persistedObserved: returned.pageshows.some(event => event.persisted),
+              navigationType: returned.navigationType}});
+        }
       }
       assert.deepEqual(errors, [], 'no first-party script errors');
       assert.deepEqual(network.externalResponses, [], 'no third-party request reached a response');
