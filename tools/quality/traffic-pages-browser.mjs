@@ -1,4 +1,4 @@
-// Isolated regression for the four traffic-improvement pages. This test never
+// Isolated regression for the traffic-improvement pages. This test never
 // loads a third-party tag: dataLayer commands are not GA4 delivery evidence.
 import {chromium} from 'playwright';
 import assert from 'node:assert/strict';
@@ -17,6 +17,7 @@ const targets = [
   {path: '/investment-list', file: 'investment-list.html', name: 'investment'},
   {path: '/fundamental-analysis', file: 'fundamental-analysis.html', name: 'fundamental'},
   {path: '/compound-interest/', file: 'compound-interest/index.html', name: 'compound'},
+  {path: '/politics-society', file: 'politics-society.html', name: 'politics'},
 ];
 const mime = {'.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.mjs': 'text/javascript', '.css': 'text/css', '.svg': 'image/svg+xml', '.png': 'image/png', '.jpg': 'image/jpeg', '.webp': 'image/webp', '.mp4': 'video/mp4', '.ico': 'image/x-icon', '.json': 'application/json', '.webmanifest': 'application/manifest+json'};
 const evidence = {
