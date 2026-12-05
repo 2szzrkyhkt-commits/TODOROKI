@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import {readFile} from 'node:fs/promises';
 import {chromium, webkit} from 'playwright';
 
 const origin = process.env.REVIVAL_BASE_URL ?? 'http://todoroki.local';
@@ -171,5 +172,77 @@ try {
     assert.deepEqual(errors,[]);
     console.log(JSON.stringify({width,newest:newest.length,archive:archive.length,sameDirection:true,autoplayWithBothMotionSettings:true,keyboardFocusStopsRow:true,realLinkNavigation:true}));
     await context.close();
+  }
+  // Run against the production-order build, after localized HTML has been generated.
+  if (process.env.TICKER_LOCALES === '1') {
+    const expectedLabels = {
+      ja:['新着記事','過去記事のおすすめ'], en:['Latest articles','From the archives'],
+      es:['Artículos recientes','Selección del archivo'], pt:['Artigos recentes','Seleção do arquivo'],
+      'zh-Hans':['最新文章','往期文章推荐'], 'zh-Hant':['最新文章','往期文章推薦'],
+    };
+    for (const [language, labels] of Object.entries(expectedLabels)) {
+      const prefix = language === 'ja' ? '' : '/'+language;
+      for (const width of [320, 390, 1440]) {
+        const context = await browser.newContext({viewport:{width,height:900},serviceWorkers:'block'});
+        if (local) await context.route('**/*', async route => {
+          const url = new URL(route.request().url());
+          if (url.origin !== origin) return route.abort();
+          if (url.pathname.startsWith('/api/')) return route.fulfill({json:{}});
+          const path = '.'+url.pathname+(url.pathname.endsWith('/') ? 'index.html' : /\.[a-z0-9]+$/i.test(url.pathname) ? '' : '.html');
+          try {
+            await route.fulfill({path,contentType:path.endsWith('.mjs') ? 'application/javascript' : undefined});
+          } catch { await route.fulfill({status:404}); }
+        });
+        const page = await context.newPage();
+        const address = origin+prefix+'/';
+        // Disable the ticker module first so the comparisons include the HTML seen on first paint.
+        await page.route('**/assets/article-ticker.mjs*',route=>route.abort());
+        await page.goto(address,{waitUntil:'domcontentloaded'});
+        const headlines = () => page.locator('.news-ticker-group:not([aria-hidden])').evaluateAll(groups =>
+          groups.map(group => [...group.querySelectorAll('a')].map(link => [link.pathname,link.textContent.trim()])));
+        const initial = await headlines();
+        assert.deepEqual(await page.locator('.news-ticker-label').allTextContents(),labels);
+        assert(initial[0].length===10 && initial[1].length>0);
+        const correctPath = new RegExp('^'+prefix+'/[a-z0-9-]+$');
+        for (const [href,title] of initial.flat()) {
+          assert(title && correctPath.test(href),href);
+          if (local) assert((await readFile('.'+href+'.html','utf8')).includes('<html'));
+        }
+        await page.unroute('**/assets/article-ticker.mjs*');
+        await page.reload({waitUntil:'domcontentloaded'});
+        await page.waitForFunction(()=>document.querySelectorAll('.news-ticker[data-ticker-ready]').length===2);
+        assert.deepEqual(await headlines(),initial);
+        const rows = await page.locator('.news-ticker').all();
+        for (const row of rows) {
+          const box = await row.boundingBox();
+          assert(box.width<=width+1 && box.height<=56,JSON.stringify({language,width,box}));
+        }
+        for (const reducedMotion of ['no-preference','reduce']) {
+          await page.emulateMedia({reducedMotion});
+          const positions = () => page.locator('.news-ticker-track').evaluateAll(tracks=>tracks.map(track=>new DOMMatrix(getComputedStyle(track).transform).m41));
+          const before = await positions();
+          await page.waitForTimeout(180);
+          assert((await positions()).every((x,i)=>x<before[i]),language+' ticker direction');
+        }
+        await page.keyboard.press('Tab');
+        for (const row of rows) {
+          const first = row.locator('.news-ticker-group:not([aria-hidden]) a').first();
+          await first.focus();
+          assert.equal(await row.locator('.news-ticker-track').evaluate(track=>getComputedStyle(track).animationName),'none');
+          await first.blur();
+          assert.equal(await row.locator('.news-ticker-track').evaluate(track=>getComputedStyle(track).animationName),'todoroki-ticker');
+        }
+        assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth+1),false);
+        for (const [index, id] of ['news-ticker','archive-ticker'].entries()) {
+          const first = page.locator('#'+id+' .news-ticker-group:not([aria-hidden]) a').first();
+          await first.press('Enter');
+          await page.waitForURL(origin+initial[index][0][0]);
+          assert.equal(await page.locator('html').getAttribute('lang'),language);
+          await page.goBack({waitUntil:'domcontentloaded'});
+        }
+        console.log(JSON.stringify({language,width,initialAndRunningLinks:true,latest:initial[0].length,archive:initial[1].length}));
+        await context.close();
+      }
+    }
   }
 } finally { await browser.close(); }

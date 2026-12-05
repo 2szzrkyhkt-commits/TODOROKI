@@ -195,7 +195,7 @@ html { color-scheme: dark; background-color: #000; }
     }
     async function send() {
       const seconds = Math.ceil((resendAt - Date.now()) / 1000);
-      if (seconds > 0) throw new Error(`再送信まであと${seconds}秒お待ちください。`);
+      if (seconds > 0) throw new Error('再送信まであと{seconds}秒お待ちください。'.replace('{seconds}', seconds));
       status('認証コードを送信しています…');
       if (!get('transfer-consent').checked) throw new Error('認証メールの外部送信について確認・選択してください。');
       await api('request', { email, transferConsent: true });

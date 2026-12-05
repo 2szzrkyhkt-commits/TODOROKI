@@ -1,11 +1,23 @@
 const day = 86_400_000;
+const jstOffset = 9 * 3_600_000;
 const jstCutover = 5 * 3_600_000; // UTC+9 minus the 04:00 JST boundary.
 const midnight = date => Date.parse(date+'T00:00:00Z');
+const articlePath = /^\/[a-z0-9-]+$/;
+
+export function latestSelection(entries, now = Date.now()) {
+  const today = new Date(now + jstOffset).toISOString().slice(0, 10);
+  const seen = new Set();
+  return entries.filter(({url, title, date}) => {
+    if (!articlePath.test(url) || !title || !/^\d{4}-\d{2}-\d{2}$/.test(date) || date > today || seen.has(url)) return false;
+    seen.add(url);
+    return true;
+  }).sort((a, b) => b.date.localeCompare(a.date)).slice(0, 10);
+}
 
 export function archiveSelection({minAge, candidates}, latest, now = Date.now(), limit = 24) {
   const dayIndex = Math.floor((now+jstCutover)/day);
   const eligible = candidates.filter(entry =>
-    !latest.has(entry.url) && midnight(entry.date) <= (dayIndex-minAge)*day)
+    articlePath.test(entry.url) && entry.title && !latest.has(entry.url) && midnight(entry.date) <= (dayIndex-minAge)*day)
     .sort((a, b) => a.url.localeCompare(b.url));
   if (!eligible.length) return [];
   const count = Math.min(limit, eligible.length > 1 ? eligible.length - 1 : 1);
@@ -18,6 +30,7 @@ function mountTicker(element, eventName) {
   const track = element?.querySelector('.news-ticker-track');
   if (!windowElement || !track) return () => {};
   let primary = track.firstElementChild;
+  for (const copy of track.querySelectorAll(':scope > [aria-hidden="true"]')) copy.remove();
   let copies = 0;
   const update = () => {
     const width = primary?.getBoundingClientRect().width ?? 0;
@@ -39,9 +52,13 @@ function mountTicker(element, eventName) {
     const distance = width * repetitions;
     track.style.setProperty('--ticker-distance', -distance + 'px');
     track.style.setProperty('--ticker-duration', (distance / 62) + 's');
+    element.dataset.tickerReady = 'true';
   };
   const resize = new ResizeObserver(update);
   resize.observe(windowElement);
+  track.addEventListener('focusout', () => queueMicrotask(() => {
+    if (!track.contains(document.activeElement)) windowElement.scrollLeft = 0;
+  }));
   if (primary) {
     for (const link of primary.querySelectorAll('a')) link.dataset.articleEvent = eventName;
     resize.observe(primary);
@@ -52,7 +69,10 @@ function mountTicker(element, eventName) {
     const key = JSON.stringify(entries);
     if (key === signature || element.contains(document.activeElement)) return;
     signature = key;
-    if (!entries.length) return;
+    if (!entries.length) {
+      element.hidden = true;
+      return;
+    }
     if (primary) resize.unobserve(primary);
     primary = document.createElement('div');
     primary.className = 'news-ticker-group';
@@ -83,7 +103,9 @@ function ticker(element, eventName) {
 
 function articleLink(entry, eventName) {
   const anchor = document.createElement('a');
-  anchor.href = entry.url;
+  const locale = document.documentElement.lang;
+  const prefix = ['en','es','pt','zh-Hans','zh-Hant'].includes(locale) ? '/'+locale : '';
+  anchor.href = prefix + entry.url;
   anchor.textContent = entry.title;
   anchor.dataset.articleEvent = eventName;
   return anchor;
@@ -94,7 +116,7 @@ function init() {
   const archive = document.querySelector('#archive-ticker');
   const archiveTicker = archive ? ticker(archive, 'ticker_archive_click') : () => {};
   const entries = [...document.querySelectorAll('#home-article-catalog > .card-link')].map(card => ({
-    url:card.getAttribute('href'), title:card.querySelector('h3')?.textContent.trim(),
+    url:card.dataset.articlePath || card.getAttribute('href'), title:card.querySelector('h3')?.textContent.trim(),
     date:card.querySelector('time')?.dateTime,
   }));
   let data;
@@ -104,19 +126,16 @@ function init() {
   let archiveKey;
   function update() {
     const now = Date.now();
-    const today = new Date(now+9*3_600_000).toISOString().slice(0,10);
-    const seen = new Set();
-    const latest = entries.filter(entry => {
-      if (!/^\/[a-z0-9-]+$/.test(entry.url) || !entry.title ||
-          !/^\d{4}-\d{2}-\d{2}$/.test(entry.date) || entry.date > today || seen.has(entry.url)) return false;
-      seen.add(entry.url);
-      return true;
-    }).sort((a,b) => b.date.localeCompare(a.date)).slice(0,10);
+    const latest = latestSelection(entries, now);
     latestTicker(latest);
     if (Array.isArray(data?.candidates)) {
       const selected = archiveSelection(data, new Set(latest.map(entry => entry.url)), now);
+      archiveTicker(selected);
+      if (directory && !selected.length && !directory.contains(document.activeElement)) {
+        directory.hidden = true;
+        archiveKey = undefined;
+      }
       if (selected.length) {
-        archiveTicker(selected);
         const key = JSON.stringify(selected);
         if (directory && archiveKey !== key && !directory.contains(document.activeElement)) {
           directory.querySelector('ul').replaceChildren(...selected.map(entry => {
@@ -130,8 +149,9 @@ function init() {
       }
     }
     clearTimeout(timer);
-    const since = now+jstCutover;
-    timer = setTimeout(update, day - (since%day) + 25);
+    const nextLatest = day - (now + jstOffset) % day;
+    const nextArchive = day - (now + jstCutover) % day;
+    timer = setTimeout(update, Math.min(nextLatest, nextArchive) + 25);
   }
   update();
   document.addEventListener('visibilitychange', () => { if (!document.hidden) update(); });

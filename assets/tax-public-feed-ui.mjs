@@ -1,5 +1,10 @@
-import {KINDS, MAX_BYTES, SUBJECTS, publicMetadata} from './tax-public-metadata.mjs';
+import {MAX_BYTES, STATES, SUBJECTS, publicMetadata} from './tax-public-metadata.mjs';
 
+import {KINDS, STATES as stateLabels, SUBJECTS as subjectLabels} from './tax-public-labels.mjs';
+
+// API values always use the original Japanese taxonomy.
+const subjectLabel = value => subjectLabels[SUBJECTS.indexOf(value)] ?? value;
+const stateLabel = value => stateLabels[STATES.indexOf(value)] ?? value;
 const pageSize = 50;
 const normalize = value => value.normalize('NFKC').trim().toLocaleLowerCase('ja');
 
@@ -34,7 +39,7 @@ export async function enhance(root, fetcher = fetch) {
     const next = find('next');
     const count = find('count');
     let offset = 0;
-    for (const value of SUBJECTS) subject.add(new Option(value, value));
+    for (const value of SUBJECTS) subject.add(new Option(subjectLabel(value), value));
     function render() {
       const needle = normalize(query.value);
       const matches = rows.filter(row =>
@@ -44,12 +49,12 @@ export async function enhance(root, fetcher = fetch) {
       list.replaceChildren(...matches.slice(offset, offset + pageSize).map(row => {
         const li = document.createElement('li');
         const details = row.kind === 'law'
-          ? ['e-Gov法令検索', row.number, row.state, row.promulgated && '改正法令の公布日 ' + row.promulgated, row.effective && '改正施行日 ' + row.effective]
+          ? ['e-Gov法令検索', row.number, stateLabel(row.state), row.promulgated && '改正法令の公布日 ' + row.promulgated, row.effective && '改正施行日 ' + row.effective]
           : ['国税庁', KINDS[row.kind]];
-        li.textContent = [row.title, ...details.filter(Boolean), row.subjects.join('・'), '保存確認日 ' + row.checked.slice(0, 10)].join(' ／ ');
+        li.textContent = [row.title, ...details.filter(Boolean), row.subjects.map(subjectLabel).join(' / '), '保存確認日 ' + row.checked.slice(0, 10)].join(' ／ ');
         return li;
       }));
-      count.textContent = matches.length ? `${offset + 1}〜${Math.min(offset + pageSize, matches.length)}件／該当${matches.length}件` : '該当する資料はありません。';
+      count.textContent = matches.length ? '{start}〜{end}件／該当{total}件'.replace('{start}',offset+1).replace('{end}',Math.min(offset+pageSize,matches.length)).replace('{total}',matches.length) : '該当する資料はありません。';
       previous.disabled = offset === 0;
       next.disabled = offset + pageSize >= matches.length;
     }
@@ -59,7 +64,7 @@ export async function enhance(root, fetcher = fetch) {
     }
     previous.addEventListener('click', () => { offset -= pageSize; render(); });
     next.addEventListener('click', () => { offset += pageSize; render(); });
-    note.textContent = `保存済み資料 ${rows.length}件。索引更新 ${new Date(updated).toLocaleString('ja-JP', {timeZone: 'Asia/Tokyo'})}（日本時間）`;
+    note.textContent = '保存済み資料 {count}件。索引更新 {date}（日本時間）'.replace('{count}',rows.length).replace('{date}',new Date(updated).toLocaleString('ja-JP',{timeZone:'Asia/Tokyo'}));
     render();
   } catch {
     note.textContent = '資料一覧を取得できませんでした。時間をおいて再読み込みしてください。';
