@@ -1,0 +1,12 @@
+.localized-table-scroll {
+  max-width: 100%;
+  min-width: 0;
+  overflow-x: auto;
+}
+
+@media (max-width: 640px) {
+  html[data-localized-content] .site-header .brand-row {
+    flex-wrap: wrap;
+    row-gap: 4px;
+  }
+}

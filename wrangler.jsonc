@@ -4,7 +4,7 @@
   "compatibility_date": "2026-10-08",
   "keep_vars": true,
   "build": {
-    "command": "node tools/sync-page-discovery.mjs && node tools/sync-article-revival.mjs"
+    "command": "npm ci --prefix tools/locales --ignore-scripts --no-audit --no-fund && node tools/sync-page-discovery.mjs && node tools/sync-article-revival.mjs && node tools/locales/build.mjs && node tools/sync-page-discovery.mjs --xml-only && node tools/locales/verify.mjs"
   },
   "triggers": { "crons": ["23 1 * * *"] },
   "workers_dev": true,

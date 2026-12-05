@@ -1,0 +1,79 @@
+// Run against the site after the normal build, using only local assets.
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import path from 'node:path';
+import {fileURLToPath} from 'node:url';
+import {parse} from 'parse5';
+
+const root=fileURLToPath(new URL('../../',import.meta.url));
+const origin='https://todoroki-gold.com';
+const locales=['en','es','pt','zh-Hans','zh-Hant'];
+const file=route=>path.join(root,route.endsWith('/')?route+'index.html':route+'.html');
+const read=route=>parse(fs.readFileSync(file(route),'utf8'),{scriptingEnabled:false});
+function entries(doc){
+  const result=[];
+  function visit(node){
+    if(node.tagName)result.push(node);
+    for(const child of node.childNodes||[])visit(child);
+  }
+  visit(doc);
+  return result;
+}
+const attr=(node,key)=>node.attrs?.find(a=>a.name===key)?.value;
+const canonical=nodes=>nodes.filter(n=>n.tagName==='link'&&attr(n,'rel')==='canonical').map(n=>attr(n,'href'));
+const alternates=nodes=>new Map(nodes.filter(n=>n.tagName==='link'&&attr(n,'hreflang')).map(n=>[attr(n,'hreflang'),attr(n,'href')]));
+const paths=new Set([...fs.readFileSync(path.join(root,'sitemap.xml'),'utf8').matchAll(/<loc>([^<]+)<\/loc>/g)].map(m=>new URL(m[1]).pathname));
+const sources=[...paths].filter(route=>!locales.includes(route.split('/')[1]));
+const destinations=new Map();
+function checkLink(href,page){
+  const url=new URL(href,origin+page);
+  assert.equal(url.origin,origin,page+' '+href);
+  const pathname=decodeURIComponent(url.pathname);
+  if(pathname.startsWith('/api/'))return;
+  if(!destinations.has(pathname)){
+    const target=path.join(root,pathname);
+    const candidates=[target,target+'.html',path.join(target,'index.html')];
+    destinations.set(pathname,candidates.find(file=>fs.existsSync(file)&&fs.statSync(file).isFile()));
+  }
+  assert(destinations.get(pathname),page+' points to missing '+href);
+}
+let localized=0;
+for(const route of [...sources,'/login']){
+  const source=entries(read(route));
+  for(const lang of locales){
+    const target='/'+lang+route;
+    const nodes=entries(read(target));
+    assert.equal(attr(nodes[0],'lang'),lang,target);
+    assert.equal(alternates(source).get(lang),origin+target,target);
+    assert.equal(alternates(nodes).get('ja'),origin+route,target);
+    if(route==='/login'){
+      assert(!paths.has(target));
+      assert(nodes.some(n=>n.tagName==='meta'&&attr(n,'name')==='robots'&&attr(n,'content').includes('noindex')));
+    }else{
+      assert(paths.has(target),target);
+      assert.deepEqual(canonical(nodes),[origin+target],target);
+    }
+    for(const node of nodes){
+      const href=node.tagName==='a'?attr(node,'href'):node.tagName==='form'?attr(node,'action'):null;
+      if(href)checkLink(href,target);
+    }
+    for(const tag of ['table','tr','th','td']){
+      const count=group=>group.filter(n=>n.tagName===tag).length;
+      assert.equal(count(nodes),count(source),target+' '+tag);
+    }
+    if(route==='/'){
+      const catalog=ns=>ns.find(n=>attr(n,'id')==='home-article-catalog').childNodes.filter(n=>n.tagName==='a');
+      assert.deepEqual(catalog(nodes).map(n=>attr(n,'data-article-path')),catalog(source).map(n=>attr(n,'href')));
+    }
+    localized++;
+  }
+}
+for(const lang of locales){
+  assert(!paths.has('/'+lang+'/pdf-viewer'));
+  for(const route of paths)if(route.startsWith('/'+lang+'/pdf-readings/')){
+    const nodes=entries(read(route));
+    assert.deepEqual(canonical(nodes),[origin+route]);
+    assert(nodes.some(n=>n.tagName==='section'&&attr(n,'id')==='page-1'));
+  }
+}
+console.log('Verified '+localized+' localized HTML pages and '+[...paths].filter(s=>s.includes('/pdf-readings/')).length+' PDF reading editions.');

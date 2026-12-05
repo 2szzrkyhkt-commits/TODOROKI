@@ -15,7 +15,7 @@ function filter(){
   const match=(select.value==='all'||select.value===lesson.subject)&&(!query||(subject.name+' '+article.textContent).normalize('NFKC').toLocaleLowerCase('ja').includes(query));
   article.hidden=!match;if(match)n++;
  }
- count.textContent=n+'論点を表示 / 全'+lessonIds.length+'論点';root.querySelector('#tax-no-results').hidden=n!==0;
+ count.textContent='{visible}論点を表示 / 全{total}論点'.replace('{visible}',n).replace('{total}',lessonIds.length);root.querySelector('#tax-no-results').hidden=n!==0;
 }
 for(const form of root.querySelectorAll('form[data-tax-quiz]')){
  const id=form.dataset.taxQuiz,feedback=form.querySelector('[data-tax-feedback]');

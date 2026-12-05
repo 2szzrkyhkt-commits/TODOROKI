@@ -83,7 +83,7 @@ function ticker(element, eventName) {
 
 function articleLink(entry, eventName) {
   const anchor = document.createElement('a');
-  anchor.href = entry.url;
+  anchor.href = entry.destination || entry.url;
   anchor.textContent = entry.title;
   anchor.dataset.articleEvent = eventName;
   return anchor;
@@ -94,7 +94,7 @@ function init() {
   const archive = document.querySelector('#archive-ticker');
   const archiveTicker = archive ? ticker(archive, 'ticker_archive_click') : () => {};
   const entries = [...document.querySelectorAll('#home-article-catalog > .card-link')].map(card => ({
-    url:card.getAttribute('href'), title:card.querySelector('h3')?.textContent.trim(),
+    url:card.dataset.articlePath || card.getAttribute('href'), destination:card.getAttribute('href'), title:card.querySelector('h3')?.textContent.trim(),
     date:card.querySelector('time')?.dateTime,
   }));
   let data;

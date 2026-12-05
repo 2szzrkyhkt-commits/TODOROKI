@@ -1,8 +1,7 @@
-export const SUBJECTS = ['簿記論', '財務諸表論', '所得税法', '法人税法', '相続税法', '消費税法', '酒税法', '国税徴収法', '住民税', '事業税', '固定資産税', '実務・関連資料'];
-export const KINDS = {law: '法令', answer: 'タックスアンサー', circular: '通達'};
+import {KINDS, STATES, SUBJECTS} from './tax-public-labels.mjs';
+export {KINDS, STATES, SUBJECTS};
 export const MAX_ROWS = 8000;
 export const MAX_BYTES = 4 * 1024 * 1024;
-const STATES = ['未施行', '廃止・失効版', '停止（公式区分）', '旧版', '現行版（公式区分）', '施行日到来・現行性未確認', '施行日未確認'];
 
 function date(value, timestamp = false) {
   const pattern = timestamp ? /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d{3})?Z$/ : /^\d{4}-\d{2}-\d{2}$/;

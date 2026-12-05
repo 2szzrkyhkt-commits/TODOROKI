@@ -44,13 +44,13 @@
   function redraw() {
     const done = ids.filter(id => state[id]?.done).length;
     const wrong = ids.filter(id => state[id]?.result === 'review');
-    status.textContent = `学習済み ${done} / ${ids.length}章。復習候補 ${wrong.length}章。`;
+    status.textContent = '学習済み {done} / {total}章。復習候補 {review}章。'.replace('{done}',done).replace('{total}',ids.length).replace('{review}',wrong.length);
     reset.disabled = !saving && Object.keys(state).length === 0;
     review.replaceChildren();
     for (const id of wrong) {
       const a = document.createElement('a');
       a.href = '#chapter-' + id;
-      a.textContent = '第' + id + '章を復習';
+      a.textContent = '第{chapter}章を復習'.replace('{chapter}',id);
       const li = document.createElement('li');
       li.append(a);
       review.append(li);
@@ -58,7 +58,7 @@
     const n = ids.find(id => !state[id]?.done);
     if (n) {
       next.href = '#chapter-' + n;
-      next.textContent = '次のおすすめ：第' + n + '章';
+      next.textContent = '次のおすすめ：第{chapter}章'.replace('{chapter}',n);
     } else {
       next.href = '#behavior-study-roadmap';
       next.textContent = '全20章を学習済み。ロードマップに戻る';

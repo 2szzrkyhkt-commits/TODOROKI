@@ -9,7 +9,8 @@
     'zh-Hant':['← PDF資料庫','儲存 ↓','如果無法顯示，請直接開啟或儲存PDF。','直接開啟PDF ↗','相關文章 →','正在載入PDF…','找不到PDF。請返回資料庫重新選擇。']
   };
   const query = new URLSearchParams(location.search);
-  const lang = Object.hasOwn(text, query.get('lang')) ? query.get('lang') : 'ja';
+  const pathLang = location.pathname?.split('/')[1];
+  const lang = Object.hasOwn(text, pathLang) ? pathLang : Object.hasOwn(text, query.get('lang')) ? query.get('lang') : 'ja';
   const t = text[lang], base = lang === 'ja' ? '/' : '/' + lang + '/';
   document.documentElement.lang = lang;
   const get = id => document.getElementById(id);
@@ -33,6 +34,8 @@
     const path = decodeURIComponent(url.pathname);
     if (url.origin !== location.origin || url.search || !Object.hasOwn(catalog,path)) throw new Error('file');
     const item = catalog[path];
+    const sourceLink = get('pdf-source-link');
+    if (sourceLink) sourceLink.href = base + 'sources?' + new URLSearchParams({file:path});
     get('title').textContent = item.title; document.title = item.title + '｜TODOROKI';
     for (const id of ['direct','download']) {get(id).href = url.pathname;get(id).hidden = false;}
     get('download').download = path.split('/').pop();
@@ -47,7 +50,9 @@
       'GPT-6_Astraとは_特徴と活用法.pdf':'gpt-6-astra.html',
       'PHPの重大な脆弱性と対策_PHP2Shell.pdf':'php2shell.html',
       '割引効用理論_黒金_改訂版.pdf':'discounted-utility.html',
-      '社会的選好と情報共有_仕事仲間の協力_改訂版.pdf':'social-preferences.html'
+      '社会的選好と情報共有_仕事仲間の協力_改訂版.pdf':'social-preferences.html',
+      'dots.pdf':'dots.html','gpt6-astra.pdf':'gpt-6-astra.html','php-security.pdf':'php2shell.html',
+      'discounted-utility.pdf':'discounted-utility.html','social-preferences.pdf':'social-preferences.html'
     };
     const related = articles[path.split('/').pop()];
     if (related) {get('article').href = base + related;get('article').hidden = false;}
