@@ -117,7 +117,7 @@ function generateReadings(locale,translate,write) {
       ...locales.map(lang=>'<link rel="alternate" hreflang="'+lang+'" href="https://todoroki-gold.com'+readingPath(edition,lang)+'">')].join('\n');
     const result='<!doctype html><html lang="'+locale+'" data-localized-content><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'+
       '<title>'+title+' | TODOROKI</title><meta name="description" content="'+esc(label('full',locale))+' · '+title+'"><link rel="canonical" href="'+canonical+'">'+alternates+
-      '<link rel="stylesheet" href="/assets/reference-reading.css"><script defer src="/assets/language-picker.js"></script><script defer src="/assets/reference-reading.js"></script></head><body><header></header>'+
+      '<link rel="stylesheet" href="/assets/reference-reading.css"><script src="/assets/privacy-controls.js" data-todoroki-consent-only defer></script><script defer src="/assets/language-picker.js"></script><script defer src="/assets/reference-reading.js"></script></head><body><header></header>'+
       '<main id="main-content" class="reference-reading">'+referenceNav(locale)+'<h1>'+title+'</h1><p>'+esc(label('full',locale))+' <span class="source-link">· <a hreflang="ja" href="'+originalLink+'">'+esc(label('original',locale))+'</a></span></p><noscript><nav>'+switches+'</nav></noscript><button type="button" id="print-reading" hidden>'+esc(label('print',locale))+'</button>'+sections+'</main></body></html>';
     write(readingPath(edition,locale).slice(1)+'index.html',result);
   }
