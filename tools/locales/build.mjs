@@ -28,7 +28,8 @@ if (!inventory) {
     Object.assign(strings, JSON.parse(fs.readFileSync(path.join(directory, file), 'utf8')));
   }
 }
-const read = file => fs.readFileSync(path.join(root,file),'utf8');
+const normalizedSources=new Map();
+const read = file => normalizedSources.get(file) ?? fs.readFileSync(path.join(root,file),'utf8');
 const outputs=new Map();
 function write(file,text){
   if(!inventory)outputs.set(file,text);
@@ -94,7 +95,7 @@ function alternates(head,route) {
 }
 function japaneseAlternates(route) {
   const file=filename(route);
-  let source=read(file).replace(/<link\b(?=[^>]*\bhreflang=)[^>]*>/gi,'');
+  let source=read(file).replace(/<link\b(?=[^>]*\bhreflang=)[^>]*>\r?\n?/gi,'');
   const links=['ja',...locales,'x-default'].map(locale=>{
     const pathname=locale==='ja'||locale==='x-default'?route:'/'+locale+route;
     return '<link rel="alternate" hreflang="'+locale+'" href="'+origin+pathname+'">';
@@ -105,7 +106,7 @@ function japaneseAlternates(route) {
     if(/<\/header>/i.test(source))source=source.replace(/<\/header>/i,picker+'</header>');
     else source=source.replace(/<body\b[^>]*>/i,match=>match+picker);
   }
-  write(file,source.replace('</head>',links+'\n</head>'));
+  return source.replace('</head>',links+'\n</head>');
 }
 function languagePicker(route,locale) {
   const choices=['ja',...locales].map((lang,index)=>
@@ -276,6 +277,12 @@ function localDocument(route,locale) {
   if(['en','es','pt'].includes(locale))separateInlineWords(doc);
   return serialize(doc);
 }
+for(const route of routes){
+  const file=filename(route);
+  const source=japaneseAlternates(route);
+  normalizedSources.set(file,source);
+  write(file,source);
+}
 for(const locale of inventory?['en']:locales){
   for(const name of fs.readdirSync(path.join(root,'assets')).filter(name=>jsAssets.test(name))){
     write('assets/locales/'+locale+'/'+name, localizedScript(read('assets/'+name),locale,'/',name));
@@ -285,7 +292,6 @@ for(const locale of inventory?['en']:locales){
 if(inventory)process.stdout.write(JSON.stringify([...units].sort()));
 else if(missing.size)throw Error('Missing translations for '+missing.size+' strings: '+[...missing].slice(0,4).join(' / '));
 else {
-  for(const route of routes)japaneseAlternates(route);
   flush();
   console.log('Built '+routes.size+' pages in each of '+locales.length+' languages.');
 }
