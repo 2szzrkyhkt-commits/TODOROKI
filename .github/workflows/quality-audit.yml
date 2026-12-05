@@ -95,6 +95,9 @@ jobs:
       - name: Generate production article and ticker markup
         if: steps.cadence.outputs.mode != 'hourly'
         run: node tools/sync-article-revival.mjs
+      - name: Traffic page source UI regressions
+        if: github.event_name == 'pull_request'
+        run: node tools/quality/traffic-pages-browser.mjs
       - name: Ticker endurance and WebKit regression
         if: github.event_name == 'pull_request'
         run: |
