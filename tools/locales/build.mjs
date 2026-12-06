@@ -9,6 +9,7 @@ import {localizeLoginErrors} from './login.mjs';
 import {renderContactInstructions} from './contact.mjs';
 import {withLocalizedHeader} from './header.mjs';
 import {keepBookkeepingAnswerKeys} from './bookkeeping.mjs';
+import {polishTranslation} from './quality.mjs';
 
 const root = fileURLToPath(new URL('../../', import.meta.url));
 const here = fileURLToPath(new URL('./', import.meta.url));
@@ -74,7 +75,7 @@ function translate(value,locale) {
   if(inventory) return value;
   const result=Object.hasOwn(strings,key) && strings[key][locales.indexOf(locale)];
   if(!result) {missing.add(key);return value;}
-  return value.replace(/\S[\s\S]*\S|\S/u,()=>result);
+  return value.replace(/\S[\s\S]*\S|\S/u,()=>polishTranslation(result,locale));
 }
 function filename(route) {return route.endsWith('/')? route.slice(1)+'index.html':route.slice(1)+'.html';}
 const publishedRoutes=[...read('sitemap.xml').matchAll(/<loc>([^<]+)<\/loc>/g)].map(match=>new URL(match[1]).pathname);
@@ -84,10 +85,19 @@ routes.add('/login');
 function localUrl(raw,route,locale) {
   if(raw.startsWith('#'))return raw;
   const url=new URL(raw,new URL(route,origin));
+  // This is an existing TODOROKI tool link. Preserve it and pass the locale
+  // preference through TODOROKI's same-origin tool launcher.
+  if(url.hostname==='todoroki-us-equity-lab.easysquid66.chatgpt.site') {
+    return '/api/tools/us-equity?lang='+encodeURIComponent(locale);
+  }
   if(url.origin!==origin)return null;
   const pathname=url.pathname.replace(/\/index\.html$/,'/').replace(/\.html$/,'');
-  const launch = {'/api/tools/equity':'/#equity-research-tool','/api/tools/jp':'/#japan-economy-tool','/api/tools/us':'/#us-economy-tool'};
-  if(Object.hasOwn(launch, pathname))return launch[pathname];
+  // Keep tool launches on their real entry routes, carrying the page locale
+  // through the existing secure handoff to the standalone TODOROKI tool.
+  if(new Set(['/api/tools/equity','/api/tools/jp','/api/tools/us','/api/tools/us-equity']).has(pathname)) {
+    url.searchParams.set('lang', locale);
+    return url.pathname + url.search + url.hash;
+  }
   if(routes.has(pathname))return '/'+locale+pathname+url.search+url.hash;
   return url.pathname+url.search+url.hash;
 }
@@ -196,6 +206,7 @@ function localDocument(route,locale) {
     }
     if(tag==='meta'){
       if(attr(node,'property')==='og:url')set(node,'content',origin+metaPath);
+      if(attr(node,'property')==='og:locale')set(node,'content',({en:'en_US',es:'es_ES',pt:'pt_BR','zh-Hans':'zh_CN','zh-Hant':'zh_TW'})[locale]);
       if(['description','og:title','og:description','twitter:title','twitter:description'].includes(attr(node,'name')||attr(node,'property')))
         set(node,'content',translate(attr(node,'content')||'',locale));
     }
