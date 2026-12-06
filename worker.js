@@ -145,7 +145,9 @@ function prefersToolProof(request,slug){
     (/\bAppleWebKit\//.test(ua)&&/\bSafari\//.test(ua)&&!/\b(?:Chrome|Chromium|CriOS|Edg|EdgiOS|OPR|FxiOS|Firefox|OPiOS)\//.test(ua));
 }
 async function toolGate(request, env, path) {
-  const back=()=>new Response(null,{status:303,headers:{Location:ORIGIN+'/#company-analysis','Cache-Control':'no-store','Referrer-Policy':'no-referrer'}});
+  const requestedLocale=new URL(request.url).searchParams.get('lang');
+  const locale=['en','es','pt','zh-Hans','zh-Hant'].includes(requestedLocale)?requestedLocale:'ja';
+  const back=()=>new Response(null,{status:303,headers:{Location:ORIGIN+(locale==='ja'?'/':'/'+locale+'/')+'#company-analysis','Cache-Control':'no-store','Referrer-Policy':'no-referrer'}});
   if(!env.AUTH_SECRET||env.AUTH_SECRET.length<40)return json({error:'ツールの入場設定を確認してください。'},503);
   const finishSlug=path.match(/^\/api\/tools\/(equity|jp|us)-finish$/)?.[1];
   if(finishSlug)return toolV2[finishSlug].finish(request,env);
@@ -184,7 +186,10 @@ async function toolGate(request, env, path) {
     }
     const fp=await toolFingerprint(env.AUTH_SECRET,request.headers.get('User-Agent')||'');
     const token=await toolToken(env.AUTH_SECRET,{aud:tool.aud,kind:'entry',iat:now(),exp:now()+60,fp,nonce:crypto.randomUUID()});
-    return new Response(null,{status:303,headers:{Location:tool.url+'/enter?t='+token,'Cache-Control':'no-store','Referrer-Policy':'no-referrer','X-Robots-Tag':'noindex, nofollow'}});
+    const destination=new URL(tool.url+'/enter');
+    destination.searchParams.set('t',token);
+    if(locale!=='ja') destination.searchParams.set('lang',locale);
+    return new Response(null,{status:303,headers:{Location:destination.href,'Cache-Control':'no-store','Referrer-Policy':'no-referrer','X-Robots-Tag':'noindex, nofollow'}});
   }
   if(path==='/api/tools/verify') {
     // Fixed enum headers distinguish our rejection from an upstream edge 403.
@@ -263,6 +268,14 @@ export default {
     }
     if (url.origin !== ORIGIN) return json({ error: '本番サイトからアクセスしてください。' }, 403);
     const path = url.pathname;
+    if (path === '/api/tools/us-equity') {
+      if (request.method !== 'GET') return json({ error: 'Method not allowed' }, 405);
+      const requestedLocale = url.searchParams.get('lang');
+      const locale = ['en','es','pt','zh-Hans','zh-Hant'].includes(requestedLocale) ? requestedLocale : 'ja';
+      const destination = new URL('https://todoroki-us-equity-lab.easysquid66.chatgpt.site/');
+      if (locale !== 'ja') destination.searchParams.set('lang', locale);
+      return new Response(null, { status: 303, headers: { Location: destination.href, 'Cache-Control': 'no-store', 'Referrer-Policy': 'no-referrer', 'X-Robots-Tag': 'noindex, nofollow' } });
+    }
     if (path.startsWith('/api/tools/')) { try { return await toolGate(request, env, path); } catch { return json({error:'ツールの入場を確認できません。再度お試しください。'},503); } }
     if (!['/api/auth/request', '/api/auth/verify', '/api/auth/me', '/api/auth/logout'].includes(path)) return json({ error: 'Not found' }, 404);
     const method = path.endsWith('/me') ? 'GET' : 'POST';
