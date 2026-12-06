@@ -5,26 +5,31 @@ const languages = [['ja', '日本語'], ['en', 'English'], ['es', 'Español'], [
 const words = {
   en: {
     menu: ['Latest articles', 'Basics', 'Topics', 'Glossary & PDFs', 'Learn', 'Tools'],
+    tagline: 'Evidence-led investing and economics',
     home: 'TODOROKI home', nav: 'Main menu', language: 'Display language', support: 'Support TODOROKI', japanese: 'Japanese page',
     login: 'Log in', member: 'Signed in', logout: 'Log out', edinet: 'Connect to EDINET (separate sign-in)', related: 'On this page'
   },
   es: {
     menu: ['Novedades', 'Conceptos básicos', 'Temas', 'Glosario y PDF', 'Aprender', 'Herramientas'],
+    tagline: 'Inversión y economía con datos y evidencia',
     home: 'Inicio de TODOROKI', nav: 'Menú principal', language: 'Idioma de visualización', support: 'Apoyar a TODOROKI', japanese: 'Página en japonés',
     login: 'Iniciar sesión', member: 'Sesión iniciada', logout: 'Cerrar sesión', edinet: 'Conectar con EDINET (acceso independiente)', related: 'En esta página'
   },
   pt: {
     menu: ['Artigos recentes', 'Conceitos básicos', 'Temas', 'Glossário e PDFs', 'Aprender', 'Ferramentas'],
+    tagline: 'Investimentos e economia com dados e evidências',
     home: 'Página inicial do TODOROKI', nav: 'Menu principal', language: 'Idioma de exibição', support: 'Apoiar o TODOROKI', japanese: 'Página em japonês',
     login: 'Entrar', member: 'Sessão iniciada', logout: 'Sair', edinet: 'Conectar ao EDINET (acesso separado)', related: 'Nesta página'
   },
   'zh-Hans': {
     menu: ['最新文章', '基础知识', '专题', '术语与 PDF', '学习', '工具'],
+    tagline: '以数据和证据理解投资与经济',
     home: 'TODOROKI 首页', nav: '主菜单', language: '显示语言', support: '支持 TODOROKI', japanese: '日语页面',
     login: '登录', member: '已登录', logout: '退出登录', edinet: '连接 EDINET（需另行登录）', related: '本页导航'
   },
   'zh-Hant': {
     menu: ['最新文章', '基礎知識', '專題', '術語與 PDF', '學習', '工具'],
+    tagline: '以數據與證據理解投資與經濟',
     home: 'TODOROKI 首頁', nav: '主選單', language: '顯示語言', support: '支持 TODOROKI', japanese: '日文頁面',
     login: '登入', member: '已登入', logout: '登出', edinet: '連接 EDINET（需另外登入）', related: '本頁導覽'
   }
@@ -67,7 +72,7 @@ function headerMarkup(locale, currentLogin, viewerHome) {
   const note = ' (' + t.japanese + ')';
   return '<header class="site-header localized-site-header" data-localized-header>' +
     '<div class="wrap brand-row"><a class="logo"' + (viewerHome ? ' id="home"' : '') +
-    ' href="' + home + '" aria-label="' + escape(t.home) + '">TODOROKI</a>' +
+    ' href="' + home + '" aria-label="' + escape(t.home) + '"><span class="brand-name">TODOROKI</span><span class="brand-tagline" lang="' + locale + '">' + escape(t.tagline) + '</span></a>' +
     nav('desktop') +
     '<a class="header-support" hreflang="ja" href="/#todoroki-support" aria-label="' + escape(t.support + note) +
     '" title="' + escape(t.support + note) + '">' + escape(t.support) + '</a>' +
