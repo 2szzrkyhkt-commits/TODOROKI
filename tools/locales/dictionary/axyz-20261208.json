@@ -1,0 +1,401 @@
+{
+  "%、グレアム式からの割引率": [
+    "% discount from Graham estimate",
+    "% de descuento respecto al valor de Graham",
+    "% de desconto em relação ao valor de Graham",
+    "格雷厄姆估值折价百分比",
+    "葛拉漢估值折價百分比"
+  ],
+  "1〜1000000円を入力してください。": [
+    "Enter an amount from ¥1 to ¥1,000,000.",
+    "Introduce un importe de ¥1 a ¥1.000.000.",
+    "Insira um valor entre ¥1 e ¥1.000.000.",
+    "请输入1至1,000,000日元。",
+    "請輸入1至1,000,000日圓。"
+  ],
+  "2,800円": [
+    "¥2,800",
+    "¥2.800",
+    "¥2.800",
+    "2,800日元",
+    "2,800日圓"
+  ],
+  "2500円": [
+    "¥2,500",
+    "¥2.500",
+    "¥2.500",
+    "2,500日元",
+    "2,500日圓"
+  ],
+  "251ページを掲載": [
+    "251 pages listed",
+    "251 páginas incluidas",
+    "251 páginas listadas",
+    "收录251个页面",
+    "收錄251個頁面"
+  ],
+  "3,000円の仮定では低PER・低PBRだが、減益の持続性と現金創出力の確認が必要。株価水準だけで売買を判断しない。": [
+    "At the assumed ¥3,000 price, P/E and P/B are low, but the duration of the earnings decline and cash generation need review. Do not make a trading decision on price multiples alone.",
+    "Con el precio supuesto de ¥3.000, los múltiplos PER y P/B son bajos, pero hay que comprobar cuánto durará la caída de beneficios y la generación de efectivo. No decidas operar solo por los múltiplos.",
+    "Ao preço hipotético de ¥3.000, os múltiplos P/L e P/VP são baixos, mas é preciso avaliar a duração da queda dos lucros e a geração de caixa. Não decida negociar apenas pelos múltiplos.",
+    "按假设股价3,000日元计算，市盈率和市净率偏低，但仍需确认利润下滑是否持续及现金创造能力。不要仅凭股价水平决定买卖。",
+    "按假設股價3,000日圓計算，市盈率與市淨率偏低，但仍需確認獲利下滑是否持續及現金創造能力。不要只憑股價水準決定買賣。"
+  ],
+  "3,200円": [
+    "¥3,200",
+    "¥3.200",
+    "¥3.200",
+    "3,200日元",
+    "3,200日圓"
+  ],
+  "3,500円": [
+    "¥3,500",
+    "¥3.500",
+    "¥3.500",
+    "3,500日元",
+    "3,500日圓"
+  ],
+  "3000円": [
+    "¥3,000",
+    "¥3.000",
+    "¥3.000",
+    "3,000日元",
+    "3,000日圓"
+  ],
+  "3500円": [
+    "¥3,500",
+    "¥3.500",
+    "¥3.500",
+    "3,500日元",
+    "3,500日圓"
+  ],
+  "4000円": [
+    "¥4,000",
+    "¥4.000",
+    "¥4.000",
+    "4,000日元",
+    "4,000日圓"
+  ],
+  "4500円": [
+    "¥4,500",
+    "¥4.500",
+    "¥4.500",
+    "4,500日元",
+    "4,500日圓"
+  ],
+  "Axyz（1381）：財務穩健，但獲利預期下滑 | TODOROKI": [
+    "Axyz (1381): Strong finances, but earnings are expected to decline | TODOROKI",
+    "Axyz (1381): Finanzas sólidas, pero se prevé una caída de beneficios | TODOROKI",
+    "Axyz (1381): Finanças sólidas, mas há previsão de queda nos lucros | TODOROKI",
+    "Axyz（1381）：财务稳健，但盈利预期下滑 | TODOROKI",
+    "Axyz（1381）：財務穩健，但獲利預期下滑 | TODOROKI"
+  ],
+  "Axyz（1381）：资产负债表稳健，但盈利预期下滑 | TODOROKI": [
+    "Axyz (1381): Strong balance sheet, but earnings are expected to decline | TODOROKI",
+    "Axyz (1381): Balance sólido, pero se prevé una caída de beneficios | TODOROKI",
+    "Axyz (1381): Balanço sólido, mas há previsão de queda nos lucros | TODOROKI",
+    "Axyz（1381）：资产负债表稳健，但盈利预期下滑 | TODOROKI",
+    "Axyz（1381）：資產負債表穩健，但獲利預期下滑 | TODOROKI"
+  ],
+  "PER 9.36倍、PBR 0.70倍、配当利回り4.00%": [
+    "P/E 9.36x, P/B 0.70x, dividend yield 4.00%",
+    "PER 9,36x, P/B 0,70x, rentabilidad por dividendo del 4,00%",
+    "P/L 9,36x, P/VP 0,70x, dividend yield de 4,00%",
+    "市盈率9.36倍、市净率0.70倍、股息率4.00%",
+    "市盈率9.36倍、市淨率0.70倍、股息率4.00%"
+  ],
+  "アクシーズの2027年6月期第1四半期決算、財務、配当、減益リスクと想定株価別の割安度を検証。": [
+    "Review Axyz's first-quarter results for the fiscal year ending June 2027, its finances, dividend, earnings risks, and valuation at assumed share prices.",
+    "Analizamos los resultados del primer trimestre del ejercicio que termina en junio de 2027, las finanzas, el dividendo, los riesgos de beneficios y la valoración según distintos precios supuestos.",
+    "Análise dos resultados do primeiro trimestre do exercício que termina em junho de 2027, das finanças, dos dividendos, dos riscos de lucro e da avaliação por preço hipotético.",
+    "分析Axyz截至2027年6月财年的第一季度业绩、财务状况、股息、盈利风险及不同假设股价下的估值。",
+    "分析Axyz截至2027年6月財年的第一季業績、財務狀況、股息、獲利風險及不同假設股價下的估值。"
+  ],
+  "アクシーズ（1381）は割安か？自己資本比率87.7％でも減益予想の理由": [
+    "Is Axyz (1381) undervalued? Why earnings are forecast to fall despite an 87.7% equity ratio",
+    "¿Está infravalorada Axyz (1381)? Por qué se prevé una caída de beneficios pese a un ratio de capital del 87,7%",
+    "A Axyz (1381) está subvalorizada? Por que há previsão de queda nos lucros apesar de um índice de patrimônio líquido de 87,7%",
+    "Axyz（1381）是否被低估？尽管权益比率达87.7%，盈利为何仍预计下降",
+    "Axyz（1381）是否被低估？儘管權益比率達87.7%，獲利為何仍預計下滑"
+  ],
+  "アクシーズ（1381）は割安か？自己資本比率87.7％でも減益予想の理由｜TODOROKI": [
+    "Is Axyz (1381) Undervalued? Why Earnings May Fall Despite an 87.7% Equity Ratio | TODOROKI",
+    "¿Está infravalorada Axyz (1381)? Por qué pueden caer los beneficios pese a un ratio de capital del 87,7% | TODOROKI",
+    "A Axyz (1381) está subvalorizada? Por que os lucros podem cair apesar de um índice de patrimônio de 87,7% | TODOROKI",
+    "Axyz（1381）是否被低估？权益比率87.7%，盈利却预计下降的原因｜TODOROKI",
+    "Axyz（1381）是否被低估？權益比率87.7%，獲利卻預計下滑的原因｜TODOROKI"
+  ],
+  "グレアムナンバー＝√(22.5×320.54×4290.80)＝約5,563円。40%割引は約3,338円。これは簡易評価でありDCFではない。": [
+    "Graham number = √(22.5 × 320.54 × 4,290.80) ≈ ¥5,563. A 40% discount is about ¥3,338. This is a simplified valuation, not a DCF.",
+    "Número de Graham = √(22,5 × 320,54 × 4.290,80) ≈ ¥5.563. Un descuento del 40% equivale a unos ¥3.338. Es una valoración simplificada, no un DCF.",
+    "Número de Graham = √(22,5 × 320,54 × 4.290,80) ≈ ¥5.563. Um desconto de 40% equivale a cerca de ¥3.338. É uma avaliação simplificada, não um DCF.",
+    "格雷厄姆数＝√（22.5×320.54×4,290.80）≈5,563日元。折价40%约为3,338日元。这是简化估值，并非DCF。",
+    "葛拉漢數＝√（22.5×320.54×4,290.80）≈5,563日圓。折價40%約為3,338日圓。這是簡化估值，並非DCF。"
+  ],
+  "予想EPSとBPSによるグレアム数は約5,716円。これは参考値であり公正価値を保証しない。": [
+    "The Graham number based on forecast EPS and BPS is about ¥5,716. This is a reference figure and does not guarantee fair value.",
+    "El número de Graham basado en el BPA y el valor contable por acción previstos es de unos ¥5.716. Es una referencia y no garantiza el valor razonable.",
+    "O número de Graham com base no LPA e no valor patrimonial por ação previstos é de cerca de ¥5.716. É apenas uma referência e não garante o valor justo.",
+    "根据预测每股收益和每股净资产计算的格雷厄姆数约为5,716日元。仅供参考，不代表公允价值保证。",
+    "依預測每股盈餘與每股淨值計算的葛拉漢數約為5,716日圓。僅供參考，不代表公允價值保證。"
+  ],
+  "予想純利益を期首・四半期末平均残高で割った参考ROE7.5%、ROA6.4%。ROE10%基準は未達、ROA6%、自己資本比率50%、流動比率200%基準は達成。PER15倍以下は4,808円以下、PBR1.5倍以下は約6,436円以下、配当利回り3%以上は4,000円以下。発行済株式数561万7,500株で時価総額300億円以上には約5,341円が必要で、配当条件と両立しない。": [
+    "Reference ROE is 7.5% and ROA is 6.4%, using forecast net income divided by the average of opening and quarter-end balances. The 10% ROE threshold is not met; the 6% ROA, 50% equity ratio, and 200% current ratio thresholds are met. P/E of 15 or less requires a price of ¥4,808 or below; P/B of 1.5 or less, about ¥6,436 or below; and dividend yield of at least 3%, ¥4,000 or below. With 5,617,500 shares outstanding, a market capitalization of at least ¥30 billion requires a share price around ¥5,341, which cannot be met together with the dividend condition.",
+    "El ROE de referencia es del 7,5% y el ROA del 6,4%, calculados con el beneficio neto previsto dividido por el promedio de los saldos iniciales y al cierre del trimestre. No se alcanza el umbral de ROE del 10%; sí se cumplen los umbrales de ROA del 6%, capital del 50% y ratio corriente del 200%. Un PER máximo de 15 exige un precio de ¥4.808 o menos; un P/B máximo de 1,5, unos ¥6.436 o menos; y una rentabilidad por dividendo mínima del 3%, ¥4.000 o menos. Con 5.617.500 acciones, una capitalización de al menos ¥30.000 millones requiere unos ¥5.341 por acción, condición incompatible con la del dividendo.",
+    "O ROE de referência é 7,5% e o ROA é 6,4%, calculados dividindo o lucro líquido previsto pela média dos saldos inicial e do fim do trimestre. O limite de ROE de 10% não é atingido; os limites de ROA de 6%, patrimônio líquido de 50% e liquidez corrente de 200% são atingidos. P/L até 15 exige preço de ¥4.808 ou menos; P/VP até 1,5, cerca de ¥6.436 ou menos; e dividend yield de pelo menos 3%, ¥4.000 ou menos. Com 5.617.500 ações, capitalização de ao menos ¥30 bilhões exige cerca de ¥5.341 por ação, incompatível com a condição de dividendos.",
+    "参考ROE为7.5%、ROA为6.4%，计算方式为预测净利润除以期初与季度末余额的平均值。ROE 10%门槛未达；ROA 6%、权益比率50%、流动比率200%门槛已达。市盈率不高于15倍对应股价不高于4,808日元；市净率不高于1.5倍对应约6,436日元以下；股息率至少3%对应4,000日元以下。按已发行561.75万股计算，市值达到300亿日元需要股价约5,341日元，与股息条件无法同时满足。",
+    "參考ROE為7.5%、ROA為6.4%，計算方式為預測淨利除以期初與季末餘額的平均值。ROE 10%門檻未達；ROA 6%、權益比率50%、流動比率200%門檻已達。市盈率不高於15倍對應股價不高於4,808日圓；市淨率不高於1.5倍對應約6,436日圓以下；股息率至少3%對應4,000日圓以下。按已發行561.75萬股計算，市值達300億日圓需要股價約5,341日圓，與股息條件無法同時滿足。"
+  ],
+  "事業の成長性とリスク": [
+    "Business growth and risks",
+    "Crecimiento y riesgos del negocio",
+    "Crescimento e riscos do negócio",
+    "业务增长与风险",
+    "業務成長與風險"
+  ],
+  "倍、PBR": [
+    "x, P/B",
+    "x, P/B",
+    "x, P/VP",
+    "倍，市净率",
+    "倍，市淨率"
+  ],
+  "倍、配当利回り": [
+    "x, dividend yield",
+    "x, rentabilidad por dividendo",
+    "x, dividend yield",
+    "倍，股息率",
+    "倍，股息率"
+  ],
+  "億円": [
+    "¥100 million",
+    "100 millones de yenes",
+    "¥100 milhões",
+    "亿日元",
+    "億日圓"
+  ],
+  "判定の限界": [
+    "Limits of this assessment",
+    "Límites de esta evaluación",
+    "Limites desta avaliação",
+    "评估的局限",
+    "評估的限制"
+  ],
+  "割安基準と安全余裕": [
+    "Valuation thresholds and margin of safety",
+    "Criterios de valoración y margen de seguridad",
+    "Critérios de avaliação e margem de segurança",
+    "估值标准与安全边际",
+    "估值標準與安全邊際"
+  ],
+  "北米減速、財務とFCF、想定株価を検証。": [
+    "Reviewing North American slowdown, finances, FCF, and assumed share prices.",
+    "Análisis de la desaceleración en Norteamérica, las finanzas, el FCF y precios hipotéticos.",
+    "Análise da desaceleração na América do Norte, das finanças, do FCF e de preços hipotéticos.",
+    "分析北美业务放缓、财务状况、FCF及假设股价。",
+    "分析北美業務放緩、財務狀況、FCF及假設股價。"
+  ],
+  "営業CF15.42億円、有形取得6.12億円、無形取得0.58億円。簡易FCF（有形取得控除）9.30億円、有形・無形取得控除後8.73億円、営業CF＋投資CFは−0.72億円。棚卸資産増加による資金流出12.57億円。簡易オーナー利益は純利益＋減価償却−有形取得＝17.69億円（半年分、運転資本未調整）。財務CF−16.74億円。": [
+    "Operating cash flow was ¥1.542 billion; purchases of property, plant and equipment were ¥612 million and intangible assets ¥58 million. Simplified FCF after tangible-asset purchases was ¥930 million, or ¥873 million after both tangible and intangible purchases. Operating plus investing cash flow was −¥72 million. Inventory growth used ¥1.257 billion of cash. Simplified owner earnings (net income + depreciation − tangible purchases) were ¥1.769 billion for six months, unadjusted for working capital. Financing cash flow was −¥1.674 billion.",
+    "El flujo operativo fue de ¥1.542 millones; las compras de activos tangibles, ¥612 millones, y de intangibles, ¥58 millones. El FCF simplificado tras las compras tangibles fue de ¥930 millones, o ¥873 millones tras descontar también las intangibles. El flujo operativo más el de inversión fue de −¥72 millones. El aumento de inventarios consumió ¥1.257 millones. Los beneficios del propietario simplificados (beneficio neto + depreciación − compras tangibles) fueron ¥1.769 millones en seis meses, sin ajustar por capital circulante. El flujo de financiación fue de −¥1.674 millones.",
+    "O fluxo de caixa operacional foi de ¥1.542 milhões; as aquisições de ativos tangíveis foram ¥612 milhões e as de intangíveis, ¥58 milhões. O FCF simplificado após as aquisições tangíveis foi ¥930 milhões, ou ¥873 milhões após descontar também as intangíveis. O fluxo operacional mais o de investimento foi −¥72 milhões. O aumento dos estoques consumiu ¥1.257 milhões. O lucro do proprietário simplificado (lucro líquido + depreciação − aquisições tangíveis) foi ¥1.769 milhões em seis meses, sem ajuste pelo capital de giro. O fluxo de financiamento foi −¥1.674 milhões.",
+    "经营现金流15.42亿日元，有形资产购置6.12亿日元，无形资产购置0.58亿日元。扣除有形资产购置后的简易FCF为9.30亿日元，扣除有形与无形资产购置后为8.73亿日元。经营现金流与投资现金流合计−0.72亿日元。存货增加导致现金流出12.57亿日元。简易所有者收益＝净利润＋折旧−有形资产购置，为17.69亿日元（半年，未调整营运资本）。融资现金流−16.74亿日元。",
+    "營業現金流15.42億日圓，有形資產購置6.12億日圓，無形資產購置0.58億日圓。扣除有形資產購置後的簡易FCF為9.30億日圓，扣除有形與無形資產購置後為8.73億日圓。營業現金流與投資現金流合計−0.72億日圓。存貨增加導致現金流出12.57億日圓。簡易所有者收益＝淨利＋折舊−有形資產購置，為17.69億日圓（半年，未調整營運資本）。融資現金流−16.74億日圓。"
+  ],
+  "営業利益率11.8%。食品事業は利益6.52億円（22.5%減）、外食0.89億円（1.3%減）、エネルギー1.29億円（13.0%増）。飼料から加工までの一貫生産が特徴だが、鶏肉相場と飼料・人件費の影響を受ける。": [
+    "Operating margin was 11.8%. Food segment profit was ¥652 million (down 22.5%), restaurants ¥89 million (down 1.3%), and energy ¥129 million (up 13.0%). Integrated production from feed to processing is a feature, but results are exposed to chicken prices, feed costs, and labor costs.",
+    "El margen operativo fue del 11,8%. El beneficio del segmento de alimentos fue ¥652 millones (−22,5%), restaurantes ¥89 millones (−1,3%) y energía ¥129 millones (+13,0%). La producción integrada desde el pienso hasta el procesamiento es una característica, pero los resultados dependen de los precios del pollo, el pienso y los costes laborales.",
+    "A margem operacional foi de 11,8%. O lucro do segmento de alimentos foi ¥652 milhões (−22,5%), restaurantes ¥89 milhões (−1,3%) e energia ¥129 milhões (+13,0%). A produção integrada, da ração ao processamento, é uma característica, mas os resultados são afetados pelo preço do frango, ração e mão de obra.",
+    "营业利润率11.8%。食品业务利润6.52亿日元（下降22.5%），餐饮业务0.89亿日元（下降1.3%），能源业务1.29亿日元（增长13.0%）。从饲料到加工的一体化生产是其特点，但业绩受鸡肉价格、饲料及人工成本影响。",
+    "營業利益率11.8%。食品業務獲利6.52億日圓（下降22.5%），餐飲業務0.89億日圓（下降1.3%），能源業務1.29億日圓（成長13.0%）。從飼料到加工的一貫生產是其特色，但業績受雞肉價格、飼料及人事成本影響。"
+  ],
+  "売上284億円、営業利益25億円（36.0%減）、純利益18億円（38.5%減）、EPS320.54円、年間配当120円。純利益進捗率34.8%だが季節性は未検証。純資産240.95億円、BPS4,290.80円、自己資本比率87.7%、流動比率551.2%。現預金91.95億円から開示された短期借入金・社債0.88億円を引いた簡易ネットキャッシュは91.07億円。その他の負債に含まれる有利子負債は未確認。": [
+    "Revenue was ¥28.4 billion, operating profit ¥2.5 billion (down 36.0%), and net income ¥1.8 billion (down 38.5%). EPS was ¥320.54 and annual dividend guidance ¥120. Net income progress was 34.8%, but seasonality has not been verified. Net assets were ¥24.095 billion, BPS ¥4,290.80, equity ratio 87.7%, and current ratio 551.2%. Cash and deposits of ¥9.195 billion less disclosed short-term borrowings and bonds of ¥88 million give simplified net cash of ¥9.107 billion. Interest-bearing debt in other liabilities is unconfirmed.",
+    "Los ingresos fueron ¥28.400 millones, el beneficio operativo ¥2.500 millones (−36,0%) y el beneficio neto ¥1.800 millones (−38,5%). El BPA fue ¥320,54 y el dividendo anual previsto ¥120. El avance del beneficio neto fue del 34,8%, pero no se verificó la estacionalidad. El patrimonio neto fue ¥24.095 millones, el valor contable por acción ¥4.290,80, el ratio de capital 87,7% y el ratio corriente 551,2%. El efectivo de ¥9.195 millones menos préstamos a corto plazo y bonos divulgados de ¥88 millones da una caja neta simplificada de ¥9.107 millones. No se confirmó la deuda con intereses incluida en otros pasivos.",
+    "A receita foi ¥28,4 bilhões, o lucro operacional ¥2,5 bilhões (−36,0%) e o lucro líquido ¥1,8 bilhão (−38,5%). O LPA foi ¥320,54 e o dividendo anual previsto, ¥120. O lucro líquido atingiu 34,8% da previsão, mas a sazonalidade não foi verificada. O patrimônio líquido foi ¥24,095 bilhões, o valor patrimonial por ação ¥4.290,80, o índice de patrimônio 87,7% e a liquidez corrente 551,2%. Caixa e depósitos de ¥9,195 bilhões menos empréstimos de curto prazo e títulos divulgados de ¥88 milhões resultam em caixa líquido simplificado de ¥9,107 bilhões. A dívida onerosa incluída em outros passivos não foi confirmada.",
+    "营收284亿日元，营业利润25亿日元（下降36.0%），净利润18亿日元（下降38.5%），每股收益320.54日元，年度股息预测120日元。净利润进度为34.8%，但季节性尚未核实。净资产240.95亿日元，每股净资产4,290.80日元，权益比率87.7%，流动比率551.2%。现金及存款91.95亿日元减去已披露的短期借款和公司债0.88亿日元，简易净现金为91.07亿日元。其他负债中包含的有息负债尚未确认。",
+    "營收284億日圓，營業利益25億日圓（下降36.0%），淨利18億日圓（下降38.5%），每股盈餘320.54日圓，年度股息預測120日圓。淨利進度為34.8%，但季節性尚未核實。淨資產240.95億日圓，每股淨值4,290.80日圓，權益比率87.7%，流動比率551.2%。現金及存款91.95億日圓減去已揭露的短期借款與公司債0.88億日圓，簡易淨現金為91.07億日圓。其他負債中包含的有息負債尚未確認。"
+  ],
+  "家庭用警報器は22.1%減収、工業用定置式は18.1%増収、携帯型は9.0%増収。北米売上は43.8%減少。ニューヨーク市の設置期限は確定したが需要の本格化は未確認。半導体工場向け検知器とメンテナンスは好調で、水素センサーも開発している。粗利益の減少と販管費増加が営業減益につながった。": [
+    "Residential alarms revenue fell 22.1%; fixed industrial detectors rose 18.1%, and portable units rose 9.0%. North American sales declined 43.8%. New York City's installation deadline is set, but a full demand pickup is unconfirmed. Semiconductor-plant detectors and maintenance performed well, and hydrogen sensors are under development. Lower gross profit and higher SG&A reduced operating income.",
+    "Los ingresos de alarmas domésticas bajaron un 22,1%; los detectores industriales fijos subieron un 18,1% y los portátiles un 9,0%. Las ventas en Norteamérica cayeron un 43,8%. El plazo de instalación de la ciudad de Nueva York está definido, pero no se confirmó una recuperación plena de la demanda. Los detectores para plantas de semiconductores y el mantenimiento tuvieron buen desempeño; también se desarrollan sensores de hidrógeno. La caída del beneficio bruto y el aumento de gastos de venta y administración redujeron el beneficio operativo.",
+    "A receita de alarmes residenciais caiu 22,1%; detectores industriais fixos subiram 18,1% e portáteis, 9,0%. As vendas na América do Norte recuaram 43,8%. O prazo de instalação na cidade de Nova York está definido, mas a retomada plena da demanda não foi confirmada. Detectores para fábricas de semicondutores e manutenção tiveram bom desempenho; sensores de hidrogênio também estão em desenvolvimento. A queda do lucro bruto e o aumento das despesas comerciais e administrativas reduziram o lucro operacional.",
+    "家用报警器收入下降22.1%，工业固定式增长18.1%，便携式增长9.0%。北美销售额下降43.8%。纽约市安装期限已确定，但需求是否全面启动尚未确认。面向半导体工厂的检测器及维护业务表现良好，氢气传感器也在开发中。毛利下降及销售管理费用增加导致营业利润下滑。",
+    "家用警報器收入下降22.1%，工業固定式成長18.1%，攜帶式成長9.0%。北美銷售額下降43.8%。紐約市安裝期限已確定，但需求是否全面啟動尚未確認。面向半導體工廠的檢測器及維護業務表現良好，氫氣感測器也在開發中。毛利下降及銷售管理費用增加導致營業利益下滑。"
+  ],
+  "想定株価（円）": [
+    "Assumed share price (yen)",
+    "Precio supuesto de la acción (yenes)",
+    "Preço hipotético da ação (ienes)",
+    "假设股价（日元）",
+    "假設股價（日圓）"
+  ],
+  "新コスモス電機 2027年3月期第2四半期決算短信（2026年11月13日）、PDF1・2・4〜9・11ページ。公表値から計算。本記事は情報提供目的で売買推奨ではない。": [
+    "New Cosmos Electric Co., Ltd., FY ending March 2027 second-quarter earnings release (November 13, 2026), PDF pages 1, 2, and 4–9 and 11. Calculations use reported figures. This article is for information only and is not a trading recommendation.",
+    "New Cosmos Electric Co., Ltd., informe de resultados del segundo trimestre del ejercicio que termina en marzo de 2027 (13 de noviembre de 2026), páginas 1, 2, 4–9 y 11 del PDF. Cálculos basados en cifras publicadas. Este artículo es informativo y no recomienda operaciones.",
+    "New Cosmos Electric Co., Ltd., relatório do segundo trimestre do exercício encerrado em março de 2027 (13 de novembro de 2026), páginas 1, 2, 4–9 e 11 do PDF. Cálculos com base nos números divulgados. Este artigo é informativo e não recomenda operações.",
+    "新宇宙电机2027年3月财年第二季度业绩报告（2026年11月13日），PDF第1、2、4至9、11页。根据披露数据计算。本文仅供信息参考，不构成买卖建议。",
+    "新宇宙電機2027年3月財年第二季業績報告（2026年11月13日），PDF第1、2、4至9、11頁。根據揭露數據計算。本文僅供資訊參考，不構成買賣建議。"
+  ],
+  "新コスモス電機の2027年3月期中間決算、北米減速、半導体需要、財務、FCFと株価評価を検証。": [
+    "Review New Cosmos Electric's FY ending March 2027 interim results, North American slowdown, semiconductor demand, finances, FCF, and share valuation.",
+    "Análisis de los resultados semestrales de New Cosmos Electric para el ejercicio que termina en marzo de 2027, la desaceleración en Norteamérica, la demanda de semiconductores, las finanzas, el FCF y la valoración bursátil.",
+    "Análise dos resultados semestrais da New Cosmos Electric para o exercício encerrado em março de 2027, da desaceleração na América do Norte, da demanda de semicondutores, das finanças, do FCF e da avaliação das ações.",
+    "分析新宇宙电机2027年3月财年中期业绩、北美业务放缓、半导体需求、财务状况、FCF及股价估值。",
+    "分析新宇宙電機2027年3月財年中期業績、北美業務放緩、半導體需求、財務狀況、FCF及股價估值。"
+  ],
+  "新コスモス電機（6824）は割安か？自己資本比率73.8％と半導体需要を検証": [
+    "Is New Cosmos Electric (6824) undervalued? Reviewing its 73.8% equity ratio and semiconductor demand",
+    "¿Está infravalorada New Cosmos Electric (6824)? Análisis de su ratio de capital del 73,8% y la demanda de semiconductores",
+    "A New Cosmos Electric (6824) está subvalorizada? Análise do índice de patrimônio de 73,8% e da demanda de semicondutores",
+    "新宇宙电机（6824）是否被低估？检视73.8%的权益比率与半导体需求",
+    "新宇宙電機（6824）是否被低估？檢視73.8%的權益比率與半導體需求"
+  ],
+  "新コスモス電機（6824）は割安か？自己資本比率73.8％と半導体需要を検証｜TODOROKI": [
+    "Is New Cosmos Electric (6824) Undervalued? Its 73.8% Equity Ratio and Semiconductor Demand | TODOROKI",
+    "¿Está infravalorada New Cosmos Electric (6824)? Ratio de capital del 73,8% y demanda de semiconductores | TODOROKI",
+    "A New Cosmos Electric (6824) está subvalorizada? Índice de patrimônio de 73,8% e demanda de semicondutores | TODOROKI",
+    "新宇宙电机（6824）是否被低估？73.8%的权益比率与半导体需求｜TODOROKI",
+    "新宇宙電機（6824）是否被低估？73.8%的權益比率與半導體需求｜TODOROKI"
+  ],
+  "日本語": [
+    "Japanese",
+    "Japonés",
+    "Japonês",
+    "日语",
+    "日語"
+  ],
+  "未確認項目": [
+    "Unverified items",
+    "Datos sin verificar",
+    "Itens não verificados",
+    "未确认项目",
+    "未確認項目"
+  ],
+  "株価別シミュレーター": [
+    "Share-price simulator",
+    "Simulador por precio de la acción",
+    "Simulador por preço da ação",
+    "股价情景模拟器",
+    "股價情境模擬器"
+  ],
+  "株価評価": [
+    "Share valuation",
+    "Valoración de las acciones",
+    "Avaliação das ações",
+    "股价估值",
+    "股價估值"
+  ],
+  "株式会社アクシーズ 2027年6月期第1四半期決算短信（2026年10月30日）、PDF1〜10ページ。公表値は百万円未満切捨て。記事は情報提供目的で売買推奨ではない。": [
+    "Axyz Co., Ltd., first-quarter earnings release for the fiscal year ending June 2027 (October 30, 2026), PDF pages 1–10. Reported values are rounded down below ¥1 million. This article is for information only and is not a trading recommendation.",
+    "Axyz Co., Ltd., informe de resultados del primer trimestre del ejercicio que termina en junio de 2027 (30 de octubre de 2026), páginas 1–10 del PDF. Las cifras publicadas se truncan por debajo de ¥1 millón. Este artículo es informativo y no recomienda operaciones.",
+    "Axyz Co., Ltd., relatório do primeiro trimestre do exercício encerrado em junho de 2027 (30 de outubro de 2026), páginas 1–10 do PDF. Os valores divulgados são arredondados para baixo abaixo de ¥1 milhão. Este artigo é informativo e não recomenda operações.",
+    "Axyz株式会社2027年6月财年第一季度业绩报告（2026年10月30日），PDF第1至10页。披露数值按百万日元以下截尾。本文仅供信息参考，不构成买卖建议。",
+    "Axyz株式会社2027年6月財年第一季業績報告（2026年10月30日），PDF第1至10頁。揭露數值按百萬日圓以下截尾。本文僅供資訊參考，不構成買賣建議。"
+  ],
+  "減益予想、財務健全性と想定株価別の割安度を検証。": [
+    "Reviewing the earnings decline forecast, financial strength, and valuation at assumed share prices.",
+    "Análisis de la previsión de caída de beneficios, la solidez financiera y la valoración según precios supuestos.",
+    "Análise da previsão de queda nos lucros, da solidez financeira e da avaliação por preços hipotéticos.",
+    "分析盈利下降预期、财务稳健性及不同假设股价下的估值。",
+    "分析獲利下滑預測、財務穩健度及不同假設股價下的估值。"
+  ],
+  "現在株価、10年財務、5年平均FCF、米国10年債利回りは未確認。44項目の最終判定、DCF、安全域・安全域2は未算定。想定株価は実際の株価ではない。": [
+    "Current share price, ten-year financial history, five-year average FCF, and US 10-year Treasury yield are unverified. The full 44-item assessment, DCF, margin of safety, and margin of safety 2 have not been calculated. Assumed prices are not actual market prices.",
+    "No se han verificado el precio actual, los datos financieros de diez años, el FCF medio de cinco años ni el rendimiento del Treasury estadounidense a diez años. No se han calculado la evaluación completa de 44 criterios, el DCF ni los márgenes de seguridad 1 y 2. Los precios supuestos no son cotizaciones reales.",
+    "Não foram verificados o preço atual, o histórico financeiro de dez anos, o FCF médio de cinco anos nem o rendimento dos títulos do Tesouro dos EUA a dez anos. A avaliação completa dos 44 critérios, o DCF e as margens de segurança 1 e 2 não foram calculados. Preços hipotéticos não são cotações reais.",
+    "当前股价、十年财务数据、五年平均FCF及美国十年期国债收益率尚未确认。44项完整评估、DCF、安全边际及安全边际2尚未计算。假设股价并非实际市价。",
+    "目前股價、十年財務數據、五年平均FCF及美國十年期公債殖利率尚未確認。44項完整評估、DCF、安全邊際及安全邊際2尚未計算。假設股價並非實際市價。"
+  ],
+  "第1四半期CF計算書は作成されていない。減価償却費4.11億円は開示されているが設備取得額が不明のため、営業CF、FCF、オーナー利益は未算定。10年分のEPS・営業CF・FCF、5年平均FCF、オーナー利益、DCF、安全域・安全域2、44項目の完全判定は未確認または未算定。承認済みの44項目定義と検証済み10年系列を確認できなかった。欠損値をゼロとしない。": [
+    "No first-quarter cash flow statement was prepared. Depreciation of ¥411 million was disclosed, but capital expenditure is unknown; therefore operating cash flow, FCF, and owner earnings were not calculated. Ten-year EPS, operating cash flow and FCF, five-year average FCF, owner earnings, DCF, margins of safety 1 and 2, and the full 44-item assessment are unverified or uncalculated. The approved definition of the 44 items and a verified ten-year series were unavailable. Missing values are not treated as zero.",
+    "No se preparó un estado de flujos de efectivo del primer trimestre. Se divulgaron ¥411 millones de depreciación, pero se desconoce la inversión en activos; por ello no se calcularon el flujo operativo, el FCF ni los beneficios del propietario. No se verificaron o calcularon el BPA, el flujo operativo y el FCF de diez años, el FCF medio de cinco años, los beneficios del propietario, el DCF, los márgenes de seguridad 1 y 2 ni la evaluación completa de 44 criterios. No se disponía de la definición aprobada de los 44 criterios ni de una serie histórica validada. Los datos ausentes no se consideran cero.",
+    "Não foi elaborada demonstração de fluxo de caixa do primeiro trimestre. Foram divulgados ¥411 milhões de depreciação, mas o investimento em ativos é desconhecido; por isso, fluxo operacional, FCF e lucro do proprietário não foram calculados. EPS, fluxo operacional e FCF de dez anos, FCF médio de cinco anos, lucro do proprietário, DCF, margens de segurança 1 e 2 e avaliação completa dos 44 critérios não foram verificados ou calculados. A definição aprovada dos 44 critérios e uma série histórica validada não estavam disponíveis. Valores ausentes não são tratados como zero.",
+    "公司未编制第一季度现金流量表。虽然披露折旧费用4.11亿日元，但设备购置金额未知，因此尚未计算经营现金流、FCF及所有者收益。十年每股收益、经营现金流与FCF、五年平均FCF、所有者收益、DCF、安全边际及安全边际2、44项完整评估均未确认或未计算。未能取得已批准的44项定义及经核验的十年数据序列。缺失值不按零处理。",
+    "公司未編製第一季現金流量表。雖揭露折舊費用4.11億日圓，但設備購置金額未知，因此尚未計算營業現金流、FCF及所有者收益。十年每股盈餘、營業現金流與FCF、五年平均FCF、所有者收益、DCF、安全邊際及安全邊際2、44項完整評估均未確認或未計算。未能取得已核准的44項定義及經核驗的十年資料序列。缺失值不以零處理。"
+  ],
+  "第1四半期決算": [
+    "First-quarter results",
+    "Resultados del primer trimestre",
+    "Resultados do primeiro trimestre",
+    "第一季度业绩",
+    "第一季業績"
+  ],
+  "简体中文": [
+    "Simplified Chinese",
+    "Chino simplificado",
+    "Chinês simplificado",
+    "简体中文",
+    "簡體中文"
+  ],
+  "繁體中文": [
+    "Traditional Chinese",
+    "Chino tradicional",
+    "Chinês tradicional",
+    "繁体中文",
+    "繁體中文"
+  ],
+  "自己資本比率73.8%、流動比率535.4%、自己資本539.92億円、現預金201.80億円、借入金36.33億円。簡易ネットキャッシュ165.46億円。自己株式控除後株数12,173,825株、BPS約4,435円。": [
+    "Equity ratio 73.8%, current ratio 535.4%, equity ¥53.992 billion, cash and deposits ¥20.180 billion, and borrowings ¥3.633 billion. Simplified net cash is ¥16.546 billion. Shares after treasury stock: 12,173,825; BPS approximately ¥4,435.",
+    "Ratio de capital del 73,8%, ratio corriente del 535,4%, patrimonio de ¥53.992 millones, efectivo y depósitos de ¥20.180 millones y préstamos de ¥3.633 millones. La caja neta simplificada es ¥16.546 millones. Acciones tras descontar autocartera: 12.173.825; valor contable por acción aproximado: ¥4.435.",
+    "Índice de patrimônio de 73,8%, liquidez corrente de 535,4%, patrimônio líquido de ¥53,992 bilhões, caixa e depósitos de ¥20,180 bilhões e empréstimos de ¥3,633 bilhões. O caixa líquido simplificado é ¥16,546 bilhões. Ações após deduzir ações em tesouraria: 12.173.825; valor patrimonial por ação aproximado de ¥4.435.",
+    "权益比率73.8%，流动比率535.4%，权益539.92亿日元，现金及存款201.80亿日元，借款36.33亿日元。简易净现金165.46亿日元。扣除库存股后的股数为12,173,825股，每股净资产约4,435日元。",
+    "權益比率73.8%，流動比率535.4%，權益539.92億日圓，現金及存款201.80億日圓，借款36.33億日圓。簡易淨現金165.46億日圓。扣除庫藏股後股數為12,173,825股，每股淨值約4,435日圓。"
+  ],
+  "言語": [
+    "Language",
+    "Idioma",
+    "Idioma",
+    "语言",
+    "語言"
+  ],
+  "財務は健全だが、鶏肉価格の下落と飼料・人件費など製造コストの上昇が利益を圧迫。2026年12月8日終値3,110円では、会社予想EPS・BPS・年間配当を使った予想PER9.70倍、PBR0.72倍、配当利回り3.86%。別途、想定株価3,000円なら9.36倍、0.70倍、4.00%。株価は変動する。": [
+    "Finances are sound, but lower chicken prices and higher production costs such as feed and labor are pressuring earnings. At the December 8, 2026 close of ¥3,110, forecast P/E is 9.70x, P/B 0.72x, and dividend yield 3.86%, using company guidance for EPS, BPS, and annual dividends. Separately, at an assumed ¥3,000 share price, the figures are 9.36x, 0.70x, and 4.00%. Share prices fluctuate.",
+    "Las finanzas son sólidas, pero la caída del precio del pollo y el aumento de costes de producción, como pienso y mano de obra, presionan los beneficios. Al cierre del 8 de diciembre de 2026 de ¥3.110, el PER previsto es 9,70x, el P/B 0,72x y la rentabilidad por dividendo 3,86%, con las previsiones de BPA, valor contable por acción y dividendo anual de la empresa. Por separado, a un precio supuesto de ¥3.000, son 9,36x, 0,70x y 4,00%. El precio de la acción fluctúa.",
+    "As finanças são sólidas, mas a queda no preço do frango e a alta dos custos de produção, como ração e mão de obra, pressionam os lucros. No fechamento de 8 de dezembro de 2026, a ¥3.110, o P/L previsto é 9,70x, o P/VP 0,72x e o dividend yield 3,86%, com base nas projeções da empresa para LPA, valor patrimonial por ação e dividendo anual. Separadamente, a um preço hipotético de ¥3.000, os números são 9,36x, 0,70x e 4,00%. O preço das ações varia.",
+    "财务状况稳健，但鸡肉价格下跌以及饲料、人工等生产成本上升正在挤压利润。按2026年12月8日收盘价3,110日元及公司预测每股收益、每股净资产和年度股息计算，预期市盈率9.70倍、市净率0.72倍、股息率3.86%。另按假设股价3,000日元计算，分别为9.36倍、0.70倍、4.00%。股价会波动。",
+    "財務狀況穩健，但雞肉價格下跌以及飼料、人事等生產成本上升正在壓縮利潤。按2026年12月8日收盤價3,110日圓及公司預測每股盈餘、每股淨值和年度股息計算，預期市盈率9.70倍、市淨率0.72倍、股息率3.86%。另按假設股價3,000日圓計算，分別為9.36倍、0.70倍、4.00%。股價會波動。"
+  ],
+  "財務健全性と減益リスク、株価3,110円時点の指標を一次資料から検証。": [
+    "Reviewing financial strength, earnings risks, and metrics at ¥3,110 using primary sources.",
+    "Análisis de la solidez financiera, los riesgos de beneficios y los indicadores a ¥3.110 con fuentes primarias.",
+    "Análise da solidez financeira, dos riscos de lucro e dos indicadores a ¥3.110 com fontes primárias.",
+    "依据一手资料分析财务稳健性、盈利下滑风险及股价3,110日元时的估值指标。",
+    "依據第一手資料分析財務穩健度、獲利下滑風險及股價3,110日圓時的估值指標。"
+  ],
+  "通期予想と財務": [
+    "Full-year forecast and financials",
+    "Previsión anual y finanzas",
+    "Previsão anual e finanças",
+    "全年预测与财务",
+    "全年預測與財務"
+  ],
+  "通期予想は売上510億円、営業利益60億円、純利益39.85億円、EPS327.47円、配当95円。純利益進捗率39.7%。予想は据え置きだが下期の回復が必要。": [
+    "Full-year guidance is revenue ¥51.0 billion, operating profit ¥6.0 billion, net income ¥3.985 billion, EPS ¥327.47, and dividend ¥95. Net-income progress was 39.7%. Guidance was unchanged, but recovery in the second half is needed.",
+    "La previsión anual es de ingresos de ¥51.000 millones, beneficio operativo de ¥6.000 millones, beneficio neto de ¥3.985 millones, BPA de ¥327,47 y dividendo de ¥95. El avance del beneficio neto fue del 39,7%. La previsión se mantuvo, pero se necesita una recuperación en el segundo semestre.",
+    "A previsão anual é de receita de ¥51 bilhões, lucro operacional de ¥6 bilhões, lucro líquido de ¥3,985 bilhões, LPA de ¥327,47 e dividendo de ¥95. O lucro líquido atingiu 39,7% da previsão. A projeção foi mantida, mas é necessária recuperação no segundo semestre.",
+    "全年预测为营收510亿日元、营业利润60亿日元、净利润39.85亿日元、每股收益327.47日元、股息95日元。净利润进度为39.7%。预测维持不变，但下半年需要恢复。",
+    "全年預測為營收510億日圓、營業利益60億日圓、淨利39.85億日圓、每股盈餘327.47日圓、股息95日圓。淨利進度為39.7%。預測維持不變，但下半年需要回升。"
+  ],
+  "配当3%の条件は約3,166円以下。3,000円では予想PER9.16倍、グレアム数比約47.5%の割引。予想ROE約7.4%、ROA約5.4%（直近残高使用）は基準未達。財務健全性は高いが、利益と現金創出の回復が重要。": [
+    "A 3% dividend yield requires a price of about ¥3,166 or lower. At ¥3,000, forecast P/E is 9.16x, and the price is about 47.5% below the Graham number. Forecast ROE of about 7.4% and ROA of about 5.4% (using latest balances) do not meet the thresholds. Financial health is strong, but recovery in earnings and cash generation matters.",
+    "Una rentabilidad por dividendo del 3% requiere un precio de unos ¥3.166 o menos. A ¥3.000, el PER previsto es 9,16x y el precio está aproximadamente un 47,5% por debajo del número de Graham. El ROE previsto de alrededor del 7,4% y el ROA de alrededor del 5,4% (con saldos recientes) no alcanzan los umbrales. La salud financiera es sólida, pero es clave recuperar beneficios y generación de efectivo.",
+    "Um dividend yield de 3% exige preço de cerca de ¥3.166 ou menos. A ¥3.000, o P/L previsto é 9,16x, e o preço está cerca de 47,5% abaixo do número de Graham. O ROE previsto de aproximadamente 7,4% e o ROA de 5,4% (com saldos mais recentes) não atingem os limites. A saúde financeira é forte, mas a recuperação dos lucros e da geração de caixa é importante.",
+    "股息率3%的条件为股价约3,166日元以下。股价3,000日元时，预期市盈率9.16倍，较格雷厄姆数折价约47.5%。预测ROE约7.4%、ROA约5.4%（采用最近余额）均未达门槛。财务稳健性较高，但利润及现金创造能力的恢复很重要。",
+    "股息率3%的條件為股價約3,166日圓以下。股價3,000日圓時，預期市盈率9.16倍，較葛拉漢數折價約47.5%。預測ROE約7.4%、ROA約5.4%（採用最近餘額）均未達門檻。財務穩健度高，但利潤及現金創造能力的回升很重要。"
+  ],
+  "｜決算分析": [
+    " | Earnings Analysis",
+    " | Análisis de resultados",
+    " | Análise de resultados",
+    "｜业绩分析",
+    "｜業績分析"
+  ],
+  "財務は堅健だが、北米の販売低迷と営業CFの減少に注意したい。": [
+    "Finances are sound, but watch for weak North American sales and lower operating cash flow.",
+    "Las finanzas son sólidas, pero conviene vigilar la debilidad de las ventas en Norteamérica y la caída del flujo operativo.",
+    "As finanças são sólidas, mas é preciso acompanhar as vendas fracas na América do Norte e a redução do fluxo operacional.",
+    "财务状况稳健，但需关注北美销售低迷及经营现金流下降。",
+    "財務狀況穩健，但需留意北美銷售低迷及營業現金流下降。"
+  ]
+}
