@@ -32,7 +32,7 @@ test('article contains no off-site hyperlinks', () => {
   }
 });
 
-test('article is linked from owned pages and all six locale routes are in sitemap', () => {
+test('article is linked from owned pages and Japanese source route is in sitemap', () => {
   const slug = 'densan-3640-valuation-20261208';
   assert.ok(index.includes('/' + slug));
   assert.ok(list.includes('/' + slug));
