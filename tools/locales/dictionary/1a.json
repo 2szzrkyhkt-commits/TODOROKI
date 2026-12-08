@@ -1,929 +1,141 @@
-Warning: truncated output (original token count: 56218)
-Total output lines: 2452
+Warning: truncated output (original token count: 53943)
+Total output lines: 352
 
 {
-  "+175.56億円": [
-    "JPY +17.556 billion",
-    "+17.556 millones de JPY",
-    "JPY +17,556 bilhões",
-    "+175.56亿日元",
-    "+175.56億日圓"
-  ],
-  "+3,945億円": [
-    "JPY +394.5 billion",
-    "+394.500 millones de JPY",
-    "JPY +394,5 bilhões",
-    "+3,945亿日元",
-    "+3,945億日圓"
-  ],
-  "0.15億円": [
-    "JPY 15 million",
-    "15 millones de JPY",
-    "JPY 15 milhões",
-    "0.15亿日元",
-    "0.15億日圓"
-  ],
-  "01｜2027年3月期中間決算": [
-    "01|Interim Financial Results for the Fiscal Year Ended March 2027",
-    "01|Resultados financieros provisionales para el ejercicio fiscal terminado en marzo de 2027",
-    "01|Resultados financeiros provisórios para o exercício fiscal encerrado em março de 2027",
-    "01|截至2027年3月的财政年度的中期财务业绩",
-    "01|截至2027年3月之會計年度中期財務結果"
-  ],
-  "02｜2027年9月期会社予想": [
-    "02|FY2027 Company forecast for the fiscal year ending September 2027",
-    "02|FY2027 Pronóstico de la empresa para el año fiscal que termina septiembre de 2027",
-    "02|FY2027 Previsão da empresa para o ano fiscal que termina em setembro de 2027",
-    "02|FY2027公司对截至2027年9月的财政年度的预测",
-    "2027年2月2日 公司預測截至2027年9月之會計年度"
-  ],
-  "03 Thaler（1985）心理会計": [
-    "03 Thaler (1985) Psychological accounting",
-    "03 Thaler (1985) Contabilidad psicológica",
-    "03 Thaler (1985) Contabilidade psicológica",
-    "03 Thaler(英语:Thaler) (1985) 心理会计",
-    "03 泰勒(1985)心理會計"
-  ],
-  "03｜オーナー利益": [
-    "03|Owner's Benefit",
-    "03|Beneficio del propietario",
-    "03|Benefício do proprietário",
-    "03|业主的好处",
-    "03|業主福利"
-  ],
-  "03｜株価と割安水準": [
-    "03|Stock Price and Low Price",
-    "03|Precio de stock y precio bajo",
-    "03|Preço de stock e preço baixo",
-    "03|股票价格和低价格",
-    "03|價格與低價"
-  ],
-  "04｜今後の為替：3つの条件付きシナリオ": [
-    "04|Future Exchange Rates: Three Conditional Scenarios",
-    "04|Tipos de cambio futuros: Tres escenarios condicionales",
-    "04|Taxas de câmbio futuras: três cenários condicionais",
-    "04|未来汇率:三种条件情景",
-    "04|未來匯率:三種條件情境"
-  ],
-  "04｜財務とキャッシュフロー": [
-    "04 · Financial position and cash flow",
-    "04 · Situación financiera y flujos de efectivo",
-    "04 · Posição financeira e fluxo de caixa",
-    "04 · 财务状况与现金流",
-    "04 · 財務狀況與現金流"
-  ],
-  "04｜購入価格の目安": [
-    "04|Approx. Purchase Price",
-    "04|Aprox. Precio de compra",
-    "04|Aprox. Preço de Compra",
-    "04|约购买价格",
-    "04|約會。購買價格"
-  ],
-  "05｜利益倍率別の株価シナリオ": [
-    "05|Stock Price Scenario by Profit Margin Ratio",
-    "05|Escenario de precios de stock por relación de margen de beneficio",
-    "05|Cenário de Preço de Ações por Profit Margin Ratio",
-    "05|按利润利润率计算的股票价格情景",
-    "05|價格狀況按利潤率計算"
-  ],
-  "06｜株価シナリオとリスク": [
-    "06|Stock Price Scenarios and Risks",
-    "06|Escenarios y riesgos de precios de stock",
-    "06|Cenários de preços de estoque e riscos",
-    "06|股票价格情景和风险",
-    "06|股價情境與風險"
-  ],
-  "07｜安全域という投資哲学": [
-    "07. The margin of safety as an investment philosophy",
-    "07. El margen de seguridad como filosofía de inversión",
-    "07. A margem de segurança como filosofia de investimento",
-    "07｜作为投资理念的安全边际",
-    "07｜作為投資理念的安全邊際"
-  ],
-  "1,000個": [
-    "1,000 units",
-    "1,000 unidades",
-    "1,000 unidades",
-    "1,000件",
-    "1,000件"
-  ],
-  "1,027.10億円": [
-    "JPY 102.71 billion",
-    "102.710 millones de JPY",
-    "JPY 102,71 bilhões",
-    "1,027.10亿日元",
-    "1,027.10億日圓"
-  ],
-  "1,495.88億円": [
-    "JPY 149.588 billion",
-    "149.588 millones de JPY",
-    "JPY 149,588 bilhões",
-    "1,495.88亿日元",
-    "1,495.88億日圓"
-  ],
-  "1,500〜1,780円": [
-    "JPY 1,500–JPY 1,780",
-    "JPY 1.500–JPY 1.780",
-    "JPY 1.500–JPY 1.780",
-    "1,500日元–1,780日元",
-    "1,500日圓–1,780日圓"
-  ],
-  "1,536,000円": [
-    "JPY 1,536,000",
-    "1.536.000 JPY",
-    "1.536.000 JPY",
-    "1,536,000日元",
-    "1,536,000日元"
-  ],
-  "11.66億円": [
-    "JPY 1.166 billion",
-    "1.166 millones de JPY",
-    "JPY 1,166 bilhões",
-    "11.66亿日元",
-    "11.66億日圓"
-  ],
-  "11月12日の辞任発表後、取締役会は11月22日に復職を決議し、翌23日に公表した。SECのForm 8-Kによれば社長、CEO、取締役に復帰した。暫定CEOを務めたコレット・クレス氏はCFOを継続する。": [
-    "After the announcement of his resignation on November 12, the board resolved to reinstate the company on November 22nd and published it on the following day on the 23rd. According to SEC Form 8-K, he is back as president, CEO and director. Interim CEO Collette Cress will continue as CFO.",
-    "Después del anuncio de su renuncia el 12 de noviembre, la junta resolvió restablecer la compañía el 22 de noviembre y la publicó al día siguiente el 23. Según el Formulario 8-K de la SEC, está de vuelta como presidente, CEO y director. El CEO interino Collette Cress continuará como director financiero.",
-    "Após o anúncio de sua renúncia em 12 de novembro, o conselho resolveu restabelecer a empresa em 22 de novembro e a publicou no dia seguinte no dia 23. De acordo com o Formulário 8-K da SEC, ele está de volta como presidente, CEO e diretor. A CEO interina Collette Cress continuará como CFO.",
-    "在11月12日宣布辞职后,董事会于11月22日决定恢复公司,并于次日23日公布。根据SEC表格8-K,他重新担任总裁,首席执行官和董事。临时首席执行官Collette Cress将继续担任首席财务官。",
-    "11月12日宣布辭職後,董事會決定於11月22日恢復公司,並於次日23日公布。根據美國證券交易委員會8-K表格,他已回歸擔任總裁、執行長和董事。臨時執行長科萊特·克雷斯將繼續擔任財務長。"
-  ],
-  "12倍": [
-    "12×",
-    "12×",
-    "12×",
-    "12倍",
-    "12倍"
-  ],
-  "169.53億円": [
-    "JPY 16.953 billion",
-    "16.953 millones de JPY",
-    "JPY 16,953 bilhões",
-    "169.53亿日元",
-    "169.53億日圓"
-  ],
-  "1993年にNVIDIAを共同創業。ゲームの描画で使われていたGPUを科学計算にも使えるように、NVIDIAは開発基盤「CUDA」を整えました。研究者や開発者がGPUの並列処理を活用できるようになり、その蓄積が後のAI向け事業につながりました。2026年11月に一度辞任し、同月23日に社長兼CEOに復帰しました。": [
-    "He co-founded Nvidia in 1993. NVIDIA has established the development platform \"CUDA\" so that the GPU used in the drawing of the game can also be used for scientific calculations. Researchers and developers can now take advantage of parallel processing of GPUs, and the accumulation of them led to later AI projects. He resigned once in November 2026 and returned to the company's president and CEO on the 23rd of the same month.",
-    "Fue cofundador de Nvidia en 1993. NVIDIA ha establecido la plataforma de desarrollo \"CUDA\" para que la GPU utilizada en el dibujo del juego también se pueda utilizar para cálculos científicos. Los investigadores y desarrolladores ahora pueden aprovechar el procesamiento paralelo de las GPU, y la acumulación de ellas condujo a proyectos posteriores de IA. Renunció una vez en noviembre de 2026 y regresó con el presidente y CEO de la compañía el 23 del mismo mes.",
-    "Ele co-fundou a Nvidia em 1993. A NVIDIA estabeleceu a plataforma de desenvolvimento \"CUDA\" para que a GPU utilizada no desenho do jogo também possa ser utilizada para cálculos científicos. Pesquisadores e desenvolvedores agora podem aproveitar o processamento paralelo de GPUs, e o acúmulo deles levou a projetos posteriores de IA. Ele renunciou uma vez em novembro de 2026 e retornou ao presidente e CEO da empresa no dia 23 do mesmo mês.",
-    "他于1993年共同创立了Nvidia。NVIDIA已经建立了开发平台“CUDA”,以便游戏绘制中使用的GPU也可用于科学计算。研究人员和开发人员现在可以利用GPU的并行处理,它们的积累导致了后来的AI项目。他于2026年11月辞职一次,并于同月23日回到公司总裁兼首席执行官。",
-    "他於1993年共同創辦了Nvidia。NVIDIA 已建立開發平台「CUDA」,以便遊戲繪圖中所使用的 GPU 也能用於科學計算。研究人員和開發人員現在可以利用GPU的平行處理,而這些過程的累積導致了後續的人工智慧專案。他於2026年11月辭職一次,並於同月23日返回公司總裁兼執行長。"
-  ],
-  "1兆9,000億円": [
-    "JPY 1,900 billion",
-    "1.900.000 millones de JPY",
-    "JPY 1.900 bilhões",
-    "1万亿9,000亿日元",
-    "1萬億9,000億日圓"
-  ],
-  "1年": [
-    "1 year",
-    "1 año",
-    "1 ano",
-    "1年",
-    "1年"
-  ],
-  "1週間ごとに同じ割合で評価を下げる方式です。1週間ぶんの係数を0.8とすると、今は1、1週間後は0.8、2週間後は0.8²＝0.64です。": [
-    "It is a method of lowering the rating at the same rate every week. If the coefficient of one week is 0.8, now it is 0.8 for one week, 0.8 for a week, and 0.82 = 0.64 for a week.",
-    "Es un método para reducir la calificación a la misma tasa cada semana. Si el coeficiente de una semana es de 0,8, ahora es de 0,8 durante una semana, 0,8 durante una semana y 0,82 = 0,64 durante una semana.",
-    "É um método de redução da classificação na mesma taxa a cada semana. Se o coeficiente de uma semana for 0,8, agora é 0,8 por uma semana, 0,8 por uma semana e 0,82 = 0,64 por uma semana.",
-    "这是一种每周以相同速度降低评级的方法。如果一周的系数是 0.8 ,现在是 0.8 一个星期, 0.8 一个星期,和 0.82 = 0.64 一个星期。",
-    "這是一種每週以相同速率降低評分的方法。如果一週的係數是 0.8 現在它已經 0.8 連續一週, 0.8 一週內,以及 0.82 = 0.64 為期一週。"
-  ],
-  "1週間前は「1週間後に1,000点／2週間後に1,350点」。受取初日には「今日1,000点／1週間後に1,350点」。受取日も点数も変えず、判断する時点だけを動かします。": [
-    "1 The week before, “ 1 a week later 1,000 Point/ 2 a week later 1,350 The point.” On the first day of receipt, \"1,000 point / 1 later after 1,350 point today\". Do not change the date of receipt or the number of points, and move only at the time of judgment.",
-    "1 La semana anterior, “1 una semana después 1,000 Punto / 2 una semana después 1,350 El punto.” El primer día de recepción, \"1,000 punto / 1 más tarde después de 1.350 puntos hoy\". No cambie la fecha de recepción ni el número de puntos, y muévase solo en el momento de la sentencia.",
-    "1 Na semana anterior, “1 por semana depois 1.000 Ponto / 2 uma semana depois 1.350 O ponto.” No primeiro dia de recebimento, \"1.000 ponto / 1 depois depois de 1.350 pontos hoje\". Não altere a data de recebimento ou o número de pontos, e mova-se apenas no momento da sentença.",
-    "1 前一周,“一周后1 1000点/ 2周后1,350点。 收货第一天 , “ 1000点/1后1点今天1350点 ” 。不要更改收货日期或点数,仅在判决时移动。",
-    "1 前一週,「一週內1次,1000點,一週2次,後1,350點。」 收到的第一天,「1000點/1點後,今日收盤後1,350點」。請勿更改收件日期或點數,且僅在判決時移動。"
-  ],
-  "2,196億円": [
-    "JPY 219.6 billion",
-    "219.600 millones de JPY",
-    "JPY 219,6 bilhões",
-    "2,196亿日元",
-    "2,196億日圓"
-  ],
-  "2,355円": [
-    "JPY 2,355",
-    "JPY 2.355",
-    "JPY 2.355",
-    "2,355日元",
-    "2,355日圓"
-  ],
-  "2025年8月期": [
-    "Fiscal year ending August 2025",
-    "Ejercicio que cierra en agosto de 2025",
-    "Exercício que termina em agosto de 2025",
-    "截至2025年8月的财年",
-    "截至2025年8月的財年"
-  ],
-  "2026年10月27日公開": [
-    "2026-10-27 Release",
-    "2026-10-27 Lanzamiento",
-    "2026-10-27 Lançamento",
-    "2026-10-27 发布",
-    "2026-10-27 發售"
-  ],
-  "2026年11月11日": [
-    "November 11, 2026",
-    "11 de noviembre de 2026",
-    "11 de novembro de 2026",
-    "2026年11月11日",
-    "2026年11月11日"
-  ],
-  "2026年11月17日追記・資料確認。以下はTODOROKIの手計算用の仮定値で、実在銘柄や売買成績ではありません。": [
-    "Added and sources checked November 17, 2026. These are hypothetical values from TODOROKI for hand calculation, not an actual security or trading record.",
-    "Texto añadido y fuentes consultadas el 17 de noviembre de 2026. TODOROKI usa cifras hipotéticas para el cálculo manual. No corresponden a un valor real ni a resultados de negociación.",
-    "Texto acrescentado e fontes verificadas em 17 de novembro de 2026. A TODOROKI usa valores hipotéticos para cálculo manual. Não correspondem a um ativo real nem a resultados de negociação.",
-    "2026年11月17日补充并核对资料。以下为TODOROKI供手算使用的假设数值，不代表真实证券或交易业绩。",
-    "2026年11月17日補充並核對資料。以下為TODOROKI供手算使用的假設數值，不代表真實證券或交易業績。"
-  ],
-  "2026年9月末のOpenAI累計投資額は546億ドル、公正価値は996億ドル。10月に追加100億ドルの出資を完了し、累計出資額は646億ドル、持分比率は約13%となった。未上場株式の評価額は市場で確実に換金できる価格とは限らない。": [
-    "The cumulative OpenAI investment at the end of September 2026 was USD 54,600,000,000 and the fair value was USD 99,600,000,000. In October, the company completed an additional USD 10,000,000,000 investment, with a cumulative contribution of USD 64,600,000,000 and an equity ratio of about 13%. The valuation of unlisted shares is not necessarily the price that can be reliably converted into cash in the market.",
-    "La inversión acumulada de OpenAI a fines de septiembre de 2026 fue de USD 54.600.000.000 y el valor razonable fue de USD 99.600.000.000. En octubre, la compañía completó una inversión adicional de USD 10.000.000.000, con una contribución acumulada de USD 64.600.000.000 y una relación de capital de aproximadamente el 13%. La valoración de las acciones no cotizadas no es necesariamente el precio que se puede convertir de manera confiable en efectivo en el mercado.",
-    "O investimento acumulado da OpenAI no final de setembro de 2026 foi de USD 54.600.000.000 e o valor justo foi de USD 99.600.000.000. Em outubro, a empresa completou um investimento adicional de USD 10.000.000.000, com uma contribuição acumulada de USD 64.600.000.000 e uma relação acionária de cerca de 13%. A avaliação de ações não listadas não é necessariamente o preço que pode ser convertido de forma confiável em dinheiro no mercado.",
-    "9月底的OpenAI累计投资 2026 为 USD 54,600,000,000 公允价值为美元 99,600,000,000 .10月,该公司完成了额外的10,000,000,000投资,累计贡献为64,600,000,000,股票比率约为13%。未上市股票的估值不一定是可以在市场上可靠地转换为现金的价格。",
-    "截至九月底,OpenAI 的累計投資為 2026,為 USD 54,600,000,000,公允價值為 USD 99,600,000,000。10月,該公司完成了額外的美元 10,000,000,000 投資,累計貢獻美元 64,600,000,000 關於股權比率 13 %.未上市股票的估值不一定是市場上可可靠轉換為現金的價格。"
-  ],
-  "280×850＋160,000＝398,000円。実際操業量を使い、固定費は対象範囲で160,000円のままです。": [
-    "280 × 850 + 160,000 = JPY 398,000. Use actual activity. Fixed costs stay at JPY 160,000 within the relevant range.",
-    "280 × 850 + 160.000 = 398.000 JPY. Se utiliza la actividad real. Dentro del intervalo relevante, los costes fijos permanecen en 160.000 JPY.",
-    "280 × 850 + 160.000 = JPY 398.000. Usa-se a atividade efetiva. Dentro da faixa relevante, os custos fixos permanecem em JPY 160.000.",
-    "280 × 850＋160,000＝398,000日元。按实际作业量计算；在相关范围内，固定费用仍为160,000日元。",
-    "280 × 850＋160,000＝398,000日元。按實際作業量計算；在相關範圍內，固定費用仍為160,000日元。"
-  ],
-  "286.24億円": [
-    "JPY 28.624 billion",
-    "28.624 millones de JPY",
-    "JPY 28,624 bilhões",
-    "286.24亿日元",
-    "286.24億日圓"
-  ],
-  "2．消費者庁構想――縦割り行政を変える": [
-    "2.Consumer Agency Concept: Changing Vertically Divided Administration",
-    "2.Concepto de la agencia del consumidor: Cambiar la administración dividida verticalmente",
-    "Conceito De Agência 2.Consumer: Mudando A Administração Dividida Verticalmente",
-    "2. 消费者机构概念:改变垂直鸿沟的管理",
-    "2. 消費者機構概念:改變垂直分立的行政管理"
-  ],
-  "3,681億円": [
-    "JPY 368.1 billion",
-    "368.100 millones de JPY",
-    "JPY 368,1 bilhões",
-    "3,681亿日元",
-    "3,681億日圓"
-  ],
-  "300～500万円": [
-    "JPY 3,000,000 ~ JPY 5,000,000",
-    "JPY 3.000.000 ~ JPY 5.000.000",
-    "JPY 3.000.000 ~ JPY 5.000.000",
-    "JPY 3,000,000 ~ JPY 5,000,000",
-    "日圓 3,000,000 ～日圓 5,000,000"
-  ],
-  "308.20億円（+13.9%）": [
-    "JPY 30.82 billion (+13.9%)",
-    "30.820 millones de JPY (+13,9%)",
-    "JPY 30,82 bilhões (+13,9%)",
-    "308.20亿日元 (+13.9%)",
-    "308.20億日圓 (+13.9%)"
-  ],
-  "352.81円": [
-    "JPY 352.81",
-    "JPY 352,81",
-    "JPY 352,81",
-    "352.81日元",
-    "352.81日圓"
-  ],
-  "3つの位置関係が同じ方向にそろう状態を確認します。各条件が同じ日に発生する必要はなく、最後の条件が整った時点で3条件がそろうこともあります。": [
-    "Check that the three positions are aligned in the same direction. Each condition does not have to occur on the same day, and there may be three conditions when the last condition is ready.",
-    "Compruebe que las tres posiciones están alineadas en la misma dirección. Cada condición no tiene que ocurrir el mismo día, y puede haber tres condiciones cuando la última condición esté lista.",
-    "Verifique se as três posições estão alinhadas na mesma direção. Cada condição não tem que ocorrer no mesmo dia, e pode haver três condições quando a última condição estiver pronta.",
-    "检查三个位置是否在同一方向对齐。每种情况不必在同一天发生,当最后一个条件准备就绪时,可能有三个条件。",
-    "檢查這三個位置是否對齊於同一個方向。每種狀況都不必在同一天發生,且當最後狀況準備好時,可能會有三種情況。"
-  ],
-  "3日目の初期ATR＝（80＋30＋50）÷3＝約53.33円。4日目は（初期ATR×2＋20）÷3＝": [
-    "3 early ATR=(80+30+50)÷3=ApproxZX90105104ZX=Approx JPY 53.33. 4th day (initial ATR × 2 + 20) ÷ 3 =",
-    "3 ATR temprano = (80 + 30 + 50) ÷ 3 = ApproxZX90105104ZX=Aprox JPY 53,33. 4o día (ATR inicial × 2 + 20) ÷ 3 =",
-    "3 early ATR=(80+30+50)÷3=ApproxZX90105104ZX=Aprox JPY 53,33. 4o dia (ATR inicial × 2 + 20) ÷ 3 =",
-    "3 早期 ATR=( 80 + 30 + 50 )÷ 3 =ApproxZX 90105104 ZX=约JPY 53.33 .第4天(初始ATR×2+20)÷3=",
-    "3 早期 ATR=( 80 + 30 + 50 )÷ 3 =ApproxZX 90105104 ZX=約值日圓 53.33 .第四天(初始 ATR × 2 + 20)÷ 3 ="
-  ],
-  "4 会社の改善と、買う価格": [
-    "4 Company improvements and prices to buy",
-    "4 Mejoras de la empresa y precios para comprar",
-    "4 Melhorias da empresa e preços para comprar",
-    "4 公司改进和价格购买",
-    "4 企業改善與購買價格"
-  ],
-  "4,330億円": [
-    "JPY 433 billion",
-    "433.000 millones de JPY",
-    "JPY 433 bilhões",
-    "4,330亿日元",
-    "4,330億日圓"
-  ],
-  "4,335円ではPER・PBRから割安感がある。ただしキャッシュ創出力の長期検証なしに本源的価値の安全域を断定しない。": [
-    "In the JPY 4,335, there is a sense of cheapness from PER · PBR. However, the safe range of the original value will not be determined without long-term verification of the cash generation power.",
-    "En el JPY 4.335, hay una sensación de barato de PER · PBR. Sin embargo, el rango seguro del valor original no se determinará sin la verificación a largo plazo de la potencia de generación de efectivo.",
-    "No JPY 4.335, há uma sensação de baratismo de PER · PBR. No entanto, o intervalo seguro do valor original não será determinado sem a verificação a longo prazo da energia de geração de caixa.",
-    "在JPY 4,335中,PER · PBR有一种廉价感。但是,如果不对现金发电进行长期验证,就不会确定原始价值的安全范围。",
-    "在 JPY 4,335 中,PER · PBR 的價格感已偏低。然而,若無長期驗證現金發電能力,將無法確定原始價值的安全範圍。"
-  ],
-  "4,530円": [
-    "JPY 4,530",
-    "JPY 4.530",
-    "JPY 4.530",
-    "4,530日元",
-    "4,530日圓"
-  ],
-  "4,800〜6,000円": [
-    "JPY 4,800–JPY 6,000",
-    "JPY 4.800–JPY 6.000",
-    "JPY 4.800–JPY 6.000",
-    "4,800日元–6,000日元",
-    "4,800日圓–6,000日圓"
-  ],
-  "4. 政治資金パーティー": [
-    "4. Political Funding Party",
-    "4. Partido de Financiación Política",
-    "4. Partido do Financiamento Político",
-    "4.政治 资助 党",
-    "4.政治籌措黨"
-  ],
-  "42,750円": [
-    "JPY 42,750",
-    "42.750 JPY",
-    "42.750 JPY",
-    "42,750日元",
-    "42,750日圓"
-  ],
-  "450円": [
-    "JPY 450",
-    "JPY 450",
-    "JPY 450",
-    "450日元",
-    "450日圓"
-  ],
-  "471.34億円": [
-    "JPY 47.134 billion",
-    "47.134 millones de JPY",
-    "JPY 47,134 bilhões",
-    "471.34亿日元",
-    "471.34億日圓"
-  ],
-  "4兆2,350億円（前年同期比+13.3%）": [
-    "JPY 4,235 billion (+13.3% YoY)",
-    "4.235.000 millones de JPY (+13,3% interanual)",
-    "JPY 4.235 bilhões (+13,3% ante o ano anterior)",
-    "4万亿2,350亿日元 (+13.3% 同比)",
-    "4萬億2,350億日圓 (+13.3% 同比)"
-  ],
-  "5,002億円": [
-    "JPY 500.2 billion",
-    "500.200 millones de JPY",
-    "JPY 500,2 bilhões",
-    "5,002亿日元",
-    "5,002億日圓"
-  ],
-  "54.85億円": [
-    "JPY 5.485 billion",
-    "5.485 millones de JPY",
-    "JPY 5,485 bilhões",
-    "54.85亿日元",
-    "54.85億日圓"
-  ],
-  "540,000円": [
-    "JPY 540,000",
-    "540.000 JPY",
-    "540.000 JPY",
-    "540,000日元",
-    "540,000日圓"
-  ],
-  "59.64億円": [
-    "JPY 5.964 billion",
-    "5.964 millones de JPY",
-    "JPY 5,964 bilhões",
-    "59.64亿日元",
-    "59.64億日圓"
-  ],
-  "5年平均FCFを確認していないため、DCFによる理論株価は未算定です。益回りとの比較に使う評価日時点の米国10年国債利回りも未確認で、安全域2は示していません。": [
-    "Since the five-year average FCF has not been confirmed, the theoretical share price by DCF is uncalculated. Yields on U.S. 10-year government bonds as of the date of assessment used for comparison with profit margins have not been confirmed, and the safety zone2 has not been shown.",
-    "Dado que el FCF promedio de cinco años no ha sido confirmado, el precio teórico de las acciones por DCF no está calculado. Los rendimientos en los EE. Los bonos gubernamentales a 10 años a partir de la fecha de evaluación utilizada para la comparación con los márgenes de beneficio no se han confirmado, y la zona de seguridad2 no se ha mostrado.",
-    "Uma vez que a média de cinco anos da FCF não foi confirmada, o preço teórico das ações pela DCF não é calculado. Rendimentos sobre os EUA. Títulos do governo de 10 anos a partir da data de avaliação usada para comparação com as margens de lucro não foram confirmados, e a zona de segurança2 não foi mostrada.",
-    "由于五年平均FCF尚未得到确认,因此DCF的理论股价未计算。美国产量截至评估日期的10年期政府债券与利润率的比较尚未确认,安全区2尚未显示。",
-    "由於五年平均FCF尚未確認,DCF的理論股價尚未計算。美國收益率截至評估日期以與利潤率比較的10年期政府債券尚未確認,安全區2尚未顯示。"
-  ],
-  "6,290.65億円": [
-    "JPY 629.065 billion",
-    "629.065 millones de JPY",
-    "JPY 629,065 bilhões",
-    "6,290.65亿日元",
-    "6,290.65億日圓"
-  ],
-  "8,100円": [
-    "JPY 8,100",
-    "8.100 JPY",
-    "8.100 JPY",
-    "8,100日元",
-    "8,100日圓"
-  ],
-  "8,628.02億円": [
-    "JPY 862.802 billion",
-    "862.802 millones de JPY",
-    "JPY 862,802 bilhões",
-    "8,628.02亿日元",
-    "8,628.02億日圓"
-  ],
-  "80,000×25％＝20,000円減少。親会社が売手の場合と区別します。": [
-    "80,000 x 25% = JPY 20,000 Decrease. The parent company distinguishes it from the case of a seller.",
-    "80.000 x 25% = JPY 20.000 Disminución. La empresa matriz lo distingue del caso de un vendedor.",
-    "80.000 x 25% = JPY 20.000 Diminuição. A empresa-mãe a distingue do caso de um vendedor.",
-    "80,000 x 25% = JPY 20,000 减少。母公司将其与卖方的情况区分开来。",
-    "80,000 x 25% = 日圓 20,000 減少。母公司將其與賣方的案例區分開來。"
-  ],
-  "800億円": [
-    "JPY 80 billion",
-    "80.000 millones de JPY",
-    "JPY 80 bilhões",
-    "800亿日元",
-    "800億日圓"
-  ],
-  "84円（+5.0%）": [
-    "JPY 84 (+5.0%)",
-    "JPY 84 (+5,0%)",
-    "JPY 84 (+5,0%)",
-    "84日元 (+5.0%)",
-    "84日圓 (+5.0%)"
-  ],
-  "9.9倍": [
-    "9.9×",
-    "9,9×",
-    "9,9×",
-    "9.9倍",
-    "9.9倍"
-  ],
-  "976.49億円": [
-    "JPY 97.649 billion",
-    "97.649 millones de JPY",
-    "JPY 97,649 bilhões",
-    "976.49亿日元",
-    "976.49億日圓"
-  ],
-  "AFの初期値・増分・上限を大きくすると、一般に価格への追随が速くなります。その分、小さな押し戻しにも反応しやすくなります。小さくすると追随は緩やかになりますが、反転を捉えるのが遅れたり、含み益を戻したりしやすくなります。": [
-    "If you increase the initial value, increment, and upper limit of AF, you will generally be quick to follow the price. This makes it easier to react to small pushbacks. If you make it smaller, you will be slow to follow, but it will be easier to catch the reversal or return the unrealized profit.",
-    "Si aumenta el valor inicial, el incremento y el límite superior de AF, generalmente se apresurará a seguir el precio. Esto hace que sea más fácil reaccionar a pequeños retrocesos. Si lo hace más pequeño, será lento de seguir, pero será más fácil atrapar la reversión o devolver el beneficio no realizado.",
-    "Se você aumentar o valor inicial, incremento e limite superior de AF, geralmente será rápido para seguir o preço. Isso torna mais fácil reagir a pequenas resistências. Se você torná-lo menor, você vai demorar a seguir, mas será mais fácil pegar a reversão ou devolver o lucro não realizado.",
-    "如果您增加AF的初始值,增量和上限,您通常会快速遵循价格。这使得对小阻力更容易做出反应。如果你把它变小,你会慢慢遵循,但它会更容易抓住逆转或返回未实现的利润。",
-    "若提高自動對焦的初始值、增量及上限,通常會迅速按照價格計算。這使得對小幅的反擊更容易反應。如果你讓它縮小規模,追蹤速度會很慢,但若能更容易逆轉或回報未實現的利潤。"
-  ],
-  "AI向け半導体装置の好調とFCF・DCF・中国リスクを検証。": [
-    "Examines strength in AI chipmaking equipment, free cash flow, discounted cash flow valuation and risks in China.",
-    "Examina la fortaleza de los equipos para fabricar chips de IA, el flujo de caja libre, la valoración por descuento de flujos de caja y los riesgos en China.",
-    "Examina o bom desempenho dos equipamentos para produzir chips de IA, o fluxo de caixa livre, a avaliação por fluxo de caixa descontado e os riscos na China.",
-    "分析AI芯片制造设备业务的强劲表现、自由现金流、现金流折现估值及中国市场风险。",
-    "分析AI晶片製造裝置業務的強勁表現、自由現金流、現金流折現估值及中國市場風險。"
-  ],
-  "AI（人工知能）": [
-    "AI (artificial intelligence)",
-    "IA (Inteligencia artificial)",
-    "AI (inteligência artificial)",
-    "人工智能(Artificial Intelligence)",
-    "人工智慧(AI)"
-  ],
-  "A社": [
-    "Company A",
-    "Empresa A",
-    "Empresa A",
-    "A公司",
-    "A公司"
-  ],
-  "B社": [
-    "Company B",
-    "Empresa B",
-    "Empresa B",
-    "B公司",
-    "B公司"
-  ],
-  "DMIでは＋DIと－DIの位置関係を確認し、ADXで方向性の強さを見ます。ADXが上がっていても、上昇相場とは限りません。強い下落でも高くなります。14期間が代表的です。": [
-    "In DMI, we check the positional relationship between +DI and -DI, and see the strength of the direction with ADX. Even if ADX is up, it is not necessarily an uptrend. Even a strong fall will be higher. Fourteen periods are representative.",
-    "En DMI, verificamos la relación posicional entre +DI y -DI, y vemos la fuerza de la dirección con ADX. Incluso si ADX está arriba, no es necesariamente una tendencia alcista. Incluso una caída fuerte será mayor. Catorce períodos son representativos.",
-    "No DMI, verificamos a relação posicional entre +DI e -DI e vemos a força da direção com o ADX. Mesmo que o ADX esteja em alta, não é necessariamente uma tendência de alta. Mesmo uma forte queda será maior. Quatorze períodos são representativos.",
-    "在 DMI 中,我们检查 +DI 和 -DI 之间的位置关系,并查看 ADX 方向的强度。即使ADX上涨,也不一定是上升趋势。即使是强劲的下跌也会更高。有14个时期具有代表性。",
-    "在 DMI 中,我們檢查 +DI 與 -DI 之間的位置關係,並觀察 ADX 方向的強度。即使ADX上漲,也不一定是上升趨勢。即使強勁的墜落也會更高。十四段具有代表性。"
-  ],
-  "ECBの10月29日の政策発表では主要3金利を据え置き、預金ファシリティ金利は2.50％とされました。エネルギー価格の上昇がインフレを押し上げ、成長を押し下げるリスクを指摘する一方、基調的インフレはおおむね安定し、賃金への顕著な反応は現段階では見られないとしています。": [
-    "In the ECB's policy announcement on October 29, the main three interest rates remained unchanged, and the deposit facility interest rate was set at 2.50%. While the rise in energy prices is likely to push up inflation and push down growth, the underlying trend inflation has been generally stable and there has been no noticeable response to wages at this stage.",
-    "En el anuncio de política del BCE el 29 de octubre, las tres principales tasas de interés se mantuvieron sin cambios, y la tasa de interés de la facilidad de depósito se fijó en el 2,50%. Si bien es probable que el aumento de los precios de la energía impulse la inflación y reduzca el crecimiento, la inflación de la tendencia subyacente ha sido generalmente estable y no ha habido una respuesta notable a los salarios en esta etapa.",
-    "No anúncio de política do BCE em 29 de outubro, as três principais taxas de juros permaneceram inalteradas e a taxa de juros da facilidade de depó…40218 tokens truncated…    "Despesa direta",
-    "直接支出",
-    "直接支出"
-  ],
-  "相談先は地域の商工会・商工会議所です。会員でなくても相談できます。": [
-    "The consultation destination is the local Chamber of Commerce and Industry. You can consult even if you are not a member.",
-    "El destino de la consulta es la Cámara de Comercio e Industria local. Puedes consultar incluso si no eres miembro.",
-    "O destino de consulta é a Câmara de Comércio e Indústria local. Você pode consultar mesmo que não seja membro.",
-    "咨询目的地是当地的工商会。你可以咨询,即使你不是会员。",
-    "諮詢目的地是當地的工商會。即使您不是會員,也可以諮詢。"
-  ],
-  "確認すべき資料・問い": [
-    "Documents and questions to be confirmed",
-    "Documentos y preguntas que deben confirmarse",
-    "Documentos e perguntas a confirmar",
-    "待确认的文件和问题",
-    "文件與問題待確認"
-  ],
-  "社会主義": [
-    "Socialism",
-    "Socialismo",
-    "Socialismo",
-    "社会主义",
-    "社會主義"
-  ],
-  "社債の償却原価": [
-    "Amortized cost of corporate bonds",
-    "Costo amortizado de los bonos corporativos",
-    "Custo amortizado dos títulos corporativos",
-    "公司债券的摊销成本",
-    "公司債券攤資成本"
-  ],
-  "税率を決める前に、何をどのように提供する取引かを確認します。飲食料品という名称だけでは、外食との区別などが済んだことになりません。": [
-    "Before choosing a rate, check what is supplied and how. Calling it food or drink does not by itself decide, for example, whether it is dining out.",
-    "Antes de elegir el tipo, comprueba qué se ofrece y cómo. Llamarlo alimento o bebida no basta, por ejemplo, para distinguirlo de un servicio de restauración.",
-    "Antes de definir a alíquota, verifique o que é fornecido e de que forma. Chamar algo de alimento ou bebida não basta, por exemplo, para distingui-lo de uma refeição no estabelecimento.",
-    "确定税率前，先核实交易提供什么、以何种方式提供。仅称为食品饮料，不足以判定与外出就餐等的区别。",
-    "確定稅率前，先核實交易提供什麼、以何種方式提供。僅稱為食品飲料，不足以判定與外出就餐等的區別。"
-  ],
-  "立場は幅広く、反民主主義と同義ではない。": [
-    "The position is broad and not synonymous with anti-democracy.",
-    "La posición es amplia y no es sinónimo de antidemocracia.",
-    "A posição é ampla e não é sinônimo de antidemocracia.",
-    "立场很宽泛,不是反民主的同义词。",
-    "這個立場範圍廣泛,與反民主並非同義。"
-  ],
-  "第三・五／第二・二3": [
-    "Third, five, two, three.",
-    "Tercero, cinco, dos, tres.",
-    "Terceiro, cinco, dois, três.",
-    "第三,五,二,三。",
-    "第三,五、二、三。"
-  ],
-  "簡易FCF（半期）": [
-    "Simplified free cash flow (first half)",
-    "Flujo de caja libre simplificado (primer semestre)",
-    "Fluxo de caixa livre simplificado (primeiro semestre)",
-    "上半年简化自由现金流",
-    "上半年簡化自由現金流"
-  ],
-  "約13.00倍": [
-    "Approx. 13×",
-    "Aprox. 13×",
-    "Aprox. 13×",
-    "约13倍",
-    "約13倍"
-  ],
-  "約3.10%": [
-    "Approx. 3.1%",
-    "Aprox. 3,1%",
-    "Aprox. 3,1%",
-    "约3.1%",
-    "約3.1%"
-  ],
-  "約428億円": [
-    "Approx. JPY 42.8 billion",
-    "Aprox. 42.800 millones de JPY",
-    "Aprox. JPY 42,8 bilhões",
-    "约428亿日元",
-    "約428億日圓"
-  ],
-  "約736億円の赤字": [
-    "Loss of about JPY 73.6 billion",
-    "Pérdida de unos 73.600 millones de JPY",
-    "Prejuízo de cerca de JPY 73,6 bilhões",
-    "亏损约736亿日元",
-    "虧損約736億日圓"
-  ],
-  "純利益106.9%増、営業CF減少と安全域を検証。": [
-    "Net profit increased by 106.9%, operating CF decreased and safety areas were verified.",
-    "El beneficio neto aumentó en un 106,9%, la FC operativa disminuyó y se verificaron las áreas de seguridad.",
-    "O lucro líquido aumentou 106,9%, a FC operacional diminuiu e as áreas de segurança foram verificadas.",
-    "净利润增长106.9%,运营CF减少,安全区域得到验证。",
-    "淨利潤增長106.9%,營運CF減少,安全區域確認。"
-  ],
-  "終値は円、MACD・シグナル・ヒストグラムも価格と同じ単位": [
-    "Closing prices in yen. MACD, signal and histogram use the same price unit.",
-    "Cierres en yenes. El MACD, la señal y el histograma usan la misma unidad monetaria.",
-    "Fechamentos em ienes. MACD, sinal e histograma usam a mesma unidade monetária.",
-    "收盘价以日元计，MACD、信号线和柱状图也使用相同的价格单位",
-    "收盤價以日圓計，MACD、訊號線和柱狀圖也使用相同的價格單位"
-  ],
-  "結論：600円以下を暫定的な割安検討上限、500円以下をより保守的な水準とする。": [
-    "Conclusion: Make the upper limit of the provisional discount consideration of JPY 600 or less, and the level of JPY 500 or less more conservative.",
-    "Conclusión: Hacer el límite superior de la consideración de descuento provisional de JPY 600 o menos, y el nivel de JPY 500 o menos más conservador.",
-    "Conclusão: Tornar o limite superior da consideração de desconto provisório de JPY 600 ou menos, e o nível de JPY 500 ou menos mais conservador.",
-    "结论:使JPY 600或以下的临时折扣考虑的上限,以及500日元或更低的水平更保守。",
-    "結論:將 JPY 600 或以下之臨時折扣考慮上限,以及 JPY 500 的較高層級,以較保守為高。"
-  ],
-  "継続的な会員制度を通じて資金を集める仕組みです。仮に年会費5,000円で1,000人なら年間500万円の収入になります。名目だけを会費に変えて寄附規制を回避できるわけではありません。": [
-    "It is a mechanism to collect funds through a continuous membership system. If the annual fee is JPY 5,000 and 1,000 people, it will be a revenue of JPY 5,000,000 per year. It is not possible to avoid donation regulations by turning only nominal into membership fees.",
-    "Es un mecanismo para recaudar fondos a través de un sistema de membresía continua. Si la tarifa anual es JPY 5.000 y 1,000 personas, será un ingreso de JPY 5.000.000 por año. No es posible evitar las regulaciones de donación convirtiendo solo las cuotas nominales en cuotas de membresía.",
-    "É um mecanismo para coletar fundos através de um sistema de adesão contínua. Se a taxa anual for de JPY 5.000 e 1.000 pessoas, será uma receita de JPY 5.000.000 por ano. Não é possível evitar regulamentos de doação, transformando apenas taxas nominais em taxas de adesão.",
-    "它是一种通过连续会员制筹集资金的机制。如果年费是JPY 5,000和1,000的人,那么每年的收入将是JPY 5,000,000。不能通过将名义费用变成会员费来避免捐赠规定。",
-    "這是一種透過持續會員制來籌集資金的機制。如果年費為日圓 5,000  1,000 人們,這將會是日圓的收入 5,000,000 每年。無法避免僅將名目標示為會員費的捐贈規定。"
-  ],
-  "継続記録法では受入れと払出しを記録して帳簿上の期末数量を求めます。実地棚卸数量との差を確認することで、棚卸減耗の把握につながります。": [
-    "Under the Continuing Records Act, acceptances and payments are recorded and the final volume on the books is calculated. By checking the difference from the actual inventory quantity, it leads to an understanding of inventory depletion.",
-    "En virtud de la Ley de registros continuos, se registran las aceptaciones y los pagos y se calcula el volumen final de los libros. Al verificar la diferencia con respecto a la cantidad real del inventario, conduce a una comprensión del agotamiento del inventario.",
-    "De acordo com a Lei de Registros Continuados, as aceitações e pagamentos são registrados e o volume final dos livros é calculado. Ao verificar a diferença da quantidade real de estoque, isso leva a uma compreensão do esgotamento do estoque.",
-    "根据《继续记录法》,记录接受和付款,并计算账簿上的最后一卷。通过检查与实际库存数量的差异,它导致对库存消耗的理解。",
-    "根據《續錄法》,記錄接受度和付款,並計算帳冊的最終卷。透過查詢實際庫存數量的差異,就能了解庫存耗竭情況。"
-  ],
-  "編集方針": [
-    "Editorial Policy",
-    "Política editorial",
-    "Política Editorial",
-    "编辑政策",
-    "編輯政策"
-  ],
-  "自分で短い予定を作り、最初にやるものを用意しておく": [
-    "Make a short plan yourself and prepare what you will need for the first step.",
-    "Preparar un plan breve y dejar listo lo necesario para el primer paso.",
-    "Fazer um plano curto e deixar pronto o necessário para o primeiro passo.",
-    "自己制定一个短计划，提前备好第一步所需的东西。",
-    "自己制定一個短計劃，提前備好第一步所需的東西。"
-  ],
-  "自分と相手の利得差を負担とみなすモデル。結果の差に着目し、手続きや意図の公平さとは区別する。": [
-    "In this model, a difference between one’s own payoff and another person’s is a burden. It concerns differences in outcomes. The fairness of procedures or intentions is a separate issue.",
-    "En este modelo, la diferencia entre la ganancia propia y la ajena supone un coste. Se estudian las diferencias de resultados. La equidad del procedimiento o de las intenciones es una cuestión distinta.",
-    "Nesse modelo, a diferença entre o ganho próprio e o de outra pessoa representa um custo. O foco está nas diferenças de resultado. A equidade dos procedimentos ou das intenções é uma questão distinta.",
-    "模型将自己与他人之间的收益差距视为负担。它关注结果差异，须与程序公平或意图公平区分。",
-    "模型將自己與他人之間的收益差距視為負擔。它關注結果差異，須與程式公平或意圖公平區分。"
-  ],
-  "自分の満足を、何で測るか": [
-    "How to measure your own satisfaction.",
-    "Cómo medir tu propia satisfacción.",
-    "Como medir sua própria satisfação.",
-    "如何衡量自己的满意度",
-    "如何衡量自己的滿意度。"
-  ],
-  "自分の知識や予測の正確さ、他者と比べた能力などを過大に評価する傾向。": [
-    "Overestimating your knowledge, forecast accuracy or ability relative to others.",
-    "Sobrevalorar los conocimientos, la precisión de las previsiones o la capacidad frente a otros.",
-    "Superestimar conhecimento, precisão das previsões ou capacidade em relação aos outros.",
-    "高估自身知识、预测准确性或相对他人的能力。",
-    "高估自身知識、預測準確性或相對他人的能力。"
-  ],
-  "自分の結果だけでなく、他者との関係も選択を変える": [
-    "Change your choices not only with your own results, but also with others.",
-    "Cambia tus elecciones no solo con tus propios resultados, sino también con otros.",
-    "Mude suas escolhas não apenas com seus próprios resultados, mas também com os outros.",
-    "改变你的选择,不仅与自己的结果,而且与别人。",
-    "不僅要用自己的結果改變你的選擇,也要改變別人。"
-  ],
-  "自社利用ソフトウェア": [
-    "In-house software",
-    "Software interno",
-    "Software interno",
-    "内部软件",
-    "內部軟體"
-  ],
-  "行動経済学を学ぶ": [
-    "Study behavioral economics",
-    "Estudiar economía del comportamiento",
-    "Estudar economia comportamental",
-    "学习行为经济学",
-    "學習行為經濟學"
-  ],
-  "補助金の拡大": [
-    "Expansion of subsidies",
-    "Ampliación de las subvenciones",
-    "Ampliação dos subsídios",
-    "扩大补贴",
-    "擴大補貼"
-  ],
-  "補助金の立替資金の例": [
-    "Example of subsidy reimbursement funds",
-    "Ejemplo de fondos de reembolso de subsidios",
-    "Exemplo de fundos de reembolso de subsídios",
-    "补贴偿还资金实例",
-    "補貼補助款的範例"
-  ],
-  "製造装置・メモリー・応用分野の企業を、対象期を確かめながら比較する。": [
-    "Comparing companies in the manufacturing equipment, memory, and application fields while checking the target period.",
-    "Comparación de empresas en los campos de equipo de fabricación, memoria y aplicación mientras comprueba el período objetivo.",
-    "Comparar empresas nos campos de equipamentos de fabricação, memória e aplicativos durante a verificação do período de destino.",
-    "比较制造设备、内存和应用领域的公司,同时检查目标期。",
-    "在檢查目標期間,比較製造設備、記憶體和應用領域的公司。"
-  ],
-  "複数の手がかりを一度に集めずに判断する近道を、何を見てどこで止めたかまで説明できるようにする。": [
-    "Allows you to explain shortcuts that judge multiple clues without collecting them at once, even what they see and where they stopped.",
-    "Permite explicar los accesos directos que juzgan múltiples pistas sin recogerlas a la vez, incluso lo que ven y dónde se detuvieron.",
-    "Permite explicar atalhos que julgam várias pistas sem coletá-las de uma só vez, mesmo o que veem e onde pararam.",
-    "允许您解释判断多个线索的快捷方式,而无需一次收集它们,甚至它们看到什么以及它们停止的地方。",
-    "讓您能解釋判斷多個線索的捷徑,且無需一次收集,甚至能將其看見、在何處停止。"
-  ],
-  "規制当局が業界利益に取り込まれる仕組みを、公共選択論・参入障壁・企業分析の観点から解説。": [
-    "Explain the mechanism by which regulators are taken into the industry's profits from the viewpoint of public choice theory, barriers to entry, and corporate analysis.",
-    "Explique el mecanismo por el cual los reguladores son llevados a los beneficios de la industria desde el punto de vista de la teoría de la elección pública, las barreras de entrada y el análisis corporativo.",
-    "Explique o mecanismo pelo qual os reguladores são levados para os lucros da indústria do ponto de vista da teoria da escolha pública, barreiras à entrada e análise corporativa.",
-    "从公共选择理论、进入壁垒和企业分析的角度解释监管机构进入行业利润的机制。",
-    "從公共選擇理論的觀點、進入門檻以及企業分析的角度,說明監管機構從該產業獲利的機制。"
-  ],
-  "解説": [
-    "Explanation",
-    "Explicación",
-    "Explicação",
-    "解释",
-    "說明"
-  ],
-  "計算・定義の確認資料": [
-    "Calculation and definition references",
-    "Referencias de cálculo y definiciones",
-    "Referências de cálculo e definições",
-    "计算方法与定义的参考资料",
-    "計算方法與定義的參考資料"
-  ],
-  "設備取得の支出": [
-    "Expenditure on equipment acquisition",
-    "Gastos en la adquisición de equipo",
-    "Despesas com aquisição de equipamentos",
-    "购置设备支出",
-    "設備採購支出"
-  ],
-  "調整PER 6.57倍 / PBR 0.63倍 / 配当 4.44%": [
-    "Adjusted P/E 6.57× / P/B 0.63× / dividend yield 4.44%",
-    "PER ajustado 6,57× / P/VC 0,63× / rentabilidad por dividendo 4,44%",
-    "P/L ajustado 6,57× / P/VP 0,63× / dividend yield 4,44%",
-    "调整后市盈率 6.57倍 / 市净率 0.63倍 / 股息率 4.44%",
-    "調整後市盈率 6.57倍 / 市淨率 0.63倍 / 股息率 4.44%"
-  ],
-  "調整後PER 9.17倍 / 配当 4.67% / 安全域 23.6%": [
-    "Adjusted P/E 9.17× / dividend yield 4.67% / margin of safety 23.6%",
-    "PER ajustado 9,17× / rentabilidad por dividendo 4,67% / margen de seguridad 23,6%",
-    "P/L ajustado 9,17× / dividend yield 4,67% / margem de segurança 23,6%",
-    "调整后市盈率 9.17倍 / 股息率 4.67% / 安全边际 23.6%",
-    "調整後市盈率 9.17倍 / 股息率 4.67% / 安全邊際 23.6%"
-  ],
-  "財務諸表論 · 基礎": [
-    "Financial statement theory · Fundamentals",
-    "Teoría de los estados financieros · Fundamentos",
-    "Teoria das demonstrações contábeis · Fundamentos",
-    "财务报表理论 · 基础",
-    "財務報表理論 · 基礎"
-  ],
-  "貸借対照表原則": [
-    "Balance Sheet Principles",
-    "Principios del balance",
-    "Princípios do Balanço",
-    "资产负债表原则",
-    "資產負債表原則"
-  ],
-  "費用対効果（Cost-effectiveness）": [
-    "Cost-effectiveness",
-    "Relación coste-efectividad",
-    "Relação custo-efetividade",
-    "成本效果",
-    "成本效果"
-  ],
-  "購入時の株価に対して、年間配当金が何％に相当するかを示す指標。": [
-    "Annual dividend per share divided by the share price; not a guaranteed return.",
-    "Dividendo anual por acción dividido por su precio; no es una rentabilidad garantizada.",
-    "Dividendo anual por ação dividido pelo preço da ação; não é retorno garantido.",
-    "每股年度股息除以股价，并不代表保证收益。",
-    "每股年度股息除以股價，並不代表保證報酬。"
-  ],
-  "通常、2026年度の税額の基となる所得は？": [
-    "Which income normally determines the tax for fiscal year 2026?",
-    "¿Qué renta sirve normalmente de base para el impuesto del ejercicio 2026?",
-    "Qual renda normalmente serve de base ao imposto do exercício de 2026?",
-    "通常，2026课税年度的税额以哪个年份的所得为依据？",
-    "通常，2026課稅年度的稅額以哪個年份的所得為依據？"
-  ],
-  "通期の会社予想が維持され、在庫や仕入債務が営業キャッシュフローを圧迫する度合いが和らぐ。": [
-    "The company's full-year forecast is maintained, and the degree to which inventory and accounts payout and debt are squeezed on operating cash flow will be eased.",
-    "Se mantiene el pronóstico de todo el año de la compañía, y el grado en que el inventario y las cuentas de pago y la deuda se reducen en el flujo de efectivo operativo se aliviarán.",
-    "A previsão de ano inteiro da empresa é mantida, e o grau em que o pagamento de estoque e contas e a dívida são espremidos no fluxo de caixa operacional será facilitado.",
-    "该公司的全年预测保持不变,库存和账户支付和债务对经营现金流的挤压程度将有所缓解。",
-    "該公司全年預測維持不變,庫存與帳戶支出以及營業現金流受壓的程度將趨於寬鬆。"
-  ],
-  "連結のみ同基準を強制適用する": [
-    "Require that standard only for consolidated accounts",
-    "Exigir esa norma solo en las cuentas consolidadas",
-    "Exigir essa norma somente nas demonstrações consolidadas",
-    "仅对合并报表强制适用该准则",
-    "僅對合並報表強制適用該準則"
-  ],
-  "連結会計": [
-    "Consolidated accounting",
-    "Consolidación contable",
-    "Consolidação contábil",
-    "合并财务报表",
-    "合併財務報表"
-  ],
-  "過去の値動きから将来を確実に予測することはできません。指標は遅れて反応することもあり、決算やニュースで急変することもあります。時間軸を決め、取引量や損失を抑えるルールを事前に考えましょう。": [
-    "It is not possible to reliably predict the future from the past price movements. Indicators may react late, and may change suddenly in the financial results and news. Decide on the time axis and think in advance the rules to reduce trading volume and losses.",
-    "No es posible predecir de manera confiable el futuro a partir de los movimientos de precios pasados. Los indicadores pueden reaccionar tarde y pueden cambiar repentinamente en los resultados financieros y las noticias. Decidir sobre el eje de tiempo y pensar de antemano las reglas para reducir el volumen de negociación y las pérdidas.",
-    "Não é possível prever de forma confiável o futuro dos movimentos de preços passados. Os indicadores podem reagir tardiamente e podem mudar de repente nos resultados financeiros e nas notícias. Decida sobre o eixo do tempo e pense antecipadamente as regras para reduzir o volume de negociação e as perdas.",
-    "无法从过去的价格走势中可靠地预测未来。指标可能会反应较晚,并可能在财务结果和新闻中突然改变。决定时间轴,提前思考减少交易量和损失的规则。",
-    "無法從過去的物價走勢中可靠地預測未來。指標可能在很晚時產生反應,且財務結果和新聞可能突然變動。決定時間軸,並事先思考規則,以減少交易量和損失。"
-  ],
-  "部門別計算": [
-    "Departmental costing",
-    "Costes por departamentos",
-    "Custeio por departamento",
-    "分部门成本计算",
-    "分部門成本計算"
-  ],
-  "郵便・物流事業のセグメント損失は約558億円へ拡大。一方、国際物流事業は黒字転換。ゆうちょ銀行・かんぽ生命の収益や株式保有比率の変化が持株会社の価値に影響する。金融子会社の資産・負債を一般事業会社の運転資本と同一視しない。": [
-    "Segment losses in the postal and logistics business expanded to approximately JPY 55,800,000,000. On the other hand, the international logistics business is in the black. Changes in the earnings and shareholding ratios of Japan Post Bank and Kanpo Life affect the value of the holding company. The assets and liabilities of financial subsidiaries shall not be equated with the working capital of general operating companies.",
-    "Las pérdidas de segmento en el negocio de correos y logística se expandieron a aproximadamente JPY 55.800.000.000. Por otro lado, el negocio de logística internacional está en negro. Los cambios en los ingresos y los ratios de participación de Japan Post Bank y Kanpo Life afectan el valor de la sociedad holding. Los activos y pasivos de las filiales financieras no se equipararán con el capital de trabajo de las sociedades de explotación general.",
-    "As perdas do segmento no negócio postal e logístico expandiram para aproximadamente JPY 55.800.000.000. Por outro lado, o negócio de logística internacional está no preto. Mudanças nos índices de lucro e participação no Japão Post Bank e Kanpo Life afetam o valor da holding. Os ativos e passivos das subsidiárias financeiras não devem ser equiparados ao capital de giro das sociedades operacionais em geral.",
-    "邮政和物流业务的部门亏损扩大至约JPY 55,800,000,000。另一方面,国际物流业务处于黑色。日本邮政银行和关波人寿的收益和持股比例的变化影响了控股公司的价值。金融子公司的资产和负债不得等同于一般经营公司的营运资本。",
-    "郵政及物流業務的細分損失已擴大至約 JPY 55,800,000,000。另一方面,國際物流業務則處於非黑境。日本郵政銀行與康寶人壽的收益與持股比例變動,影響控股公司的價值。金融子公司的資產與負債不得與一般營運公司的營運資金等同。"
-  ],
-  "金融商品基準 第三・二4": [
-    "Financial instruments standards 3rd and 24th",
-    "Normas de instrumentos financieros 3o y 24o",
-    "Normas de instrumentos financeiros 3o e 24o",
-    "金融工具标准 第3和第24",
-    "金融工具標準為第三和第24"
-  ],
-  "銀行や証券会社を装う偽サイトに入力すれば、コピペでも手入力でもパスワードを盗まれます。SMSやメールのリンクから急いでログインせず、公式アプリや自分で登録したブックマークを使いましょう。": [
-    "If you enter a fake site pretending to be a bank or brokerage company, your password will be stolen by both copy and copy and manual input. Don't rush to log in from SMS or email links, and use the official app or your own bookmarks.",
-    "Si ingresa un sitio falso que pretende ser un banco o una compañía de corretaje, su contraseña será robada por copia y copia y entrada manual. No se apresure a iniciar sesión desde SMS o enlaces de correo electrónico, y utilice la aplicación oficial o sus propios marcadores.",
-    "Se você inserir um site falso fingindo ser um banco ou empresa de corretagem, sua senha será roubada tanto por cópia quanto por cópia e entrada manual. Não se apresse em fazer login a partir de SMS ou links de e-mail, e use o aplicativo oficial ou seus próprios favoritos.",
-    "如果您进入假网站假装是银行或经纪公司,您的密码将被复制和复制以及手动输入窃取。不要急于从短信或电子邮件链接登录,并使用官方应用程序或您自己的书签。",
-    "如果您輸入假冒的假冒網站,假冒銀行或經紀公司,您的密碼將透過複製、複製及手動輸入而遭竊。請勿急於從簡訊或電子郵件連結登入,並使用官方應用程式或您自己的書籤。"
-  ],
-  "関連する事例を記憶から取り出すときの容易さ。頻度のほか、最近見たかや印象の強さにも左右される。": [
-    "How readily relevant examples come to mind. It depends on frequency, how recently an example was seen and how memorable it was.",
-    "Facilidad con que vienen a la mente ejemplos pertinentes. Influyen su frecuencia, lo reciente de la experiencia y la impresión que causaron.",
-    "Facilidade com que exemplos relevantes vêm à mente. Ela depende da frequência, do contato recente e da impressão causada pelo exemplo.",
-    "从记忆中提取相关事例的容易程度，受出现频率、近期是否见过以及印象强烈程度等因素影响。",
-    "從記憶中提取相關事例的容易程度，受出現頻率、近期是否見過以及印象強烈程度等因素影響。"
-  ],
-  "関連会社株式も、個別財務諸表では取得時の相場を使う対象です。USD1,500を142円で取得し、評価額引下げの事情がなければ、期末148円でも213,000円です。": [
-    "Shares in an associate also use the acquisition-date rate in the separate financial statements. If USD 1,500 of shares were bought at JPY 142 per dollar and no write-down is required, the amount remains JPY 213,000 even at a closing rate of JPY 148.",
-    "Las acciones de una asociada también se convierten al tipo de la fecha de adquisición en los estados individuales. Si se compran por 1.500 USD a 142 JPY por dólar y no procede reducir su valor, se mantienen en 213.000 JPY incluso con un tipo de cierre de 148 JPY.",
-    "Nas demonstrações individuais, as ações de uma coligada também usam a taxa da data de aquisição. Se ações de USD 1.500 foram adquiridas a JPY 142 por dólar e não há motivo para reduzir seu valor, permanecem em JPY 213.000 mesmo com taxa de fechamento de JPY 148.",
-    "联营企业股份在个别财务报表中也采用取得时汇率。如果以每美元142日元买入1,500美元的股份，没有需要调减估值的情形，即使期末汇率为148日元，列报金额仍为213,000日元。",
-    "聯營企業股份在個別財務報表中也採用取得時匯率。如果以每美元142日元買入1,500美元的股份，沒有需要調減估值的情形，即使期末匯率為148日元，列報金額仍為213,000日元。"
-  ],
-  "関連教材": [
-    "Related learning materials",
-    "Material didáctico relacionado",
-    "Material de estudo relacionado",
-    "相关教材",
-    "相關教材"
-  ],
-  "限定合理性": [
-    "Bounded rationality",
-    "Racionalidad limitada",
-    "Racionalidade limitada",
-    "有限理性",
-    "有限理性"
-  ],
-  "限界利益の合計": [
-    "Total contribution margin",
-    "Margen de contribución total",
-    "Margem de contribuição total",
-    "边际贡献总额",
-    "邊際貢獻總額"
-  ],
-  "除去支出の見積りで考慮しうるものは？": [
-    "What factors may be considered when estimating asset removal expenditure?",
-    "¿Qué factores pueden considerarse para estimar los gastos de desmantelamiento?",
-    "Quais fatores podem ser considerados na estimativa dos gastos de remoção?",
-    "估计资产弃置支出时可以考虑哪些因素？",
-    "估計資產棄置支出時可以考慮哪些因素？"
-  ],
-  "非貨幣性項目の特例": [
-    "Special cases of non-monetary items",
-    "Casos especiales de artículos no monetarios",
-    "Casos especiais de itens não monetários",
-    "非货币项目的特殊情况",
-    "非金錢物品之特殊案例"
-  ],
-  "音の選択的注意は広告への反応をそのまま予測しません。未完了が記憶を助けるという効果も条件依存です。利点と欠点を伝えても、重要度や説明の仕方で信頼への影響は変わります。": [
-    "The selective attention of the sound does not predict the reaction to the advertisement as it is. The effect of uncompleted helping memory is also condition-dependent. Even if you tell the advantages and disadvantages, the impact on trust will change depending on the importance and the way you explain it.",
-    "La atención selectiva del sonido no predice la reacción al anuncio tal como es. El efecto de la memoria de ayuda incompleta también depende de la condición. Incluso si usted dice las ventajas y desventajas, el impacto en la confianza cambiará dependiendo de la importancia y la forma en que lo explique.",
-    "A atenção seletiva do som não prevê a reação ao anúncio como ele é. O efeito da memória de ajuda não concluída também é dependente da condição. Mesmo se você contar as vantagens e desvantagens, o impacto na confiança mudará dependendo da importância e da maneira como você explica.",
-    "声音的选择性注意并不能预测对广告的反应。未完成帮助记忆的效果也取决于条件。即使你告诉优点和缺点,对信任的影响也会根据你解释的重要性和方式而改变。",
-    "聲音的選擇性注意力無法預測對廣告的反應。未完成幫助記憶的效果也取決於狀況。即使你說明了優缺點,對信任的影響也會因重要性以及你解釋的方式而改變。"
-  ],
-  "（132−125）×360＝2,520円の不利差異。実際単価が高いことによる差だけを計算します。": [
-    "(132 − 125) × 360 = JPY 2,520 adverse. This isolates the difference caused by the higher actual unit price.",
-    "(132 − 125) × 360 = 2.520 JPY desfavorables. Se aísla la diferencia causada por el precio unitario real más alto.",
-    "(132 − 125) × 360 = JPY 2.520 desfavoráveis. Isola-se a diferença gerada pelo preço unitário efetivo mais alto.",
-    "（132 − 125）× 360＝2,520日元不利差异。只计算实际单价较高带来的差额。",
-    "（132 − 125）× 360＝2,520日元不利差異。只計算實際單價較高帶來的差額。"
-  ],
-  "哪些日本股票容易受聖誕消費影響？比較優衣庫、無印良品與百貨公司的12月銷售 | TODOROKI": [
-    "Which Japanese stocks may be affected by Christmas spending? December sales at UNIQLO, MUJI and department stores | TODOROKI",
-    "¿Qué acciones japonesas pueden verse afectadas por el consumo navideño? Ventas de diciembre de UNIQLO, MUJI y grandes almacenes | TODOROKI",
-    "Quais ações japonesas podem ser afetadas pelo consumo de Natal? Vendas de dezembro da UNIQLO, MUJI e lojas de departamento | TODOROKI",
-    "哪些日本股票容易受到圣诞消费影响？比较优衣库、无印良品和百货公司的12月销售 | TODOROKI",
-    "哪些日本股票容易受到聖誕消費影響？比較優衣庫、無印良品與百貨公司的12月銷售 | TODOROKI"
-  ]
+"+175.56億円": ["JPY +17.556 billion", "+17.556 millones de JPY", "JPY +17,556 bilhões", "+175.56亿日元", "+175.56億日圓"],
+"+3,945億円": ["JPY +394.5 billion", "+394.500 millones de JPY", "JPY +394,5 bilhões", "+3,945亿日元", "+3,945億日圓"],
+"0.15億円": ["JPY 15 million", "15 millones de JPY", "JPY 15 milhões", "0.15亿日元", "0.15億日圓"],
+"01｜2027年3月期中間決算": ["01|Interim Financial Results for the Fiscal Year Ended March 2027", "01|Resultados financieros provisionales para el ejercicio fiscal terminado en marzo de 2027", "01|Resultados financeiros provisórios para o exercício fiscal encerrado em março de 2027", "01|截至2027年3月的财政年度的中期财务业绩", "01|截至2027年3月之會計年度中期財務結果"],
+"02｜2027年9月期会社予想": ["02|FY2027 Company forecast for the fiscal year ending September 2027", "02|FY2027 Pronóstico de la empresa para el año fiscal que termina septiembre de 2027", "02|FY2027 Previsão da empresa para o ano fiscal que termina em setembro de 2027", "02|FY2027公司对截至2027年9月的财政年度的预测", "2027年2月2日 公司預測截至2027年9月之會計年度"],
+"03 Thaler（1985）心理会計": ["03 Thaler (1985) Psychological accounting", "03 Thaler (1985) Contabilidad psicológica", "03 Thaler (1985) Contabilidade psicológica", "03 Thaler(英语:Thaler) (1985) 心理会计", "03 泰勒(1985)心理會計"],
+"03｜オーナー利益": ["03|Owner's Benefit", "03|Beneficio del propietario", "03|Benefício do proprietário", "03|业主的好处", "03|業主福利"],
+"03｜株価と割安水準": ["03|Stock Price and Low Price", "03|Precio de stock y precio bajo", "03|Preço de stock e preço baixo", "03|股票价格和低价格", "03|價格與低價"],
+"04｜今後の為替：3つの条件付きシナリオ": ["04|Future Exchange Rates: Three Conditional Scenarios", "04|Tipos de cambio futuros: Tres escenarios condicionales", "04|Taxas de câmbio futuras: três cenários condicionais", "04|未来汇率:三种条件情景", "04|未來匯率:三種條件情境"],
+"04｜財務とキャッシュフロー": ["04 · Financial position and cash flow", "04 · Situación financiera y flujos de efectivo", "04 · Posição financeira e fluxo de caixa", "04 · 财务状况与现金流", "04 · 財務狀況與現金流"],
+"04｜購入価格の目安": ["04|Approx. Purchase Price", "04|Aprox. Precio de compra", "04|Aprox. Preço de Compra", "04|约购买价格", "04|約會。購買價格"],
+"05｜利益倍率別の株価シナリオ": ["05|Stock Price Scenario by Profit Margin Ratio", "05|Escenario de precios de stock por relación de margen de beneficio", "05|Cenário de Preço de Ações por Profit Margin Ratio", "05|按利润利润率计算的股票价格情景", "05|價格狀況按利潤率計算"],
+"06｜株価シナリオとリスク": ["06|Stock Price Scenarios and Risks", "06|Escenarios y riesgos de precios de stock", "06|Cenários de preços de estoque e riscos", "06|股票价格情景和风险", "06|股價情境與風險"],
+"07｜安全域という投資哲学": ["07. The margin of safety as an investment philosophy", "07. El margen de seguridad como filosofía de inversión", "07. A margem de segurança como filosofia de investimento", "07｜作为投资理念的安全边际", "07｜作為投資理念的安全邊際"],
+"1,000個": ["1,000 units", "1,000 unidades", "1,000 unidades", "1,000件", "1,000件"],
+"1,027.10億円": ["JPY 102.71 billion", "102.710 millones de JPY", "JPY 102,71 bilhões", "1,027.10亿日元", "1,027.10億日圓"],
+"1,495.88億円": ["JPY 149.588 billion", "149.588 millones de JPY", "JPY 149,588 bilhões", "1,495.88亿日元", "1,495.88億日圓"],
+"1,500〜1,780円": ["JPY 1,500–JPY 1,780", "JPY 1.500–JPY 1.780", "JPY 1.500–JPY 1.780", "1,500日元–1,780日元", "1,500日圓–1,780日圓"],
+"1,536,000円": ["JPY 1,536,000", "1.536.000 JPY", "1.536.000 JPY", "1,536,000日元", "1,536,000日元"],
+"11.66億円": ["JPY 1.166 billion", "1.166 millones de JPY", "JPY 1,166 bilhões", "11.66亿日元", "11.66億日圓"],
+"11月12日の辞任発表後、取締役会は11月22日に復職を決議し、翌23日に公表した。SECのForm 8-Kによれば社長、CEO、取締役に復帰した。暫定CEOを務めたコレット・クレス氏はCFOを継続する。": ["After the announcement of his resignation on November 12, the board resolved to reinstate the company on November 22nd and published it on the following day on the 23rd. According to SEC Form 8-K, he is back as president, CEO and director. Interim CEO Collette Cress will continue as CFO.", "Después del anuncio de su renuncia el 12 de noviembre, la junta resolvió restablecer la compañía el 22 de noviembre y la publicó al día siguiente el 23. Según el Formulario 8-K de la SEC, está de vuelta como presidente, CEO y director. El CEO interino Collette Cress continuará como director financiero.", "Após o anúncio de sua renúncia em 12 de novembro, o conselho resolveu restabelecer a empresa em 22 de novembro e a publicou no dia seguinte no dia 23. De acordo com o Formulário 8-K da SEC, ele está de volta como presidente, CEO e diretor. A CEO interina Collette Cress continuará como CFO.", "在11月12日宣布辞职后,董事会于11月22日决定恢复公司,并于次日23日公布。根据SEC表格8-K,他重新担任总裁,首席执行官和董事。临时首席执行官Collette Cress将继续担任首席财务官。", "11月12日宣布辭職後,董事會決定於11月22日恢復公司,並於次日23日公布。根據美國證券交易委員會8-K表格,他已回歸擔任總裁、執行長和董事。臨時執行長科萊特·克雷斯將繼續擔任財務長。"],
+"12倍": ["12×", "12×", "12×", "12倍", "12倍"],
+"169.53億円": ["JPY 16.953 billion", "16.953 millones de JPY", "JPY 16,953 bilhões", "169.53亿日元", "169.53億日圓"],
+"1993年にNVIDIAを共同創業。ゲームの描画で使われていたGPUを科学計算にも使えるように、NVIDIAは開発基盤「CUDA」を整えました。研究者や開発者がGPUの並列処理を活用できるようになり、その蓄積が後のAI向け事業につながりました。2026年11月に一度辞任し、同月23日に社長兼CEOに復帰しました。": ["He co-founded Nvidia in 1993. NVIDIA has established the development platform \"CUDA\" so that the GPU used in the drawing of the game can also be used for scientific calculations. Researchers and developers can now take advantage of parallel processing of GPUs, and the accumulation of them led to later AI projects. He resigned once in November 2026 and returned to the company's president and CEO on the 23rd of the same month.", "Fue cofundador de Nvidia en 1993. NVIDIA ha establecido la plataforma de desarrollo \"CUDA\" para que la GPU utilizada en el dibujo del juego también se pueda utilizar para cálculos científicos. Los investigadores y desarrolladores ahora pueden aprovechar el procesamiento paralelo de las GPU, y la acumulación de ellas condujo a proyectos posteriores de IA. Renunció una vez en noviembre de 2026 y regresó con el presidente y CEO de la compañía el 23 del mismo mes.", "Ele co-fundou a Nvidia em 1993. A NVIDIA estabeleceu a plataforma de desenvolvimento \"CUDA\" para que a GPU utilizada no desenho do jogo também possa ser utilizada para cálculos científicos. Pesquisadores e desenvolvedores agora podem aproveitar o processamento paralelo de GPUs, e o acúmulo deles levou a projetos posteriores de IA. Ele renunciou uma vez em novembro de 2026 e retornou ao presidente e CEO da empresa no dia 23 do mesmo mês.", "他于1993年共同创立了Nvidia。NVIDIA已经建立了开发平台“CUDA”,以便游戏绘制中使用的GPU也可用于科学计算。研究人员和开发人员现在可以利用GPU的并行处理,它们的积累导致了后来的AI项目。他于2026年11月辞职一次,并于同月23日回到公司总裁兼首席执行官。", "他於1993年共同創辦了Nvidia。NVIDIA 已建立開發平台「CUDA」,以便遊戲繪圖中所使用的 GPU 也能用於科學計算。研究人員和開發人員現在可以利用GPU的平行處理,而這些過程的累積導致了後續的人工智慧專案。他於2026年11月辭職一次,並於同月23日返回公司總裁兼執行長。"],
+"1兆9,000億円": ["JPY 1,900 billion", "1.900.000 millones de JPY", "JPY 1.900 bilhões", "1万亿9,000亿日元", "1萬億9,000億日圓"],
+"1年": ["1 year", "1 año", "1 ano", "1年", "1年"],
+"1週間ごとに同じ割合で評価を下げる方式です。1週間ぶんの係数を0.8とすると、今は1、1週間後は0.8、2週間後は0.8²＝0.64です。": ["It is a method of lowering the rating at the same rate every week. If the coefficient of one week is 0.8, now it is 0.8 for one week, 0.8 for a week, and 0.82 = 0.64 for a week.", "Es un método para reducir la calificación a la misma tasa cada semana. Si el coeficiente de una semana es de 0,8, ahora es de 0,8 durante una semana, 0,8 durante una semana y 0,82 = 0,64 durante una semana.", "É um método de redução da classificação na mesma taxa a cada semana. Se o coeficiente de uma semana for 0,8, agora é 0,8 por uma semana, 0,8 por uma semana e 0,82 = 0,64 por uma semana.", "这是一种每周以相同速度降低评级的方法。如果一周的系数是 0.8 ,现在是 0.8 一个星期, 0.8 一个星期,和 0.82 = 0.64 一个星期。", "這是一種每週以相同速率降低評分的方法。如果一週的係數是 0.8 現在它已經 0.8 連續一週, 0.8 一週內,以及 0.82 = 0.64 為期一週。"],
+"1週間前は「1週間後に1,000点／2週間後に1,350点」。受取初日には「今日1,000点／1週間後に1,350点」。受取日も点数も変えず、判断する時点だけを動かします。": ["1 The week before, “ 1 a week later 1,000 Point/ 2 a week later 1,350 The point.” On the first day of receipt, \"1,000 point / 1 later after 1,350 point today\". Do not change the date of receipt or the number of points, and move only at the time of judgment.", "1 La semana anterior, “1 una semana después 1,000 Punto / 2 una semana después 1,350 El punto.” El primer día de recepción, \"1,000 punto / 1 más tarde después de 1.350 puntos hoy\". No cambie la fecha de recepción ni el número de puntos, y muévase solo en el momento de la sentencia.", "1 Na semana anterior, “1 por semana depois 1.000 Ponto / 2 uma semana depois 1.350 O ponto.” No primeiro dia de recebimento, \"1.000 ponto / 1 depois depois de 1.350 pontos hoje\". Não altere a data de recebimento ou o número de pontos, e mova-se apenas no momento da sentença.", "1 前一周,“一周后1 1000点/ 2周后1,350点。 收货第一天 , “ 1000点/1后1点今天1350点 ” 。不要更改收货日期或点数,仅在判决时移动。", "1 前一週,「一週內1次,1000點,一週2次,後1,350點。」 收到的第一天,「1000點/1點後,今日收盤後1,350點」。請勿更改收件日期或點數,且僅在判決時移動。"],
+"2,196億円": ["JPY 219.6 billion", "219.600 millones de JPY", "JPY 219,6 bilhões", "2,196亿日元", "2,196億日圓"],
+"2,355円": ["JPY 2,355", "JPY 2.355", "JPY 2.355", "2,355日元", "2,355日圓"],
+"2025年8月期": ["Fiscal year ending August 2025", "Ejercicio que cierra en agosto de 2025", "Exercício que termina em agosto de 2025", "截至2025年8月的财年", "截至2025年8月的財年"],
+"2026年10月27日公開": ["2026-10-27 Release", "2026-10-27 Lanzamiento", "2026-10-27 Lançamento", "2026-10-27 发布", "2026-10-27 發售"],
+"2026年11月11日": ["November 11, 2026", "11 de noviembre de 2026", "11 de novembro de 2026", "2026年11月11日", "2026年11月11日"],
+"2026年11月17日追記・資料確認。以下はTODOROKIの手計算用の仮定値で、実在銘柄や売買成績ではありません。": ["Added and sources checked November 17, 2026. These are hypothetical values from TODOROKI for hand calculation, not an actual security or trading record.", "Texto añadido y fuentes consultadas el 17 de noviembre de 2026. TODOROKI usa cifras hipotéticas para el cálculo manual. No corresponden a un valor real ni a resultados de negociación.", "Texto acrescentado e fontes verificadas em 17 de novembro de 2026. A TODOROKI usa valores hipotéticos para cálculo manual. Não correspondem a um ativo real nem a resultados de negociação.", "2026年11月17日补充并核对资料。以下为TODOROKI供手算使用的假设数值，不代表真实证券或交易业绩。", "2026年11月17日補充並核對資料。以下為TODOROKI供手算使用的假設數值，不代表真實證券或交易業績。"],
+"2026年9月末のOpenAI累計投資額は546億ドル、公正価値は996億ドル。10月に追加100億ドルの出資を完了し、累計出資額は646億ドル、持分比率は約13%となった。未上場株式の評価額は市場で確実に換金できる価格とは限らない。": ["The cumulative OpenAI investment at the end of September 2026 was USD 54,600,000,000 and the fair value was USD 99,600,000,000. In October, the company completed an additional USD 10,000,000,000 investment, with a cumulative contribution of USD 64,600,000,000 and an equity ratio of about 13%. The valuation of unlisted shares is not necessarily the price that can be reliably converted into cash in the market.", "La inversión acumulada de OpenAI a fines de septiembre de 2026 fue de USD 54.600.000.000 y el valor razonable fue de USD 99.600.000.000. En octubre, la compañía completó una inversión adicional de USD 10.000.000.000, con una contribución acumulada de USD 64.600.000.000 y una relación de capital de aproximadamente el 13%. La valoración de las acciones no cotizadas no es necesariamente el precio que se puede convertir de manera confiable en efectivo en el mercado.", "O investimento acumulado da OpenAI no final de setembro de 2026 foi de USD 54.600.000.000 e o valor justo foi de USD 99.600.000.000. Em outubro, a empresa completou um investimento adicional de USD 10.000.000.000, com uma contribuição acumulada de USD 64.600.000.000 e uma relação acionária de cerca de 13%. A avaliação de ações não listadas não é necessariamente o preço que pode ser convertido de forma confiável em dinheiro no mercado.", "9月底的OpenAI累计投资 2026 为 USD 54,600,000,000 公允价值为美元 99,600,000,000 .10月,该公司完成了额外的10,000,000,000投资,累计贡献为64,600,000,000,股票比率约为13%。未上市股票的估值不一定是可以在市场上可靠地转换为现金的价格。", "截至九月底,OpenAI 的累計投資為 2026,為 USD 54,600,000,000,公允價值為 USD 99,600,000,000。10月,該公司完成了額外的美元 10,000,000,000 投資,累計貢獻美元 64,600,000,000 關於股權比率 13 %.未上市股票的估值不一定是市場上可可靠轉換為現金的價格。"],
+"280×850＋160,000＝398,000円。実際操業量を使い、固定費は対象範囲で160,000円のままです。": ["280 × 850 + 160,000 = JPY 398,000. Use actual activity. Fixed costs stay at JPY 160,000 within the relevant range.", "280 × 850 + 160.000 = 398.000 JPY. Se utiliza la actividad real. Dentro del intervalo relevante, los costes fijos permanecen en 160.000 JPY.", "280 × 850 + 160.000 = JPY 398.000. Usa-se a atividade efetiva. Dentro da faixa relevante, os custos fixos permanecem em JPY 160.000.", "280 × 850＋160,000＝398,000日元。按实际作业量计算；在相关范围内，固定费用仍为160,000日元。", "280 × 850＋160,000＝398,000日元。按實際作業量計算；在相關範圍內，固定費用仍為160,000日元。"],
+"286.24億円": ["JPY 28.624 billion", "28.624 millones de JPY", "JPY 28,624 bilhões", "286.24亿日元", "286.24億日圓"],
+"2．消費者庁構想――縦割り行政を変える": ["2.Consumer Agency Concept: Changing Vertically Divided Administration", "2.Concepto de la agencia del consumidor: Cambiar la administración dividida verticalmente", "Conceito De Agência 2.Consumer: Mudando A Administração Dividida Verticalmente", "2. 消费者机构概念:改变垂直鸿沟的管理", "2. 消費者機構概念:改變垂直分立的行政管理"],
+"3,681億円": ["JPY 368.1 billion", "368.100 millones de JPY", "JPY 368,1 bilhões", "3,681亿日元", "3,681億日圓"],
+"300～500万円": ["JPY 3,000,000 ~ JPY 5,000,000", "JPY 3.000.000 ~ JPY 5.000.000", "JPY 3.000.000 ~ JPY 5.000.000", "JPY 3,000,000 ~ JPY 5,000,000", "日圓 3,000,000 ～日圓 5,000,000"],
+"308.20億円（+13.9%）": ["JPY 30.82 billion (+13.9%)", "30.820 millones de JPY (+13,9%)", "JPY 30,82 bilhões (+13,9%)", "308.20亿日元 (+13.9%)", "308.20億日圓 (+13.9%)"],
+"352.81円": ["JPY 352.81", "JPY 352,81", "JPY 352,81", "352.81日元", "352.81日圓"],
+"3つの位置関係が同じ方向にそろう状態を確認します。各条件が同じ日に発生する必要はなく、最後の条件が整った時点で3条件がそろうこともあります。": ["Check that the three positions are aligned in the same direction. Each condition does not have to occur on the same day, and there may be three conditions when the last condition is ready.", "Compruebe que las tres posiciones están alineadas en la misma dirección. Cada condición no tiene que ocurrir el mismo día, y puede haber tres condiciones cuando la última condición esté lista.", "Verifique se as três posições estão alinhadas na mesma direção. Cada condição não tem que ocorrer no mesmo dia, e pode haver três condições quando a última condição estiver pronta.", "检查三个位置是否在同一方向对齐。每种情况不必在同一天发生,当最后一个条件准备就绪时,可能有三个条件。", "檢查這三個位置是否對齊於同一個方向。每種狀況都不必在同一天發生,且當最後狀況準備好時,可能會有三種情況。"],
+"3日目の初期ATR＝（80＋30＋50）÷3＝約53.33円。4日目は（初期ATR×2＋20）÷3＝": ["3 early ATR=(80+30+50)÷3=ApproxZX90105104ZX=Approx JPY 53.33. 4th day (initial ATR × 2 + 20) ÷ 3 =", "3 ATR temprano = (80 + 30 + 50) ÷ 3 = ApproxZX90105104ZX=Aprox JPY 53,33. 4o día (ATR inicial × 2 + 20) ÷ 3 =", "3 early ATR=(80+30+50)÷3=ApproxZX90105104ZX=Aprox JPY 53,33. 4o dia (ATR inicial × 2 + 20) ÷ 3 =", "3 早期 ATR=( 80 + 30 + 50 )÷ 3 =ApproxZX 90105104 ZX=约JPY 53.33 .第4天(初始ATR×2+20)÷3=", "3 早期 ATR=( 80 + 30 + 50 )÷ 3 =ApproxZX 90105104 ZX=約值日圓 53.33 .第四天(初始 ATR × 2 + 20)÷ 3 ="],
+"4 会社の改善と、買う価格": ["4 Company improvements and prices to buy", "4 Mejoras de la empresa y precios para comprar", "4 Melhorias da empresa e preços para comprar", "4 公司改进和价格购买", "4 企業改善與購買價格"],
+"4,330億円": ["JPY 433 billion", "433.000 millones de JPY", "JPY 433 bilhões", "4,330亿日元", "4,330億日圓"],
+"4,335円ではPER・PBRから割安感がある。ただしキャッシュ創出力の長期検証なしに本源的価値の安全域を断定しない。": ["In the JPY 4,335, there is a sense of cheapness from PER · PBR. However, the safe range of the original value will not be determined without long-term verification of the cash generation power.", "En el JPY 4.335, hay una sensación de barato de PER · PBR. Sin embargo, el rango seguro del valor original no se determinará sin la verificación a largo plazo de la potencia de generación de efectivo.", "No JPY 4.335, há uma sensação de baratismo de PER · PBR. No entanto, o intervalo seguro do valor original não será determinado sem a verificação a longo prazo da energia de geração de caixa.", "在JPY 4,335中,PER · PBR有一种廉价感。但是,如果不对现金发电进行长期验证,就不会确定原始价值的安全范围。", "在 JPY 4,335 中,PER · PBR 的價格感已偏低。然而,若無長期驗證現金發電能力,將無法確定原始價值的安全範圍。"],
+"4,530円": ["JPY 4,530", "JPY 4.530", "JPY 4.530", "4,530日元", "4,530日圓"],
+"4,800〜6,000円": ["JPY 4,800–JPY 6,000", "JPY 4.800–JPY 6.000", "JPY 4.800–JPY 6.000", "4,800日元–6,000日元", "4,800日圓–6,000日圓"],
+"4. 政治資金パーティー": ["4. Political Funding Party", "4. Partido de Financiación Política", "4. Partido do Financiamento Político", "4.政治 资助 党", "4.政治籌措黨"],
+"42,750円": ["JPY 42,750", "42.750 JPY", "42.750 JPY", "42,750日元", "42,750日圓"],
+"450円": ["JPY 450", "JPY 450", "JPY 450", "450日元", "450日圓"],
+"471.34億円": ["JPY 47.134 billion", "47.134 millones de JPY", "JPY 47,134 bilhões", "471.34亿日元", "471.34億日圓"],
+"4兆2,350億円（前年同期比+13.3%）": ["JPY 4,235 billion (+13.3% YoY)", "4.235.000 millones de JPY (+13,3% interanual)", "JPY 4.235 bilhões (+13,3% ante o ano anterior)", "4万亿2,350亿日元 (+13.3% 同比)", "4萬億2,350億日圓 (+13.3% 同比)"],
+"5,002億円": ["JPY 500.2 billion", "500.200 millones de JPY", "JPY 500,2 bilhões", "5,002亿日元", "5,002億日圓"],
+"54.85億円": ["JPY 5.485 billion", "5.485 millones de JPY", "JPY 5,485 bilhões", "54.85亿日元", "54.85億日圓"],
+"540,000円": ["JPY 540,000", "540.000 JPY", "540.000 JPY", "540,000日元", "540,000日圓"],
+"59.64億円": ["JPY 5.964 billion", "5.964 millones de JPY", "JPY 5,964 bilhões", "59.64亿日元", "59.64億日圓"],
+"5年平均FCFを確認していないため、DCFによる理論株価は未算定です。益回りとの比較に使う評価日時点の米国10年国債利回りも未確認で、安全域2は示していません。": ["Since the five-year average FCF has not been confirmed, the theoretical share price by DCF is uncalculated. Yields on U.S. 10-year government bonds as of the date of assessment used for comparison with profit margins have not been confirmed, and the safety zone2 has not been shown.", "Dado que el FCF promedio de cinco años no ha sido confirmado, el precio teórico de las acciones por DCF no está calculado. Los rendimientos en los EE. Los bonos gubernamentales a 10 años a partir de la fecha de evaluación utilizada para la comparación con los márgenes de beneficio no se han confirmado, y la zona de seguridad2 no se ha mostrado.", "Uma vez que a média de cinco anos da FCF não foi confirmada, o preço teórico das ações pela DCF não é calculado. Rendimentos sobre os EUA. Títulos do governo de 10 anos a partir da data de avaliação usada para comparação com as margens de lucro não foram confirmados, e a zona de segurança2 não foi mostrada.", "由于五年平均FCF尚未得到确认,因此DCF的理论股价未计算。美国产量截至评估日期的10年期政府债券与利润率的比较尚未确认,安全区2尚未显示。", "由於五年平均FCF尚未確認,DCF的理論股價尚未計算。美國收益率截至評估日期以與利潤率比較的10年期政府債券尚未確認,安全區2尚未顯示。"],
+"6,290.65億円": ["JPY 629.065 billion", "629.065 millones de JPY", "JPY 629,065 bilhões", "6,290.65亿日元", "6,290.65億日圓"],
+"8,100円": ["JPY 8,100", "8.100 JPY", "8.100 JPY", "8,100日元", "8,100日圓"],
+"8,628.02億円": ["JPY 862.802 billion", "862.802 millones de JPY", "JPY 862,802 bilhões", "8,628.02亿日元", "8,628.02億日圓"],
+"80,000×25％＝20,000円減少。親会社が売手の場合と区別します。": ["80,000 x 25% = JPY 20,000 Decrease. The parent company distinguishes it from the case of a seller.", "80.000 x 25% = JPY 20.000 Disminución. La empresa matriz lo distingue del caso de un vendedor.", "80.000 x 25% = JPY 20.000 Diminuição. A empresa-mãe a distingue do caso de um vendedor.", "80,000 x 25% = JPY 20,000 减少。母公司将其与卖方的情况区分开来。", "80,000 x 25% = 日圓 20,000 減少。母公司將其與賣方的案例區分開來。"],
+"800億円": ["JPY 80 billion", "80.000 millones de JPY", "JPY 80 bilhões", "800亿日元", "800億日圓"],
+"84円（+5.0%）": ["JPY 84 (+5.0%)", "JPY 84 (+5,0%)", "JPY 84 (+5,0%)", "84日元 (+5.0%)", "84日圓 (+5.0%)"],
+"9.9倍": ["9.9×", "9,9×", "9,9×", "9.9倍", "9.9倍"],
+"976.49億円": ["JPY 97.649 billion", "97.649 millones de JPY", "JPY 97,649 bilhões", "976.49亿日元", "976.49億日圓"],
+"AFの初期値・増分・上限を大きくすると、一般に価格への追随が速くなります。その分、小さな押し戻しにも反応しやすくなります。小さくすると追随は緩やかになりますが、反転を捉えるのが遅れたり、含み益を戻したりしやすくなります。": ["If you increase the initial value, increment, and upper limit of AF, you will generally be quick to follow the price. This makes it easier to react to small pushbacks. If you make it smaller, you will be slow to follow, but it will be easier to catch the reversal or return the unrealized profit.", "Si aumenta el valor inicial, el incremento y el límite superior de AF, generalmente se apresurará a seguir el precio. Esto hace que sea más fácil reaccionar a pequeños retrocesos. Si lo hace más pequeño, será lento de seguir, pero será más fácil atrapar la reversión o devolver el beneficio no realizado.", "Se você aumentar o valor inicial, incremento e limite superior de AF, geralmente será rápido para seguir o preço. Isso torna mais fácil reagir a pequenas resistências. Se você torná-lo menor, você vai demorar a seguir, mas será mais fácil pegar a reversão ou devolver o lucro não realizado.", "如果您增加AF的初始值,增量和上限,您通常会快速遵循价格。这使得对小阻力更容易做出反应。如果你把它变小,你会慢慢遵循,但它会更容易抓住逆转或返回未实现的利润。", "若提高自動對焦的初始值、增量及上限,通常會迅速按照價格計算。這使得對小幅的反擊更容易反應。如果你讓它縮小規模,追蹤速度會很慢,但若能更容易逆轉或回報未實現的利潤。"],
+"AI向け半導体装置の好調とFCF・DCF・中国リスクを検証。": ["Examines strength in AI chipmaking equipment, free cash flow, discounted cash flow valuation and risks in China.", "Examina la fortaleza de los equipos para fabricar chips de IA, el flujo de caja libre, la valoración por descuento de flujos de caja y los riesgos en China.", "Examina o bom desempenho dos equipamentos para produzir chips de IA, o fluxo de caixa livre, a avaliação por fluxo de caixa descontado e os riscos na China.", "分析AI芯片制造设备业务的强劲表现、自由现金流、现金流折现估值及中国市场风险。", "分析AI晶片製造裝置業務的強勁表現、自由現金流、現金流折現估值及中國市場風險。"],
+"AI（人工知能）": ["AI (artificial intelligence)", "IA (Inteligencia artificial)", "AI (inteligência artificial)", "人工智能(Artificial Intelligence)", "人工智慧(AI)"],
+"A社": ["Company A", "Empresa A", "Empresa A", "A公司", "A公司"],
+"B社": ["Company B", "Empresa B", "Empresa B", "B公司", "B公司"],
+"DMIでは＋DIと－DIの位置関係を確認し、ADXで方向性の強さを見ます。ADXが上がっていても、上昇相場とは限りません。強い下落でも高くなります。14期間が代表的です。": ["In DMI, we check the positional relationship between +DI and -DI, and see the strength of the direction with ADX. Even if ADX is up, it is not necessarily an uptrend. Even a strong fall will be higher. Fourteen periods are representative.", "En DMI, verificamos la relación posicional entre +DI y -DI, y vemos la fuerza de la dirección con ADX. Incluso si ADX está arriba, no es necesariamente una tendencia alcista. Incluso una caída fuerte será mayor. Catorce períodos son representativos.", "No DMI, verificamos a relação posicional entre +DI e -DI e vemos a força da direção com o ADX. Mesmo que o ADX esteja em alta, não é necessariamente uma tendência de alta. Mesmo uma forte queda será maior. Quatorze períodos são representativos.", "在 DMI 中,我们检查 +DI 和 -DI 之间的位置关系,并查看 ADX 方向的强度。即使ADX上涨,也不一定是上升趋势。即使是强劲的下跌也会更高。有14个时期具有代表性。", "在 DMI 中,我們檢查 +DI 與 -DI 之間的位置關係,並觀察 ADX 方向的強度。即使ADX上漲,也不一定是上升趨勢。即使強勁的墜落也會更高。十四段具有代表性。"],
+"ECBの10月29日の政策発表では主要3金利を据え置き、預金ファシリティ金利は2.50％とされました。エネルギー価格の上昇がインフレを押し上げ、成長を押し下げるリスクを指摘する一方、基調的インフレはおおむね安定し、賃金への顕著な反応は現段階では見られないとしています。": ["In the ECB's policy announcement on October 29, the main three interest rates remained unchanged, and the deposit facility interest rate was set at 2.50%. While the rise in energy prices is likely to push up inflation and push down growth, the underlying trend inflation has been generally stable and there has been no noticeable response to wages at this stage.", "En el anuncio de política del BCE el 29 de octubre, las tres principales tasas de interés se mantuvieron sin cambios, y la tasa de interés de la facilidad de depósito se fijó en el 2,50%. Si bien es probable que el aumento de los precios de la energía impulse la inflación y reduzca el crecimiento, la inflación de la tendencia subyacente ha sido generalmente estable y no ha habido una respuesta notable a los salarios en esta etapa.", "No anúncio de política do BCE em 29 de outubro, as três principais taxas de juros permaneceram inalteradas e a taxa de juros da facilidade de depósito foi fixada em 2,50%. Embora o aumento dos preços da energia provavelmente empurre a inflação e empurre o crescimento para baixo, a tendência subjacente da inflação tem sido geralmente estável e não houve resposta perceptível aos salários nesta fase.", "在10月29日欧洲央行政策公告中,主要三利率保持不变,存款便利利率设定为2.50%。虽然能源价格上涨可能会推高通胀并推低增长,但潜在趋势通胀总体稳定,现阶段对工资没有明显反应。", "在歐洲央行於10月29日發布的政策公告中,主要三項利率保持不變,存款融資利率設定為2.50%。雖然能源價格的上漲可能推高通貨膨脹並壓低經濟成長,但基本趨勢的通貨膨脹普遍保持穩定,目前尚未有明顯的薪資反應。"],
+"GMOインターネット株式会社：10月25日 代表ブログ公表": ["GMO Internet Co., Ltd.: October 25th Representative blog announcement", "GMO Internet Co., Ltd.: Anuncio del blog del 25o de octubre", "GMO Internet Co., Ltd.: 25 de outubro Anúncio do blog do representante", "转基因互联网有限公司:10月25日代表博客公告", "基因改造互聯網有限公司:10月25日 代表部落格公告"],
+"IPA：中小企業の情報セキュリティ対策ガイドライン": ["IPA: Guidelines for Information Security Measures for Small and Medium Enterprises", "IPA: Directrices para las medidas de seguridad de la información para las pequeñas y medianas empresas", "IPA: Orientações para as medidas de segurança da informação para as pequenas e médias empresas", "投资促进机构:中小企业信息安全措施指南", "IPA:中小企業資訊安全措施指引"],
+"IPOの開示資料でSIと記されていれば文書内の定義を確認する。": ["If it is written as SI in the disclosure material of the IPO, confirm the definition in the document.", "Si está escrito como SI en …37943 tokens truncated…軸を変える点が特徴です。": ["There are two types of availability that emphasize conspicuous reporting, representations that are judged only by similar to success cases, and unculling that starts with previous highs. Currently, bias is characterized by the fact that the time axis is changed by treating the short-term profit specially.", "Hay dos tipos de disponibilidad que enfatizan los informes visibles, las representaciones que se juzgan solo por casos de éxito similares y el descuido que comienza con máximos anteriores. Actualmente, el sesgo se caracteriza por el hecho de que el eje de tiempo se cambia tratando especialmente el beneficio a corto plazo.", "Existem dois tipos de disponibilidade que enfatizam relatórios conspícuos, representações que são julgadas apenas por casos semelhantes ao sucesso e desabate que começa com altas anteriores. Atualmente, o viés é caracterizado pelo fato de que o eixo do tempo é alterado pelo tratamento do lucro a curto prazo especialmente.", "有两种类型的可用性强调显眼的报告,仅通过与成功案例相似的判断来判断的表征,以及从以前的高点开始的剔除。目前,偏见的特点是,时间轴是通过特别处理短期利润而改变的。", "有兩種可用性著重於引人注目的報告,其表徵僅以類似成功案例來判斷,以及從先前高點開始的排除。目前,偏誤的特點是時間軸經過特別處理短期利潤而有所改變。"],
+"直接支出": ["Direct expense", "Gasto directo", "Despesa direta", "直接支出", "直接支出"],
+"相談先は地域の商工会・商工会議所です。会員でなくても相談できます。": ["The consultation destination is the local Chamber of Commerce and Industry. You can consult even if you are not a member.", "El destino de la consulta es la Cámara de Comercio e Industria local. Puedes consultar incluso si no eres miembro.", "O destino de consulta é a Câmara de Comércio e Indústria local. Você pode consultar mesmo que não seja membro.", "咨询目的地是当地的工商会。你可以咨询,即使你不是会员。", "諮詢目的地是當地的工商會。即使您不是會員,也可以諮詢。"],
+"確認すべき資料・問い": ["Documents and questions to be confirmed", "Documentos y preguntas que deben confirmarse", "Documentos e perguntas a confirmar", "待确认的文件和问题", "文件與問題待確認"],
+"社会主義": ["Socialism", "Socialismo", "Socialismo", "社会主义", "社會主義"],
+"社債の償却原価": ["Amortized cost of corporate bonds", "Costo amortizado de los bonos corporativos", "Custo amortizado dos títulos corporativos", "公司债券的摊销成本", "公司債券攤資成本"],
+"税率を決める前に、何をどのように提供する取引かを確認します。飲食料品という名称だけでは、外食との区別などが済んだことになりません。": ["Before choosing a rate, check what is supplied and how. Calling it food or drink does not by itself decide, for example, whether it is dining out.", "Antes de elegir el tipo, comprueba qué se ofrece y cómo. Llamarlo alimento o bebida no basta, por ejemplo, para distinguirlo de un servicio de restauración.", "Antes de definir a alíquota, verifique o que é fornecido e de que forma. Chamar algo de alimento ou bebida não basta, por exemplo, para distingui-lo de uma refeição no estabelecimento.", "确定税率前，先核实交易提供什么、以何种方式提供。仅称为食品饮料，不足以判定与外出就餐等的区别。", "確定稅率前，先核實交易提供什麼、以何種方式提供。僅稱為食品飲料，不足以判定與外出就餐等的區別。"],
+"立場は幅広く、反民主主義と同義ではない。": ["The position is broad and not synonymous with anti-democracy.", "La posición es amplia y no es sinónimo de antidemocracia.", "A posição é ampla e não é sinônimo de antidemocracia.", "立场很宽泛,不是反民主的同义词。", "這個立場範圍廣泛,與反民主並非同義。"],
+"第三・五／第二・二3": ["Third, five, two, three.", "Tercero, cinco, dos, tres.", "Terceiro, cinco, dois, três.", "第三,五,二,三。", "第三,五、二、三。"],
+"簡易FCF（半期）": ["Simplified free cash flow (first half)", "Flujo de caja libre simplificado (primer semestre)", "Fluxo de caixa livre simplificado (primeiro semestre)", "上半年简化自由现金流", "上半年簡化自由現金流"],
+"約13.00倍": ["Approx. 13×", "Aprox. 13×", "Aprox. 13×", "约13倍", "約13倍"],
+"約3.10%": ["Approx. 3.1%", "Aprox. 3,1%", "Aprox. 3,1%", "约3.1%", "約3.1%"],
+"約428億円": ["Approx. JPY 42.8 billion", "Aprox. 42.800 millones de JPY", "Aprox. JPY 42,8 bilhões", "约428亿日元", "約428億日圓"],
+"約736億円の赤字": ["Loss of about JPY 73.6 billion", "Pérdida de unos 73.600 millones de JPY", "Prejuízo de cerca de JPY 73,6 bilhões", "亏损约736亿日元", "虧損約736億日圓"],
+"純利益106.9%増、営業CF減少と安全域を検証。": ["Net profit increased by 106.9%, operating CF decreased and safety areas were verified.", "El beneficio neto aumentó en un 106,9%, la FC operativa disminuyó y se verificaron las áreas de seguridad.", "O lucro líquido aumentou 106,9%, a FC operacional diminuiu e as áreas de segurança foram verificadas.", "净利润增长106.9%,运营CF减少,安全区域得到验证。", "淨利潤增長106.9%,營運CF減少,安全區域確認。"],
+"終値は円、MACD・シグナル・ヒストグラムも価格と同じ単位": ["Closing prices in yen. MACD, signal and histogram use the same price unit.", "Cierres en yenes. El MACD, la señal y el histograma usan la misma unidad monetaria.", "Fechamentos em ienes. MACD, sinal e histograma usam a mesma unidade monetária.", "收盘价以日元计，MACD、信号线和柱状图也使用相同的价格单位", "收盤價以日圓計，MACD、訊號線和柱狀圖也使用相同的價格單位"],
+"結論：600円以下を暫定的な割安検討上限、500円以下をより保守的な水準とする。": ["Conclusion: Make the upper limit of the provisional discount consideration of JPY 600 or less, and the level of JPY 500 or less more conservative.", "Conclusión: Hacer el límite superior de la consideración de descuento provisional de JPY 600 o menos, y el nivel de JPY 500 o menos más conservador.", "Conclusão: Tornar o limite superior da consideração de desconto provisório de JPY 600 ou menos, e o nível de JPY 500 ou menos mais conservador.", "结论:使JPY 600或以下的临时折扣考虑的上限,以及500日元或更低的水平更保守。", "結論:將 JPY 600 或以下之臨時折扣考慮上限,以及 JPY 500 的較高層級,以較保守為高。"],
+"継続的な会員制度を通じて資金を集める仕組みです。仮に年会費5,000円で1,000人なら年間500万円の収入になります。名目だけを会費に変えて寄附規制を回避できるわけではありません。": ["It is a mechanism to collect funds through a continuous membership system. If the annual fee is JPY 5,000 and 1,000 people, it will be a revenue of JPY 5,000,000 per year. It is not possible to avoid donation regulations by turning only nominal into membership fees.", "Es un mecanismo para recaudar fondos a través de un sistema de membresía continua. Si la tarifa anual es JPY 5.000 y 1,000 personas, será un ingreso de JPY 5.000.000 por año. No es posible evitar las regulaciones de donación convirtiendo solo las cuotas nominales en cuotas de membresía.", "É um mecanismo para coletar fundos através de um sistema de adesão contínua. Se a taxa anual for de JPY 5.000 e 1.000 pessoas, será uma receita de JPY 5.000.000 por ano. Não é possível evitar regulamentos de doação, transformando apenas taxas nominais em taxas de adesão.", "它是一种通过连续会员制筹集资金的机制。如果年费是JPY 5,000和1,000的人,那么每年的收入将是JPY 5,000,000。不能通过将名义费用变成会员费来避免捐赠规定。", "這是一種透過持續會員制來籌集資金的機制。如果年費為日圓 5,000  1,000 人們,這將會是日圓的收入 5,000,000 每年。無法避免僅將名目標示為會員費的捐贈規定。"],
+"継続記録法では受入れと払出しを記録して帳簿上の期末数量を求めます。実地棚卸数量との差を確認することで、棚卸減耗の把握につながります。": ["Under the Continuing Records Act, acceptances and payments are recorded and the final volume on the books is calculated. By checking the difference from the actual inventory quantity, it leads to an understanding of inventory depletion.", "En virtud de la Ley de registros continuos, se registran las aceptaciones y los pagos y se calcula el volumen final de los libros. Al verificar la diferencia con respecto a la cantidad real del inventario, conduce a una comprensión del agotamiento del inventario.", "De acordo com a Lei de Registros Continuados, as aceitações e pagamentos são registrados e o volume final dos livros é calculado. Ao verificar a diferença da quantidade real de estoque, isso leva a uma compreensão do esgotamento do estoque.", "根据《继续记录法》,记录接受和付款,并计算账簿上的最后一卷。通过检查与实际库存数量的差异,它导致对库存消耗的理解。", "根據《續錄法》,記錄接受度和付款,並計算帳冊的最終卷。透過查詢實際庫存數量的差異,就能了解庫存耗竭情況。"],
+"編集方針": ["Editorial Policy", "Política editorial", "Política Editorial", "编辑政策", "編輯政策"],
+"自分で短い予定を作り、最初にやるものを用意しておく": ["Make a short plan yourself and prepare what you will need for the first step.", "Preparar un plan breve y dejar listo lo necesario para el primer paso.", "Fazer um plano curto e deixar pronto o necessário para o primeiro passo.", "自己制定一个短计划，提前备好第一步所需的东西。", "自己制定一個短計劃，提前備好第一步所需的東西。"],
+"自分と相手の利得差を負担とみなすモデル。結果の差に着目し、手続きや意図の公平さとは区別する。": ["In this model, a difference between one’s own payoff and another person’s is a burden. It concerns differences in outcomes. The fairness of procedures or intentions is a separate issue.", "En este modelo, la diferencia entre la ganancia propia y la ajena supone un coste. Se estudian las diferencias de resultados. La equidad del procedimiento o de las intenciones es una cuestión distinta.", "Nesse modelo, a diferença entre o ganho próprio e o de outra pessoa representa um custo. O foco está nas diferenças de resultado. A equidade dos procedimentos ou das intenções é uma questão distinta.", "模型将自己与他人之间的收益差距视为负担。它关注结果差异，须与程序公平或意图公平区分。", "模型將自己與他人之間的收益差距視為負擔。它關注結果差異，須與程式公平或意圖公平區分。"],
+"自分の満足を、何で測るか": ["How to measure your own satisfaction.", "Cómo medir tu propia satisfacción.", "Como medir sua própria satisfação.", "如何衡量自己的满意度", "如何衡量自己的滿意度。"],
+"自分の知識や予測の正確さ、他者と比べた能力などを過大に評価する傾向。": ["Overestimating your knowledge, forecast accuracy or ability relative to others.", "Sobrevalorar los conocimientos, la precisión de las previsiones o la capacidad frente a otros.", "Superestimar conhecimento, precisão das previsões ou capacidade em relação aos outros.", "高估自身知识、预测准确性或相对他人的能力。", "高估自身知識、預測準確性或相對他人的能力。"],
+"自分の結果だけでなく、他者との関係も選択を変える": ["Change your choices not only with your own results, but also with others.", "Cambia tus elecciones no solo con tus propios resultados, sino también con otros.", "Mude suas escolhas não apenas com seus próprios resultados, mas também com os outros.", "改变你的选择,不仅与自己的结果,而且与别人。", "不僅要用自己的結果改變你的選擇,也要改變別人。"],
+"自社利用ソフトウェア": ["In-house software", "Software interno", "Software interno", "内部软件", "內部軟體"],
+"行動経済学を学ぶ": ["Study behavioral economics", "Estudiar economía del comportamiento", "Estudar economia comportamental", "学习行为经济学", "學習行為經濟學"],
+"補助金の拡大": ["Expansion of subsidies", "Ampliación de las subvenciones", "Ampliação dos subsídios", "扩大补贴", "擴大補貼"],
+"補助金の立替資金の例": ["Example of subsidy reimbursement funds", "Ejemplo de fondos de reembolso de subsidios", "Exemplo de fundos de reembolso de subsídios", "补贴偿还资金实例", "補貼補助款的範例"],
+"製造装置・メモリー・応用分野の企業を、対象期を確かめながら比較する。": ["Comparing companies in the manufacturing equipment, memory, and application fields while checking the target period.", "Comparación de empresas en los campos de equipo de fabricación, memoria y aplicación mientras comprueba el período objetivo.", "Comparar empresas nos campos de equipamentos de fabricação, memória e aplicativos durante a verificação do período de destino.", "比较制造设备、内存和应用领域的公司,同时检查目标期。", "在檢查目標期間,比較製造設備、記憶體和應用領域的公司。"],
+"複数の手がかりを一度に集めずに判断する近道を、何を見てどこで止めたかまで説明できるようにする。": ["Allows you to explain shortcuts that judge multiple clues without collecting them at once, even what they see and where they stopped.", "Permite explicar los accesos directos que juzgan múltiples pistas sin recogerlas a la vez, incluso lo que ven y dónde se detuvieron.", "Permite explicar atalhos que julgam várias pistas sem coletá-las de uma só vez, mesmo o que veem e onde pararam.", "允许您解释判断多个线索的快捷方式,而无需一次收集它们,甚至它们看到什么以及它们停止的地方。", "讓您能解釋判斷多個線索的捷徑,且無需一次收集,甚至能將其看見、在何處停止。"],
+"規制当局が業界利益に取り込まれる仕組みを、公共選択論・参入障壁・企業分析の観点から解説。": ["Explain the mechanism by which regulators are taken into the industry's profits from the viewpoint of public choice theory, barriers to entry, and corporate analysis.", "Explique el mecanismo por el cual los reguladores son llevados a los beneficios de la industria desde el punto de vista de la teoría de la elección pública, las barreras de entrada y el análisis corporativo.", "Explique o mecanismo pelo qual os reguladores são levados para os lucros da indústria do ponto de vista da teoria da escolha pública, barreiras à entrada e análise corporativa.", "从公共选择理论、进入壁垒和企业分析的角度解释监管机构进入行业利润的机制。", "從公共選擇理論的觀點、進入門檻以及企業分析的角度,說明監管機構從該產業獲利的機制。"],
+"解説": ["Explanation", "Explicación", "Explicação", "解释", "說明"],
+"計算・定義の確認資料": ["Calculation and definition references", "Referencias de cálculo y definiciones", "Referências de cálculo e definições", "计算方法与定义的参考资料", "計算方法與定義的參考資料"],
+"設備取得の支出": ["Expenditure on equipment acquisition", "Gastos en la adquisición de equipo", "Despesas com aquisição de equipamentos", "购置设备支出", "設備採購支出"],
+"調整PER 6.57倍 / PBR 0.63倍 / 配当 4.44%": ["Adjusted P/E 6.57× / P/B 0.63× / dividend yield 4.44%", "PER ajustado 6,57× / P/VC 0,63× / rentabilidad por dividendo 4,44%", "P/L ajustado 6,57× / P/VP 0,63× / dividend yield 4,44%", "调整后市盈率 6.57倍 / 市净率 0.63倍 / 股息率 4.44%", "調整後市盈率 6.57倍 / 市淨率 0.63倍 / 股息率 4.44%"],
+"調整後PER 9.17倍 / 配当 4.67% / 安全域 23.6%": ["Adjusted P/E 9.17× / dividend yield 4.67% / margin of safety 23.6%", "PER ajustado 9,17× / rentabilidad por dividendo 4,67% / margen de seguridad 23,6%", "P/L ajustado 9,17× / dividend yield 4,67% / margem de segurança 23,6%", "调整后市盈率 9.17倍 / 股息率 4.67% / 安全边际 23.6%", "調整後市盈率 9.17倍 / 股息率 4.67% / 安全邊際 23.6%"],
+"財務諸表論 · 基礎": ["Financial statement theory · Fundamentals", "Teoría de los estados financieros · Fundamentos", "Teoria das demonstrações contábeis · Fundamentos", "财务报表理论 · 基础", "財務報表理論 · 基礎"],
+"貸借対照表原則": ["Balance Sheet Principles", "Principios del balance", "Princípios do Balanço", "资产负债表原则", "資產負債表原則"],
+"費用対効果（Cost-effectiveness）": ["Cost-effectiveness", "Relación coste-efectividad", "Relação custo-efetividade", "成本效果", "成本效果"],
+"購入時の株価に対して、年間配当金が何％に相当するかを示す指標。": ["Annual dividend per share divided by the share price; not a guaranteed return.", "Dividendo anual por acción dividido por su precio; no es una rentabilidad garantizada.", "Dividendo anual por ação dividido pelo preço da ação; não é retorno garantido.", "每股年度股息除以股价，并不代表保证收益。", "每股年度股息除以股價，並不代表保證報酬。"],
+"通常、2026年度の税額の基となる所得は？": ["Which income normally determines the tax for fiscal year 2026?", "¿Qué renta sirve normalmente de base para el impuesto del ejercicio 2026?", "Qual renda normalmente serve de base ao imposto do exercício de 2026?", "通常，2026课税年度的税额以哪个年份的所得为依据？", "通常，2026課稅年度的稅額以哪個年份的所得為依據？"],
+"通期の会社予想が維持され、在庫や仕入債務が営業キャッシュフローを圧迫する度合いが和らぐ。": ["The company's full-year forecast is maintained, and the degree to which inventory and accounts payout and debt are squeezed on operating cash flow will be eased.", "Se mantiene el pronóstico de todo el año de la compañía, y el grado en que el inventario y las cuentas de pago y la deuda se reducen en el flujo de efectivo operativo se aliviarán.", "A previsão de ano inteiro da empresa é mantida, e o grau em que o pagamento de estoque e contas e a dívida são espremidos no fluxo de caixa operacional será facilitado.", "该公司的全年预测保持不变,库存和账户支付和债务对经营现金流的挤压程度将有所缓解。", "該公司全年預測維持不變,庫存與帳戶支出以及營業現金流受壓的程度將趨於寬鬆。"],
+"連結のみ同基準を強制適用する": ["Require that standard only for consolidated accounts", "Exigir esa norma solo en las cuentas consolidadas", "Exigir essa norma somente nas demonstrações consolidadas", "仅对合并报表强制适用该准则", "僅對合並報表強制適用該準則"],
+"連結会計": ["Consolidated accounting", "Consolidación contable", "Consolidação contábil", "合并财务报表", "合併財務報表"],
+"過去の値動きから将来を確実に予測することはできません。指標は遅れて反応することもあり、決算やニュースで急変することもあります。時間軸を決め、取引量や損失を抑えるルールを事前に考えましょう。": ["It is not possible to reliably predict the future from the past price movements. Indicators may react late, and may change suddenly in the financial results and news. Decide on the time axis and think in advance the rules to reduce trading volume and losses.", "No es posible predecir de manera confiable el futuro a partir de los movimientos de precios pasados. Los indicadores pueden reaccionar tarde y pueden cambiar repentinamente en los resultados financieros y las noticias. Decidir sobre el eje de tiempo y pensar de antemano las reglas para reducir el volumen de negociación y las pérdidas.", "Não é possível prever de forma confiável o futuro dos movimentos de preços passados. Os indicadores podem reagir tardiamente e podem mudar de repente nos resultados financeiros e nas notícias. Decida sobre o eixo do tempo e pense antecipadamente as regras para reduzir o volume de negociação e as perdas.", "无法从过去的价格走势中可靠地预测未来。指标可能会反应较晚,并可能在财务结果和新闻中突然改变。决定时间轴,提前思考减少交易量和损失的规则。", "無法從過去的物價走勢中可靠地預測未來。指標可能在很晚時產生反應,且財務結果和新聞可能突然變動。決定時間軸,並事先思考規則,以減少交易量和損失。"],
+"部門別計算": ["Departmental costing", "Costes por departamentos", "Custeio por departamento", "分部门成本计算", "分部門成本計算"],
+"郵便・物流事業のセグメント損失は約558億円へ拡大。一方、国際物流事業は黒字転換。ゆうちょ銀行・かんぽ生命の収益や株式保有比率の変化が持株会社の価値に影響する。金融子会社の資産・負債を一般事業会社の運転資本と同一視しない。": ["Segment losses in the postal and logistics business expanded to approximately JPY 55,800,000,000. On the other hand, the international logistics business is in the black. Changes in the earnings and shareholding ratios of Japan Post Bank and Kanpo Life affect the value of the holding company. The assets and liabilities of financial subsidiaries shall not be equated with the working capital of general operating companies.", "Las pérdidas de segmento en el negocio de correos y logística se expandieron a aproximadamente JPY 55.800.000.000. Por otro lado, el negocio de logística internacional está en negro. Los cambios en los ingresos y los ratios de participación de Japan Post Bank y Kanpo Life afectan el valor de la sociedad holding. Los activos y pasivos de las filiales financieras no se equipararán con el capital de trabajo de las sociedades de explotación general.", "As perdas do segmento no negócio postal e logístico expandiram para aproximadamente JPY 55.800.000.000. Por outro lado, o negócio de logística internacional está no preto. Mudanças nos índices de lucro e participação no Japão Post Bank e Kanpo Life afetam o valor da holding. Os ativos e passivos das subsidiárias financeiras não devem ser equiparados ao capital de giro das sociedades operacionais em geral.", "邮政和物流业务的部门亏损扩大至约JPY 55,800,000,000。另一方面,国际物流业务处于黑色。日本邮政银行和关波人寿的收益和持股比例的变化影响了控股公司的价值。金融子公司的资产和负债不得等同于一般经营公司的营运资本。", "郵政及物流業務的細分損失已擴大至約 JPY 55,800,000,000。另一方面,國際物流業務則處於非黑境。日本郵政銀行與康寶人壽的收益與持股比例變動,影響控股公司的價值。金融子公司的資產與負債不得與一般營運公司的營運資金等同。"],
+"金融商品基準 第三・二4": ["Financial instruments standards 3rd and 24th", "Normas de instrumentos financieros 3o y 24o", "Normas de instrumentos financeiros 3o e 24o", "金融工具标准 第3和第24", "金融工具標準為第三和第24"],
+"銀行や証券会社を装う偽サイトに入力すれば、コピペでも手入力でもパスワードを盗まれます。SMSやメールのリンクから急いでログインせず、公式アプリや自分で登録したブックマークを使いましょう。": ["If you enter a fake site pretending to be a bank or brokerage company, your password will be stolen by both copy and copy and manual input. Don't rush to log in from SMS or email links, and use the official app or your own bookmarks.", "Si ingresa un sitio falso que pretende ser un banco o una compañía de corretaje, su contraseña será robada por copia y copia y entrada manual. No se apresure a iniciar sesión desde SMS o enlaces de correo electrónico, y utilice la aplicación oficial o sus propios marcadores.", "Se você inserir um site falso fingindo ser um banco ou empresa de corretagem, sua senha será roubada tanto por cópia quanto por cópia e entrada manual. Não se apresse em fazer login a partir de SMS ou links de e-mail, e use o aplicativo oficial ou seus próprios favoritos.", "如果您进入假网站假装是银行或经纪公司,您的密码将被复制和复制以及手动输入窃取。不要急于从短信或电子邮件链接登录,并使用官方应用程序或您自己的书签。", "如果您輸入假冒的假冒網站,假冒銀行或經紀公司,您的密碼將透過複製、複製及手動輸入而遭竊。請勿急於從簡訊或電子郵件連結登入,並使用官方應用程式或您自己的書籤。"],
+"関連する事例を記憶から取り出すときの容易さ。頻度のほか、最近見たかや印象の強さにも左右される。": ["How readily relevant examples come to mind. It depends on frequency, how recently an example was seen and how memorable it was.", "Facilidad con que vienen a la mente ejemplos pertinentes. Influyen su frecuencia, lo reciente de la experiencia y la impresión que causaron.", "Facilidade com que exemplos relevantes vêm à mente. Ela depende da frequência, do contato recente e da impressão causada pelo exemplo.", "从记忆中提取相关事例的容易程度，受出现频率、近期是否见过以及印象强烈程度等因素影响。", "從記憶中提取相關事例的容易程度，受出現頻率、近期是否見過以及印象強烈程度等因素影響。"],
+"関連会社株式も、個別財務諸表では取得時の相場を使う対象です。USD1,500を142円で取得し、評価額引下げの事情がなければ、期末148円でも213,000円です。": ["Shares in an associate also use the acquisition-date rate in the separate financial statements. If USD 1,500 of shares were bought at JPY 142 per dollar and no write-down is required, the amount remains JPY 213,000 even at a closing rate of JPY 148.", "Las acciones de una asociada también se convierten al tipo de la fecha de adquisición en los estados individuales. Si se compran por 1.500 USD a 142 JPY por dólar y no procede reducir su valor, se mantienen en 213.000 JPY incluso con un tipo de cierre de 148 JPY.", "Nas demonstrações individuais, as ações de uma coligada também usam a taxa da data de aquisição. Se ações de USD 1.500 foram adquiridas a JPY 142 por dólar e não há motivo para reduzir seu valor, permanecem em JPY 213.000 mesmo com taxa de fechamento de JPY 148.", "联营企业股份在个别财务报表中也采用取得时汇率。如果以每美元142日元买入1,500美元的股份，没有需要调减估值的情形，即使期末汇率为148日元，列报金额仍为213,000日元。", "聯營企業股份在個別財務報表中也採用取得時匯率。如果以每美元142日元買入1,500美元的股份，沒有需要調減估值的情形，即使期末匯率為148日元，列報金額仍為213,000日元。"],
+"関連教材": ["Related learning materials", "Material didáctico relacionado", "Material de estudo relacionado", "相关教材", "相關教材"],
+"限定合理性": ["Bounded rationality", "Racionalidad limitada", "Racionalidade limitada", "有限理性", "有限理性"],
+"限界利益の合計": ["Total contribution margin", "Margen de contribución total", "Margem de contribuição total", "边际贡献总额", "邊際貢獻總額"],
+"除去支出の見積りで考慮しうるものは？": ["What factors may be considered when estimating asset removal expenditure?", "¿Qué factores pueden considerarse para estimar los gastos de desmantelamiento?", "Quais fatores podem ser considerados na estimativa dos gastos de remoção?", "估计资产弃置支出时可以考虑哪些因素？", "估計資產棄置支出時可以考慮哪些因素？"],
+"非貨幣性項目の特例": ["Special cases of non-monetary items", "Casos especiales de artículos no monetarios", "Casos especiais de itens não monetários", "非货币项目的特殊情况", "非金錢物品之特殊案例"],
+"音の選択的注意は広告への反応をそのまま予測しません。未完了が記憶を助けるという効果も条件依存です。利点と欠点を伝えても、重要度や説明の仕方で信頼への影響は変わります。": ["The selective attention of the sound does not predict the reaction to the advertisement as it is. The effect of uncompleted helping memory is also condition-dependent. Even if you tell the advantages and disadvantages, the impact on trust will change depending on the importance and the way you explain it.", "La atención selectiva del sonido no predice la reacción al anuncio tal como es. El efecto de la memoria de ayuda incompleta también depende de la condición. Incluso si usted dice las ventajas y desventajas, el impacto en la confianza cambiará dependiendo de la importancia y la forma en que lo explique.", "A atenção seletiva do som não prevê a reação ao anúncio como ele é. O efeito da memória de ajuda não concluída também é dependente da condição. Mesmo se você contar as vantagens e desvantagens, o impacto na confiança mudará dependendo da importância e da maneira como você explica.", "声音的选择性注意并不能预测对广告的反应。未完成帮助记忆的效果也取决于条件。即使你告诉优点和缺点,对信任的影响也会根据你解释的重要性和方式而改变。", "聲音的選擇性注意力無法預測對廣告的反應。未完成幫助記憶的效果也取決於狀況。即使你說明了優缺點,對信任的影響也會因重要性以及你解釋的方式而改變。"],
+"（132−125）×360＝2,520円の不利差異。実際単価が高いことによる差だけを計算します。": ["(132 − 125) × 360 = JPY 2,520 adverse. This isolates the difference caused by the higher actual unit price.", "(132 − 125) × 360 = 2.520 JPY desfavorables. Se aísla la diferencia causada por el precio unitario real más alto.", "(132 − 125) × 360 = JPY 2.520 desfavoráveis. Isola-se a diferença gerada pelo preço unitário efetivo mais alto.", "（132 − 125）× 360＝2,520日元不利差异。只计算实际单价较高带来的差额。", "（132 − 125）× 360＝2,520日元不利差異。只計算實際單價較高帶來的差額。"],
+"哪些日本股票容易受聖誕消費影響？比較優衣庫、無印良品與百貨公司的12月銷售 | TODOROKI": ["Which Japanese stocks may be affected by Christmas spending? December sales at UNIQLO, MUJI and department stores | TODOROKI", "¿Qué acciones japonesas pueden verse afectadas por el consumo navideño? Ventas de diciembre de UNIQLO, MUJI y grandes almacenes | TODOROKI", "Quais ações japonesas podem ser afetadas pelo consumo de Natal? Vendas de dezembro da UNIQLO, MUJI e lojas de departamento | TODOROKI", "哪些日本股票容易受到圣诞消费影响？比较优衣库、无印良品和百货公司的12月销售 | TODOROKI", "哪些日本股票容易受到聖誕消費影響？比較優衣庫、無印良品與百貨公司的12月銷售 | TODOROKI"]
 }
