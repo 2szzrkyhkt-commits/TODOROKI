@@ -14,6 +14,7 @@ const root = fileURLToPath(new URL('../../', import.meta.url));
 const here = fileURLToPath(new URL('./', import.meta.url));
 const origin = 'https://todoroki-gold.com';
 const locales = ['en','es','pt','zh-Hans','zh-Hant'];
+const localePrefixes = [...locales,'ko'];
 const names = ['English','Español','Português','简体中文','繁體中文'];
 const japanese = /[ぁ-ヿ㐀-鿿]/u;
 const inventory = process.argv.includes('--inventory');
@@ -78,7 +79,7 @@ function translate(value,locale) {
 }
 function filename(route) {return route.endsWith('/')? route.slice(1)+'index.html':route.slice(1)+'.html';}
 const publishedRoutes=[...read('sitemap.xml').matchAll(/<loc>([^<]+)<\/loc>/g)].map(match=>new URL(match[1]).pathname);
-const routes=new Set(publishedRoutes.filter(route=>!locales.includes(route.split('/')[1])));
+const routes=new Set(publishedRoutes.filter(route=>!localePrefixes.includes(route.split('/')[1])));
 // The sign-in page is reachable from the header and intentionally stays out of the sitemap.
 routes.add('/login');
 function localUrl(raw,route,locale) {
@@ -91,8 +92,11 @@ function localUrl(raw,route,locale) {
   if(routes.has(pathname))return '/'+locale+pathname+url.search+url.hash;
   return url.pathname+url.search+url.hash;
 }
+function koreanPageExists(route) {
+  return fs.existsSync(path.join(root,'ko',filename(route)));
+}
 function alternates(head,route) {
-  for(const locale of ['ja',...locales,'x-default']){
+  for(const locale of ['ja',...locales,...(koreanPageExists(route)?['ko']:[]),'x-default']){
     const pathname=locale==='ja'||locale==='x-default'?route:'/'+locale+route;
     add(head,'<link rel="alternate" hreflang="'+locale+'" href="'+origin+pathname+'">');
   }
@@ -100,7 +104,7 @@ function alternates(head,route) {
 function japaneseAlternates(route) {
   const file=filename(route);
   let source=read(file).replace(/<link\b(?=[^>]*\bhreflang=)[^>]*>\r?\n?/gi,'');
-  const links=['ja',...locales,'x-default'].map(locale=>{
+  const links=['ja',...locales,...(koreanPageExists(route)?['ko']:[]),'x-default'].map(locale=>{
     const pathname=locale==='ja'||locale==='x-default'?route:'/'+locale+route;
     return '<link rel="alternate" hreflang="'+locale+'" href="'+origin+pathname+'">';
   }).join('\n');
@@ -113,8 +117,8 @@ function japaneseAlternates(route) {
   return source.replace('</head>',links+'\n</head>');
 }
 function languagePicker(route,locale) {
-  const choices=['ja',...locales].map((lang,index)=>
-    '<option value="'+lang+'"'+(lang===locale?' selected':'')+'>'+(['日本語',...names][index])+'</option>').join('');
+  const choices=['ja',...locales,'ko'].map((lang,index)=>
+    '<option value="'+lang+'"'+(lang===locale?' selected':'')+'>'+(['日本語',...names,'한국어'][index])+'</option>').join('');
   return '<label class="todoroki-language-picker">🌐 <select data-todoroki-language aria-label="Language">'+choices+'</select></label>';
 }
 const jsAssets=/^(?:boki-.*\.js|behavioral-study\.js|behavioral-decision-journal\.js|income-tax(?:-ui)?\.mjs|tax-course-.*\.mjs|tax-public-(?:feed-ui|labels)\.mjs|page-search(?:-ui)?\.mjs|header-account\.js)$/;
@@ -297,7 +301,7 @@ for(const locale of inventory?['en']:locales){
 if(!inventory){
   for(const route of publishedRoutes){
     const file=filename(route);
-    if(locales.includes(route.split('/')[1])&&!outputs.has(file))write(file,read(file));
+    if(localePrefixes.includes(route.split('/')[1])&&!outputs.has(file))write(file,read(file));
   }
 }
 if(inventory)process.stdout.write(JSON.stringify([...units].sort()));
