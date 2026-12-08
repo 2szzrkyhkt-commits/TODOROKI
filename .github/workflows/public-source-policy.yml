@@ -14,3 +14,4 @@ jobs:
         with:
           persist-credentials: false
       - run: python3 tools/quality/test_no_jpx_public_sources.py
+      - run: node --test tests/densan-3640-article.test.mjs
