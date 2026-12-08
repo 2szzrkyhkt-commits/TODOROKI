@@ -1,0 +1,436 @@
+{
+  "いまの判断": [
+    "Current decision",
+    "Decisión actual",
+    "Decisão atual",
+    "当前决定",
+    "目前決定"
+  ],
+  "このブラウザでは保存領域を利用できません。入力内容を書き出して保管できます。": [
+    "This browser cannot access local storage. You can export your entries to keep them.",
+    "Este navegador no puede acceder al almacenamiento local. Puedes exportar tus registros para conservarlos.",
+    "Este navegador não consegue acessar o armazenamento local. Você pode exportar seus registros para guardá-los.",
+    "此浏览器无法使用本地存储。你可以导出记录以便保存。",
+    "此瀏覽器無法使用本機儲存空間。你可以匯出記錄以便保存。"
+  ],
+  "この画面から記録を削除しました。": [
+    "The entry was removed from this page.",
+    "El registro se eliminó de esta página.",
+    "O registro foi removido desta página.",
+    "记录已从此页面移除。",
+    "記錄已從此頁面移除。"
+  ],
+  "この画面に記録を表示しましたが、端末には保存できませんでした。書き出しで記録を残してください。": [
+    "The entry is shown on this page but could not be saved on this device. Export it to keep a copy.",
+    "El registro aparece en esta página, pero no se pudo guardar en este dispositivo. Expórtalo para conservar una copia.",
+    "O registro aparece nesta página, mas não pôde ser salvo neste dispositivo. Exporte-o para guardar uma cópia.",
+    "记录已显示在此页面，但无法保存在此设备上。请导出以留存副本。",
+    "記錄已顯示在此頁面，但無法儲存在此裝置上。請匯出以保留副本。"
+  ],
+  "この端末に保存": [
+    "Save on this device",
+    "Guardar en este dispositivo",
+    "Salvar neste dispositivo",
+    "保存到此设备",
+    "儲存至此裝置"
+  ],
+  "この端末に保存した判断記録をすべて削除しますか？": [
+    "Delete all decision records saved on this device?",
+    "¿Eliminar todos los registros de decisiones guardados en este dispositivo?",
+    "Excluir todos os registros de decisões salvos neste dispositivo?",
+    "要删除此设备上保存的所有决策记录吗？",
+    "要刪除此裝置上儲存的所有決策記錄嗎？"
+  ],
+  "この端末の判断記録を削除しました。": [
+    "Decision records saved on this device were deleted.",
+    "Se eliminaron los registros de decisiones guardados en este dispositivo.",
+    "Os registros de decisões salvos neste dispositivo foram excluídos.",
+    "已删除此设备上保存的决策记录。",
+    "已刪除此裝置上儲存的決策記錄。"
+  ],
+  "この記録を削除": [
+    "Delete this entry",
+    "Eliminar este registro",
+    "Excluir este registro",
+    "删除此记录",
+    "刪除此記錄"
+  ],
+  "すべて削除": [
+    "Delete all",
+    "Eliminar todo",
+    "Excluir tudo",
+    "全部删除",
+    "全部刪除"
+  ],
+  "その時の気持ち": [
+    "How I felt at the time",
+    "Cómo me sentía en ese momento",
+    "Como eu me sentia naquele momento",
+    "当时的感受",
+    "當時的感受"
+  ],
+  "その時の気持ち：": [
+    "Feeling at the time:",
+    "Cómo me sentía:",
+    "Como me sentia:",
+    "当时的感受：",
+    "當時的感受："
+  ],
+  "どんな情報が出たら考えを見直すか": [
+    "What information would make me reconsider?",
+    "¿Qué información me haría reconsiderar?",
+    "Que informação me faria reconsiderar?",
+    "出现哪些信息时我会重新考虑？",
+    "出現哪些資訊時我會重新考慮？"
+  ],
+  "の結果・気づき": [
+    " — outcome and reflections",
+    " — resultado y reflexiones",
+    " — resultado e reflexões",
+    "— 结果与反思",
+    "— 結果與反思"
+  ],
+  "不安": [
+    "Anxious",
+    "Inquietud",
+    "Ansiedade",
+    "不安",
+    "不安"
+  ],
+  "例：投資方針の見直し": [
+    "Example: reviewing an investment policy",
+    "Ejemplo: revisar una política de inversión",
+    "Exemplo: revisar uma política de investimento",
+    "例如：重新审视投资方针",
+    "例如：重新檢視投資方針"
+  ],
+  "保存した記録": [
+    "Saved entries",
+    "Registros guardados",
+    "Registros salvos",
+    "已保存的记录",
+    "已儲存的記錄"
+  ],
+  "保存できる記録は50件までです。不要な記録を書き出すか削除してください。": [
+    "You can save up to 50 entries. Export or delete entries you no longer need.",
+    "Puedes guardar hasta 50 registros. Exporta o elimina los que ya no necesites.",
+    "Você pode salvar até 50 registros. Exporte ou exclua os que não precisa mais.",
+    "最多可保存50条记录。请导出或删除不再需要的记录。",
+    "最多可儲存50筆記錄。請匯出或刪除不再需要的記錄。"
+  ],
+  "保有する": [
+    "Hold",
+    "Mantener",
+    "Manter",
+    "继续持有",
+    "繼續持有"
+  ],
+  "分かっている事実と、自分の見立てを分けて記録": [
+    "Separate known facts from your own interpretation",
+    "Separa los hechos conocidos de tu propia interpretación",
+    "Separe os fatos conhecidos da sua própria interpretação",
+    "将已知事实与个人判断分开记录",
+    "將已知事實與個人判斷分開記錄"
+  ],
+  "判断のテーマ": [
+    "Decision topic",
+    "Tema de la decisión",
+    "Tema da decisão",
+    "决策主题",
+    "決策主題"
+  ],
+  "判断を変える条件を具体的に": [
+    "Be specific about what would change your decision",
+    "Especifica qué condiciones cambiarían tu decisión",
+    "Especifique quais condições mudariam sua decisão",
+    "具体写明什么情况会改变你的决定",
+    "具體寫明哪些情況會改變你的決定"
+  ],
+  "判断を支える材料": [
+    "Evidence supporting the decision",
+    "Argumentos a favor de la decisión",
+    "Evidências que apoiam a decisão",
+    "支持此决定的依据",
+    "支持此決定的依據"
+  ],
+  "判断を支える材料：": [
+    "Supporting evidence:",
+    "Argumentos a favor:",
+    "Evidências favoráveis:",
+    "支持依据：",
+    "支持依據："
+  ],
+  "判断メモ": [
+    "Decision note",
+    "Nota de decisión",
+    "Nota da decisão",
+    "决策记录",
+    "決策筆記"
+  ],
+  "判断前に点検した視点（診断ではありません）": [
+    "Factors to check before deciding (not a diagnosis)",
+    "Aspectos que conviene revisar antes de decidir (no es un diagnóstico)",
+    "Pontos a verificar antes de decidir (não é um diagnóstico)",
+    "决策前检查的角度（不构成诊断）",
+    "決策前檢視的角度（不構成診斷）"
+  ],
+  "反対材料・見落としの可能性": [
+    "Evidence against and possible oversights",
+    "Argumentos en contra y posibles omisiones",
+    "Evidências contrárias e possíveis pontos ignorados",
+    "反面依据与可能遗漏之处",
+    "反面依據與可能遺漏之處"
+  ],
+  "反対材料：": [
+    "Evidence against:",
+    "Argumentos en contra:",
+    "Evidências contrárias:",
+    "反面依据：",
+    "反面依據："
+  ],
+  "売る": [
+    "Sell",
+    "Vender",
+    "Vender",
+    "卖出",
+    "賣出"
+  ],
+  "投資判断を振り返るノート": [
+    "Investment decision journal",
+    "Diario de decisiones de inversión",
+    "Diário de decisões de investimento",
+    "投资决策复盘笔记",
+    "投資決策回顧筆記"
+  ],
+  "投資判断ノートを使う": [
+    "Use the investment decision journal",
+    "Usar el diario de decisiones de inversión",
+    "Usar o diário de decisões de investimento",
+    "使用投资决策复盘笔记",
+    "使用投資決策回顧筆記"
+  ],
+  "振り返りをこの端末に保存しました。": [
+    "Reflection saved on this device.",
+    "La reflexión se guardó en este dispositivo.",
+    "A reflexão foi salva neste dispositivo.",
+    "复盘内容已保存在此设备上。",
+    "回顧內容已儲存在此裝置上。"
+  ],
+  "振り返りを保存": [
+    "Save reflection",
+    "Guardar reflexión",
+    "Salvar reflexão",
+    "保存复盘",
+    "儲存回顧"
+  ],
+  "振り返り予定日": [
+    "Review date",
+    "Fecha de revisión",
+    "Data de revisão",
+    "计划复盘日期",
+    "計畫回顧日期"
+  ],
+  "振り返り予定：": [
+    "Planned review:",
+    "Revisión prevista:",
+    "Revisão prevista:",
+    "计划复盘日期：",
+    "計畫回顧日期："
+  ],
+  "損失を確定したくない気持ちが判断を左右していないか（損失回避）": [
+    "Am I letting reluctance to realize a loss shape my decision? (loss aversion)",
+    "¿Influye en mi decisión la resistencia a asumir una pérdida? (aversión a la pérdida)",
+    "A resistência em realizar uma perda está influenciando minha decisão? (aversão à perda)",
+    "不愿确认亏损的心态是否影响了判断？（损失厌恶）",
+    "不願認列虧損的心態是否影響了判斷？（損失趨避）"
+  ],
+  "日付未設定": [
+    "Date not set",
+    "Fecha no definida",
+    "Data não definida",
+    "未设置日期",
+    "未設定日期"
+  ],
+  "最終振り返り：": [
+    "Last reviewed:",
+    "Última revisión:",
+    "Última revisão:",
+    "最近复盘：",
+    "最近回顧："
+  ],
+  "最近見聞きした情報を、長期の情報より重く見ていないか（利用可能性）": [
+    "Am I giving recent information more weight than longer-term evidence? (availability bias)",
+    "¿Doy más peso a información reciente que a la evidencia de largo plazo? (sesgo de disponibilidad)",
+    "Estou dando mais peso a informações recentes do que a evidências de longo prazo? (viés de disponibilidade)",
+    "我是否过度看重近期信息，而忽视长期信息？（易得性偏差）",
+    "我是否過度看重近期資訊，而忽略長期資訊？（可得性偏誤）"
+  ],
+  "期待が強い": [
+    "Strongly optimistic",
+    "Expectativas muy positivas",
+    "Expectativas muito positivas",
+    "期待强烈",
+    "期待很高"
+  ],
+  "根拠の強さより確信が強くなっていないか（過信）": [
+    "Is my confidence stronger than the evidence warrants? (overconfidence)",
+    "¿Es mi confianza mayor de lo que justifican las pruebas? (exceso de confianza)",
+    "Minha confiança está maior do que as evidências justificam? (excesso de confiança)",
+    "我的确信是否超过了依据所能支持的程度？（过度自信）",
+    "我的確信是否超出依據所能支持的程度？（過度自信）"
+  ],
+  "検討中": [
+    "Under consideration",
+    "En evaluación",
+    "Em análise",
+    "考虑中",
+    "考慮中"
+  ],
+  "点検した視点：": [
+    "Factors reviewed:",
+    "Aspectos revisados:",
+    "Pontos verificados:",
+    "检查过的角度：",
+    "檢視過的角度："
+  ],
+  "焦り": [
+    "Urgency",
+    "Prisa",
+    "Pressa",
+    "焦虑",
+    "焦急"
+  ],
+  "端末には保存できませんでした。書き出しで記録を残してください。": [
+    "Could not save on this device. Export your entries to keep a copy.",
+    "No se pudo guardar en este dispositivo. Exporta tus registros para conservar una copia.",
+    "Não foi possível salvar neste dispositivo. Exporte seus registros para guardar uma cópia.",
+    "无法保存在此设备上。请导出记录以留存副本。",
+    "無法儲存在此裝置上。請匯出記錄以保留副本。"
+  ],
+  "第19章で学んだ参照点や損失回避を、自分の判断の記録に使えます。選択を評価・推奨する機能ではありません。": [
+    "Use the reference points and loss aversion concepts from Chapter 19 to record your thinking. This tool does not rate or recommend decisions.",
+    "Usa los conceptos de puntos de referencia y aversión a la pérdida del capítulo 19 para registrar tu razonamiento. Esta herramienta no evalúa ni recomienda decisiones.",
+    "Use os conceitos de pontos de referência e aversão à perda do capítulo 19 para registrar seu raciocínio. Esta ferramenta não avalia nem recomenda decisões.",
+    "可用第19章介绍的参考点与损失厌恶概念记录自己的思路。本工具不评估或推荐任何决策。",
+    "可用第19章介紹的參考點與損失趨避概念記錄自己的想法。本工具不評估或推薦任何決策。"
+  ],
+  "第19章の解説へ戻る ↑": [
+    "Back to Chapter 19 ↑",
+    "Volver a la explicación del capítulo 19 ↑",
+    "Voltar à explicação do capítulo 19 ↑",
+    "返回第19章说明 ↑",
+    "返回第19章說明 ↑"
+  ],
+  "結果・気づき（後日追記）": [
+    "Outcome and reflections (add later)",
+    "Resultados y reflexiones (añadir más tarde)",
+    "Resultados e reflexões (adicionar depois)",
+    "结果与心得（稍后补充）",
+    "結果與心得（稍後補充）"
+  ],
+  "考えを見直す条件：": [
+    "Conditions for reconsidering:",
+    "Condiciones para reconsiderar:",
+    "Condições para reconsiderar:",
+    "重新考虑的条件：",
+    "重新考慮的條件："
+  ],
+  "自信が強い": [
+    "Very confident",
+    "Mucha confianza",
+    "Muita confiança",
+    "信心很强",
+    "很有信心"
+  ],
+  "自分の考えを支持する材料ばかり集めていないか（確証バイアス）": [
+    "Am I looking only for evidence that supports what I already believe? (confirmation bias)",
+    "¿Busco solo pruebas que respalden lo que ya creo? (sesgo de confirmación)",
+    "Estou buscando apenas evidências que confirmem o que já penso? (viés de confirmação)",
+    "我是否只在寻找支持自己已有观点的依据？（确认偏误）",
+    "我是否只在尋找支持自己既有想法的依據？（確認偏誤）"
+  ],
+  "落ち着いている": [
+    "Calm",
+    "Tranquilidad",
+    "Calma",
+    "冷静",
+    "冷靜"
+  ],
+  "表示中の記録を消去しました。端末の保存領域から削除できたか確認できません。": [
+    "The entry was cleared from this page. It could not be confirmed whether it was removed from device storage.",
+    "El registro se quitó de esta página. No se pudo confirmar si también se eliminó del almacenamiento del dispositivo.",
+    "O registro foi removido desta página. Não foi possível confirmar se também foi apagado do armazenamento do dispositivo.",
+    "已从此页面清除记录，但无法确认是否也从设备存储中删除。",
+    "已從此頁面清除記錄，但無法確認是否也從裝置儲存空間刪除。"
+  ],
+  "記録しない": [
+    "Do not record",
+    "No registrar",
+    "Não registrar",
+    "不记录",
+    "不記錄"
+  ],
+  "記録は「端末に保存」を押したときだけ、このブラウザの保存領域に保存されます。入力内容や記録内容はサーバーへ送信しません。保存した記録は書き出し・個別削除・全削除ができます。": [
+    "Entries are saved in this browser only when you choose “Save on this device.” Your input and records are not sent to a server. You can export entries, delete individual ones, or delete all.",
+    "Los registros se guardan en este navegador solo cuando eliges «Guardar en este dispositivo». Tus datos no se envían a ningún servidor. Puedes exportarlos, eliminarlos individualmente o borrarlos todos.",
+    "Os registros são salvos neste navegador somente quando você escolhe “Salvar neste dispositivo”. Seus dados não são enviados a nenhum servidor. Você pode exportar os registros, excluir cada um ou apagar todos.",
+    "只有点击“保存到此设备”后，记录才会保存在此浏览器中。输入内容和记录不会发送到服务器。你可以导出记录、逐条删除或全部删除。",
+    "只有點選「儲存至此裝置」後，記錄才會儲存在此瀏覽器中。輸入內容和記錄不會傳送至伺服器。你可以匯出記錄、逐筆刪除或全部刪除。"
+  ],
+  "記録をこの端末に保存しました。入力内容は送信されません。": [
+    "Entry saved on this device. Your input is not sent.",
+    "Registro guardado en este dispositivo. Tus datos no se envían.",
+    "Registro salvo neste dispositivo. Seus dados não são enviados.",
+    "记录已保存在此设备上。输入内容不会发送。",
+    "記錄已儲存在此裝置上。輸入內容不會傳送。"
+  ],
+  "記録を削除しました。": [
+    "Entry deleted.",
+    "Registro eliminado.",
+    "Registro excluído.",
+    "记录已删除。",
+    "記錄已刪除。"
+  ],
+  "記録を書き出す": [
+    "Export entries",
+    "Exportar registros",
+    "Exportar registros",
+    "导出记录",
+    "匯出記錄"
+  ],
+  "記録日": [
+    "Date recorded",
+    "Fecha del registro",
+    "Data do registro",
+    "记录日期",
+    "記錄日期"
+  ],
+  "買う": [
+    "Buy",
+    "Comprar",
+    "Comprar",
+    "买入",
+    "買入"
+  ],
+  "過去の価格や取得価格を、今後の価値の基準にしていないか（アンカリング）": [
+    "Am I using a past price or purchase price as the main reference for future value? (anchoring)",
+    "¿Uso un precio pasado o de compra como referencia principal del valor futuro? (anclaje)",
+    "Estou usando um preço passado ou de compra como principal referência para o valor futuro? (ancoragem)",
+    "我是否把过去价格或买入价当作未来价值的主要参照？（锚定效应）",
+    "我是否把過去價格或買入價當作未來價值的主要參照？（錨定效應）"
+  ],
+  "選んでください": [
+    "Please select",
+    "Selecciona una opción",
+    "Selecione uma opção",
+    "请选择",
+    "請選擇"
+  ],
+  "選択未設定": [
+    "No choice selected",
+    "Sin decisión seleccionada",
+    "Nenhuma decisão selecionada",
+    "未选择决定",
+    "未選擇決定"
+  ]
+}

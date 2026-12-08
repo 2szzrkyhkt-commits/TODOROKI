@@ -117,7 +117,7 @@ function languagePicker(route,locale) {
     '<option value="'+lang+'"'+(lang===locale?' selected':'')+'>'+(['日本語',...names][index])+'</option>').join('');
   return '<label class="todoroki-language-picker">🌐 <select data-todoroki-language aria-label="Language">'+choices+'</select></label>';
 }
-const jsAssets=/^(?:boki-.*\.js|behavioral-study\.js|income-tax(?:-ui)?\.mjs|tax-course-.*\.mjs|tax-public-(?:feed-ui|labels)\.mjs|page-search(?:-ui)?\.mjs|header-account\.js)$/;
+const jsAssets=/^(?:boki-.*\.js|behavioral-study\.js|behavioral-decision-journal\.js|income-tax(?:-ui)?\.mjs|tax-course-.*\.mjs|tax-public-(?:feed-ui|labels)\.mjs|page-search(?:-ui)?\.mjs|header-account\.js)$/;
 function localizedScript(source,locale,route,asset='') {
   // Strip source URLs from learning records before creating localized public assets.
   source=source.replace(/"(?:sourceUrl|verificationUrl|rightsUrl|licenseUrl)"\s*:\s*"https?:[^"]*"/g,match=>match.replace(/"https?:[^"]*"/,'""'));
