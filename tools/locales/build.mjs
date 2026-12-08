@@ -301,7 +301,7 @@ if(!inventory){
   }
 }
 if(inventory)process.stdout.write(JSON.stringify([...units].sort()));
-else if(missing.size)throw Error('Missing translations for '+missing.size+' strings: '+[...missing].slice(0,4).join(' / '));
+else if(missing.size)throw Error('Missing translations for '+missing.size+' strings: '+JSON.stringify([...missing].sort()));
 else {
   flush();
   console.log('Built '+routes.size+' pages in each of '+locales.length+' languages.');
