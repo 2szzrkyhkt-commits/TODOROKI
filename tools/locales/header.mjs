@@ -1,7 +1,7 @@
 import {parse, parseFragment, serialize} from 'parse5';
 
 const sections = ['latest-articles', 'articles', 'themes', 'pdf-library', 'study', 'company-analysis'];
-const languages = [['ja', '日本語'], ['en', 'English'], ['es', 'Español'], ['pt', 'Português'], ['zh-Hant', '繁體中文'], ['zh-Hans', '简体中文']];
+const languages = [['ja', '日本語'], ['en', 'English'], ['es', 'Español'], ['pt', 'Português'], ['zh-Hant', '繁體中文'], ['zh-Hans', '简体中文'], ['ko', '한국어']];
 const words = {
   en: {
     menu: ['Latest articles', 'Basics', 'Topics', 'Glossary & PDFs', 'Learn', 'Tools'],
