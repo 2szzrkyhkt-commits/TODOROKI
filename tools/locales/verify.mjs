@@ -8,6 +8,7 @@ import {parse} from 'parse5';
 const root=fileURLToPath(new URL('../../',import.meta.url));
 const origin='https://todoroki-gold.com';
 const locales=['en','es','pt','zh-Hans','zh-Hant'];
+const localePrefixes=[...locales,'ko'];
 const file=route=>path.join(root,route.endsWith('/')?route+'index.html':route+'.html');
 const read=route=>parse(fs.readFileSync(file(route),'utf8'),{scriptingEnabled:false});
 function entries(doc){
@@ -23,7 +24,7 @@ const attr=(node,key)=>node.attrs?.find(a=>a.name===key)?.value;
 const canonical=nodes=>nodes.filter(n=>n.tagName==='link'&&attr(n,'rel')==='canonical').map(n=>attr(n,'href'));
 const alternates=nodes=>new Map(nodes.filter(n=>n.tagName==='link'&&attr(n,'hreflang')).map(n=>[attr(n,'hreflang'),attr(n,'href')]));
 const paths=new Set([...fs.readFileSync(path.join(root,'sitemap.xml'),'utf8').matchAll(/<loc>([^<]+)<\/loc>/g)].map(m=>new URL(m[1]).pathname));
-const sources=[...paths].filter(route=>!locales.includes(route.split('/')[1]));
+const sources=[...paths].filter(route=>!localePrefixes.includes(route.split('/')[1]));
 const destinations=new Map();
 function checkLink(href,page){
   const url=new URL(href,origin+page);
@@ -40,12 +41,16 @@ function checkLink(href,page){
 let localized=0;
 for(const route of [...sources,'/login']){
   const source=entries(read(route));
+  const koTarget='/ko'+route;
+  const koPublished=paths.has(koTarget);
+  assert.equal(alternates(source).get('ko'),koPublished?origin+koTarget:undefined,route+' Korean alternate');
   for(const lang of locales){
     const target='/'+lang+route;
     const nodes=entries(read(target));
     assert.equal(attr(nodes[0],'lang'),lang,target);
     assert.equal(alternates(source).get(lang),origin+target,target);
     assert.equal(alternates(nodes).get('ja'),origin+route,target);
+    assert.equal(alternates(nodes).get('ko'),koPublished?origin+koTarget:undefined,target+' Korean alternate');
     if(route==='/login'){
       assert(!paths.has(target));
       assert(nodes.some(n=>n.tagName==='meta'&&attr(n,'name')==='robots'&&attr(n,'content').includes('noindex')));
@@ -77,6 +82,13 @@ for(const lang of locales){
   }
 }
 console.log('Verified '+localized+' localized HTML pages and '+[...paths].filter(s=>s.includes('/pdf-readings/')).length+' PDF reading editions.');
+for(const route of [...paths].filter(route=>route==='/ko/'||route.startsWith('/ko/'))){
+  const nodes=entries(read(route));
+  assert.equal(attr(nodes[0],'lang'),'ko',route+' lang');
+  assert.deepEqual(canonical(nodes),[origin+route],route+' canonical');
+  assert(alternates(nodes).has('ko'),route+' self alternate');
+}
+assert(![...paths].some(route=>/^\/(?:en|es|pt|zh-Hans|zh-Hant)\/ko\//.test(route)),'Korean routes must not become source routes for other locales');
 
 const sectionIds=['latest-articles','articles','themes','pdf-library','study','company-analysis'];
 const byClass=(nodes,token)=>nodes.filter(n=>attr(n,'class')?.split(/\s+/).includes(token));
@@ -96,6 +108,7 @@ for(const lang of locales){
       assert.deepEqual(links,expected,route+' '+mode+' destinations');
     }
     assert(controls.some(n=>n.tagName==='select'&&attr(n,'data-todoroki-language')!==undefined),route+' language picker');
+    assert(controls.some(n=>n.tagName==='option'&&attr(n,'value')==='ko'),route+' Korean language option');
     assert(controls.some(n=>n.tagName==='a'&&attr(n,'href')==='/'+lang+'/login'),route+' sign-in');
     assert(controls.some(n=>n.tagName==='a'&&attr(n,'href')==='/#todoroki-support'),route+' existing Japanese support entry');
     headers++;
