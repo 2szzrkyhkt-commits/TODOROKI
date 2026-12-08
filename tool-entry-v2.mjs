@@ -32,7 +32,7 @@ function redirect(location,clear=false){const headers={'Location':location,'Cach
  }
  async function stage(db,nonce,from,to){const row=await db.prepare('UPDATE auth_rate_limits SET hits = ? WHERE id = ? AND hits = ? AND expires_at > ? RETURNING id').bind(to,PREFIX+'intent:'+nonce,from,stamp()).first();return !!row;}
  return {
-  async start(request,env){
+  async start(request,env,locale='ja'){
    // Caller must already pass unchanged v1 origin/metadata admission checks.
    if(!['GET','POST'].includes(request.method))return json({valid:false},405);
    if(/prefetch/i.test((request.headers.get('Sec-Purpose')||'')+' '+(request.headers.get('Purpose')||'')))return deny();
@@ -52,7 +52,9 @@ function redirect(location,clear=false){const headers={'Location':location,'Cach
     if(!allowed)return json({valid:false},429);
     const source=raw(),nonce=crypto.randomUUID(),exp=stamp()+120;
     const inserted=await env.DB.prepare('INSERT INTO auth_rate_limits (id,hits,expires_at) VALUES (?,0,?) ON CONFLICT(id) DO NOTHING RETURNING id').bind(PREFIX+'intent:'+nonce,exp).first();if(!inserted)return unavailable();
-    const t=await seal(env.AUTH_SECRET,{kind:'intent-v2',aud:AUD,nonce,exp,src:await hash(source)});
+    const intent={kind:'intent-v2',aud:AUD,nonce,exp,src:await hash(source)};
+    if(locale!=='ja')intent.locale=locale;
+    const t=await seal(env.AUTH_SECRET,intent);
     const r=redirect(SITE+'/prepare?t='+t);r.headers.set('Set-Cookie',cookie(source,120));return r;
    }catch{return unavailable();}
   },
@@ -68,7 +70,11 @@ function redirect(location,clear=false){const headers={'Location':location,'Cach
    try{const source=proof(request);if(!source||url.searchParams.getAll('t').length!==1)return deny();
     const p=await open(env.AUTH_SECRET,url.searchParams.get('t'),'prepared-v2');if(!p||!hex.test(p.src||'')||!hex.test(p.dst||'')||!hex.test(p.ua||'')||p.src!==await hash(source))return deny();
     const t=await seal(env.AUTH_SECRET,{kind:'entry-v2',aud:AUD,nonce:p.nonce,exp:Math.min(stamp()+60,p.exp),dst:p.dst,ua:p.ua});
-    if(!await stage(env.DB,p.nonce,1,2))return deny();return redirect(SITE+'/enter?t='+t,true);
+    if(!await stage(env.DB,p.nonce,1,2))return deny();
+    const destination=new URL('/enter',SITE);
+    destination.searchParams.set('t',t);
+    if(p.locale)destination.searchParams.set('lang',p.locale);
+    return redirect(destination.href,true);
    }catch{return unavailable();}
   },
   async enter(input,env){
