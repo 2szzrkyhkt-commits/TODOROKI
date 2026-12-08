@@ -567,11 +567,11 @@
     "聯絡我們"
   ],
   "電算（3640）は割安か？営業利益46.2％減でも営業CF173.4％増となった理由｜TODOROKI": [
-    "Is Densan (3640) Undervalued? Why Operating Profit Fell 46.2% While Operating Cash Flow Rose 173.4%",
-    " | TODOROKI",
-    "A Densan (3640) está subavaliada? Por que o lucro operacional caiu 46,2%, mas o fluxo de caixa operacional subiu 173,4%",
-    "电算（3640）是否被低估？营业利润下降46.2%，经营现金流为何增长173.4%",
-    "電算（3640）是否被低估？營業利益下降46.2%，營業現金流為何增加173.4%"
+    "Is Densan (3640) Undervalued? Why Operating Profit Fell 46.2% While Operating Cash Flow Rose 173.4% | TODOROKI",
+    "¿Está infravalorada Densan (3640)? Por qué el beneficio operativo cayó un 46,2% y el flujo de caja operativo subió un 173,4% | TODOROKI",
+    "A Densan (3640) está subavaliada? Por que o lucro operacional caiu 46,2%, mas o fluxo de caixa operacional subiu 173,4% | TODOROKI",
+    "电算（3640）是否被低估？营业利润下降46.2%，经营现金流为何增长173.4% | TODOROKI",
+    "電算（3640）是否被低估？營業利益下降46.2%，營業現金流為何增加173.4% | TODOROKI"
   ],
   "最新の企業分析": [
     "Latest company analysis",
@@ -593,5 +593,19 @@
     "Voltar aos artigos de investimento",
     "返回投资文章列表",
     "返回投資文章列表"
+  ],
+  "DCFは保留です。TODOROKIの算式は過去5年の営業CFから有形・無形設備投資を控除したFCFを8％で割り引きますが、最新ツールでは5年分の設備投資内訳を照合できません。投資CF全額を設備投資と代用すると預け金やM&A等まで含み、DCFを誤らせます。": [
+    "DCF is pending. TODOROKI discounts five years of operating CF less tangible and intangible capital spending at 8%, but five years of verified spending detail are unavailable. Substituting all investing CF would include deposits and acquisitions, distorting the valuation.",
+    "El DCF está pendiente. TODOROKI descuenta al 8% cinco años de flujo operativo menos inversión tangible e intangible, pero faltan cinco años de datos verificados. Usar todo el flujo de inversión incluiría depósitos y adquisiciones y distorsionaría el cálculo.",
+    "O DCF está pendente. A TODOROKI desconta a 8% cinco anos de fluxo operacional menos investimentos tangíveis e intangíveis, mas faltam dados verificados. Usar todo o fluxo de investimento incluiria depósitos e aquisições, distorcendo a avaliação.",
+    "DCF暂缓。TODOROKI按8%折现过去五年的经营现金流减有形和无形资本支出，但缺少五年的已核实投资明细。若以全部投资现金流代替资本支出，会包含存款和并购等项目，导致估值失真。",
+    "DCF暫緩。TODOROKI按8%折現過去五年的營業現金流減有形與無形資本支出，但缺少五年的已核實投資明細。若以全部投資現金流代替資本支出，會包含存款和併購等項目，導致估值失真。"
+  ],
+  "半期報告書と最新ツールで電算を分析。営業CF増加の主因とDCF・安全域の確認状況を解説。": [
+    "An analysis of Densan using its half-year report and the latest tool, including the reason for higher operating cash flow and the status of DCF and margin-of-safety calculations.",
+    "Análisis de Densan con el informe semestral y la herramienta más reciente, incluida la causa del aumento del flujo operativo y el estado del DCF y del margen de seguridad.",
+    "Análise da Densan com o relatório semestral e a ferramenta mais recente, incluindo a causa do aumento do fluxo operacional e o status do DCF e da margem de segurança.",
+    "结合半年度报告与最新工具分析电算，说明经营现金流增长原因以及DCF和安全边际的核实情况。",
+    "結合半年度報告與最新工具分析電算，說明營業現金流增加原因以及DCF和安全邊際的核實情況。"
   ]
 }
