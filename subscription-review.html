@@ -35,7 +35,7 @@
     button:hover{filter:brightness(1.12)}
     .summary{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:16px 0 24px}
     .summary-card{padding:16px;border:1px solid #66532d;border-radius:10px;background:#0d0c0a}
-    .summary-card span{display:block;color:var(--muted);font-size:14px}
+    .summary-card>span{display:block;color:var(--muted);font-size:14px}
     .summary-card strong{display:block;margin-top:4px;color:var(--gold);font-size:clamp(23px,5vw,32px);line-height:1.3;overflow-wrap:anywhere}
     .table-wrap{overflow-x:auto}
     table{width:100%;min-width:580px;border-collapse:collapse;font-variant-numeric:tabular-nums}
@@ -143,8 +143,6 @@
     const noName = document.getElementById('no-name-label').textContent;
     const noUse = document.getElementById('no-use-label').textContent;
     const currency = document.getElementById('currency-label').textContent;
-    const monthlyUnit = document.getElementById('monthly-unit').textContent;
-    const annualUnit = document.getElementById('annual-unit').textContent;
 
     function calculate() {
       const allRows = Array.from(form.querySelectorAll('.review-entry')).map(row => ({
@@ -184,7 +182,7 @@
         const annual = document.createElement('td');
         const perUse = document.createElement('td');
         name.textContent = row.name;
-        monthly.textContent = number.format(row.monthly) + ' ' + currency;
+        monthly.textContent = number.format(row.monthly) + currency;
         annual.textContent = number.format(row.monthly * 12) + ' ' + currency;
         perUse.textContent = row.uses === 0 ? noUse : perUseNumber.format(row.monthly / row.uses) + ' ' + currency;
         tr.append(name, monthly, annual, perUse);
