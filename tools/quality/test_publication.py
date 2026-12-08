@@ -17,7 +17,7 @@ class PublicationTests(unittest.TestCase):
    (root/'index.html').write_text('<link rel="canonical" href="'+ORIGIN+'/"><script src="/assets/privacy-controls.js"></script>')
    for n in ('sitemap.xml','sitemap-pdfs.xml'):(root/n).write_text('<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><url><loc>'+ORIGIN+'/</loc></url></urlset>')
    r=run(root,True,lambda p:{'status':403,'inconclusive':True})
-   self.assertEqual(sum(x['state']=='inconclusive' for x in r['checks']),49)
+   self.assertEqual(sum(x['state']=='inconclusive' for x in r['checks']),55)
    for alias in ('/app','/app/','/app/index','/app/index.html'):
     self.assertEqual(next(x['state'] for x in r['checks'] if x['check']=='legacy redirect '+alias),'inconclusive')
    self.assertFalse(any(x['state']=='failed' for x in r['checks']))
