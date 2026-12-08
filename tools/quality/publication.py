@@ -72,7 +72,7 @@ def run(root=ROOT,live=False,reader=read_public):
     try:ok=sitemap_urls(text)==sitemaps[name]
     except ET.ParseError:ok=False
    add('live '+name,ok,**r)
-  for path in ('/es/margin-of-safety.html','/es/mbo-investing.html','/zh-Hans/japanese-stocks.html','/business-ma.html','/business-list.html','/price-value.html','/inflation.html','/investment-list.html','/economy-list.html','/inflation-asset-gap.html','/interest-rate.html'):
+  for path in ('/es/margin-of-safety.html','/es/mbo-investing.html','/zh-Hans/japanese-stocks.html','/business-ma.html','/business-list.html','/price-value.html','/inflation.html','/investment-list.html','/economy-list.html','/inflation-asset-gap.html','/interest-rate.html','/axyz-1381-valuation-20261208.html','/en/axyz-1381-valuation-20261208.html','/es/axyz-1381-valuation-20261208.html','/pt/axyz-1381-valuation-20261208.html','/zh-Hans/axyz-1381-valuation-20261208.html','/zh-Hant/axyz-1381-valuation-20261208.html'):
    r=reader(path);text=r.pop('text','');expected=ORIGIN+path[:-5]
    if r.get('inconclusive'):checks.append({'check':'canonical redirect '+path,'state':'inconclusive',**r});continue
    add('canonical redirect '+path,r.get('status')==200 and r.get('final_url')==expected and index_policy(text)['canonical']==[expected],**r)
