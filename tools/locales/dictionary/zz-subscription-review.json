@@ -257,5 +257,12 @@
     "Lista de calculadoras",
     "计算工具列表",
     "計算工具列表"
+  ],
+  "金額と利用回数は0以上の整数で入力してください。年間合計が安全に計算できる範囲を超える入力はできません。": [
+    "Enter fees and uses as whole numbers of 0 or more. Inputs that make the annual total exceed the safe calculation range are not accepted.",
+    "Introduce las tarifas y el número de usos como números enteros iguales o superiores a 0. No se aceptan datos cuyo gasto anual supere el límite de cálculo seguro.",
+    "Informe as mensalidades e o número de usos como números inteiros iguais ou superiores a 0. Não são aceitos dados cujo total anual exceda o limite de cálculo seguro.",
+    "费用和使用次数请输入大于或等于0的整数。年度总额超过安全计算范围时，不接受该输入。",
+    "費用和使用次數請輸入大於或等於0的整數。年度總額超出安全計算範圍時，不接受該輸入。"
   ]
 }
