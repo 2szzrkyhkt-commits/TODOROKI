@@ -150,7 +150,7 @@
         monthlyRaw: row.querySelector('[data-monthly]').value.trim(),
         usesRaw: row.querySelector('[data-uses]').value.trim()
       }));
-      const entered = allRows.filter(row => row.monthlyRaw !== '' || row.usesRaw !== '');
+      const entered = allRows.filter(row => row.name !== '' || row.monthlyRaw !== '' || row.usesRaw !== '');
       if (!entered.length) {
         status.textContent = emptyMessage;
         results.hidden = true;
@@ -192,6 +192,10 @@
       results.hidden = false;
     }
 
+    form.addEventListener('input', () => {
+      status.textContent = '';
+      results.hidden = true;
+    });
     form.addEventListener('submit', event => {
       event.preventDefault();
       calculate();

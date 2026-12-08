@@ -69,6 +69,18 @@ function add(el,markup) {
 }
 function translate(value,locale) {
   const key=value.trim().replace(/\s+/g,' ');
+  const pageCount = /^(\d+)ページを掲載$/.exec(key);
+  if (pageCount) {
+    const count = pageCount[1];
+    const labels = {
+      en: count + ' pages listed',
+      es: count + ' páginas en el índice',
+      pt: count + ' páginas no índice',
+      'zh-Hans': '共 ' + count + ' 个页面',
+      'zh-Hant': '共 ' + count + ' 個頁面'
+    };
+    return value.replace(key, labels[locale]);
+  }
   if((!japanese.test(key) && !/^\d+(?:\.\d+)?％$/.test(key)) || /^(?:https?:\/\/|\/)[^\s]*$|^[^\s]+\.pdf$/i.test(key)) return value;
   units.add(key);
   if(inventory) return value;
