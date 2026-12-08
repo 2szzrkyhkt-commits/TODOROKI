@@ -18,7 +18,7 @@ for(const [slug,cfg]of Object.entries(configurations)){
  if(!cfg.dir)throw Error('Missing local Sites candidate for '+slug);
  const site=(await import(pathToFileURL(cfg.dir+'/dist/server/index.js'))).default,S='https://'+cfg.host+'.easysquid66.chatgpt.site';
  const dest=(url,cookie,ua=destUA,method='GET')=>site.fetch(new Request(url,{method,headers:{'User-Agent':ua,...(cookie?{Cookie:cookie}:{})}}),{});
- let r=await sourceCall(O+'/api/tools/'+slug);assert.equal(r.status,303);const sourceCookie=pair(r),prepareURL=r.headers.get('Location');
+ let r=await sourceCall(O+'/api/tools/'+slug+'?lang=en');assert.equal(r.status,303);const sourceCookie=pair(r),prepareURL=r.headers.get('Location');
  assert.equal((await dest(prepareURL,null,destUA,'HEAD')).status,405);
  assert.equal((await dest(S+'/enter?t='+new URL(prepareURL).searchParams.get('t'))).status,403);
  r=await dest(prepareURL);assert.equal(r.status,303);const proofCookie=pair(r),finishURL=r.headers.get('Location');assert.equal(new URL(finishURL).pathname,'/api/tools/'+slug+'-finish');
@@ -30,7 +30,7 @@ for(const [slug,cfg]of Object.entries(configurations)){
  assert.equal((await dest(entryURL)).status,403);
  assert.equal((await dest(entryURL,cfg.proof+'='+'a'.repeat(64))).status,403);
  assert.equal((await dest(entryURL,proofCookie,sourceUA)).status,403);
- r=await dest(entryURL,proofCookie);assert.equal(r.status,303);const sessionCookie=pair(r);assert.ok(sessionCookie.startsWith(cfg.session+'='));
+ r=await dest(entryURL,proofCookie);assert.equal(r.status,303);assert.equal(r.headers.get('Location'),'/?lang=en');const sessionCookie=pair(r);assert.ok(sessionCookie.startsWith(cfg.session+'='));
  assert.equal((await dest(entryURL,proofCookie)).status,403);
  r=await dest(S+'/',sessionCookie);assert.equal(r.status,200);assert.match(await r.text(),/TODOROKI/);
  assert.equal((await dest(S+'/',sessionCookie,sourceUA)).status,303);assert.equal((await dest(S+'/')).status,303);
