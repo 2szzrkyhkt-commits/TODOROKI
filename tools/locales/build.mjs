@@ -73,6 +73,18 @@ function translate(value,locale) {
   if((!japanese.test(key) && !/^\d+(?:\.\d+)?％$/.test(key)) || /^(?:https?:\/\/|\/)[^\s]*$|^[^\s]+\.pdf$/i.test(key)) return value;
   units.add(key);
   if(inventory) return value;
+  const pageCount=/^(\d+)ページを掲載$/.exec(key);
+  if(pageCount){
+    const number=pageCount[1];
+    const translatedCount={
+      en:number+' pages listed',
+      es:number+' páginas listadas',
+      pt:number+' páginas listadas',
+      'zh-Hans':'收录'+number+'个页面',
+      'zh-Hant':'收錄'+number+'個頁面'
+    }[locale];
+    if(translatedCount)return value.replace(/\S[\s\S]*\S|\S/u,()=>translatedCount);
+  }
   const result=Object.hasOwn(strings,key) && strings[key][locales.indexOf(locale)];
   if(!result) {missing.add(key);return value;}
   return value.replace(/\S[\s\S]*\S|\S/u,()=>result);
