@@ -92,7 +92,7 @@
         <p id="status" role="status" aria-live="polite"></p>
         <p id="empty-message" class="sr-only">月額料金または月の利用回数を入力してください。</p>
         <p id="required-message" class="sr-only">入力した項目は、月額料金と月の利用回数の両方を入力してください。</p>
-        <p id="validation-message" class="sr-only">金額と利用回数は0以上の整数で入力してください。</p>
+        <p id="validation-message" class="sr-only">金額と利用回数は0以上の整数で入力してください。年間合計が安全に計算できる範囲を超える入力はできません。</p>
         <p id="no-name-label" class="sr-only">名称未入力</p>
         <p id="no-use-label" class="sr-only">利用なし</p>
         <p id="currency-label" class="sr-only">円</p>
@@ -166,7 +166,7 @@
         monthly: Number(row.monthlyRaw),
         uses: Number(row.usesRaw)
       }));
-      if (values.some(row => !Number.isSafeInteger(row.monthly) || !Number.isSafeInteger(row.uses) || row.monthly < 0 || row.uses < 0)) {
+      if (values.some(row => !Number.isSafeInteger(row.monthly) || !Number.isSafeInteger(row.uses) || row.monthly < 0 || row.uses < 0) || values.reduce((sum, row) => sum + row.monthly, 0) > Math.floor(Number.MAX_SAFE_INTEGER / 12)) {
         status.textContent = validationMessage;
         results.hidden = true;
         return;
