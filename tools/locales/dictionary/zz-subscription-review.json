@@ -1,0 +1,268 @@
+{
+  "サブスク見直し計算ツール｜利用頻度と年間費用を比較｜TODOROKI": [
+    "Subscription Cost Review Calculator | Compare Annual Spend and Cost per Use | TODOROKI",
+    "Calculadora para revisar suscripciones | Compara el gasto anual y el costo por uso | TODOROKI",
+    "Calculadora para rever assinaturas | Compare o gasto anual e o custo por uso | TODOROKI",
+    "订阅支出评估计算器｜比较年度费用与单次使用成本｜TODOROKI",
+    "訂閱支出檢視計算器｜比較年度費用與單次使用成本｜TODOROKI"
+  ],
+  "月額料金と月の利用回数から、サブスクの年間費用と1回あたりの費用を自分の基準で比較できます。": [
+    "Compare a subscription's annual cost and cost per use from its monthly fee and usage, using your own criteria.",
+    "Compara el costo anual y el costo por uso de una suscripción a partir de su tarifa mensual y frecuencia de uso, según tus propios criterios.",
+    "Compare o custo anual e o custo por uso de uma assinatura a partir da mensalidade e da frequência de uso, usando seus próprios critérios.",
+    "根据月费和每月使用次数，按照自己的标准比较订阅服务的年度费用和单次使用成本。",
+    "根據月費和每月使用次數，依照自己的標準比較訂閱服務的年度費用和單次使用成本。"
+  ],
+  "複利・積立投資、損益分岐点、サブスクの年間費用を無料で計算。入力はページ内で処理します。登録不要。": [
+    "Calculate compound growth, regular investments, break-even points, and annual subscription costs for free. Inputs are processed on this page. No registration required.",
+    "Calcula gratis el interés compuesto, la inversión periódica, el punto de equilibrio y el gasto anual en suscripciones. Los datos se procesan en esta página. No hace falta registrarse.",
+    "Calcule gratuitamente juros compostos, investimentos periódicos, ponto de equilíbrio e gasto anual com assinaturas. Os dados são processados nesta página. Não é necessário cadastro.",
+    "免费计算复利、定期投资、盈亏平衡点和订阅年度费用。输入内容仅在本页处理，无需注册。",
+    "免費計算複利、定期投資、損益兩平點和訂閱年度費用。輸入內容僅在本頁處理，無需註冊。"
+  ],
+  "サブスクの支出を見直す": [
+    "Review subscription spending",
+    "Revisa tus gastos en suscripciones",
+    "Revise seus gastos com assinaturas",
+    "检查订阅支出",
+    "檢視訂閱支出"
+  ],
+  "月額料金と月の利用回数から、年間費用と1回あたりの費用を計算します。": [
+    "Calculate annual cost and cost per use from the monthly fee and number of uses per month.",
+    "Calcula el gasto anual y el costo por uso a partir de la tarifa mensual y el número de usos al mes.",
+    "Calcule o gasto anual e o custo por uso com base na mensalidade e no número de usos por mês.",
+    "根据月费和每月使用次数，计算年度费用和单次使用成本。",
+    "根據月費和每月使用次數，計算年度費用和單次使用成本。"
+  ],
+  "入力内容はこのページ内だけで計算し、保存・送信しません。": [
+    "Your entries are calculated on this page and are not saved or sent.",
+    "Los datos se calculan en esta página y no se guardan ni se envían.",
+    "Os dados são calculados nesta página e não são salvos nem enviados.",
+    "输入内容仅在本页计算，不会保存或发送。",
+    "輸入內容僅在本頁計算，不會儲存或傳送。"
+  ],
+  "サービスごとの費用を入力": [
+    "Enter each service's costs",
+    "Introduce los costos de cada servicio",
+    "Informe os custos de cada serviço",
+    "输入各项服务的费用",
+    "輸入各項服務的費用"
+  ],
+  "サービス名": [
+    "Service name",
+    "Nombre del servicio",
+    "Nome do serviço",
+    "服务名称",
+    "服務名稱"
+  ],
+  "月額料金（円）": [
+    "Monthly fee (JPY)",
+    "Tarifa mensual (JPY)",
+    "Mensalidade (JPY)",
+    "月费（日元）",
+    "月費（日圓）"
+  ],
+  "月の利用回数": [
+    "Uses per month",
+    "Usos al mes",
+    "Usos por mês",
+    "每月使用次数",
+    "每月使用次數"
+  ],
+  "例：動画配信": [
+    "e.g., video streaming",
+    "p. ej., streaming de video",
+    "ex.: streaming de vídeo",
+    "例如：视频流媒体",
+    "例如：影音串流"
+  ],
+  "費用を計算": [
+    "Calculate costs",
+    "Calcular costos",
+    "Calcular custos",
+    "计算费用",
+    "計算費用"
+  ],
+  "入力を消去": [
+    "Clear entries",
+    "Borrar datos",
+    "Limpar dados",
+    "清除输入",
+    "清除輸入"
+  ],
+  "月額料金または月の利用回数を入力してください。": [
+    "Enter a monthly fee or number of uses per month.",
+    "Introduce una tarifa mensual o el número de usos al mes.",
+    "Informe uma mensalidade ou o número de usos por mês.",
+    "请输入月费或每月使用次数。",
+    "請輸入月費或每月使用次數。"
+  ],
+  "入力した項目は、月額料金と月の利用回数の両方を入力してください。": [
+    "For each entry, enter both the monthly fee and the number of uses per month.",
+    "Para cada servicio, introduce tanto la tarifa mensual como el número de usos al mes.",
+    "Para cada serviço, informe tanto a mensalidade quanto o número de usos por mês.",
+    "每个已填写项目都需要输入月费和每月使用次数。",
+    "每個已填寫項目都需要輸入月費和每月使用次數。"
+  ],
+  "金額と利用回数は0以上の整数で入力してください。": [
+    "Enter the fee and number of uses as whole numbers of 0 or more.",
+    "Introduce la tarifa y el número de usos como números enteros iguales o superiores a 0.",
+    "Informe a mensalidade e o número de usos como números inteiros iguais ou superiores a 0.",
+    "费用和使用次数请输入大于或等于0的整数。",
+    "費用和使用次數請輸入大於或等於0的整數。"
+  ],
+  "名称未入力": [
+    "Name not entered",
+    "Sin nombre",
+    "Sem nome",
+    "未填写名称",
+    "未填寫名稱"
+  ],
+  "利用なし": [
+    "No use",
+    "Sin uso",
+    "Sem uso",
+    "未使用",
+    "未使用"
+  ],
+  "月額合計": [
+    "Total monthly cost",
+    "Costo mensual total",
+    "Custo mensal total",
+    "月费合计",
+    "月費合計"
+  ],
+  "円／月": [
+    "JPY / month",
+    "JPY / mes",
+    "JPY / mês",
+    "日元／月",
+    "日圓／月"
+  ],
+  "年間合計": [
+    "Total annual cost",
+    "Costo anual total",
+    "Custo anual total",
+    "年度费用合计",
+    "年度費用合計"
+  ],
+  "円／年": [
+    "JPY / year",
+    "JPY / año",
+    "JPY / ano",
+    "日元／年",
+    "日圓／年"
+  ],
+  "サービス別の内訳": [
+    "Breakdown by service",
+    "Desglose por servicio",
+    "Detalhamento por serviço",
+    "按服务分类",
+    "按服務分類"
+  ],
+  "サービス": [
+    "Service",
+    "Servicio",
+    "Serviço",
+    "服务",
+    "服務"
+  ],
+  "月額": [
+    "Monthly",
+    "Mensual",
+    "Mensal",
+    "月费",
+    "月費"
+  ],
+  "年額": [
+    "Annual",
+    "Anual",
+    "Anual",
+    "年费",
+    "年費"
+  ],
+  "1回あたり": [
+    "Per use",
+    "Por uso",
+    "Por uso",
+    "单次使用",
+    "單次使用"
+  ],
+  "利用回数が0の項目は、1回あたりの費用を計算できません。": [
+    "Cost per use cannot be calculated when the number of uses is 0.",
+    "No se puede calcular el costo por uso cuando el número de usos es 0.",
+    "Não é possível calcular o custo por uso quando o número de usos é 0.",
+    "使用次数为0时，无法计算单次使用成本。",
+    "使用次數為0時，無法計算單次使用成本。"
+  ],
+  "数値の見方": [
+    "How to read the numbers",
+    "Cómo interpretar las cifras",
+    "Como interpretar os valores",
+    "如何理解这些数字",
+    "如何理解這些數字"
+  ],
+  "年額は月額の12倍、1回あたりの費用は月額を月の利用回数で割った値です。": [
+    "Annual cost is the monthly fee multiplied by 12. Cost per use is the monthly fee divided by monthly uses.",
+    "El costo anual es la tarifa mensual multiplicada por 12. El costo por uso es la tarifa mensual dividida por los usos mensuales.",
+    "O custo anual é a mensalidade multiplicada por 12. O custo por uso é a mensalidade dividida pelos usos mensais.",
+    "年度费用为月费乘以12。单次使用成本为月费除以每月使用次数。",
+    "年度費用為月費乘以12。單次使用成本為月費除以每月使用次數。"
+  ],
+  "料金だけでは「割高」「ムダ」と一律に判定できません。利用頻度・必要性・予算と照らし、自分で見直す材料にしてください。": [
+    "Price alone cannot determine whether a service is expensive or wasteful. Compare usage, need, and budget, and use the results to make your own review.",
+    "El precio por sí solo no permite decidir si un servicio es caro o innecesario. Compara la frecuencia de uso, la necesidad y tu presupuesto para decidir si quieres revisarlo.",
+    "O preço, por si só, não determina se um serviço é caro ou desnecessário. Compare a frequência de uso, a necessidade e o orçamento para decidir se deseja revê-lo.",
+    "仅凭价格无法一概判断服务是否昂贵或浪费。请结合使用频率、必要性和预算，自行评估是否需要调整。",
+    "僅憑價格無法一概判斷服務是否昂貴或浪費。請結合使用頻率、必要性和預算，自行評估是否需要調整。"
+  ],
+  "この計算は入力内容だけを使う目安です。サービスの価値や解約の要否を自動判定しません。契約変更の前に、各サービスの契約条件をご確認ください。": [
+    "This is an estimate based only on your entries. It does not judge a service's value or decide whether to cancel. Review each service's terms before changing a contract.",
+    "Este cálculo es orientativo y solo usa los datos que introduces. No evalúa el valor del servicio ni decide si debes cancelarlo. Revisa las condiciones de cada servicio antes de cambiar un contrato.",
+    "Este cálculo é apenas uma estimativa baseada nos dados informados. Ele não avalia o valor do serviço nem decide se deve ser cancelado. Confira os termos de cada serviço antes de alterar um contrato.",
+    "此计算仅根据输入内容提供参考，不会自动评估服务价值或判断是否应取消。更改合约前，请查看各项服务的条款。",
+    "此計算僅根據輸入內容提供參考，不會自動評估服務價值或判斷是否應取消。更改合約前，請查看各項服務的條款。"
+  ],
+  "サブスク支出の見直し計算": [
+    "Subscription spending review",
+    "Revisión del gasto en suscripciones",
+    "Revisão de gastos com assinaturas",
+    "订阅支出评估",
+    "訂閱支出檢視"
+  ],
+  "月額料金と利用回数から、年間費用と1回あたりの費用を比較できます。サービスの価値を自動判定せず、自分の基準で見直すためのツールです。": [
+    "Compare annual cost and cost per use from monthly fees and usage. The tool does not judge a service's value; it helps you review costs using your own criteria.",
+    "Compara el costo anual y el costo por uso según la tarifa mensual y el uso. No juzga el valor de un servicio; te ayuda a revisar los gastos con tus propios criterios.",
+    "Compare o custo anual e o custo por uso com base na mensalidade e na frequência de uso. A ferramenta não julga o valor do serviço; ajuda você a revisar os gastos segundo seus critérios.",
+    "根据月费和使用次数比较年度费用与单次使用成本。工具不会评判服务价值，可帮助你按自己的标准检查支出。",
+    "根據月費和使用次數比較年度費用與單次使用成本。工具不會評判服務價值，可協助你依自己的標準檢視支出。"
+  ],
+  "サブスク支出を計算する →": [
+    "Calculate subscription costs →",
+    "Calcular el gasto en suscripciones →",
+    "Calcular gastos com assinaturas →",
+    "计算订阅支出 →",
+    "計算訂閱支出 →"
+  ],
+  "計算ツール一覧へ戻る": [
+    "Back to the calculator list",
+    "Volver a la lista de calculadoras",
+    "Voltar à lista de calculadoras",
+    "返回计算工具列表",
+    "返回計算工具列表"
+  ],
+  "計算ツール一覧": [
+    "Calculator list",
+    "Lista de calculadoras",
+    "Lista de calculadoras",
+    "计算工具列表",
+    "計算工具列表"
+  ],
+  "金額と利用回数は0以上の整数で入力してください。年間合計が安全に計算できる範囲を超える入力はできません。": [
+    "Enter fees and uses as whole numbers of 0 or more. Inputs that make the annual total exceed the safe calculation range are not accepted.",
+    "Introduce las tarifas y el número de usos como números enteros iguales o superiores a 0. No se aceptan datos cuyo gasto anual supere el límite de cálculo seguro.",
+    "Informe as mensalidades e o número de usos como números inteiros iguais ou superiores a 0. Não são aceitos dados cujo total anual exceda o limite de cálculo seguro.",
+    "费用和使用次数请输入大于或等于0的整数。年度总额超过安全计算范围时，不接受该输入。",
+    "費用和使用次數請輸入大於或等於0的整數。年度總額超出安全計算範圍時，不接受該輸入。"
+  ]
+}
