@@ -691,5 +691,47 @@
     "| Mercado de ações e fatores sazonais",
     "｜股市与季节因素",
     "｜股市與季節因素"
+  ],
+  "これらは年末の外食需要や売上の実績を示すデータです。忘年会需要が特定企業の利益や株価を押し上げたことまで証明するものではありません。株価への影響を確かめるには、対象銘柄の発表日・株価騰落率をTOPIXなど市場全体と比較し、同時期の決算、金利、為替など他の材料も切り分ける必要があります。": [
+    "These figures show year-end restaurant demand and sales. They do not prove that year-end party demand increased any specific company’s profits or share price. To assess share-price effects, compare each stock’s announcement date and return with the broader market, such as TOPIX, and separate other factors such as earnings, interest rates and exchange rates.",
+    "Estos datos muestran la demanda y las ventas de restaurantes de fin de año. No prueban que esa demanda haya impulsado los beneficios o las acciones de una empresa concreta. Para evaluar el efecto bursátil, compare la fecha del anuncio y la variación de cada acción con el mercado, por ejemplo el TOPIX, y separe otros factores como resultados, tipos de interés y divisas.",
+    "Esses dados mostram a demanda e as vendas de restaurantes no fim do ano. Não provam que a demanda por confraternizações tenha aumentado o lucro ou o preço das ações de uma empresa específica. Para avaliar o efeito nas ações, compare a data do anúncio e a variação de cada ação com o mercado, como o TOPIX, e separe outros fatores, como resultados, juros e câmbio.",
+    "这些数据反映年末餐饮需求及销售业绩，并不能证明年末聚会需求推动了某家公司的利润或股价。要评估对股价的影响，应将相关股票的公告日期及涨跌幅与TOPIX等整体市场比较，并区分同期业绩、利率和汇率等其他因素。",
+    "這些資料反映年末餐飲需求及銷售表現，並不能證明年末聚會需求推升了特定公司的利潤或股價。要評估對股價的影響，應將相關股票的公告日期及漲跌幅與TOPIX等整體市場比較，並區分同期業績、利率和匯率等其他因素。"
+  ],
+  "ワタミの月次実績でも、2025年12月の国内外食（既存店、SUBWAYを除く）は売上高が前年同月比106.1%、客数105.4%、客単価100.7%でした。企業の既存店データと業界全体の数値は対象範囲が異なるため、同じ市場全体の数字として足し合わせることはできません。": [
+    "Watami’s monthly data show that domestic food-service same-store sales, excluding Subway, were 106.1% of December 2024 levels in December 2025; customer count was 105.4% and average spend 100.7%. A company’s same-store data and industry-wide figures cover different scopes and should not be combined as if they were the same market total.",
+    "En los datos mensuales de Watami, las ventas comparables de sus restaurantes en Japón, sin Subway, fueron el 106,1 % del mismo mes del año anterior en diciembre de 2025; los clientes, el 105,4 %, y el gasto medio, el 100,7 %. Los datos comparables de una empresa y las cifras de toda la industria tienen alcances distintos y no deben sumarse como si representaran el mismo mercado.",
+    "Nos dados mensais da Watami, as vendas comparáveis de restaurantes no Japão, excluindo Subway, foram 106,1% do mesmo mês do ano anterior em dezembro de 2025; o número de clientes foi 105,4% e o gasto médio, 100,7%. Dados comparáveis de uma empresa e números de todo o setor têm escopos diferentes e não devem ser somados como se fossem o mesmo total de mercado.",
+    "Watami月度数据也显示，2025年12月其日本国内餐饮同店销售额（不含SUBWAY）为上年同期的106.1%，顾客数为105.4%，客单价为100.7%。单一公司的同店数据与整个行业的数据统计范围不同，不能当作同一市场总量相加。",
+    "Watami月度資料亦顯示，2025年12月其日本國內餐飲同店銷售額（不含SUBWAY）為去年同期的106.1%，顧客數為105.4%，客單價為100.7%。單一公司的同店資料與整體產業資料統計範圍不同，不能當作同一市場總量相加。"
+  ],
+  "ワタミ株式会社「月次推移」（2025年12月・2026年10月）": [
+    "Watami Co., “Monthly trends” (December 2025 and October 2026)",
+    "Watami Co., «Evolución mensual» (diciembre de 2025 y octubre de 2026)",
+    "Watami Co., “Evolução mensal” (dezembro de 2025 e outubro de 2026)",
+    "Watami株式会社《月度趋势》（2025年12月、2026年10月）",
+    "Watami株式會社《月度趨勢》（2025年12月、2026年10月）"
+  ],
+  "公表データで見る年末の外食需要": [
+    "Year-end restaurant demand in published data",
+    "La demanda gastronómica de fin de año según datos publicados",
+    "A demanda por restaurantes no fim do ano segundo dados divulgados",
+    "从公开数据看年末餐饮需求",
+    "從公開資料看年末餐飲需求"
+  ],
+  "日本フードサービス協会「外食産業市場動向調査」（2025年12月）": [
+    "Japan Food Service Association, “Food service industry market trends survey” (December 2025)",
+    "Asociación Japonesa de Servicios de Alimentación, «Encuesta sobre tendencias del mercado de la restauración» (diciembre de 2025)",
+    "Associação Japonesa de Serviços de Alimentação, “Pesquisa de tendências do mercado de alimentação fora do lar” (dezembro de 2025)",
+    "日本食品服务协会《餐饮业市场趋势调查》（2025年12月）",
+    "日本食品服務協會《餐飲業市場趨勢調查》（2025年12月）"
+  ],
+  "日本フードサービス協会の2025年12月「外食産業市場動向調査」では、パブ・居酒屋業態の全店売上高は前年同月比106.3%、客数は103.9%でした。協会は、月後半や年末の小グループ・個人の宴会需要が堅調だったと説明しています。": [
+    "In the Japan Food Service Association’s December 2025 market survey, total pub and izakaya sales were 106.3% of the prior-year month and customer counts were 103.9%. The association said demand for small-group and individual gatherings remained firm in the latter half of the month and at year-end.",
+    "En la encuesta de diciembre de 2025 de la Asociación Japonesa de Servicios de Alimentación, las ventas totales de pubs e izakayas fueron el 106,3 % del año anterior y el número de clientes, el 103,9 %. La asociación indicó que la demanda de reuniones de grupos pequeños y particulares se mantuvo firme en la segunda mitad del mes y a fin de año.",
+    "Na pesquisa de dezembro de 2025 da Associação Japonesa de Serviços de Alimentação, as vendas totais de pubs e izakayas foram 106,3% do ano anterior e o número de clientes, 103,9%. A associação informou que a demanda por encontros de pequenos grupos e individuais permaneceu firme na segunda metade do mês e no fim do ano.",
+    "日本食品服务协会2025年12月《餐饮业市场趋势调查》显示，酒吧与居酒屋业态全店销售额为上年同期的106.3%，顾客数为103.9%。协会表示，月后半段及年末的小团体和个人聚会需求保持稳健。",
+    "日本食品服務協會2025年12月《餐飲業市場趨勢調查》顯示，酒吧與居酒屋業態全店銷售額為去年同期的106.3%，顧客數為103.9%。協會表示，月後半段及年末的小團體與個人聚會需求維持穩健。"
   ]
 }
