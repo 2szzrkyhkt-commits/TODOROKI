@@ -52,3 +52,13 @@ test('key article copy is translated in all five existing locales', () => {
     assert.ok(dictionary[key].every(value => value.length > 20), key);
   }
 });
+
+
+test('Spanish financial translations preserve the billion-yen scale', () => {
+  const spanish = Object.values(dictionary).map(values => values[1] || '').join(' ');
+  assert.doesNotMatch(spanish, /millones de millones/);
+  assert.equal(dictionary['87.87億円'][1], '¥8.787 millones');
+  assert.equal(dictionary['235.00億円'][1], '¥23.500 millones');
+  assert.equal(dictionary['24.65億円'][1], '¥2.465 millones');
+  assert.match(dictionary['半期報告書の連結キャッシュフロー計算書によると、営業CFは前年同期の12.73億円から34.79億円へ増加しました。（34.78997÷12.72706−1）×100＝173.4％です。'][1], /¥1\.273 millones a ¥3\.479 millones/);
+});
