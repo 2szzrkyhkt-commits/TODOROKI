@@ -1,6 +1,7 @@
 import {createToolV2} from './tool-entry-v2.mjs';
 import {readHomePopular, refreshHomePopular} from './home-popular.mjs';
 import {taxPublicFeed} from './tax-public-feed.mjs';
+import {treasuryYieldApi} from './equity/treasury-10y-api.js';
 const ORIGIN = 'https://todoroki-gold.com';
 // Only byte-identical PDF aliases share a canonical target. Keep downloads and ranges intact.
 const PDF_CANONICAL = new Map([
@@ -220,6 +221,7 @@ export default {
   },
   async fetch(request, env) {
     const url = new URL(request.url);
+    if (url.pathname === '/api/treasury-10y') return treasuryYieldApi(request, env);
     if (BULL_VIDEO_PATHS.has(url.pathname)) return serveBullVideo(request, env.ASSETS);
     if (url.pathname === '/api/home-popular') {
       if (request.method !== 'GET') return json({ error: 'Method not allowed' }, 405);
