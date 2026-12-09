@@ -47,6 +47,31 @@ assert.equal(body.previous.date,'2026-12-04');
 assert.equal(body.sourceName,'FRED DGS10');
 assert.equal('source' in body,false,'source URL stays out of the API response');
 
+const history=[];
+let state=null;
+const failures=[];
+const db={prepare(sql){
+  const values=[];
+  const statement={bind(...args){values.push(...args);return statement;},async run(){
+    if(sql.includes('INSERT OR IGNORE INTO treasury_dgs10_history')) history.push({date:values[0],percent:values[1],fetchedAt:values[2]});
+    if(sql.includes('INSERT INTO treasury_dgs10_state')) state={observation_date:values[0],annual_percent:values[1],last_successful_fetch_at:values[2],last_attempt_at:values[3],status:'current'};
+    if(sql.includes('INSERT OR IGNORE INTO treasury_dgs10_fetch_failures')) failures.push({attemptedAt:values[0],code:'upstream_unavailable'});
+    if(sql.includes('UPDATE treasury_dgs10_state')) state={...state,last_attempt_at:values[0],status:'stale'};
+    return {};
+  },async first(){return sql.includes('SELECT observation_date')?state:null;}};
+  return statement;
+}};
+const persistedApi=await treasuryYieldApi(new Request('https://todoroki-gold.com/api/treasury-10y',{headers:{Origin:origin}}),{DB:db},async()=>({ok:true,text:async()=>csv}),()=>new Date('2026-12-09T00:00:00.000Z'));
+assert.equal((await persistedApi.json()).historySaved,true);
+assert.equal(history.length,1);
+const failedApi=await treasuryYieldApi(new Request('https://todoroki-gold.com/api/treasury-10y',{headers:{Origin:origin}}),{DB:db},async()=>{throw Error('offline')},()=>new Date('2026-12-09T00:10:00.000Z'));
+assert.equal(failedApi.status,200);
+const failedBody=await failedApi.json();
+assert.equal(failedBody.status,'stale');
+assert.equal(failedBody.percent,5.01);
+assert.equal(failedBody.lastSuccessfulFetchAt,'2026-12-09T00:00:00.000Z');
+assert.equal(failures.length,1);
+
 const staleApi=await treasuryYieldApi(new Request('https://todoroki-gold.com/api/treasury-10y',{headers:{Origin:'https://attacker.invalid'}}),{},async()=>{throw Error('blocked')});
 assert.equal(staleApi.status,403);
-console.log('PASS DGS10 parsing, unit conversion, valuation, strict safety yield, metadata and CORS');
+console.log('PASS DGS10 parsing, unit conversion, valuation, strict safety yield, persistence, stale fallback, metadata and CORS');
