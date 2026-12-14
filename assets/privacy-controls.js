@@ -86,6 +86,23 @@
    adFree:"本页不会加载广告。",
    advertiser:"访问广告主网站"
   },
+  "ko":{
+   open:"개인정보 설정",
+   title:"광고 및 방문 통계 설정",
+   description:"선택하기 전에는 선택 사항인 태그를 불러오지 않습니다. 거부해도 기사와 PDF를 볼 수 있습니다.",
+   analytics:"방문 통계 수집 허용",
+   advertising:"광고 태그 및 이미지 허용",
+   dataUse:"데이터 수신처, 전송 항목 및 이용 목적(일본어)",
+   reject:"모두 거부",
+   save:"선택 저장",
+   close:"닫기",
+   openLabel:"개인정보 설정 열기(선택적 방문 통계 및 광고 꺼짐)",
+   optional:"개인정보 설정(선택 사항)",
+   readOnly:"이 페이지에서는 광고와 방문 통계 서비스를 불러오지 않으며 저장된 설정을 변경할 수 없습니다.",
+   blocked:"지역, 개인정보 보호 신호 또는 페이지 설정에 따라 선택 태그가 꺼져 있습니다.",
+   adFree:"이 페이지에서는 광고를 불러오지 않습니다.",
+   advertiser:"광고주 사이트 방문"
+  },
   "zh-Hant":{
    open:"隱私設定",
    title:"廣告與瀏覽統計設定",
@@ -110,7 +127,7 @@
  const labels=copy[locale];
  const localized=!!prefix || document.documentElement.hasAttribute?.('data-localized-content')===true;
  const path=prefix ? location.pathname.slice(prefix.length+1) : location.pathname;
- const dataUsePath=(localized && locale!=='ja' ? '/'+locale : '')+'/data-use';
+ const dataUsePath=(localized && locale!=='ja' && locale!=='ko' ? '/'+locale : '')+'/data-use';
  const key='todoroki_privacy_v1',sensitive=/^\/(?:login|privacy|contact|data-use)(?:\.html)?\/?$/.test(path);let region={optionalAllowed:false},prefs={analytics:false,ads:false},initial=true,ready=false,activated=false;
  try{const p=JSON.parse(localStorage.getItem(key));if(p&&p.version===1&&Date.now()-p.time<15552000000){prefs={analytics:p.analytics===true,ads:p.ads===true};initial=false}}catch{}
  function script(src){const s=document.createElement('script');s.async=true;s.src=src;s.crossOrigin='anonymous';document.head.append(s)}
