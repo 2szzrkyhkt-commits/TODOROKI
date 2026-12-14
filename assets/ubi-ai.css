@@ -1,0 +1,110 @@
+/* TODOROKI economics feature */
+:root{color-scheme:dark;--ink:#fbf6e9;--gold:#f1ce7c;--hint:#c8c4bc;--line:#494132;--teal:#89d5c1}
+*{box-sizing:border-box}
+body{margin:0;color:#eae6dd;background:#0a0c0e;font:17px/1.9 system-ui,-apple-system,sans-serif}
+main,footer{width:min(1120px,92%);margin-inline:auto;overflow-wrap:anywhere}
+main,section{scroll-margin-top:155px}
+main{padding-block:clamp(26px,5vw,62px)}
+a{color:var(--gold);text-underline-offset:.25em;text-decoration-thickness:1px}
+a:focus-visible,summary:focus-visible,input:focus-visible+span{outline:3px solid var(--teal);outline-offset:2px}
+#ubi p,dl,aside,.jumps,.learn,#ubi h2{max-width:770px;margin-inline:auto}
+.mast{max-width:958px;margin:auto}
+.byline{font-size:.8rem;letter-spacing:.07em;color:var(--hint);font-variant-numeric:tabular-nums}
+.byline span{color:var(--gold);font-weight:700}
+h1,h2,h3,dt{color:var(--ink);text-wrap:pretty;line-height:1.42}
+h1{margin:14px auto 28px;font-size:clamp(1.78rem,4vw,3.12rem);font-family:Georgia,"Yu Mincho","Hiragino Mincho ProN",serif;letter-spacing:-.014em;text-wrap:balance}
+.hero{display:block;width:100%;height:auto;border-radius:5px}
+.lead,.close{font-size:clamp(1.17rem,2.2vw,1.37rem);color:var(--ink);margin-block:1.55em .8em;font-weight:580}
+.jumps{margin-block:25px;display:flex;gap:14px;align-items:baseline;flex-wrap:wrap;font-size:1rem}
+.jumps>a,summary{padding:9px 16px;border:1px solid var(--line);border-radius:6px;cursor:pointer;color:var(--gold);font-weight:650}
+.jumps>a{color:#17130e;background:var(--gold);text-decoration:none}
+details[open]{width:100%}
+.jumps li{margin-block:.6em}
+#ubi h2{display:flex;align-items:baseline;gap:.65em;border-top:1px solid var(--line);margin-top:clamp(48px,7vw,85px);padding-top:24px;font-size:clamp(1.33rem,2.6vw,1.88rem)}
+#ubi h2 span{font:italic 1.16em/1.25 Georgia,serif;color:var(--gold)}
+h3{font-size:1.22em;margin-block:0 1em}
+figure,.sheet{max-width:950px;margin:26px auto}
+figure{padding:clamp(16px,3vw,32px);background:#13181b;border:1px solid #2f3b3c;border-radius:10px}
+figcaption,.note,.refs{color:var(--hint);font-size:.9rem;line-height:1.72}
+figcaption{margin-top:19px}
+.chain,.routes ul{display:flex;list-style:none;padding:0;margin:0;gap:30px}
+.chain li,.routes li{flex:1;position:relative;text-align:center;align-content:center;padding:14px 10px;background:#1c2628;border:1px solid #344748;border-radius:6px;line-height:1.55}
+.chain li+li:before,.routes li:before{content:"→";color:var(--teal);position:absolute;left:-30px;width:30px;top:50%;transform:translateY(-50%)}
+.routes{display:grid;grid-template-columns:1fr 1.4fr;align-items:center}
+.routes strong{font-size:1.16rem;color:var(--gold);padding-right:1rem}
+.routes ul{flex-direction:column;gap:9px;border-left:1px solid #39625c;padding-left:30px}
+.routes li{text-align:left;padding:9px 16px}
+.routes figcaption{grid-column:1/-1}
+.eq,.example{background:#1b1913;padding:17px 20px;border-left:3px solid var(--gold)}
+.eq{color:var(--gold);font-weight:680}
+.sheet{max-width:100%;font-size:1rem}
+table{width:100%;border-collapse:collapse;table-layout:fixed;line-height:1.65}
+th,td{padding:17px 14px;text-align:start;vertical-align:top;border-bottom:1px solid #343a3d}
+thead th{background:#22221f;color:var(--gold);vertical-align:bottom;font-size:.91rem}
+tbody th{color:var(--teal);font-weight:650}
+tbody tr:nth-child(even){background:#111619}
+.col{display:none}
+.funds th:first-child,.pros th:first-child{width:21%}
+.experiments th:first-child{width:16%}
+.experiments th:nth-child(2){width:24%}
+.costs{font-variant-numeric:tabular-nums}
+.costs :is(td,th){text-align:right}
+.costs tr.active{background:#232926;box-shadow:inset 3px 0 var(--teal)}
+#fiscal{max-width:840px}
+#fiscal fieldset{border:none;margin:0 0 1.2em;padding:0;min-width:0}
+legend{font-size:.9rem;color:var(--hint);margin-bottom:.3rem}
+#fiscal label{display:inline-block;position:relative;margin:4px 6px 5px 0}
+#fiscal input{position:absolute;opacity:0;width:100%;height:100%;inset:0;cursor:pointer;margin:0}
+#fiscal label span{display:inline-block;color:var(--ink);border:1px solid #857856;border-radius:5px;padding:.43em .8em;font-size:.95rem;font-variant-numeric:tabular-nums}
+#fiscal input:checked+span{background:var(--gold);color:#111;font-weight:bold}
+.bar{margin-top:18px}
+.bar div:first-child{display:flex;justify-content:space-between;align-items:baseline;gap:10px;font-size:.91rem;line-height:1.48}
+.bar b{font-variant-numeric:tabular-nums;white-space:nowrap;color:var(--teal);font-size:1rem}
+.track{height:12px;border-radius:2px;overflow:hidden;background:#293237;margin-top:6px}
+.track i{display:block;background:#78bfaf;height:100%}
+.bar:first-child i{background:var(--gold)}
+.bar:first-child b{color:var(--gold);font-size:1.17rem}
+dl div{border-block-start:1px solid #384443;padding:21px 0}
+dt{color:var(--teal);font-weight:bold;font-size:1.08rem}
+dd{margin:7px 0 0}
+.scenarios{counter-reset:scene}
+.scenarios div{counter-increment:scene}
+.scenarios dt:before{content:counter(scene,decimal-leading-zero) " / ";color:var(--gold)}
+.refs,.learn{border-top:1px solid var(--line);padding-top:24px;margin-top:43px}
+.learn a{display:block;padding-block:9px}
+footer{padding:24px 0 85px;color:var(--hint);font-size:.9rem;text-align:center}
+@media(max-width:1030px){
+ .sheet table.experiments,.experiments :is(tbody,tr,td,th){display:block;width:auto!important}
+ .experiments thead{display:none}
+ .experiments tr{border:1px solid #384144;margin-bottom:18px;border-radius:7px;overflow:hidden}
+ .experiments tbody th{background:#20282a}
+ .experiments td:last-child{border-bottom:0}
+ .experiments .col{display:block;font-size:.84rem;color:var(--gold);margin-bottom:.25em}
+}
+@media(max-width:780px){
+ body{font-size:16px;line-height:1.82}
+ .chain{flex-direction:column}
+ .chain li+li:before{content:"↓";left:50%;top:-30px;height:30px;transform:translateX(-50%)}
+ .routes{display:block}
+ .routes ul{margin-top:14px}
+ .sheet table,.sheet :is(tbody,tr,td,th){display:block;width:auto!important}
+ .sheet thead{display:none}
+ .sheet tr{border:1px solid #384144;margin-bottom:16px;border-radius:7px;overflow:hidden}
+ .sheet tbody th{background:#20282a;text-align:left}
+ .sheet td:last-child{border-bottom:0}
+ .sheet :is(th,td){padding:11px 14px}
+ .sheet .col{display:block;font-size:.84rem;color:var(--gold);margin-bottom:.2em}
+ .sheet .costs td{display:flex;justify-content:space-between;align-items:baseline;gap:8px;font-size:.95rem}
+ .costs td span{white-space:nowrap}
+ .costs .col{text-align:left;font-weight:500}
+ .sheet .costs tr.active{border-color:var(--teal)}
+ .jumps{gap:10px;font-size:.92rem}
+ #fiscal label span{padding:.5em .64em}
+}
+@media(max-width:355px){.site-header .brand-row{flex-wrap:wrap;gap:4px}.site-header .todoroki-language-picker{padding-inline:3px}}
+@media print{.site-header,#td-privacy-open,.jumps,footer,fieldset{display:none!important}body{background:white}#ubi *{background:transparent;color:#151515}#ubi .track,#ubi .track i{print-color-adjust:exact}#ubi .track{background:#ddd}#ubi .track i{background:#444}tr,figure{break-inside:avoid}}
+.choice{font-size:.92rem;color:var(--hint)}.choice output{color:var(--gold);font-weight:bold}
+
+/* Keep the read-only preferences control outside text and charts on this article. */
+body #td-privacy-open{position:static;display:block;margin:0 auto 32px}
+footer{padding-bottom:24px}

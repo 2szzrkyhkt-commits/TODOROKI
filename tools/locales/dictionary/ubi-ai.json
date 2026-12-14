@@ -1,0 +1,1395 @@
+{
+  "UBIとは？ AI時代に働かなくても生活できる社会は実現するのか": [
+    "What is UBI? Could we afford to live without working in the age of AI?",
+    "¿Qué es la renta básica universal? ¿Podremos vivir sin trabajar en la era de la IA?",
+    "O que é a renda básica universal? Será possível viver sem trabalhar na era da IA?",
+    "什么是UBI？在AI时代，人们能不工作也过得下去吗？",
+    "什麼是UBI？到了AI時代，不工作也能過日子嗎？"
+  ],
+  "ベーシックインカムとは？ 日本の財源とAI時代の働き方｜TODOROKI": [
+    "Universal Basic Income in Japan | Funding, AI and Work | TODOROKI",
+    "Renta básica universal en Japón, financiación y trabajo con IA | TODOROKI",
+    "Renda básica universal no Japão, financiamento e trabalho na era da IA | TODOROKI",
+    "什么是全民基本收入？日本的资金来源与AI时代的工作方式｜TODOROKI",
+    "什麼是全民基本收入？日本的財源與AI時代的工作方式｜TODOROKI"
+  ],
+  "日本で毎月10万円を全員に配ると年146.916兆円。ベーシックインカムの財源、6地域の実験や配当、AIが生む利益の行方を、家計と企業の両面から考えます。": [
+    "Paying everyone in Japan ¥100,000 a month would cost ¥146.916 trillion a year. Explore funding, six case studies and how firms and families might share AI gains.",
+    "Pagar 100.000 yenes al mes a cada residente de Japón costaría 146,916 billones de yenes al año. Analizamos su financiación, seis experiencias y cómo se reparten las ganancias de la IA entre empresas y hogares.",
+    "Pagar 100.000 ienes por mês a cada morador do Japão custaria 146,916 trilhões de ienes ao ano. Analisamos o financiamento, seis experiências e a divisão dos ganhos da IA entre famílias e empresas.",
+    "如果日本每月给每位居民发放10万日元，一年需要146.916万亿日元。我们从家庭和企业的角度，分析全民基本收入的资金来源、6个地区的试验和分红，以及AI创造的收益如何分配。",
+    "假如日本每月發給每位居民10萬日圓，一年需要146.916兆日圓。我們從家庭與企業的角度，探討全民基本收入的財源、6個地區的試驗與分紅，以及AI創造的收益如何分配。"
+  ],
+  "経済を学ぶ": [
+    "Economics explained",
+    "Aprender economía",
+    "Aprenda economia",
+    "经济入门",
+    "經濟入門"
+  ],
+  "工場のロボットが硬貨を積み上げる様子を、世代の異なる人々が見守るイラスト": [
+    "Illustration of people of different generations watching a factory robot stack coins",
+    "Ilustración de personas de varias generaciones que observan cómo un robot industrial apila monedas",
+    "Ilustração de pessoas de várias gerações observando um robô industrial empilhar moedas",
+    "插画中，不同年龄的人们正看着工厂里的机器人把硬币叠起来。",
+    "插圖中，不同世代的人們正看著工廠裡的機器人將硬幣疊起來。"
+  ],
+  "毎月10万円が口座に入るようになったら、仕事を辞めますか。家賃が月6万円なら、残りは4万円。食費や光熱費を払う前に、もう半分以上を使っています。": [
+    "Would you quit your job if ¥100,000 landed in your account every month? Rent of ¥60,000 would leave you with ¥40,000. More than half the money would be gone before you bought groceries or paid the utility bills.",
+    "Si recibieras 100.000 yenes al mes en tu cuenta, ¿dejarías tu empleo? Con un alquiler de 60.000 yenes te quedarían 40.000. Ya habrías gastado más de la mitad antes de pagar la comida, la luz o el gas.",
+    "Se todo mês caíssem 100.000 ienes na sua conta, você largaria o emprego? Com um aluguel de 60.000 ienes, sobrariam 40.000. Mais da metade já teria ido embora antes de pagar a comida, a luz ou o gás.",
+    "如果每个月都有10万日元到账，你会辞职吗？假设每月房租是6万日元，付完就只剩4万日元。还没买菜、交水电费，钱就用掉了一大半。",
+    "如果每個月都有10萬日圓入帳，你會辭職嗎？假設每月房租是6萬日圓，繳完就只剩4萬日圓。還沒買菜、繳水電費，錢就用掉一大半了。"
+  ],
+  "家賃は仮の例です。仕事を休める期間は、税金や失う給付、住む地域、家族の人数でも変わります。もう一つの問いは、ロボットが人の代わりに働いたとき、その稼ぎがどうやって家計に届くかです。": [
+    "That rent is just an example. How long you could afford to take off work also depends on taxes, benefits you might lose, where you live and the size of your family. There’s a second question. When a robot does the work, how do the gains reach your household?",
+    "El alquiler es un ejemplo hipotético. El tiempo que podrías pasar sin trabajar también depende de los impuestos, las prestaciones que perderías, dónde vives y cuántas personas hay en tu familia. Otra pregunta es cómo llegarían a los hogares las ganancias que generan los robots cuando asumen tareas humanas.",
+    "O aluguel é um exemplo hipotético. O tempo que você poderia ficar sem trabalhar também depende dos impostos, dos benefícios que perderia, de onde mora e do tamanho da família. Outra questão é como os ganhos gerados pelos robôs chegariam às famílias quando as máquinas assumissem tarefas humanas.",
+    "房租只是个假设。能有多久不用上班，还要看税负、可能失去的补助、居住地和家庭人数。另一个值得追问的问题是，机器人替人干活后，创造的收益怎样才能进入家庭的口袋？",
+    "房租只是假設。能有多久不用上班，還要看稅負、可能失去的補助、居住地和家庭人數。另一個值得追問的問題是，機器人代替人工作之後，創造的收益如何進到家庭的口袋？"
+  ],
+  "日本の給付額を試す": [
+    "Try different payments for Japan",
+    "Probar distintos pagos en Japón",
+    "Simular pagamentos no Japão",
+    "试算日本的发放总额",
+    "試算日本的發放總額"
+  ],
+  "この記事の目次": [
+    "In this article",
+    "Índice del artículo",
+    "Neste artigo",
+    "文章目录",
+    "文章目錄"
+  ],
+  "UBIとは何か。働き始めても受け取れる仕組み": [
+    "What is UBI, and why do payments continue when you get a job?",
+    "Qué es la renta básica universal y por qué se sigue cobrando al encontrar empleo",
+    "O que é a renda básica universal e por que o pagamento continua após a contratação",
+    "什么是UBI？为什么找到工作后还能领钱？",
+    "什麼是UBI？為什麼找到工作後還能領錢？"
+  ],
+  "ベーシックインカムとは、対象となる社会の全員に、一人ずつ、定期的に現金を支給する仕組みです。英語の Universal Basic Income を略してUBIと呼びます。所得や資産を審査せず、仕事を探すことも条件にしません。": [
+    "Universal basic income (UBI) is a regular cash payment to every individual in a community. Recipients face no income or asset test and have no obligation to look for work.",
+    "La renta básica universal, o UBI por sus siglas en inglés (Universal Basic Income), es un pago periódico en dinero que recibe de forma individual cada miembro de una comunidad. No se examinan los ingresos ni el patrimonio, ni se exige buscar empleo.",
+    "A renda básica universal, ou UBI na sigla em inglês (Universal Basic Income), é um pagamento periódico em dinheiro feito individualmente a todos os integrantes de uma comunidade. Não há avaliação de renda ou patrimônio nem exigência de procurar emprego.",
+    "全民基本收入的英文是 Universal Basic Income，简称UBI。它指的是定期向一个社会中的每个人发放现金。领取时无需接受收入或资产审查，也无需求职。",
+    "全民基本收入的英文是 Universal Basic Income，簡稱UBI。這項制度定期發給社會中的每個人一筆現金。領取時無須接受所得或資產審查，也沒有求職的要求。"
+  ],
+  "税や基金の収益など": [
+    "Taxes, investment returns and other funding",
+    "Impuestos, rendimientos de fondos y otras fuentes",
+    "Impostos, rendimentos de fundos e outras fontes",
+    "税收、基金收益等",
+    "稅收、基金收益等"
+  ],
+  "一人ずつ定期的に送金": [
+    "Regular payments to individuals",
+    "Transferencias periódicas a cada persona",
+    "Transferências periódicas a cada pessoa",
+    "定期向每个人转账",
+    "定期匯款給每個人"
+  ],
+  "就職後も同じ額を受給": [
+    "The same payment after starting work",
+    "El pago se mantiene al encontrar empleo",
+    "Mesmo valor após conseguir emprego",
+    "就业后继续领取相同金额",
+    "就業後繼續領取相同金額"
+  ],
+  "給付の流れを示す概念図。所得が増えると、税負担を引いた実質的な受取額は変わり得ます。": [
+    "How the money flows. As earnings rise, taxes can change how much of the payment you keep.",
+    "Esquema de los pagos. Si aumentan los ingresos, puede cambiar la cantidad que queda después de impuestos.",
+    "Esquema dos pagamentos. Se a renda aumentar, o valor que sobra após os impostos pode mudar.",
+    "发放流程示意图。收入增加时，扣除税负后实际拿到的净额可能会变。",
+    "發放流程示意圖。所得增加時，扣除稅負後實際拿到的淨額可能會改變。"
+  ],
+  "日本の生活保護は世帯の資産や収入などを考慮し、最低生活費に足りない分を補います。老齢基礎年金は受給資格期間が原則10年以上で、通常は65歳から。雇用保険の基本手当には加入期間などの要件があり、働く意思と能力があって求職中の人を一定期間支えます。": [
+    "Japan’s public assistance program considers household assets and income and covers the gap between income and minimum living costs. The basic old-age pension usually starts at 65 and generally requires at least 10 qualifying years. Employment insurance pays temporary benefits to job seekers who are willing and able to work and meet conditions such as a minimum period of coverage.",
+    "En Japón, la asistencia pública tiene en cuenta el patrimonio y los ingresos del hogar y cubre la diferencia hasta el mínimo de subsistencia. La pensión básica de vejez suele cobrarse desde los 65 años y, por regla general, exige un período mínimo de 10 años computables. La prestación básica del seguro de empleo apoya durante un plazo limitado a quienes pueden y quieren trabajar, buscan empleo y cumplen los requisitos de afiliación y antigüedad, entre otros.",
+    "No Japão, a assistência pública considera o patrimônio e a renda da família e cobre o que falta para atingir o mínimo de subsistência. A aposentadoria básica por idade costuma começar aos 65 anos e, em regra, exige pelo menos 10 anos de períodos válidos para o benefício. O benefício básico do seguro-emprego dá apoio temporário a quem tem condições e disposição para trabalhar, procura emprego e cumpre critérios como o tempo de filiação.",
+    "日本的生活保护制度会考虑家庭资产和收入等情况，补足家庭收入与最低生活费之间的差额。领取老龄基础养老金，原则上要累计满足至少10年的资格年限，通常从65岁开始领取。就业保险的基本津贴设有参保年限等条件，在一定期限内为有工作意愿和能力、正在求职的人提供支持。",
+    "日本的生活保護制度會考量家庭資產與收入等情況，補足家庭收入與最低生活費之間的差額。領取老齡基礎年金，符合資格的年資原則上須滿10年，通常從65歲開始領取。就業保險的基本津貼設有投保年資等條件，在一定期間內支援有工作意願及能力、正在求職的人。"
+  ],
+  "負の所得税は、所得が低いときに税の仕組みを通じてお金を受け取り、所得が増えるほど給付が減る設計です。一律に配って課税するUBIでも、年間の手取りを同じにできます。ただし、給料日前に家賃を払う人には、先に受け取れるか、後で精算されるかも重要です。": [
+    "A negative income tax pays people on low incomes through the tax system. The payment falls as income rises. A flat UBI combined with taxes can produce the same annual take-home income. But if your rent is due before payday, it matters whether you receive money up front or settle up later.",
+    "Con un impuesto negativo sobre la renta, las personas de ingresos bajos reciben un pago a través del sistema fiscal. A medida que ganan más, el pago disminuye. Una renta básica igual para todos combinada con impuestos puede dar el mismo ingreso neto anual. Para quien paga el alquiler antes de cobrar el sueldo, también importa si el dinero llega por adelantado o al liquidar el impuesto.",
+    "No imposto de renda negativo, quem tem renda baixa recebe um pagamento pelo sistema tributário. Quanto mais a pessoa ganha, menor o benefício. Uma renda básica igual para todos combinada com impostos pode produzir a mesma renda líquida anual. Para quem paga o aluguel antes de receber o salário, também importa se o dinheiro chega de antemão ou no acerto de contas com o fisco.",
+    "负所得税让低收入者通过税收制度领取补贴，收入越高，补贴越少。全民发放再结合征税的UBI也可以做到全年到手收入相同。不过，对要在发薪日前交房租的人来说，能提前拿到钱还是要等到事后结算，差别很大。",
+    "負所得稅讓低所得者透過稅制領取補助，所得越高，補助越少。採取全民發放再搭配課稅的UBI，也能讓全年實領所得相同。但對於得在發薪日前繳房租的人來說，能先拿到錢還是要等到事後結算，差別很大。"
+  ],
+  "この考えはAIよりずっと前に生まれました。1796年、英国のトマス・スペンスは地代から地域の経費を引いて残りを均等に分ける構想を示し、1848年にはベルギーのジョゼフ・シャルリエが全国の市民への定期給付を提案しました。": [
+    "The idea predates AI by centuries. In 1796, Britain’s Thomas Spence proposed sharing land rents equally after paying local expenses. In 1848, Belgium’s Joseph Charlier proposed regular payments to citizens nationwide.",
+    "La idea es muy anterior a la IA. En 1796, el británico Thomas Spence propuso descontar los gastos de la comunidad de las rentas de la tierra y repartir el resto a partes iguales. En 1848, el belga Joseph Charlier propuso pagos periódicos a todos los ciudadanos del país.",
+    "A ideia surgiu muito antes da IA. Em 1796, o britânico Thomas Spence propôs descontar as despesas da comunidade das receitas do arrendamento de terras e dividir o restante em partes iguais. Em 1848, o belga Joseph Charlier propôs pagamentos periódicos a todos os cidadãos do país.",
+    "这一设想远早于AI。1796年，英国的托马斯·斯彭斯提出，地租扣除当地公共开支后，剩余部分由大家平分。1848年，比利时的约瑟夫·沙利耶提议定期向全国公民发钱。",
+    "這個構想遠早於AI。1796年，英國的湯瑪斯．史賓斯提出，地租扣除地方公共開支後，剩餘部分由大家平分。1848年，比利時的約瑟夫．夏利耶提議定期發錢給全國公民。"
+  ],
+  "AIとベーシックインカムが一緒に語られる理由": [
+    "Why UBI and AI come up together",
+    "Por qué se habla de la IA y la renta básica a la vez",
+    "Por que a IA e a renda básica aparecem no mesmo debate",
+    "为什么谈到AI时常会提起全民基本收入？",
+    "為什麼談到AI時常會提起全民基本收入？"
+  ],
+  "顧客対応の担当者5,172人を調べた研究では、生成AIの導入で1時間当たりの解決件数が平均約15%増えました。同じ人数で待ち時間を減らす会社も、採用を抑える会社も考えられます。1社の結果をそのまま日本の成長率には使えません。": [
+    "In a study of 5,172 customer support agents, access to generative AI increased the number of cases resolved per hour by about 15% on average. One company might keep staffing steady and cut wait times. Another might slow hiring. A single firm’s results tell us little about Japan’s overall growth rate.",
+    "Un estudio de 5.172 agentes de atención al cliente observó que, tras introducir la IA generativa, los casos resueltos por hora aumentaron en promedio cerca del 15%. Algunas empresas podrían reducir las esperas con el mismo personal. Otras podrían contratar menos. El resultado de una sola empresa no permite estimar el crecimiento de Japón.",
+    "Um estudo com 5.172 profissionais de atendimento ao cliente constatou um aumento médio de cerca de 15% nos casos resolvidos por hora após a adoção da IA generativa. Algumas empresas poderiam encurtar as filas com a mesma equipe. Outras poderiam contratar menos. O resultado de uma única empresa não permite estimar a taxa de crescimento do Japão.",
+    "一项涉及5,172名客服人员的研究发现，引入生成式AI后，每小时解决的问题数量平均增加了约15%。有些公司可能会保留原有员工，缩短顾客等待时间，另一些则可能减少招聘。这是1家公司的结果，不能直接用来估算日本的经济增长率。",
+    "一項涵蓋5,172名客服人員的研究發現，導入生成式AI後，每小時解決的問題件數平均增加約15%。有些公司可能會維持原有人力，縮短顧客的等候時間，另一些則可能減少招募。這是1家公司的結果，不能直接用來估算日本的經濟成長率。"
+  ],
+  "国際労働機関（ILO）は2025年、世界の労働者の約4人に1人が生成AIの影響を受け得る職に就くと推計しました。この数字が示すのは作業が変わり得る範囲です。雇用が同じ割合で失われるとは読めません。": [
+    "In 2025, the International Labour Organization (ILO) estimated that about 1 in 4 workers worldwide held a job that generative AI could affect. That figure measures how widely tasks could change. It cannot tell us how many jobs will disappear.",
+    "En 2025, la Organización Internacional del Trabajo (OIT) estimó que alrededor de 1 de cada 4 trabajadores del mundo ocupaba un puesto en el que la IA generativa podría cambiar las tareas. De esa cifra no se desprende que vaya a desaparecer la misma proporción de empleos.",
+    "Em 2025, a Organização Internacional do Trabalho (OIT) estimou que cerca de 1 em cada 4 trabalhadores no mundo exercia uma ocupação em que a IA generativa poderia mudar as tarefas. Esse número não indica que a mesma proporção de empregos vá desaparecer.",
+    "国际劳工组织（ILO）在2025年估计，全球每4名劳动者中约有1人从事的工作可能受到生成式AI影响。这一比例反映的是工作内容可能改变的范围，不能据此推断会有同等比例的岗位消失。",
+    "國際勞工組織（ILO）在2025年估計，全球每4名勞工中約有1人從事的工作可能受到生成式AI影響。這個比例反映的是工作內容可能改變的範圍，不能據此推斷會有相同比例的工作機會消失。"
+  ],
+  "倉庫ではロボットが運搬を担い、保守や工程設計の仕事が生まれるかもしれません。ただし職種や勤務地が変われば、今の従業員がすぐに移れるとは限りません。利益が設備を保有する企業に集中し、賃金が伸びなければ、給与で暮らす世帯と株式を持つ世帯の所得差が、長期の資産差にもつながります。": [
+    "Robots might move goods in warehouses while new jobs emerge in maintenance and process design. If the work requires different skills or a move, today’s employees may struggle to switch quickly. If the gains accrue to firms that own the equipment while wages stagnate, the income gap between households living on wages and those owning shares could widen into a lasting wealth gap.",
+    "En un almacén, los robots podrían mover mercancías y surgirían puestos de mantenimiento o diseño de procesos. Si cambia la profesión o el lugar de trabajo, los empleados actuales quizá no puedan hacer la transición de inmediato. Si las ganancias se concentran en las empresas dueñas de los equipos y los salarios se estancan, la diferencia de ingresos entre los hogares que viven del sueldo y los que poseen acciones puede convertirse con el tiempo en una brecha patrimonial.",
+    "Em um armazém, robôs poderiam transportar mercadorias e surgiriam vagas em manutenção e planejamento de processos. Se a função ou o local de trabalho mudar, os funcionários atuais talvez não consigam fazer a transição de imediato. Se os ganhos se concentrarem nas empresas donas dos equipamentos e os salários estagnarem, a diferença de renda entre as famílias que vivem de salário e as que têm ações pode se transformar em desigualdade patrimonial ao longo do tempo.",
+    "仓库里的机器人接手搬运工作后，可能出现设备维护和流程设计等新岗位。但工种或工作地点一变，现有员工未必能马上转岗。如果收益集中在拥有设备的企业，工资却停滞不前，靠工资生活的家庭与持有股票的家庭之间的收入差距，久而久之也可能变成资产差距。",
+    "倉庫裡的機器人接手搬運工作後，可能出現設備維護與流程設計等新職務。但職種或工作地點一變，現有員工未必能立即轉任。如果收益集中在擁有設備的企業，薪資卻停滯不前，靠薪水生活的家庭與持有股票的家庭之間的所得差距，長期下來也可能變成資產差距。"
+  ],
+  "世界の実験で、働き方や暮らしはどう変わったか": [
+    "How did work and daily life change in trials around the world?",
+    "Qué cambió en el trabajo y la vida cotidiana en distintos lugares del mundo",
+    "O que mudou no trabalho e no cotidiano em diferentes partes do mundo",
+    "各地试验中，人们的工作和生活发生了什么变化？",
+    "各地試驗中，人們的工作與生活有什麼變化？"
+  ],
+  "6地域のいずれも全国民に恒久的に支給するUBIの実例ではありません。対象を限った実験、所得に応じた保障、資源収入に由来する州の配当を分けて読みましょう。": [
+    "None of these six places runs a permanent UBI for everyone nationwide. The comparison covers trials with limited eligibility, income-based support and a state dividend funded by natural resource revenues.",
+    "Ninguno de los 6 casos corresponde a una renta básica permanente para toda la población de un país. Conviene distinguir los ensayos con grupos específicos, las garantías que dependen de los ingresos y el dividendo que paga un estado con recursos procedentes de su riqueza natural.",
+    "Nenhum dos 6 casos oferece renda básica permanente a toda a população de um país. É preciso distinguir os testes com grupos específicos, as garantias que variam conforme a renda e o dividendo pago por um estado com receitas oriundas de recursos naturais.",
+    "这6个地区都没有实行面向全国公民的永久性UBI。比较时，需要区分限定对象的试验、按收入水平提供的保障，以及由资源收入支持的州政府分红。",
+    "這6個地區都沒有實施涵蓋全國公民的永久性UBI。比較時，須區分限定對象的試驗、依所得水準提供的保障，以及由資源收入支應的州政府分紅。"
+  ],
+  "地域と制度の種類": [
+    "Place and program",
+    "Lugar y tipo de programa",
+    "Local e tipo de programa",
+    "地区与制度类型",
+    "地區與制度類型"
+  ],
+  "金額・対象・期間": [
+    "Amount, recipients and dates",
+    "Importe, destinatarios y período",
+    "Valor, público e período",
+    "金额、对象及期限",
+    "金額、對象及期間"
+  ],
+  "就労の変化": [
+    "Changes in work",
+    "Cambios en el empleo",
+    "Mudanças no trabalho",
+    "就业变化",
+    "就業變化"
+  ],
+  "健康と生活満足度": [
+    "Health and life satisfaction",
+    "Salud y satisfacción con la vida",
+    "Saúde e satisfação com a vida",
+    "健康与生活满意度",
+    "健康與生活滿意度"
+  ],
+  "消費・暮らし": [
+    "Spending and daily life",
+    "Consumo y vida cotidiana",
+    "Consumo e cotidiano",
+    "消费与日常生活",
+    "消費與日常生活"
+  ],
+  "金額は現地通貨または記載の米ドル換算。自己申告と行政記録では測り方が違います。調査に記載のない項目は効果ゼロとはみなしません。地域内の受給者への効果から、全国の増税まで含めた結果は推定できません。": [
+    "Amounts are in local currency or US dollars as indicated. Surveys and administrative records measure outcomes differently. An unreported outcome tells us nothing about the size of an effect. Local results for recipients cannot predict what would happen under a national program funded by higher taxes.",
+    "Importes en moneda local o su equivalente en dólares estadounidenses, según se indica. Las encuestas y los registros administrativos miden de forma distinta. La ausencia de datos no implica un efecto nulo. Los resultados locales no permiten estimar lo que ocurriría al incluir una subida de impuestos en todo el país.",
+    "Valores em moeda local ou convertidos em dólares americanos, conforme indicado. Relatos pessoais e registros administrativos usam métodos distintos. A falta de dados sobre um item não indica ausência de efeito. Os resultados locais não permitem estimar o que aconteceria com um aumento de impostos no país todo.",
+    "金额使用当地货币，或按表中说明折算为美元。受访者自述与政府行政记录的统计方法不同。调查未报告某项结果，并不代表没有影响。只看当地领取者的变化，也无法推断全国推行并配套增税后的总体效果。",
+    "金額採用當地貨幣，或依表中說明折算為美元。受訪者自述與政府行政紀錄的統計方式不同。調查未提及某項結果，並不表示沒有影響。只看當地領取者的變化，也無法推估全國實施並配合增稅後的整體效果。"
+  ],
+  "米国の実験では労働時間が減り、ケニアでは働く時間の配分が変わりました。働いたかどうかに加えて、どの仕事に時間を使ったかで、見えてくるものが違います。": [
+    "Participants in the US trial worked fewer hours. In Kenya, people changed how they divided their time between jobs. Asking what people did with their working hours reveals changes that a simple employment count can miss.",
+    "En el ensayo estadounidense disminuyeron las horas trabajadas. En Kenia cambió el reparto de esas horas. Además de saber si alguien trabajó, importa conocer a qué actividad dedicó su tiempo.",
+    "No experimento dos Estados Unidos, as horas de trabalho diminuíram. No Quênia, mudou a distribuição dessas horas. Além de saber se a pessoa trabalhou, vale perguntar a que atividade dedicou seu tempo.",
+    "美国试验中的参与者缩短了工时，而肯尼亚的参与者改变了在不同工作之间的时间分配。除了看人们有没有工作，也要看他们把时间花在哪些工作上。",
+    "美國試驗中的參與者縮短了工時，肯亞的參與者則改變了在不同工作之間的時間分配。除了看人們有沒有工作，也要看他們把時間花在哪些工作上。"
+  ],
+  "日本で毎月いくら配ると、年間いくら必要か": [
+    "What would different monthly payments cost Japan each year?",
+    "Cuánto costaría al año cada pago mensual en Japón",
+    "Quanto custaria por ano cada valor mensal no Japão",
+    "日本每人每月发多少钱，一年要花多少？",
+    "日本每人每月發多少錢，一年要花多少？"
+  ],
+  "総務省統計局が2026年11月20日に公表した人口推計を使います。主な試算は11月1日の総人口概算122,430,000人で、外国人を含みます。国内の日本人だけを対象にする場合は6月1日の確定値118,533,000人です。基準月が違うため、両列の差を外国人分とはみなせません。": [
+    "We use population estimates published by Japan’s Statistics Bureau on November 20, 2026. Our main calculation uses the provisional November 1 figure of 122,430,000 residents, including foreign nationals. For Japanese nationals living in Japan, we use the final June 1 figure of 118,533,000. The dates differ, so subtracting the columns cannot isolate payments to foreign residents.",
+    "Usamos las estimaciones de la Oficina de Estadística de Japón publicadas el 20 de noviembre de 2026. El cálculo principal incluye a los residentes extranjeros y parte de una población provisional de 122.430.000 personas al 1 de noviembre. Para limitar el pago a los ciudadanos japoneses residentes en el país usamos el dato definitivo del 1 de junio, 118.533.000 personas. Como los meses son distintos, la diferencia entre las columnas no representa el costo de incluir a los extranjeros.",
+    "Usamos as estimativas populacionais publicadas pelo órgão de estatística do Japão em 20 de novembro de 2026. O cálculo principal inclui estrangeiros e usa o número preliminar de 122.430.000 residentes em 1º de novembro. Para restringir o pagamento a cidadãos japoneses residentes no país, usamos o dado definitivo de 1º de junho, de 118.533.000 pessoas. Como os meses de referência são diferentes, a diferença entre as colunas não representa o custo de incluir os estrangeiros.",
+    "以下使用日本总务省统计局2026年11月20日公布的人口估算数据。主要测算采用11月1日的总人口初步估计值122,430,000人，含外籍居民。若只面向居住在日本的日本公民，则采用6月1日的最终数据118,533,000人。两列的统计月份不同，不能把差额当作外籍居民的领取总额。",
+    "以下採用日本總務省統計局2026年11月20日公布的人口推估資料。主要試算依據11月1日的總人口初估值122,430,000人，包含外籍居民。若只發給居住在日本的日本公民，則採用6月1日的確定值118,533,000人。兩欄的統計月份不同，不能把差額當作外籍居民的領取總額。"
+  ],
+  "年間給付総額 ＝ 対象人口 × 1人当たり月額 × 12か月": [
+    "Gross annual payments = eligible population × monthly amount per person × 12 months",
+    "Pagos anuales totales = población cubierta × pago mensual por persona × 12 meses",
+    "Total anual dos pagamentos = população atendida × valor mensal por pessoa × 12 meses",
+    "全年发放总额 ＝ 覆盖人数 × 每人每月发放额 × 12个月",
+    "全年發放總額 ＝ 涵蓋人數 × 每人每月發放額 × 12個月"
+  ],
+  "月額（円）": [
+    "Monthly amount (¥)",
+    "Pago mensual (yenes)",
+    "Valor mensal (ienes)",
+    "每人每月（日元）",
+    "每人每月（日圓）"
+  ],
+  "総人口（兆円）": [
+    "All residents (¥ trillion)",
+    "Todos los residentes (billones de yenes)",
+    "Todos os residentes (trilhões de ienes)",
+    "全体居民（万亿日元）",
+    "全體居民（兆日圓）"
+  ],
+  "国内日本人（兆円）": [
+    "Resident Japanese nationals (¥ trillion)",
+    "Japoneses residentes (billones de yenes)",
+    "Japoneses residentes (trilhões de ienes)",
+    "在日日本公民（万亿日元）",
+    "在日日本公民（兆日圓）"
+  ],
+  "総人口分の税収比": [
+    "All residents, % of tax revenue",
+    "Todos los residentes (% de la recaudación)",
+    "Todos os residentes (% da arrecadação)",
+    "全体居民方案占税收比重",
+    "全體居民方案占稅收比率"
+  ],
+  "総人口分のGDP比": [
+    "All residents, % of GDP",
+    "Todos los residentes (% del PIB)",
+    "Todos os residentes (% do PIB)",
+    "全体居民方案占GDP比重",
+    "全體居民方案占GDP比率"
+  ],
+  "全員に年齢を問わず同額を支給。人数は年間固定、事務費を除外。金額は公表人口による計算値で、比率は小数第1位に丸めています。": [
+    "Everyone receives the same amount regardless of age. The population stays fixed for the year. Calculations use published population figures and exclude administration costs. Percentages are rounded to one decimal place.",
+    "El pago es igual para todas las edades. Se mantiene fija la población todo el año y se excluyen los gastos administrativos. Los importes se calculan con las cifras de población publicadas y los porcentajes se redondean a un decimal.",
+    "O pagamento é igual para todas as idades. A população fica fixa durante o ano e o cálculo exclui custos administrativos. Os valores usam os dados populacionais publicados e os percentuais são arredondados para uma casa decimal.",
+    "所有年龄段领取相同金额，假定全年人数不变，不含行政费用。金额按公布的人口数计算，比率四舍五入至小数点后1位。",
+    "所有年齡層領取相同金額，假設全年人數固定，不含行政費用。金額依公布的人口數計算，比率四捨五入至小數點後1位。"
+  ],
+  "1人当たりの月額を選ぶ（円）": [
+    "Choose a monthly amount per person (¥)",
+    "Elige el pago mensual por persona (yenes)",
+    "Escolha o valor mensal por pessoa (ienes)",
+    "选择每人每月的发放额（日元）",
+    "選擇每人每月的發放額（日圓）"
+  ],
+  "給付総額と日本の財政・経済規模（年額、兆円）": [
+    "Annual payments compared with Japan’s budget and economy (¥ trillion)",
+    "Pagos, finanzas públicas y economía de Japón (billones de yenes al año)",
+    "Pagamentos, finanças públicas e economia do Japão (trilhões de ienes por ano)",
+    "全年发放总额与日本的财政及经济规模（万亿日元）",
+    "全年發放總額與日本的財政及經濟規模（兆日圓）"
+  ],
+  "総人口への給付": [
+    "Payments to all residents",
+    "Pagos a todos los residentes",
+    "Pagamentos a todos os residentes",
+    "向全体居民发放的总额",
+    "發給全體居民的總額"
+  ],
+  "一般会計歳出（2026年度当初）": [
+    "General account spending (initial FY2026 budget)",
+    "Gasto de la cuenta general (presupuesto inicial del ejercicio 2026)",
+    "Despesas da conta geral (orçamento inicial do exercício de 2026)",
+    "一般会计支出（2026财年初始预算）",
+    "一般會計歲出（2026年度原始預算）"
+  ],
+  "国の租税・印紙収入（2026年度当初）": [
+    "National tax and stamp revenue (initial FY2026 budget)",
+    "Impuestos y timbres del Estado (presupuesto inicial del ejercicio 2026)",
+    "Receitas nacionais de impostos e selos fiscais (orçamento inicial do exercício de 2026)",
+    "中央政府税收及印花收入（2026财年初始预算）",
+    "中央政府租稅及印花收入（2026年度原始預算）"
+  ],
+  "社会保障給付費（2026年度予算ベース）": [
+    "Social security benefits (FY2026 budget estimates)",
+    "Prestaciones de protección social (presupuesto del ejercicio 2026)",
+    "Benefícios da seguridade social (orçamento do exercício de 2026)",
+    "社会保障给付支出（2026财年预算口径）",
+    "社會保障給付支出（依2026年度預算）"
+  ],
+  "名目GDP（2025年度）": [
+    "Nominal GDP (FY2025)",
+    "PIB nominal (ejercicio 2025)",
+    "PIB nominal (exercício de 2025)",
+    "名义GDP（2025财年）",
+    "名目GDP（2025年度）"
+  ],
+  "棒はゼロを起点に同じ尺度で表示。第1次補正後の一般会計歳出は125.4228兆円。給付費には保険料で賄う医療なども含み、一般会計と一部重なります。GDPは国内で生み出した付加価値で、政府が使えるお金ではありません。": [
+    "All bars start at zero and use the same scale. The first supplementary budget brought general account spending to ¥125.4228 trillion. Social security benefits include medical care financed by insurance premiums and overlap partly with general account spending. GDP measures domestic value added. It does not measure the government’s spending power.",
+    "Todas las barras parten de cero y usan la misma escala. Tras el primer presupuesto suplementario, el gasto de la cuenta general ascendió a 125,4228 billones de yenes. Las prestaciones incluyen atención sanitaria financiada con cotizaciones y se solapan en parte con la cuenta general. El PIB mide el valor añadido generado en el país. No indica cuánto dinero tiene el Gobierno para gastar.",
+    "Todas as barras começam em zero e usam a mesma escala. Após o primeiro orçamento suplementar, as despesas da conta geral chegaram a 125,4228 trilhões de ienes. Os benefícios incluem assistência médica financiada por contribuições e se sobrepõem em parte à conta geral. O PIB mede o valor adicionado gerado no país. Ele não indica quanto o governo tem para gastar.",
+    "所有条形均从零开始，使用同一刻度。第1次补充预算后，一般会计支出为125.4228万亿日元。社会保障给付支出含由保险费支付的医疗服务等，与一般会计支出部分重叠。GDP衡量国内创造的增加值，政府能动用的资金则是另一回事。",
+    "所有長條皆從零開始，採用相同刻度。第1次追加預算後，一般會計歲出為125.4228兆日圓。社會保障給付支出包含由保費支應的醫療服務等，與一般會計歲出部分重疊。GDP衡量國內創造的附加價值，政府能動用的資金則是另一回事。"
+  ],
+  "全住民に月10万円なら、年間146.916兆円。当初税収の175.5%です。ここから、実際に縮小できる給付と制度変更で回収する税額を引き、事務費などを足すと、追加で賄う必要のある額が見えてきます。": [
+    "Paying every resident ¥100,000 a month would cost ¥146.916 trillion a year, or 175.5% of tax revenue in the initial budget. To find the extra funding needed, subtract benefits that could actually be cut and taxes recovered through the reform, then add costs such as administration.",
+    "Pagar 100.000 yenes al mes a cada residente sumaría 146,916 billones de yenes al año, el 175,5% de la recaudación prevista en el presupuesto inicial. Para calcular cuánto faltaría por financiar, se restan las prestaciones que se puedan reducir y los impuestos que se recuperen con la reforma, y se suman los gastos administrativos y otros costos.",
+    "Pagar 100.000 ienes por mês a cada residente somaria 146,916 trilhões de ienes ao ano, ou 175,5% da arrecadação prevista no orçamento inicial. Para estimar quanto ainda seria preciso financiar, subtraem-se os benefícios que de fato poderiam ser reduzidos e os impostos recuperados com a reforma. Depois, somam-se as despesas administrativas e outros custos.",
+    "每月给每位居民发10万日元，全年共需146.916万亿日元，相当于初始预算税收的175.5%。从中减去实际可以削减的现有给付和制度调整后通过税收收回的金额，再加上行政费用等，就能估算还需要筹集多少资金。",
+    "每月發給每位居民10萬日圓，全年共需146.916兆日圓，相當於原始預算稅收的175.5%。從中扣除實際可以刪減的既有給付和制度調整後透過稅收收回的金額，再加上行政費用等，就能估算還需要籌措多少資金。"
+  ],
+  "仮に既存支出を20兆円減らし、税で30兆円を回収し、事務費が1兆円なら、146.916 − 20 − 30 ＋ 1 ＝ 97.916兆円です。これは計算方法を示す仮定です。どの支援を減らせるか、誰がいくら負担するかは決まっていません。": [
+    "Suppose spending cuts saved ¥20 trillion, taxes recovered ¥30 trillion and administration cost ¥1 trillion. The funding gap in trillions of yen would be 146.916 − 20 − 30 + 1 = 97.916. This example illustrates the calculation. Which benefits could be reduced and who would pay how much remain open questions.",
+    "Supongamos que se recortan 20 billones de yenes de gasto, se recuperan 30 billones vía impuestos y la gestión cuesta 1 billón. El resultado sería 146,916 − 20 − 30 + 1 = 97,916 billones de yenes. Este supuesto ilustra el cálculo. Queda por decidir qué ayudas se podrían reducir, quién pagaría y cuánto.",
+    "Suponha uma redução de 20 trilhões de ienes nos gastos atuais, uma recuperação de 30 trilhões via impostos e um custo administrativo de 1 trilhão. O resultado seria 146,916 − 20 − 30 + 1 = 97,916 trilhões de ienes. A hipótese ilustra o cálculo. Ainda seria preciso decidir quais benefícios poderiam ser cortados, quem pagaria e quanto.",
+    "假设现有支出减少20万亿日元，通过税收收回30万亿日元，行政费用为1万亿日元，那么还需筹集146.916 − 20 − 30 ＋ 1 ＝ 97.916万亿日元。这些假设仅用于说明算法。哪些援助能减少、谁要负担多少，都尚未确定。",
+    "假設既有支出減少20兆日圓，透過稅收收回30兆日圓，行政費用為1兆日圓，那麼還須籌措146.916 − 20 − 30 ＋ 1 ＝ 97.916兆日圓。這些假設僅用來說明計算方式。哪些補助能減少、誰要負擔多少，都尚未確定。"
+  ],
+  "ベーシックインカムの財源をどう組み合わせるか": [
+    "How could Japan combine different sources of funding for UBI?",
+    "Qué fuentes de financiación se pueden combinar para pagar la renta básica",
+    "Como combinar fontes de financiamento para a renda básica",
+    "全民基本收入可以搭配哪些资金来源？",
+    "全民基本收入可以搭配哪些財源？"
+  ],
+  "月5万円の年間給付総額は73.458兆円。2026年度当初予算の国の所得税・消費税・法人税を合わせた72.709兆円を上回ります。これらの税収にはすでに使い道があります。": [
+    "A monthly payment of ¥50,000 would cost ¥73.458 trillion a year. That exceeds the ¥72.709 trillion in combined personal income, consumption and corporate tax revenue in Japan’s initial FY2026 national budget. That revenue already funds existing spending.",
+    "Un pago mensual de 50.000 yenes sumaría 73,458 billones de yenes al año. Supera los 72,709 billones previstos en el presupuesto inicial japonés del ejercicio 2026 por los impuestos nacionales sobre la renta de las personas, el consumo y los beneficios empresariales. Esa recaudación ya tiene un destino.",
+    "Um pagamento mensal de 50.000 ienes somaria 73,458 trilhões de ienes ao ano. O total supera os 72,709 trilhões previstos no orçamento inicial do Japão para o exercício de 2026 com os impostos nacionais sobre a renda das pessoas físicas, o consumo e o lucro das empresas. Essa receita já tem destino.",
+    "每人每月发5万日元，全年共需73.458万亿日元，超过日本中央政府2026财年初始预算中个人所得税、消费税和企业所得税合计的72.709万亿日元。这些税收已经有了用途。",
+    "每人每月發5萬日圓，全年共需73.458兆日圓，超過日本中央政府2026年度原始預算中個人所得稅、消費稅和法人稅合計的72.709兆日圓。這些稅收已經有了用途。"
+  ],
+  "財源の候補": [
+    "Funding option",
+    "Fuente de financiación",
+    "Fonte de recursos",
+    "资金来源",
+    "可能的財源"
+  ],
+  "規模の目安と実現条件": [
+    "Scale and requirements",
+    "Magnitud y condiciones necesarias",
+    "Montante e condições necessárias",
+    "大致规模与实施条件",
+    "大致規模與實施條件"
+  ],
+  "誰にどんな負担が生じるか": [
+    "Who bears the cost?",
+    "Quién asumiría el costo y cómo",
+    "Quem arcaria com os custos e como",
+    "谁来承担，有何影响？",
+    "誰要負擔，有何影響？"
+  ],
+  "所得税で回収": [
+    "Recover payments through income tax",
+    "Recuperar parte del pago con el impuesto sobre la renta",
+    "Recuperar parte do pagamento pelo imposto de renda",
+    "通过个人所得税收回部分款项",
+    "透過個人所得稅收回部分款項"
+  ],
+  "当初予算25.325兆円。既存の徴税制度を利用できる。": [
+    "Initial budget revenue of ¥25.325 trillion. Japan could use its existing collection system.",
+    "El presupuesto inicial prevé 25,325 billones de yenes. Se podría usar el sistema de recaudación existente.",
+    "O orçamento inicial prevê 25,325 trilhões de ienes. Seria possível usar o sistema atual de arrecadação.",
+    "初始预算为25.325万亿日元。可沿用现有征税制度。",
+    "原始預算為25.325兆日圓。可沿用現有的徵稅制度。"
+  ],
+  "高所得者ほど多く回収できるが、追加で働いた分の手取りが小さくなる。": [
+    "Higher earners could pay back more, but workers would keep less of each additional yen they earn.",
+    "Se podría recuperar más de quienes ganan más, pero se reduciría el ingreso neto por cada hora adicional de trabajo.",
+    "Seria possível recuperar mais de quem ganha mais, mas o ganho líquido por hora extra de trabalho diminuiria.",
+    "可以从高收入人群收回更多款项，但他们额外工作所能拿到的税后收入也会减少。",
+    "可以向高所得者收回更多款項，但他們額外工作能夠拿到的稅後收入也會減少。"
+  ],
+  "消費税を引き上げる": [
+    "Raise consumption tax",
+    "Subir el impuesto al consumo",
+    "Aumentar o imposto sobre o consumo",
+    "提高消费税",
+    "調高消費稅"
+  ],
+  "当初予算26.688兆円。広い範囲の消費が対象。": [
+    "Initial budget revenue of ¥26.688 trillion. The tax covers a broad range of purchases.",
+    "El presupuesto inicial prevé 26,688 billones de yenes. El impuesto abarca una amplia gama de compras.",
+    "O orçamento inicial prevê 26,688 trilhões de ienes. O imposto incide sobre uma ampla variedade de compras.",
+    "初始预算为26.688万亿日元。征税范围覆盖多种消费。",
+    "原始預算為26.688兆日圓。課稅範圍涵蓋多種消費。"
+  ],
+  "生活費の割合が高い世帯ほど負担が重くなりやすい。店舗が価格に転嫁できるかも影響する。": [
+    "Households that spend more of their income on necessities tend to shoulder a heavier burden. How much retailers can pass on to customers matters too.",
+    "El peso suele ser mayor para quienes dedican buena parte de sus ingresos a gastos básicos. También influye si los comercios pueden trasladar el costo a los precios.",
+    "A conta tende a pesar mais para quem gasta boa parte da renda com necessidades básicas. Também importa se o comércio consegue repassar o custo aos preços.",
+    "生活开销占收入比例越高的家庭，负担往往越重。商家能否通过涨价转嫁税负也有影响。",
+    "生活開銷占所得比率越高的家庭，負擔往往越重。商家能否透過漲價轉嫁稅負也有影響。"
+  ],
+  "法人税を引き上げる": [
+    "Raise corporate tax",
+    "Subir el impuesto sobre sociedades",
+    "Aumentar o imposto sobre o lucro das empresas",
+    "提高企业所得税",
+    "調高法人稅"
+  ],
+  "当初予算20.696兆円。利益が落ち込む年は税収も減り得る。": [
+    "Initial budget revenue of ¥20.696 trillion. Receipts could fall in years when profits decline.",
+    "El presupuesto inicial prevé 20,696 billones de yenes. La recaudación puede bajar en los años en que caen los beneficios.",
+    "O orçamento inicial prevê 20,696 trilhões de ienes. A arrecadação pode cair nos anos de queda dos lucros.",
+    "初始预算为20.696万亿日元。企业利润下滑的年份，税收也可能减少。",
+    "原始預算為20.696兆日圓。企業獲利下滑的年份，稅收也可能減少。"
+  ],
+  "税引き後利益が減り、設備投資や配当の判断が変わる可能性がある。": [
+    "Lower after-tax profits could change how much companies invest in equipment or pay in dividends.",
+    "Al reducirse los beneficios después de impuestos, las empresas podrían cambiar sus decisiones de inversión y de reparto de dividendos.",
+    "A redução do lucro após os impostos pode mudar as decisões de investimento em equipamentos e de distribuição de dividendos.",
+    "税后利润下降可能改变企业的设备投资和分红决策。",
+    "稅後獲利下降可能改變企業的設備投資和配發股利決策。"
+  ],
+  "金融所得への課税を強める": [
+    "Tax investment income more heavily",
+    "Aumentar los impuestos sobre las rentas financieras",
+    "Elevar a tributação dos rendimentos financeiros",
+    "加强对金融投资所得的征税",
+    "加重金融投資所得的稅負"
+  ],
+  "配当の源泉所得税見込みは調整前3.288兆円。所得税と重複する。": [
+    "Projected dividend withholding tax of ¥3.288 trillion before adjustments. This overlaps with income tax.",
+    "Las retenciones previstas sobre dividendos suman 3,288 billones de yenes antes de ajustes. Ya se incluyen en el impuesto sobre la renta.",
+    "A previsão de imposto de renda retido sobre dividendos é de 3,288 trilhões de ienes antes dos ajustes. O valor já integra o imposto de renda.",
+    "调整前预计从股息中预扣的所得税为3.288万亿日元，已计入所得税。",
+    "調整前預計從股利中扣繳的所得稅為3.288兆日圓，已計入所得稅。"
+  ],
+  "投資家が値上がり益の確定を遅らせると、譲渡益からの増収も遅れる。": [
+    "If investors delay selling assets that have risen in value, extra capital gains tax revenue will also arrive later.",
+    "Si los inversores aplazan las ventas para diferir las ganancias de capital, también se retrasa la recaudación adicional por ese concepto.",
+    "Se os investidores adiarem as vendas para postergar a realização de ganhos de capital, a receita adicional sobre esses ganhos também chegará mais tarde.",
+    "投资者若推迟卖出获利，转让收益带来的新增税收也会推迟入账。",
+    "投資人若延後出售資產以實現獲利，資本利得帶來的新增稅收也會延後入帳。"
+  ],
+  "純資産に富裕税を課す": [
+    "Introduce a net wealth tax",
+    "Gravar el patrimonio neto",
+    "Tributar o patrimônio líquido",
+    "对净资产征收财富税",
+    "對淨資產課徵財富稅"
+  ],
+  "仮に控除後の対象資産100兆円に年1%なら1兆円。資産評価の仕組みが要る。": [
+    "An annual 1% tax on ¥100 trillion in assets after exemptions would yield ¥1 trillion. A valuation system would be essential.",
+    "Un 1% anual sobre 100 billones de yenes tras deducciones daría 1 billón. Haría falta un sistema de valoración de activos.",
+    "Uma alíquota anual de 1% sobre 100 trilhões de ienes após deduções renderia 1 trilhão. Seria preciso um sistema de avaliação de ativos.",
+    "假设扣除免征额后应税资产为100万亿日元，按年税率1%计算可征收1万亿日元。需要建立资产估值制度。",
+    "假設扣除免稅額後的應稅資產為100兆日圓，按年稅率1%計算可徵收1兆日圓。需要建立資產估價制度。"
+  ],
+  "非上場株や不動産を持つ人には、納税用の現金を用意する難しさがある。": [
+    "Owners of private company shares or property may struggle to raise cash to pay the tax.",
+    "Quienes poseen acciones no cotizadas o inmuebles pueden tener dificultades para reunir el efectivo necesario.",
+    "Quem tem ações de empresas de capital fechado ou imóveis pode ter dificuldade para reunir o dinheiro do imposto.",
+    "持有非上市公司股票或房产的人可能难以筹到现金缴税。",
+    "持有未上市股票或不動產的人可能難以籌到現金繳稅。"
+  ],
+  "AI・ロボットに課税": [
+    "Tax AI and robots",
+    "Gravar la IA y los robots",
+    "Tributar a IA e os robôs",
+    "对AI和机器人征税",
+    "對AI與機器人課稅"
+  ],
+  "仮に対象投資10兆円に5%なら0.5兆円。汎用ソフトとの線引きが難しい。": [
+    "A 5% tax on ¥10 trillion of eligible investment would yield ¥0.5 trillion. Distinguishing AI from general-purpose software is difficult.",
+    "Un 5% sobre 10 billones de yenes de inversión gravada daría 0,5 billones. Es difícil distinguir la IA del software de uso general.",
+    "Uma alíquota de 5% sobre 10 trilhões de ienes em investimentos tributáveis renderia 0,5 trilhão. É difícil distinguir a IA dos programas de uso geral.",
+    "假设对10万亿日元的相关投资征收5%的税，可获得0.5万亿日元。难点在于如何与通用软件划清界限。",
+    "假設對10兆日圓的相關投資課徵5%的稅，可獲得0.5兆日圓。難點在於如何與通用軟體劃清界線。"
+  ],
+  "人手不足を補う設備や、労働者を助ける技術への投資まで抑えるおそれがある。": [
+    "The tax could discourage investment in equipment that addresses labor shortages or technology that helps workers.",
+    "También podría frenar la inversión en equipos para cubrir vacantes y en tecnologías que ayudan al personal.",
+    "O imposto também pode desestimular a compra de equipamentos para suprir a falta de pessoal e a adoção de tecnologias de apoio ao trabalhador.",
+    "可能连填补人手缺口的设备和辅助员工工作的技术也得不到足够投资。",
+    "可能連填補人力缺口的設備和協助員工工作的技術也得不到足夠的投資。"
+  ],
+  "天然資源の収益を配る": [
+    "Distribute natural resource revenue",
+    "Repartir ingresos de recursos naturales",
+    "Distribuir receitas de recursos naturais",
+    "分配自然资源收益",
+    "分配天然資源收益"
+  ],
+  "採掘費などを引いた公的な取り分が上限。日本で使える恒久額は未算定。": [
+    "The public share after extraction and other costs sets the ceiling. We have no estimate of a sustainable annual amount for Japan.",
+    "El límite es la parte pública tras descontar la extracción y otros costos. No se ha calculado aquí una suma sostenible para Japón.",
+    "O limite é a parcela pública após descontar a extração e outros custos. Não calculamos aqui um valor sustentável para o Japão.",
+    "上限是扣除开采成本等费用后归公共部门的份额。日本可长期动用的金额尚未测算。",
+    "上限是扣除開採成本等費用後歸公部門的份額。日本能長期動用的金額尚未試算。"
+  ],
+  "資源価格で変動し、産地の環境対策や将来世代に残す資金とも競合する。": [
+    "Revenue fluctuates with prices. Distributions compete with environmental measures in producing regions and savings for future generations.",
+    "Los ingresos fluctúan con los precios y también se necesitan recursos para proteger el entorno local y ahorrar para generaciones futuras.",
+    "As receitas variam com os preços e também precisam atender à proteção ambiental das regiões produtoras e à formação de reservas para gerações futuras.",
+    "收益随资源价格波动，资金也要兼顾产地的环境治理以及为后代留下的储备。",
+    "收益隨資源價格波動，資金也要兼顧產地的環境保護以及為後代留下的儲備。"
+  ],
+  "政府系ファンドの収益": [
+    "Use sovereign wealth fund returns",
+    "Usar rendimientos de un fondo soberano",
+    "Usar os rendimentos de um fundo soberano",
+    "使用主权基金收益",
+    "運用主權基金收益"
+  ],
+  "仮に元本100兆円、実質年3%なら費用前で年3兆円。元本の調達が必要。": [
+    "A ¥100 trillion fund earning a 3% annual real return would generate ¥3 trillion a year before costs. The initial capital must come from somewhere.",
+    "Con un capital de 100 billones de yenes y un rendimiento real anual del 3%, se obtendrían 3 billones al año antes de gastos. Habría que reunir el capital inicial.",
+    "Com capital de 100 trilhões de ienes e retorno real de 3% ao ano, o fundo renderia 3 trilhões por ano antes das despesas. Seria preciso levantar o capital.",
+    "假设本金为100万亿日元，实际年回报率为3%，扣除费用前每年可获3万亿日元。需要先筹集本金。",
+    "假設本金為100兆日圓，實質年報酬率為3%，扣除費用前每年可獲3兆日圓。需要先籌措本金。"
+  ],
+  "損失の年もあり、定額給付を守るには積立金や別の財源が要る。": [
+    "Funds can lose money. Fixed payments would require reserves or other funding in bad years.",
+    "En años de pérdidas se necesitarían reservas u otros recursos para mantener un pago fijo.",
+    "Em anos de prejuízo, seriam necessárias reservas ou outras receitas para manter o valor fixo do pagamento.",
+    "基金有些年份也会亏损。要维持固定发放额，须有储备或其他资金来源。",
+    "基金有些年份也會虧損。要維持固定給付，須有準備金或其他財源。"
+  ],
+  "既存の社会保障を再編": [
+    "Restructure social security",
+    "Reorganizar la protección social",
+    "Reorganizar a seguridade social",
+    "调整现有社会保障制度",
+    "調整現有社會保障制度"
+  ],
+  "給付費144.1兆円のうち、実際に重複をなくせる分に限られる。": [
+    "Only the portion of ¥144.1 trillion in benefits that genuinely duplicates other support could be saved.",
+    "De los 144,1 billones de yenes en prestaciones, solo permitiría ahorrar la parte correspondiente a duplicidades que se puedan eliminar.",
+    "Dos 144,1 trilhões de ienes em benefícios, só seria possível economizar a parcela correspondente às sobreposições que pudessem ser eliminadas.",
+    "在144.1万亿日元的社会保障给付支出中，能用于筹资的仅限于实际可消除的重复支出。",
+    "在144.1兆日圓的社會保障給付支出中，可挪用的金額僅限於確實能消除的重複支出。"
+  ],
+  "医療や介護を一律の現金に置き換えると、支援が多く必要な人に不足が出る。": [
+    "Replacing health care and long-term care with flat cash payments could leave people with greater needs short of support.",
+    "Sustituir la atención médica y los cuidados de larga duración por un pago uniforme dejaría a quienes más ayuda necesitan con recursos insuficientes.",
+    "Substituir a assistência médica e os cuidados de longa duração por um pagamento uniforme deixaria recursos insuficientes para quem precisa de mais apoio.",
+    "将医疗和长期护理服务改为统一的现金补贴，可能使需要更多照护的人得不到足够支持。",
+    "將醫療和長照服務改為一律發放等額現金，可能讓需要較多照護的人得不到足夠支持。"
+  ],
+  "国債で調達": [
+    "Issue government bonds",
+    "Emitir deuda pública",
+    "Emitir títulos públicos",
+    "发行国债",
+    "發行國債"
+  ],
+  "当初予算の公債金は29.584兆円。仮に追加10兆円を年2%で借りると年0.2兆円の利払い。": [
+    "The initial budget includes ¥29.584 trillion of borrowing. Another ¥10 trillion borrowed at 2% would cost ¥0.2 trillion in annual interest.",
+    "El presupuesto inicial contempla 29,584 billones de yenes de deuda nueva. Otros 10 billones al 2% anual costarían 0,2 billones al año en intereses.",
+    "O orçamento inicial prevê 29,584 trilhões de ienes em emissões. Captar mais 10 trilhões a 2% ao ano custaria 0,2 trilhão por ano em juros.",
+    "初始预算中的发债收入为29.584万亿日元。若另按2%的年利率借入10万亿日元，每年须支付0.2万亿日元利息。",
+    "原始預算中的發債收入為29.584兆日圓。若另外以年利率2%借入10兆日圓，每年須支付0.2兆日圓利息。"
+  ],
+  "一時的な資金繰りには使えるが、毎年の借り換えや金利上昇が将来の予算を圧迫し得る。": [
+    "Borrowing can cover temporary gaps, but annual refinancing needs and rising rates can squeeze future budgets.",
+    "Puede cubrir necesidades temporales de liquidez. Las refinanciaciones anuales y las subidas de tipos podrían limitar los presupuestos futuros.",
+    "A emissão pode cobrir faltas temporárias de caixa, mas a rolagem anual da dívida e a alta dos juros podem pressionar orçamentos futuros.",
+    "可以临时周转，但逐年借新还旧与利率上升都可能挤压未来的预算空间。",
+    "可供短期周轉，但逐年借新還舊和利率上升都可能排擠未來的預算。"
+  ],
+  "金額は日本の国の予算額または仮定を明示した単純計算です。課税対象の変化や節税行動は織り込んでいません。各行を足して増収見込みにはできません。": [
+    "Figures come from Japan’s national budget or simple calculations using the stated assumptions. They exclude changes in the tax base and efforts to reduce tax bills. The rows cannot be added together to estimate extra revenue.",
+    "Los importes proceden del presupuesto nacional de Japón o de cálculos sencillos con supuestos explícitos. No se han tenido en cuenta cambios en la base imponible ni estrategias para pagar menos impuestos. Sumar las filas no permite estimar la recaudación adicional.",
+    "Os valores vêm do orçamento nacional do Japão ou de cálculos simples com hipóteses explícitas. O cálculo desconsidera mudanças na base de tributação e estratégias para pagar menos impostos. Somar as linhas não permite estimar a arrecadação adicional.",
+    "以上金额取自日本中央政府预算，或根据表中列明的假设作简单计算。未考虑税基变化和纳税人的节税行为，不能把各行金额相加当作预计新增收入。",
+    "以上金額取自日本中央政府預算，或依表中列明的假設作簡單計算。未考量稅基變動和納稅人的節稅行為，不能把各列金額相加當作預期的新增收入。"
+  ],
+  "生活の安定と、制度を変えるリスク": [
+    "Financial security and the risks of changing the system",
+    "Estabilidad económica de los hogares y riesgos de reformar el sistema",
+    "Estabilidade das famílias e riscos da mudança de sistema",
+    "生活更有保障，改变制度又有哪些风险？",
+    "生活更有保障，改變制度又有哪些風險？"
+  ],
+  "暮らしの論点": [
+    "Issue",
+    "Tema",
+    "Tema",
+    "议题",
+    "議題"
+  ],
+  "期待できる効果と根拠": [
+    "Potential benefits and evidence",
+    "Posibles beneficios y evidencia",
+    "Possíveis benefícios e evidências",
+    "预期效果与依据",
+    "預期效果與依據"
+  ],
+  "費用・限界・副作用": [
+    "Costs, limits and trade-offs",
+    "Costos, límites y efectos secundarios",
+    "Custos, limites e efeitos colaterais",
+    "成本、局限与潜在副作用",
+    "成本、限制與潛在副作用"
+  ],
+  "貧困と生活の安定": [
+    "Poverty and security",
+    "Pobreza y estabilidad",
+    "Pobreza e estabilidade",
+    "贫困与生活稳定",
+    "貧窮與生活穩定"
+  ],
+  "実験で心理的負担が軽くなった例がある。家計の手取りが増えれば貧困の緩和も見込める。": [
+    "Some trials found less psychological distress. Higher take-home income could reduce poverty.",
+    "Algunos ensayos registraron menos malestar psicológico. Si aumenta el ingreso disponible de los hogares, podría reducirse la pobreza.",
+    "Alguns experimentos registraram alívio do sofrimento psicológico. Se a renda disponível das famílias aumentar, a pobreza também poderá diminuir.",
+    "部分试验观察到心理压力减轻。家庭可支配收入增加也有望缓解贫困。",
+    "部分試驗觀察到心理壓力減輕。家庭可支配所得增加也有望緩解貧窮。"
+  ],
+  "OECDのフィンランド向け試算では、既存給付の置き換え方によって貧困が増える場合もあった。": [
+    "An OECD simulation for Finland found that poverty could rise under some ways of replacing existing benefits.",
+    "En las simulaciones de la OCDE para Finlandia, la pobreza podía aumentar según cómo se sustituyeran las prestaciones vigentes.",
+    "Nas simulações da OCDE para a Finlândia, a pobreza podia aumentar dependendo de como os benefícios vigentes fossem substituídos.",
+    "经合组织（OECD）为芬兰所作的模拟测算显示，替代现有补助的方式不同，有时反而会加剧贫困。",
+    "經濟合作暨發展組織（OECD）針對芬蘭所做的模擬試算顯示，替代現有補助的方式不同，有時反而會加劇貧窮。"
+  ],
+  "働き方と時間": [
+    "Work and time",
+    "Trabajo y tiempo",
+    "Trabalho e tempo",
+    "工作与时间",
+    "工作與時間"
+  ],
+  "ケニアでは自営への移行が見られた。転職や起業、育児、介護、学び直しに時間を使える可能性もある。": [
+    "Some people in Kenya shifted to self-employment. Payments could free up time to change jobs, start a business, care for children or relatives, or retrain.",
+    "En Kenia se observó un desplazamiento hacia el trabajo por cuenta propia. También podría quedar tiempo para cambiar de empleo, emprender, cuidar a hijos o familiares y volver a estudiar.",
+    "No Quênia, houve uma migração para o trabalho por conta própria. Também poderia sobrar tempo para mudar de emprego, abrir um negócio, cuidar dos filhos ou de outros familiares e voltar a estudar.",
+    "肯尼亚出现了向自主经营转移的现象。人们也可能有时间换工作、创业、育儿、照顾家人或重返课堂。",
+    "肯亞出現了轉向自營工作的現象。人們也可能有時間轉職、創業、育兒、照顧家人或重返校園。"
+  ],
+  "米国では労働時間が減った。労働意欲の低下だけで説明できず、増税後に働いて得られる手取りも影響する。": [
+    "Hours fell in the US trial. Motivation alone cannot explain the change. How much people keep from working after a tax increase matters too.",
+    "En Estados Unidos se redujeron las horas trabajadas. Una menor motivación no basta para explicarlo. También cuenta cuánto queda del sueldo tras una subida de impuestos.",
+    "Nos Estados Unidos, as horas trabalhadas diminuíram. A perda de motivação, por si só, não explica a mudança. Também importa quanto sobra do salário após um aumento dos impostos.",
+    "美国试验中的工时减少了。仅凭这一点无法断定工作意愿下降，增税后的劳动净收入也会影响选择。",
+    "美國試驗中的工時減少了。單憑這一點無法斷定工作意願降低，增稅後的勞動淨所得也會影響選擇。"
+  ],
+  "買い物と住まい": [
+    "Spending and housing",
+    "Consumo y vivienda",
+    "Consumo e moradia",
+    "消费与住房",
+    "消費與住宅"
+  ],
+  "米国では生活費への支出が増えた。所得が不安定な時期の消費を支え得る。": [
+    "US participants spent more on living costs. Payments could sustain spending when earnings fluctuate.",
+    "En Estados Unidos aumentó el gasto en necesidades cotidianas. Los pagos podrían sostener el consumo cuando los ingresos son inestables.",
+    "Nos Estados Unidos, os gastos com necessidades cotidianas aumentaram. Os pagamentos poderiam sustentar o consumo em períodos de renda instável.",
+    "美国试验中，用于日常生活的支出增加了。这类给付可能在收入不稳定时支撑消费。",
+    "美國試驗中，用於日常生活的支出增加了。這類給付可能在收入不穩定時支撐消費。"
+  ],
+  "増税後も需要が供給を超えれば物価が上がり得る。住宅を増やせない地域では家賃にも注意したい。": [
+    "Prices could rise if demand still exceeds supply after tax increases. Rents are a particular concern where housing supply cannot grow.",
+    "Los precios podrían subir si la demanda aún supera la oferta tras el aumento de impuestos. Conviene vigilar los alquileres donde la oferta de vivienda apenas puede crecer.",
+    "Os preços poderiam subir se a demanda continuasse acima da oferta após o aumento dos impostos. Vale acompanhar os aluguéis em regiões com pouca margem para ampliar a oferta de moradias.",
+    "若增税后需求仍超过供给，物价可能上涨。住房供应难以增加的地方还需关注租金。",
+    "若增稅後需求仍超過供給，物價可能上漲。住宅供給難以增加的地方還須留意租金。"
+  ],
+  "手続きと財政": [
+    "Administration and public finances",
+    "Trámites y finanzas públicas",
+    "Burocracia e finanças públicas",
+    "手续与财政",
+    "申辦手續與財政"
+  ],
+  "所得審査が減ると、申請の負担や給付漏れが減る可能性がある。": [
+    "Fewer income checks could simplify applications and help eligible people who would otherwise miss out.",
+    "Reducir las comprobaciones de ingresos podría simplificar las solicitudes y evitar que personas con derecho a la ayuda se queden sin cobrarla.",
+    "Menos verificações de renda poderiam simplificar os pedidos e reduzir o número de pessoas que ficam sem receber uma ajuda a que têm direito.",
+    "减少收入审查有望减轻申请负担，让更多原本会漏领的人拿到补助。",
+    "減少所得審查有望減輕申請負擔，讓更多原本會漏領的人拿到補助。"
+  ],
+  "全員分の財源が必要。本人確認や個別支援は残り、増税が消費や投資を抑える場合もある。": [
+    "Paying everyone requires funding. Identity checks and tailored support would still be necessary, and higher taxes could curb spending or investment.",
+    "Hay que financiar los pagos para todos. Seguirán haciendo falta controles de identidad y apoyos específicos. Una subida de impuestos podría frenar el consumo y la inversión.",
+    "É preciso financiar o pagamento a todos. A verificação de identidade e o apoio específico continuam necessários. Impostos mais altos podem frear o consumo e o investimento.",
+    "需要为所有人筹集资金。身份核验和针对个人需要的支持仍有必要，增税也可能抑制消费或投资。",
+    "需要為所有人籌措財源。身分查核和因應個人需求的支援仍有必要，增稅也可能抑制消費或投資。"
+  ],
+  "実験は特定の参加者についての観察、OECDの結果はモデル試算。それ以外は条件に応じた考察です。": [
+    "The trials describe outcomes for specific participants. The OECD results come from a model. The remaining points explore what might happen under different conditions.",
+    "Los ensayos describen lo observado en grupos concretos. La OCDE utilizó un modelo de simulación. Las demás posibilidades dependen de las condiciones planteadas.",
+    "Os experimentos descrevem o que ocorreu com grupos específicos. A OCDE usou um modelo de simulação. As demais possibilidades dependem das condições apresentadas.",
+    "试验结果来自对特定参与者的观察，OECD的结果来自模型测算。其余分析取决于具体条件。",
+    "試驗結果來自對特定參與者的觀察，OECD的結果來自模型試算。其餘分析取決於具體條件。"
+  ],
+  "企業の売上が伸びても、株主に残るお金は増えるか": [
+    "If sales rise, will shareholders see more cash?",
+    "Si suben las ventas, ¿queda más dinero para los accionistas?",
+    "Se as vendas aumentarem, sobrará mais dinheiro para os acionistas?",
+    "企业销售额增加，留给股东的钱也会增加吗？",
+    "企業營收增加，留給股東的錢也會增加嗎？"
+  ],
+  "架空の食品スーパーで考えます。年間売上が100万円増えても、売れた商品の原価と人件費などが計80万円増えれば、営業利益の増加は20万円。さらに在庫の積み増しに前年より15万円多く使うと、営業キャッシュフローの増加は5万円にとどまります。": [
+    "Imagine a supermarket with an extra ¥1,000,000 in annual sales. If the cost of goods sold, wages and other expenses rise by a combined ¥800,000, operating profit rises by ¥200,000. If the store spends ¥150,000 more than last year to build up inventory, operating cash flow increases by just ¥50,000.",
+    "Imaginemos un supermercado cuyas ventas anuales aumentan en 1.000.000 de yenes. Si el costo de las mercancías vendidas, los sueldos y otros gastos suben en 800.000 yenes, el beneficio operativo crece en 200.000. Si además se destinan 150.000 yenes más que el año anterior a aumentar el inventario, el flujo de caja operativo solo crece en 50.000 yenes.",
+    "Imagine um supermercado cujas vendas anuais aumentem em 1.000.000 de ienes. Se o custo das mercadorias vendidas, os gastos com pessoal e outras despesas crescerem 800.000 ienes, o lucro operacional aumentará 200.000. Se o supermercado gastar 150.000 ienes a mais que no ano anterior para ampliar o estoque, o fluxo de caixa operacional crescerá apenas 50.000 ienes.",
+    "假设一家食品超市年销售额增加100万日元，已售商品成本、人力成本等支出合计增加80万日元，那么营业利润增加20万日元。若当年为增加库存比上年多支出15万日元，经营活动现金流就只增加5万日元。",
+    "假設一家食品超市的年營收增加100萬日圓，已售商品成本、人事費等合計增加80萬日圓，那麼營業利益增加20萬日圓。若當年為增加存貨比前一年多支出15萬日圓，營業活動現金流量就只增加5萬日圓。"
+  ],
+  "そこで省人化設備に前年より30万円多く払えば、フリーキャッシュフロー（FCF）の変化は5万円 − 30万円 ＝ マイナス25万円。ここではFCFを営業キャッシュフローから設備投資を引いた額とし、税金、減価償却、在庫以外の運転資金の変化は省きました。いずれも前の年からの増減です。": [
+    "Suppose spending on labor-saving equipment also rises by ¥300,000. The change in free cash flow (FCF) is ¥50,000 − ¥300,000 = −¥250,000. Here, FCF equals operating cash flow less capital spending. The example ignores taxes, depreciation and changes in working capital other than inventory. All amounts represent changes from the previous year.",
+    "Si la inversión en equipos que ahorran trabajo aumenta en 300.000 yenes respecto al año anterior, la variación del flujo de caja libre (FCF) es de 50.000 − 300.000 = −250.000 yenes. Aquí calculamos el FCF restando la inversión en activos fijos del flujo de caja operativo. Omitimos impuestos, depreciación y cambios en el capital circulante distintos de las existencias. Todas las cifras son variaciones frente al año anterior.",
+    "Se o supermercado investir em equipamentos que poupam mão de obra 300.000 ienes a mais que no ano anterior, a variação do fluxo de caixa livre (FCF) será de 50.000 − 300.000 = −250.000 ienes. Aqui calculamos o FCF subtraindo do fluxo de caixa operacional o investimento em ativos fixos. Desconsideramos impostos, depreciação e variações do capital de giro além do estoque. Todos os valores representam mudanças em relação ao ano anterior.",
+    "如果购买省力设备的支出也比上年增加30万日元，自由现金流（FCF）的变化就是5万日元 − 30万日元 ＝ 负25万日元。这里用经营活动现金流减去资本支出来计算FCF，略去税费、折旧和库存以外的营运资金变动。各项金额均为相较上年的增减额。",
+    "如果購置節省人力設備的支出也比前一年增加30萬日圓，自由現金流量（FCF）的變化就是5萬日圓 − 30萬日圓 ＝ 負25萬日圓。這裡用營業活動現金流量減去資本支出來計算FCF，略去稅金、折舊和存貨以外的營運資金變動。各項金額均為相較前一年的增減額。"
+  ],
+  "小売・食品": [
+    "Retail and food",
+    "Comercio minorista y alimentación",
+    "Varejo e alimentos",
+    "零售与食品",
+    "零售與食品"
+  ],
+  "家計の手取りが増えれば販売数量が伸び得ます。仕入れ値や採用賃金も上がるなら、粗利率と人件費率を確認します。": [
+    "Higher disposable income could lift sales volumes. If purchase costs and starting wages also rise, check the gross margin and labor costs as a share of sales.",
+    "Si los hogares disponen de más ingresos, las tiendas podrían vender más unidades. Si también suben los costos de compra y los salarios de contratación, conviene revisar el margen bruto y el peso del gasto de personal sobre las ventas.",
+    "Se a renda disponível das famílias subir, as lojas poderão vender mais unidades. Se também subirem os custos de aquisição e os salários de admissão, vale conferir a margem bruta e o peso das despesas de pessoal sobre as vendas.",
+    "家庭可支配收入增加可能带动销量增长。若进货价和招聘薪资也上涨，就要看毛利率和人力成本占销售额的比例。",
+    "家庭可支配所得增加可能帶動銷量成長。若進貨價和招募薪資也上漲，就要看毛利率和人事成本占營收的比率。"
+  ],
+  "AI・半導体、ロボット・自動化": [
+    "AI, semiconductors, robotics and automation",
+    "IA, semiconductores, robótica y automatización",
+    "IA, semicondutores, robótica e automação",
+    "AI与半导体、机器人与自动化",
+    "AI與半導體、機器人與自動化"
+  ],
+  "採用難なら自動化の受注が増える可能性があります。専用課税や工場の先行投資、設備の稼働率で投資回収は変わります。": [
+    "Hiring difficulties could boost orders for automation. Special taxes, upfront factory investment and capacity utilization all affect how quickly the investment pays off.",
+    "La dificultad para contratar podría impulsar los pedidos de equipos de automatización. Los impuestos específicos, la inversión inicial en fábricas y el uso de la capacidad instalada influyen en la recuperación de la inversión.",
+    "A dificuldade para contratar pode impulsionar as encomendas de equipamentos de automação. Impostos específicos, investimentos iniciais em fábricas e o uso da capacidade instalada afetam o retorno do investimento.",
+    "招工困难可能带动自动化设备订单增长。专项税、建厂的前期投入和设备利用率都会影响投资回收。",
+    "缺工可能帶動自動化設備訂單成長。專項課稅、建廠的前期投入和設備稼動率都會影響投資回收。"
+  ],
+  "不動産・住宅": [
+    "Real estate and housing",
+    "Sector inmobiliario y vivienda",
+    "Mercado imobiliário e habitação",
+    "房地产与住房",
+    "不動產與住宅"
+  ],
+  "家賃の滞納が減る一方で、住宅不足なら家賃が上がり得ます。金利上昇時には借り入れの負担も増えます。": [
+    "Fewer tenants might fall behind on rent, while housing shortages could push rents up. Higher rates also raise borrowing costs.",
+    "Podrían reducirse los atrasos en el pago del alquiler, pero los alquileres podrían subir si escasean las viviendas. Los tipos de interés más altos también encarecen los préstamos.",
+    "Os atrasos no pagamento do aluguel podem diminuir, mas a escassez de moradias pode elevar os aluguéis. A alta dos juros também encarece os empréstimos.",
+    "拖欠房租的情况可能减少，但房源不足时租金可能上涨。利率上升还会加重借款负担。",
+    "積欠房租的情況可能減少，但住宅不足時租金可能上漲。利率上升還會加重借款負擔。"
+  ],
+  "金融・株式市場": [
+    "Finance and equity markets",
+    "Finanzas y bolsa",
+    "Finanças e mercado de ações",
+    "金融与股票市场",
+    "金融與股票市場"
+  ],
+  "家計が安定すれば貸し倒れが減る可能性があります。一方、物価や金利の上昇で返済が難しくなる家計もあります。将来のプラスのFCFが同じでも、割引率が上がると現在価値は下がります。": [
+    "Steadier household finances could reduce loan losses, though rising prices and interest rates could make repayment harder for some borrowers. For a given stream of positive future free cash flows, a higher discount rate lowers their present value.",
+    "Una mayor estabilidad de los hogares podría reducir los impagos. A otros hogares les costaría más pagar sus deudas si suben los precios y los intereses. Si el FCF futuro es positivo y se mantiene igual, una tasa de descuento más alta reduce el valor presente.",
+    "Mais estabilidade para as famílias pode reduzir a inadimplência. Outras famílias podem ter dificuldade para pagar as dívidas se os preços e os juros subirem. Se o FCF futuro for positivo e se mantiver igual, uma taxa de desconto maior reduzirá o valor presente.",
+    "家庭财务状况趋于稳定可能减少坏账。另一方面，物价和利率上涨可能使部分家庭更难还款。即使未来的FCF为正且金额不变，折现率上升也会降低其现值。",
+    "家庭財務狀況趨於穩定可能減少呆帳。另一方面，物價與利率上漲可能使部分家庭更難還款。即使未來的FCF為正且金額不變，折現率上升也會降低其現值。"
+  ],
+  "以上は条件を置いた分析です。特定の銘柄の売買を勧めるものではありません。": [
+    "These examples depend on the assumptions discussed above. They offer no recommendation to buy or sell any particular stock.",
+    "Este análisis plantea situaciones hipotéticas. No recomienda comprar ni vender acciones concretas.",
+    "A análise considera situações hipotéticas. Não há recomendação de compra ou venda de ações específicas.",
+    "以上分析基于特定假设，不构成任何个股买卖建议。",
+    "以上分析基於特定假設，並非個股買賣建議。"
+  ],
+  "AIが生み出す富は誰のものになるのか": [
+    "Who gets the wealth that AI creates?",
+    "¿Quién se queda con la riqueza que genera la IA?",
+    "Quem fica com a riqueza gerada pela IA?",
+    "AI创造的财富会归谁？",
+    "AI創造的財富會歸誰？"
+  ],
+  "同じ時間と材料で、より多く生産できる": [
+    "The same time and materials yield more output",
+    "Se produce más con el mismo tiempo y los mismos materiales",
+    "É possível produzir mais com o mesmo tempo e os mesmos materiais",
+    "用同样的时间和原料，生产出更多产品",
+    "用相同的時間和原料，生產出更多產品"
+  ],
+  "企業が利益を残し再投資": [
+    "Companies retain and reinvest profits",
+    "Las empresas retienen beneficios y los reinvierten",
+    "As empresas retêm lucros e os reinvestem",
+    "企业留存利润用于再投资",
+    "企業保留盈餘用於再投資"
+  ],
+  "株主が配当を受け取る": [
+    "Shareholders receive dividends",
+    "Los accionistas reciben dividendos",
+    "Os acionistas recebem dividendos",
+    "股东获得分红",
+    "股東領取股利"
+  ],
+  "労働者の賃金が上がる・勤務が短くなる": [
+    "Workers earn more or work shorter hours",
+    "Los trabajadores cobran más o reducen su jornada",
+    "Os trabalhadores ganham mais ou têm jornadas menores",
+    "员工工资提高或工时缩短",
+    "員工薪資提高或工時縮短"
+  ],
+  "政府が税を集め、給付や公共サービスに使う": [
+    "Governments collect taxes to fund benefits and public services",
+    "El Estado recauda impuestos y financia prestaciones o servicios públicos",
+    "O governo arrecada impostos e financia benefícios ou serviços públicos",
+    "政府征税，用于发放补助或提供公共服务",
+    "政府徵稅，用於發放補助或提供公共服務"
+  ],
+  "消費者が値下がりの恩恵を受ける": [
+    "Consumers benefit from lower prices",
+    "Los consumidores se benefician de precios más bajos",
+    "Os consumidores se beneficiam de preços menores",
+    "消费者受益于价格下降",
+    "消費者受惠於價格下跌"
+  ],
+  "生産性が上がった場合の分配経路。各経路の割合は固定されず、同じ人が働き手、株主、消費者を兼ねる場合もあります。": [
+    "Possible ways to share productivity gains. The proportions can vary, and one person can be a worker, shareholder and consumer at the same time.",
+    "Posibles vías de reparto de una mejora de productividad. No hay porcentajes fijos. Una persona puede ser a la vez trabajadora, accionista y consumidora.",
+    "Possíveis caminhos para distribuir os ganhos de produtividade. As proporções variam, e a mesma pessoa pode ser trabalhadora, acionista e consumidora.",
+    "生产率提高后，新增收益有多种分配途径。每条途径所占的份额并不固定，同一个人也可以兼有劳动者、股东和消费者三种身份。",
+    "生產力提高後，新增收益有多種分配途徑。各途徑所占的比率並不固定，同一個人也可以兼具勞工、股東與消費者三種身分。"
+  ],
+  "基金の利益に応じて社会配当を出せば、支給額は変動します。従業員持株などで資本の所有を広げても、自社株に偏れば職と貯蓄が同時に危うくなります。労働時間を短くするなら賃金の維持、職業訓練なら修了後の求人が鍵です。いずれも現金給付と組み合わせられます。": [
+    "A social dividend tied to fund profits would fluctuate. Employee share plans could spread ownership, but concentrating savings in an employer’s stock puts both jobs and savings at risk. Shorter hours raise the question of maintaining pay. Training works best when jobs await graduates. Each of these policies can accompany cash payments.",
+    "Un dividendo social ligado a las ganancias de un fondo variaría con sus resultados. Repartir acciones entre los empleados amplía la propiedad del capital, pero concentrar los ahorros en la empresa donde se trabaja pone en riesgo a la vez el empleo y el patrimonio. Para reducir la jornada importa mantener el salario. Para que la formación profesional dé frutos, hacen falta vacantes al terminar. Todas estas opciones se pueden combinar con pagos en dinero.",
+    "Um dividendo social vinculado aos lucros de um fundo variaria de acordo com o resultado. Planos de participação acionária para empregados ampliam o acesso ao capital, mas concentrar as economias em ações do empregador põe em risco o emprego e a poupança ao mesmo tempo. Para reduzir a jornada, importa preservar o salário. Na qualificação profissional, é fundamental haver vagas após o curso. Todas essas alternativas podem acompanhar pagamentos em dinheiro.",
+    "如果根据基金收益发放社会分红，金额会有波动。员工持股等方式可以让更多人拥有资本，但如果资产过度集中在任职公司的股票上，工作和积蓄可能同时面临风险。要缩短工时，关键在于能否维持工资水平。职业培训有没有用，还要看结业后有没有合适的岗位。这些措施都可以和现金给付搭配。",
+    "如果依基金收益發放社會股利，金額會有波動。員工持股等方式可以讓更多人擁有資本，但如果資產過度集中在任職公司的股票上，工作與積蓄可能同時面臨風險。要縮短工時，關鍵在於能否維持薪資水準。職業訓練有沒有效，還要看結訓後有沒有合適的職缺。這些措施都可以和現金給付搭配。"
+  ],
+  "日本でUBIは実現できるか。三つのシナリオ": [
+    "What would it take to introduce UBI in Japan? Three scenarios",
+    "Tres escenarios para una renta básica universal en Japón",
+    "Três cenários para implantar a renda básica universal no Japão",
+    "日本要实行UBI，三种情景下各需哪些条件？",
+    "日本要實施UBI，三種情境下各需要哪些條件？"
+  ],
+  "今の経済構造が続く場合": [
+    "The economy keeps its current structure",
+    "Se mantiene la estructura económica actual",
+    "A estrutura econômica atual se mantém",
+    "现有经济结构延续",
+    "現有經濟結構延續"
+  ],
+  "まず給付を減らす世帯と税負担が増す世帯を所得・家族構成別に試算します。医療・介護を維持できる予算と、毎年確保できる財源が必要です。": [
+    "First, estimate which households would lose benefits or pay more tax, grouping them by income and family structure. Japan would need to budget for health and long-term care and secure reliable annual funding.",
+    "Habría que calcular qué hogares perderían prestaciones y cuáles pagarían más impuestos según sus ingresos y composición familiar. Se necesitan recursos anuales estables y un presupuesto que preserve la atención médica y los cuidados de larga duración.",
+    "Seria preciso calcular quais famílias perderiam benefícios e quais pagariam mais impostos, por faixa de renda e composição familiar. São necessárias receitas anuais estáveis e um orçamento que preserve a assistência médica e os cuidados de longa duração.",
+    "先按收入和家庭构成分别测算，哪些家庭的补助会减少，哪些家庭的税负会上升。还要有足够的预算维持医疗和长期护理服务，并确保每年都有稳定财源。",
+    "先依所得和家庭組成分別試算，哪些家庭的補助會減少，哪些家庭的稅負會上升。還要有足夠的預算維持醫療和長照服務，並確保每年都有穩定財源。"
+  ],
+  "AIで生産性が大きく上がる場合": [
+    "AI sharply raises productivity",
+    "La IA impulsa mucho la productividad",
+    "A IA aumenta muito a produtividade",
+    "AI大幅提高生产率",
+    "AI大幅提高生產力"
+  ],
+  "食料や住宅などの供給も増えるか、利益が国内の賃金や課税所得に回るかを確かめます。生産性が上がった分がそのまま税収になるわけではありません。": [
+    "Look at whether supplies of essentials such as food and housing also rise and whether profits feed into domestic wages and taxable income. Productivity gains do not automatically become tax revenue.",
+    "Habría que comprobar si aumenta la oferta de alimentos y viviendas y si los beneficios se traducen en salarios o ingresos gravables en Japón. Una mejora de productividad no se convierte íntegramente en recaudación.",
+    "É preciso verificar se a oferta de alimentos e moradias também cresce e se os ganhos se convertem em salários ou renda tributável no Japão. O aumento de produtividade não se transforma integralmente em receita tributária.",
+    "需要看食品和住房等供给能否同步增加，收益能否转化为日本国内的工资或应税所得。生产率的提升不会自动等额转化为税收。",
+    "需要看食品和住宅等供給能否同步增加，收益能否轉化為日本國內的薪資或應稅所得。生產力的提升不會自動等額轉化為稅收。"
+  ],
+  "雇用と所得の構造が変わる場合": [
+    "The mix of jobs and income changes",
+    "Cambian la estructura del empleo y las fuentes de ingresos",
+    "Mudam a estrutura do emprego e as fontes de renda",
+    "就业和收入结构发生变化",
+    "就業和所得結構改變"
+  ],
+  "給与にかかる税や保険料が減るなら、資本所得などを含む負担の再設計が必要です。収入が途切れる期間の保障と、再就職支援も比べます。": [
+    "If taxes and insurance contributions on wages fall, Japan would need to rethink how to share the cost, including the role of capital income. Compare support during gaps in earnings with help finding a new job.",
+    "Si caen los impuestos y las cotizaciones sobre los salarios, habría que revisar el reparto de la carga, incluidas las rentas del capital. También conviene comparar la protección durante períodos sin ingresos y el apoyo para volver al empleo.",
+    "Se caírem os impostos e as contribuições sobre os salários, será preciso rever a divisão dos encargos e considerar a renda do capital. Também vale comparar a proteção em períodos sem renda e o apoio à recolocação profissional.",
+    "如果从工资中征收的税款和保险费减少，就要重新设计负担分配方式，把资本所得等也纳入考虑。还应比较收入中断期间的保障措施和再就业支持。",
+    "如果從薪資中徵收的稅款和保費減少，就要重新設計負擔分配方式，把資本所得等也納入考量。還應比較收入中斷期間的保障措施和再就業支援。"
+  ],
+  "働かずに生活できるかを判断するには、月の給付額から増える税と失う支援を引き、残る金額を家賃や食費と比べます。AIで働く時間を減らせる未来はあり得ます。その時間を誰が手にできるかは、利益の分け方と、暮らしに必要なものをどれだけ供給できるかにかかっています。": [
+    "To judge whether you could live without working, subtract extra taxes and lost benefits from the monthly payment. Compare what remains with rent, food and other costs. AI may let people work fewer hours. Who gets that time will depend on how the gains are shared and how much of what people need the economy can supply.",
+    "Para saber si podrías vivir sin trabajar, resta del pago mensual los impuestos adicionales y las ayudas que perderías. Compara lo que queda con el alquiler y la comida. La IA podría permitirnos trabajar menos horas. Quién podrá disfrutar de ese tiempo dependerá del reparto de las ganancias y de la capacidad de producir lo necesario para vivir.",
+    "Para saber se daria para viver sem trabalhar, desconte do pagamento mensal os impostos adicionais e os benefícios que você perderia. Compare o que sobra com o aluguel e a alimentação. A IA pode nos permitir trabalhar menos horas. Quem terá acesso a esse tempo dependerá da divisão dos ganhos e da capacidade de produzir o que as pessoas precisam para viver.",
+    "想知道不工作能否维持生活，可以先从每月领取的金额中扣除新增税负和失去的补助，再看剩下的钱能否支付房租、伙食等开销。AI有可能让人们缩短工时。谁能享有这份闲暇，取决于收益如何分配，也取决于社会能提供多少生活必需品和服务。",
+    "想知道不工作能否維持生活，可以先從每月領取的金額中扣除新增稅負和失去的補助，再看剩下的錢能否支付房租、伙食等開銷。AI有可能讓人們縮短工時。誰能享有這份閒暇，取決於收益如何分配，也取決於社會能提供多少生活必需品和服務。"
+  ],
+  "主な資料と読み方": [
+    "Key sources and how to read the figures",
+    "Fuentes principales y criterios de lectura",
+    "Principais fontes e critérios de leitura",
+    "主要资料与解读方法",
+    "主要資料與解讀方式"
+  ],
+  "日本の統計は総務省統計局「人口推計」2026年11月報、財務省の2026年度予算・税収資料、厚生労働省の社会保障給付費、内閣府の国民経済計算。日本の制度は厚生労働省、日本年金機構、ハローワークの説明を参照しました。 公表値をもとにTODOROKIが独自に試算・作図しました。": [
+    "Japanese data come from the Statistics Bureau’s November 2026 Population Estimates, the Ministry of Finance’s FY2026 budget and tax documents, the Ministry of Health, Labour and Welfare’s social security benefit estimates and the Cabinet Office’s national accounts. Program descriptions draw on the health and labor ministry, Japan Pension Service and Hello Work. TODOROKI calculated the estimates and drew the charts using these published figures.",
+    "Las cifras de Japón proceden del informe demográfico de noviembre de 2026 de la Oficina de Estadística, del presupuesto y los datos tributarios del ejercicio 2026 del Ministerio de Finanzas, del gasto en prestaciones del Ministerio de Salud, Trabajo y Bienestar y de las cuentas nacionales de la Oficina del Gabinete. Para los programas japoneses consultamos al Ministerio de Salud, Trabajo y Bienestar, al Servicio de Pensiones de Japón y a Hello Work. TODOROKI elaboró los cálculos y gráficos a partir de las cifras publicadas.",
+    "Os dados do Japão vêm do relatório populacional de novembro de 2026 do órgão nacional de estatística, do orçamento e dos dados tributários do Ministério das Finanças para o exercício de 2026, das despesas com benefícios do Ministério da Saúde, Trabalho e Bem-Estar e das contas nacionais do Gabinete do Governo. Para os programas japoneses, usamos as explicações do Ministério da Saúde, Trabalho e Bem-Estar, do Serviço de Pensões do Japão e do Hello Work. A TODOROKI produziu as estimativas e os gráficos com base nos dados publicados.",
+    "日本统计数据取自总务省统计局《人口估算》2026年11月月报、财务省2026财年预算及税收资料、厚生劳动省的社会保障给付支出数据，以及内阁府的国民经济核算资料。日本制度的说明参考了厚生劳动省、日本年金机构和公共职业介绍所（Hello Work）的资料。 TODOROKI 根据公布的数据自行测算并绘制图表。",
+    "日本統計資料取自總務省統計局《人口推估》2026年11月月報、財務省2026年度預算及稅收資料、厚生勞動省的社會保障給付支出資料，以及內閣府的國民經濟會計資料。日本制度的說明參考了厚生勞動省、日本年金機構和公共職業介紹所（Hello Work）的資料。 TODOROKI 根據公布的數據自行試算並繪製圖表。"
+  ],
+  "定義と沿革はBIEN、仕事と分配はILO（2025年）、Brynjolfssonほか（2025年）、IMF、OECDの研究を参照。地域ごとの金額や評価は各制度の実施機関と研究者の報告に基づきます。": [
+    "BIEN provides the definition and history. The sections on work and distribution draw on the ILO (2025), Brynjolfsson and colleagues (2025), the IMF and the OECD. Local amounts and findings come from reports by program administrators and researchers.",
+    "Para la definición y los antecedentes seguimos a BIEN. El análisis del empleo y la distribución se apoya en la OIT (2025), Brynjolfsson y otros (2025), el FMI y la OCDE. Los importes y las evaluaciones locales proceden de los organismos responsables y de los investigadores de cada programa.",
+    "A definição e a história seguem a BIEN. A análise do trabalho e da distribuição se apoia na OIT (2025), em Brynjolfsson e outros (2025), no FMI e na OCDE. Os valores e as avaliações de cada local vêm de relatórios das instituições responsáveis e dos pesquisadores.",
+    "定义和历史沿革参考基本收入地球网络（BIEN）。工作和分配部分参考了ILO（2025年）、Brynjolfsson等人（2025年）、国际货币基金组织（IMF）和OECD的研究。各地发放金额和效果评估依据执行机构和研究人员的报告。",
+    "定義與沿革參考基本收入地球網絡（BIEN）。工作與分配部分參考了ILO（2025年）、Brynjolfsson等人（2025年）、國際貨幣基金（IMF）和OECD的研究。各地發放金額和成效評估依據執行機構和研究人員的報告。"
+  ],
+  "関連する教材": [
+    "Related lessons",
+    "Lecturas relacionadas",
+    "Leituras relacionadas",
+    "相关学习资料",
+    "相關教材"
+  ],
+  "株価と企業価値の違いを学ぶ": [
+    "How stock prices differ from business value",
+    "Diferencia entre cotización y valor de una empresa",
+    "A diferença entre o preço da ação e o valor da empresa",
+    "理解股价和企业价值的区别",
+    "了解股價與企業價值的差別"
+  ],
+  "インフレとお金の価値を学ぶ": [
+    "Inflation and the value of money",
+    "La inflación y el valor del dinero",
+    "A inflação e o valor do dinheiro",
+    "认识通货膨胀与货币价值",
+    "認識通貨膨脹與貨幣價值"
+  ],
+  "キャッシュフローから企業の財務を読む": [
+    "What cash flow reveals about a company’s finances",
+    "Cómo analizar una empresa a partir de sus flujos de caja",
+    "Como avaliar as finanças de uma empresa pelo fluxo de caixa",
+    "从现金流看企业财务状况",
+    "從現金流量看企業的財務狀況"
+  ],
+  "記事の先頭へ戻る": [
+    "Back to the top",
+    "Volver al inicio del artículo",
+    "Voltar ao início do artigo",
+    "返回文章顶部",
+    "回到文章開頭"
+  ],
+  "フィンランド｜失業者の無作為実験": [
+    "Finland | Randomized trial for unemployed people",
+    "Finlandia | Ensayo aleatorizado con personas desempleadas",
+    "Finlândia | Experimento aleatório com pessoas desempregadas",
+    "芬兰｜面向失业者的随机试验",
+    "芬蘭｜針對失業者的隨機試驗"
+  ],
+  "2017–18年、2,000人に月560ユーロ": [
+    "2017–18. 2,000 people received €560 a month.",
+    "2017–2018. 2.000 personas recibieron 560 € al mes.",
+    "2017–2018. 2.000 pessoas receberam € 560 por mês.",
+    "2017至2018年，2,000人每人每月领取560欧元。",
+    "2017至2018年，2,000人每人每月領取560歐元。"
+  ],
+  "2017年11月〜2018年10月は対照群比で就労が平均6日多い。同時期の制度変更と切り分け困難": [
+    "From November 2017 to October 2018, recipients worked an average of 6 more days than controls. A concurrent policy change complicates attribution.",
+    "De noviembre de 2017 a octubre de 2018 trabajaron en promedio 6 días más que el grupo de control. Una reforma simultánea dificulta aislar el efecto.",
+    "De novembro de 2017 a outubro de 2018, os beneficiários trabalharam em média 6 dias a mais que o grupo de controle. Uma reforma simultânea dificulta isolar o efeito.",
+    "2017年11月至2018年10月，领取者比对照组平均多工作6天。同期制度调整使两者的影响难以分开。",
+    "2017年11月至2018年10月，領取者比對照組平均多工作6天。同期制度變動使兩者的影響難以區分。"
+  ],
+  "回答者の生活満足度が高く、心理的負担が軽い": [
+    "Respondents reported higher life satisfaction and less mental strain.",
+    "Quienes respondieron declararon mayor satisfacción vital y menor malestar psicológico.",
+    "Os entrevistados relataram maior satisfação com a vida e menor sofrimento psicológico.",
+    "受访者的生活满意度较高，心理压力较小。",
+    "受訪者的生活滿意度較高，心理壓力較小。"
+  ],
+  "政府の結果概要では支出額の差は不明": [
+    "The government summary gives no estimate of the spending gap.",
+    "El resumen oficial no cuantifica la diferencia de gasto.",
+    "O resumo oficial não quantifica a diferença de gastos.",
+    "政府公布的摘要未列出支出差额。",
+    "政府公布的摘要未列出支出差額。"
+  ],
+  "米国｜イリノイ・テキサス両州の無作為実験": [
+    "United States | Randomized trial in Illinois and Texas",
+    "EE. UU. | Ensayo aleatorizado en Illinois y Texas",
+    "EUA | Experimento aleatório em Illinois e no Texas",
+    "美国｜伊利诺伊州与得克萨斯州的随机试验",
+    "美國｜伊利諾州與德州的隨機試驗"
+  ],
+  "2020年11月〜2023年10月、低所得者1,000人に月1,000米ドル、対照群2,000人に月50米ドル": [
+    "November 2020–October 2023. 1,000 low-income adults received US$1,000 per month and 2,000 controls received US$50.",
+    "Noviembre de 2020 a octubre de 2023. 1.000 adultos con ingresos bajos recibieron 1.000 USD al mes y 2.000 del grupo de control, 50 USD.",
+    "Novembro de 2020 a outubro de 2023. 1.000 adultos de baixa renda receberam US$ 1.000 por mês e 2.000 pessoas do grupo de controle, US$ 50.",
+    "2020年11月至2023年10月，1,000名低收入成年人每人每月领取1,000美元，对照组2,000人每人每月领取50美元。",
+    "2020年11月至2023年10月，1,000名低收入成年人每人每月領取1,000美元，對照組2,000人每人每月領取50美元。"
+  ],
+  "週の労働時間が対照群比で1〜2時間短い": [
+    "Recipients worked 1–2 fewer hours per week than controls.",
+    "Trabajaron entre 1 y 2 horas menos por semana que el grupo de control.",
+    "Os beneficiários trabalharam de 1 a 2 horas a menos por semana que o grupo de controle.",
+    "比对照组每周少工作1至2小时。",
+    "每週工作時間比對照組少1至2小時。"
+  ],
+  "ストレス軽減は一時的。2年目以降は心身の健康改善を確認できず": [
+    "Stress relief was temporary. There was no clear physical or mental health gain after the first year.",
+    "El alivio del estrés fue temporal. Tras el primer año no se detectó una mejora clara de la salud física o mental.",
+    "O alívio do estresse foi temporário. Após o primeiro ano, não houve melhora clara na saúde física ou mental.",
+    "压力短暂减轻。第一年过后，未观察到身心健康明显改善。",
+    "壓力短暫減輕。第一年過後，未觀察到身心健康明顯改善。"
+  ],
+  "世帯支出が月300米ドル以上増加。住居・食費・車が中心": [
+    "Household spending rose by at least US$300 a month, mainly on housing, food and cars.",
+    "El gasto del hogar aumentó al menos 300 USD al mes, sobre todo en vivienda, alimentación y automóvil.",
+    "Os gastos das famílias aumentaram pelo menos US$ 300 por mês, sobretudo com moradia, alimentos e automóveis.",
+    "家庭月支出增加至少300美元，主要用于住房、食品和汽车。",
+    "家庭每月支出增加至少300美元，主要用於住房、食品和汽車。"
+  ],
+  "カナダ｜オンタリオ州の所得補足": [
+    "Canada | Ontario income supplement",
+    "Canadá | Complemento de ingresos en Ontario",
+    "Canadá | Complemento de renda em Ontário",
+    "加拿大｜安大略省收入补助",
+    "加拿大｜安大略省所得補助"
+  ],
+  "2017年開始、2019年3月に早期終了。受給者4,000人超。単身で年16,989カナダドルから勤労所得の50%を控除": [
+    "Started in 2017 and ended early in March 2019. Over 4,000 recipients. Single adults could get C$16,989 a year less 50% of earned income.",
+    "Comenzó en 2017 y terminó antes de lo previsto en marzo de 2019. Más de 4.000 perceptores. Una persona sola podía recibir 16.989 CAD al año menos el 50 % de sus ingresos laborales.",
+    "Iniciado em 2017 e encerrado antes do previsto em março de 2019. Mais de 4.000 beneficiários. Para uma pessoa só, até 16.989 CAD ao ano, descontados 50% dos rendimentos do trabalho.",
+    "2017年启动，2019年3月提前结束。超过4,000人领取。单身者每年最多可领取16,989加元，需扣除劳动收入的50%。",
+    "2017年啟動，2019年3月提前結束。超過4,000人領取。單身者每年最多可領取16,989加元，須扣除勞動所得的50%。"
+  ],
+  "州南部の任意調査217人。設問回答者の54%が開始前も期間中も就労": [
+    "In a voluntary survey of 217 people in southern Ontario, 54% of those answering the question worked both before and during the pilot.",
+    "En una encuesta voluntaria a 217 personas del sur de Ontario, el 54 % de quienes contestaron a esa pregunta trabajaba antes y durante el programa.",
+    "Em pesquisa voluntária com 217 pessoas no sul de Ontário, 54% de quem respondeu à pergunta trabalhava antes e durante o programa.",
+    "该省南部217人自愿参加调查。在回答该问题的人中，54%在试验前和试验期间都有工作。",
+    "該省南部217人自願參與調查。在回答此題的人中，54%在試驗前與試驗期間都有工作。"
+  ],
+  "心身の状態が良くなったとの回答が多数": [
+    "Most respondents reported better physical and mental health.",
+    "La mayoría declaró una mejora de la salud física y mental.",
+    "A maioria relatou melhora da saúde física e mental.",
+    "多数受访者表示身心健康有所改善。",
+    "多數受訪者表示身心健康有所改善。"
+  ],
+  "食事の質が改善したとの回答が多数。自己申告で因果は不明": [
+    "Most reported a better diet. Self-reports cannot establish causality.",
+    "La mayoría indicó que comía mejor. Las respuestas no permiten establecer causalidad.",
+    "A maioria relatou melhora da alimentação. As respostas não demonstram causalidade.",
+    "多数人表示饮食质量提高。自述数据无法证明因果关系。",
+    "多數人表示飲食品質提高。自述資料無法證實因果關係。"
+  ],
+  "ケニア｜村ごとに無作為割付した長期給付群": [
+    "Kenya | Long-term arm of a village-randomized trial",
+    "Kenia | Grupo de largo plazo de un ensayo aleatorizado por aldeas",
+    "Quênia | Grupo de longo prazo em experimento com sorteio por aldeia",
+    "肯尼亚｜按村随机分组试验中的长期组",
+    "肯亞｜以村為單位隨機分組的試驗長期組"
+  ],
+  "2018年から12年間の計画。44村の成人約5,000人に日額約0.75米ドル相当を月払い": [
+    "12 years planned from 2018. About 5,000 adults in 44 villages received the equivalent of about US$0.75 per day, paid monthly.",
+    "12 años previstos desde 2018. Unos 5.000 adultos de 44 aldeas recibieron el equivalente a unos 0,75 USD diarios, con pagos mensuales.",
+    "Previsão de 12 anos a partir de 2018. Cerca de 5.000 adultos em 44 aldeias receberam o equivalente a cerca de US$ 0,75 por dia, pago mensalmente.",
+    "2018年起计划实施12年。44个村庄约5,000名成年人每人每天可领取约0.75美元等值款项，按月发放。",
+    "2018年起預計實施12年。44個村莊約5,000名成年人每人每天可領取相當於約0.75美元的款項，按月發放。"
+  ],
+  "初期調査では総労働時間に明確な変化なし。賃金労働から自営へ": [
+    "Early data show no clear change in total hours and a shift from wage work to self-employment.",
+    "Los primeros datos no muestran cambios claros en las horas totales. Hubo un desplazamiento del trabajo asalariado al trabajo por cuenta propia.",
+    "Os primeiros dados não mostram mudança clara no total de horas. Houve uma migração do emprego assalariado para o trabalho por conta própria.",
+    "早期数据显示总工时无明显变化，部分劳动从受雇转向自营。",
+    "初期資料顯示總工時無明顯變化，部分勞動從受僱轉為自營。"
+  ],
+  "生活満足度が上がり、抑うつが軽減": [
+    "Life satisfaction rose and depressive symptoms eased.",
+    "Aumentó la satisfacción vital y disminuyeron los síntomas depresivos.",
+    "A satisfação com a vida aumentou e os sintomas depressivos diminuíram.",
+    "生活满意度上升，抑郁症状减轻。",
+    "生活滿意度上升，憂鬱症狀減輕。"
+  ],
+  "主に食料の消費が増加。2019〜20年の中間結果": [
+    "Consumption rose mainly through food. Interim findings from 2019–20.",
+    "Aumentó el consumo, sobre todo de alimentos. Resultados provisionales de 2019–2020.",
+    "O consumo cresceu sobretudo em alimentos. Resultados parciais de 2019–2020.",
+    "消费增加，主要是食品消费。以上为2019至2020年的阶段性结果。",
+    "消費增加，主要是食品消費。以上為2019至2020年的期中結果。"
+  ],
+  "スペイン｜バルセロナ市の世帯向け最低所得保障 B-MINCOME": [
+    "Spain | Barcelona’s B-MINCOME minimum income for households",
+    "España | B-MINCOME, renta mínima para hogares en Barcelona",
+    "Espanha | B-MINCOME, renda mínima para famílias em Barcelona",
+    "西班牙｜巴塞罗那市家庭最低收入保障 B-MINCOME",
+    "西班牙｜巴塞隆納市家戶最低所得保障 B-MINCOME"
+  ],
+  "2017年11月〜2019年10月。参加950世帯中915世帯が受給。2017年12月は受給世帯平均553ユーロ": [
+    "November 2017–October 2019. Of 950 participating households, 915 received payments. In December 2017, recipients averaged €553 per household.",
+    "Noviembre de 2017 a octubre de 2019. Cobraron 915 de los 950 hogares participantes. Los perceptores recibieron de media 553 € por hogar en diciembre de 2017.",
+    "Novembro de 2017 a outubro de 2019. Das 950 famílias participantes, 915 receberam pagamentos. Em dezembro de 2017, a média por família beneficiária foi de € 553.",
+    "2017年11月至2019年10月。950户参与，915户领过补助。2017年12月领取家庭户均获得553欧元。",
+    "2017年11月至2019年10月。950戶參與，915戶曾領取補助。2017年12月領取補助的家戶平均獲得553歐元。"
+  ],
+  "研修・雇用施策の参加者を除く分析では就業率低下": [
+    "Employment fell in an analysis excluding participants in the training and employment program.",
+    "La tasa de empleo bajó en el análisis que excluye a los participantes de la política de formación y empleo.",
+    "A taxa de emprego caiu na análise que exclui participantes das ações de formação e emprego.",
+    "排除培训和就业措施的参与者后，分析显示就业率下降。",
+    "排除參與培訓及就業措施的人後，分析顯示就業率下降。"
+  ],
+  "1年後の生活満足度は上昇。身体の健康に明確な改善なし": [
+    "Life satisfaction rose after a year. No clear physical health improvement.",
+    "La satisfacción vital aumentó al cabo de un año. No hubo una mejora clara de la salud física.",
+    "A satisfação com a vida aumentou após um ano. Não houve melhora clara da saúde física.",
+    "一年后生活满意度上升，身体健康未见明显改善。",
+    "一年後生活滿意度上升，身體健康未見明顯改善。"
+  ],
+  "空腹のまま寝ることが減少。支出額とは別の指標": [
+    "Fewer went to bed hungry. This measures food insecurity, not spending.",
+    "Menos personas se acostaban con hambre. Es un indicador de inseguridad alimentaria, distinto del gasto.",
+    "Menos pessoas foram dormir com fome. O indicador mede insegurança alimentar e não o valor gasto.",
+    "饿着肚子入睡的人减少。这项指标衡量食物保障情况，不能反映支出金额。",
+    "餓著肚子入睡的人減少。此指標衡量糧食保障情況，無法反映支出金額。"
+  ],
+  "米国アラスカ州｜居住要件などを満たす住民への基金配当": [
+    "United States | Alaska fund dividend for residents meeting eligibility rules",
+    "EE. UU. | Dividendo del fondo de Alaska para residentes que cumplen los requisitos",
+    "EUA | Dividendo do fundo do Alasca para residentes que cumprem os requisitos",
+    "美国阿拉斯加州｜面向符合居住等条件的居民发放基金分红",
+    "美國阿拉斯加州｜向符合居住等條件的居民發放基金股利"
+  ],
+  "1982年から年1回。2026年は対象約60万人に配当1,000米ドルとエネルギー支援200米ドルを一括支給": [
+    "Annual since 1982. In 2026, nearly 600,000 people qualified for a US$1,000 dividend paid together with US$200 in energy relief.",
+    "Anual desde 1982. En 2026, casi 600.000 personas tenían derecho a un dividendo de 1.000 USD pagado junto con 200 USD de ayuda energética.",
+    "Anual desde 1982. Em 2026, quase 600.000 pessoas tinham direito a US$ 1.000 de dividendo e US$ 200 de auxílio para energia em um só pagamento.",
+    "1982年起每年一次。2026年近60万人符合条件，每人1,000美元分红与200美元能源补助合并发放。",
+    "1982年起每年一次。2026年近60萬人符合條件，每人1,000美元股利與200美元能源補助合併發放。"
+  ],
+  "過去の研究で雇用全体の変化は不明瞭。パート就業率は上昇": [
+    "Earlier research found no clear change in overall employment. The part-time employment rate rose.",
+    "Estudios anteriores no hallaron cambios claros en el empleo total. Aumentó la tasa de empleo a tiempo parcial.",
+    "Estudos anteriores não detectaram mudança clara no emprego total. A taxa de emprego em tempo parcial subiu.",
+    "以往研究未发现整体就业有明显变化，兼职就业率上升。",
+    "過去研究未發現整體就業有明顯變化，部分工時就業率上升。"
+  ],
+  "過去の支給直後に外傷・死亡の増加は検出されず": [
+    "Past payouts showed no detectable rise in injuries or deaths in the following days.",
+    "No se detectaron aumentos de lesiones o muertes en los días siguientes a pagos anteriores.",
+    "Não se detectou aumento de lesões ou mortes nos dias após os pagamentos anteriores.",
+    "以往发放后数日内未发现外伤或死亡增加。",
+    "過去發放後數日內未發現外傷或死亡增加。"
+  ],
+  "過去の取引データで支給後に食品など非耐久財への支出が増加": [
+    "Past transactions showed higher spending on nondurables such as groceries after payment.",
+    "Datos históricos de transacciones muestran más gasto en bienes no duraderos, como alimentos, tras el pago.",
+    "Dados de transações anteriores mostram aumento dos gastos com bens não duráveis, como alimentos, após o pagamento.",
+    "历史交易数据显示，发放后食品等非耐用品支出增加。",
+    "歷年交易資料顯示，發放後食品等非耐久財支出增加。"
+  ],
+  "30,000 円": [
+    "30,000",
+    "30.000",
+    "30.000",
+    "30,000",
+    "30,000"
+  ],
+  "44.0748 兆円": [
+    "44.0748",
+    "44,0748",
+    "44,0748",
+    "44.0748",
+    "44.0748"
+  ],
+  "42.67188 兆円": [
+    "42.67188",
+    "42,67188",
+    "42,67188",
+    "42.67188",
+    "42.67188"
+  ],
+  "52.6％": [
+    "52.6%",
+    "52,6%",
+    "52,6%",
+    "52.6%",
+    "52.6%"
+  ],
+  "6.5％": [
+    "6.5%",
+    "6,5%",
+    "6,5%",
+    "6.5%",
+    "6.5%"
+  ],
+  "50,000 円": [
+    "50,000",
+    "50.000",
+    "50.000",
+    "50,000",
+    "50,000"
+  ],
+  "73.458 兆円": [
+    "73.458",
+    "73,458",
+    "73,458",
+    "73.458",
+    "73.458"
+  ],
+  "71.1198 兆円": [
+    "71.1198",
+    "71,1198",
+    "71,1198",
+    "71.1198",
+    "71.1198"
+  ],
+  "87.7％": [
+    "87.7%",
+    "87,7%",
+    "87,7%",
+    "87.7%",
+    "87.7%"
+  ],
+  "10.8％": [
+    "10.8%",
+    "10,8%",
+    "10,8%",
+    "10.8%",
+    "10.8%"
+  ],
+  "70,000 円": [
+    "70,000",
+    "70.000",
+    "70.000",
+    "70,000",
+    "70,000"
+  ],
+  "102.8412 兆円": [
+    "102.8412",
+    "102,8412",
+    "102,8412",
+    "102.8412",
+    "102.8412"
+  ],
+  "99.56772 兆円": [
+    "99.56772",
+    "99,56772",
+    "99,56772",
+    "99.56772",
+    "99.56772"
+  ],
+  "122.8％": [
+    "122.8%",
+    "122,8%",
+    "122,8%",
+    "122.8%",
+    "122.8%"
+  ],
+  "15.1％": [
+    "15.1%",
+    "15,1%",
+    "15,1%",
+    "15.1%",
+    "15.1%"
+  ],
+  "100,000 円": [
+    "100,000",
+    "100.000",
+    "100.000",
+    "100,000",
+    "100,000"
+  ],
+  "146.916 兆円": [
+    "146.916",
+    "146,916",
+    "146,916",
+    "146.916",
+    "146.916"
+  ],
+  "142.2396 兆円": [
+    "142.2396",
+    "142,2396",
+    "142,2396",
+    "142.2396",
+    "142.2396"
+  ],
+  "175.5％": [
+    "175.5%",
+    "175,5%",
+    "175,5%",
+    "175.5%",
+    "175.5%"
+  ],
+  "21.6％": [
+    "21.6%",
+    "21,6%",
+    "21,6%",
+    "21.6%",
+    "21.6%"
+  ],
+  "150,000 円": [
+    "150,000",
+    "150.000",
+    "150.000",
+    "150,000",
+    "150,000"
+  ],
+  "220.374 兆円": [
+    "220.374",
+    "220,374",
+    "220,374",
+    "220.374",
+    "220.374"
+  ],
+  "213.3594 兆円": [
+    "213.3594",
+    "213,3594",
+    "213,3594",
+    "213.3594",
+    "213.3594"
+  ],
+  "263.2％": [
+    "263.2%",
+    "263,2%",
+    "263,2%",
+    "263.2%",
+    "263.2%"
+  ],
+  "32.4％": [
+    "32.4%",
+    "32,4%",
+    "32,4%",
+    "32.4%",
+    "32.4%"
+  ],
+  "122.3092 兆円": [
+    "122.3092",
+    "122,3092",
+    "122,3092",
+    "122.3092",
+    "122.3092"
+  ],
+  "83.735 兆円": [
+    "83.735",
+    "83,735",
+    "83,735",
+    "83.735",
+    "83.735"
+  ],
+  "144.1 兆円": [
+    "144.1",
+    "144,1",
+    "144,1",
+    "144.1",
+    "144.1"
+  ],
+  "679.5 兆円": [
+    "679.5",
+    "679,5",
+    "679,5",
+    "679.5",
+    "679.5"
+  ]
+}

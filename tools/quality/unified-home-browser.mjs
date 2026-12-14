@@ -251,7 +251,15 @@ try{
   assert.equal(lower.length,6);
   assert.equal(new Set([...upper,...lower]).size,9);
   assert.ok(lower.includes(earningsLinks[2]),'displaced featured article is eligible for the lower preview again');
-  assert.deepEqual(await p.locator('#latest-article-shortlist .selection-label').allTextContents(),['新着','新着','新着','過去の記事','過去の記事','過去の記事']);
+  // The latest publication can move the test clock beyond earlier cards' 14-day window.
+  // Use the independent dated catalog to check both the selected URLs and all six labels.
+  const earliest=new Date(followingDay.getTime()-13*86400000).toISOString().slice(0,10);
+  const eligible=entries.filter(e=>!upper.includes(e.href)&&e.date<=followingDate);
+  const recent=[...new Set(eligible.filter(e=>e.date>=earliest).map(e=>e.href))].slice(0,3);
+  const expected=[...new Set([...recent,...eligible.map(e=>e.href)])].slice(0,6);
+  assert.deepEqual(lower,expected,'recent and archive cards retain date order and exclude the featured three');
+  assert.deepEqual(await p.locator('#latest-article-shortlist .selection-label').allTextContents(),
+    expected.map(href=>recent.includes(href)?'新着':'過去の記事'));
   console.log('Synthetic newly published earnings moves into upper three; only actual upper links excluded from lower six');
  }finally{await next.close();}
 }finally{if(browser)await browser.close();await new Promise(r=>server.close(r));}
