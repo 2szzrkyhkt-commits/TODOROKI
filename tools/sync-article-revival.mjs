@@ -39,8 +39,11 @@ const before = (html, marker, text) => {
 };
 const inMain = (html, content) => before(html, '</main>', content);
 const styles = '<link rel="stylesheet" href="/assets/article-revival.css"><script defer src="/assets/article-events.js"></script>';
-const prefix = url => url.match(/^\/(en|es|pt|zh-Hans|zh-Hant)\//)?.[1] ?? 'ja';
-const labels = {ja:'関連記事', en:'Related articles', es:'Artículos relacionados', pt:'Artigos relacionados', 'zh-Hans':'相关文章', 'zh-Hant':'相關文章'};
+// Existing standalone editions share the Japanese recommendations. Opt
+// new translations into a separate pool without dropping older backlinks.
+const prefix = (url,html) => url.startsWith('/ko/') && html.includes('data-related-language="ko"')
+  ? 'ko' : url.match(/^\/(en|es|pt|zh-Hans|zh-Hant)\//)?.[1] ?? 'ja';
+const labels = {ko:'관련 기사', ja:'関連記事', en:'Related articles', es:'Artículos relacionados', pt:'Artigos relacionados', 'zh-Hans':'相关文章', 'zh-Hant':'相關文章'};
 
 export async function synchronizeArticles({write = true, now = Date.now()} = {}) {
   const index = await read('index.html');
@@ -81,7 +84,7 @@ export async function synchronizeArticles({write = true, now = Date.now()} = {})
     if (/情報漏洩|パスワード|セキュリティ|サイバー|脆弱性/.test(title)) topics.push('情報セキュリティ');
     if (/M&A|企業買収|MBO/.test(title)) topics.push('企業買収');
     if (/選挙|議会|民主主義|政治資金/.test(title)) topics.push('政治制度');
-    articles.set(url, {url, title, description, lang:prefix(url), published:explicit ?? dated.get(url) ?? null,
+    articles.set(url, {url, title, description, lang:prefix(url,html), published:explicit ?? dated.get(url) ?? null,
       observedBy:observedBy[url] ?? null, topics, body, outbound:new Set(links(body)),
       timeSensitive:/202[0-9]|決算|速報|今週|見通し|疑惑|補助金|脆弱性|辞任/.test(slug+' '+title)});
   }
@@ -92,7 +95,7 @@ export async function synchronizeArticles({write = true, now = Date.now()} = {})
   for (const article of articles.values()) {
     const {url, lang, title, published, observedBy: evidence, topics, timeSensitive, outbound, description} = article;
     const relatedBlocks = [...article.body.matchAll(/<section\b[^>]*>([\s\S]*?)<\/section>/gi)]
-      .filter(([, section]) => /<h[23]\b[^>]*>\s*(?:関連記事|Related articles|Artículos relacionados|Artigos relacionados|相关文章|相關文章)\s*<\/h[23]>/i.test(section));
+      .filter(([, section]) => /<h[23]\b[^>]*>\s*(?:関連記事|관련 기사|Related articles|Artículos relacionados|Artigos relacionados|相关文章|相關文章)\s*<\/h[23]>/i.test(section));
     const editorial = new Set(relatedBlocks.flatMap(([section]) => links(section)));
     const prose = article.body.replace(/<(?:aside|nav|script|style)\b[^>]*>[\s\S]*?<\/(?:aside|nav|script|style)>/gi, '');
     const paragraphs = [...prose.matchAll(/<p\b[^>]*>([\s\S]*?)<\/p>/gi)].map(([, text]) => text);

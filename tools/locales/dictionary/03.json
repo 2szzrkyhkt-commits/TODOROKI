@@ -70,11 +70,11 @@
     "每週4週:回顧判斷以及結果"
   ],
   "05｜オーナー利益・DCF・安全域": [
-    "05|Owner's Interest・DCF・Safe Area",
-    "05|Interés del Propietario・DCF・Área segura",
-    "05|Interesse do Proprietário・DCF・área Segura",
-    "05|业主的利息・DCF・安全区",
-    "05|業主興趣專區・DCF・安全區"
+    "05 | Owner earnings, DCF and margin of safety",
+    "05 | Beneficios del propietario, flujo de caja descontado y margen de seguridad",
+    "05 | Lucro do proprietário, fluxo de caixa descontado e margem de segurança",
+    "05｜所有者收益、现金流折现与安全边际",
+    "05｜股東盈餘、現金流量折現與安全邊際"
   ],
   "05｜キャッシュフローとオーナー利益": [
     "05|Cash flow and owner benefits",
@@ -414,10 +414,10 @@
   ],
   "GMOインターネット 2026年12月期第3四半期決算短信（11月13日）｜": [
     "GMO Internet Financial Results for the Third Quarter of FY2026 (November 13th)|",
-    "Resultados financieros de Internet de los OGM para el tercer trimestre del año fiscal 2026 (13 de noviembre)|",
-    "Resultados financeiros da Internet do OGM para o terceiro trimestre do ano fiscal de 2026 (13 de novembro) |",
-    "2026财年第三季度GMO互联网财务业绩(11月13日)|",
-    "2026財年第三季基因改造網路財務結果(11月13日)|"
+    "GMO Internet, resultados del tercer trimestre del ejercicio que cierra en diciembre de 2026 (13 de noviembre) |",
+    "GMO Internet, resultados do terceiro trimestre do exercício que termina em dezembro de 2026 (13 de novembro) |",
+    "GMO Internet 截至2026年12月的财年第三季度业绩公告（11月13日）｜",
+    "GMO Internet 截至2026年12月的會計年度第三季財報摘要（11月13日）｜"
   ],
   "GMOの株価は戻る？": [
     "Can GMO’s share price recover?",
@@ -672,11 +672,11 @@
     "通道計算的五個虛擬價格"
   ],
   "であり、持株会社と区別して見る必要がある。": [
-    "It needs to be distinguished from the holding company.",
-    "Debe distinguirse de la sociedad holding.",
-    "Precisa ser distinguido da holding.",
-    "需要区别于控股公司。",
-    "必須與控股公司區分。"
+    ". It is a separate company from the holding company.",
+    ". Conviene distinguirla de la sociedad matriz.",
+    ". É importante distingui-la da holding.",
+    "，应将其与控股公司区分开来。",
+    "，應將其與控股公司區分開來。"
   ],
   "でも、立法権は選挙で選ばれた議会にあるとされています。": [
     "However, the legislative power is in the elected assembly.",

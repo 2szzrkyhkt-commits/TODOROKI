@@ -1,4 +1,5 @@
 // Run against the site after the normal build, using only local assets.
+import {verifyCompanies} from './verify-companies.mjs';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -115,3 +116,4 @@ for(const lang of locales){
   }
 }
 console.log('Verified shared desktop and mobile navigation on '+headers+' pages.');
+verifyCompanies({paths,entries,read,attr,canonical,alternates,origin,locales});
