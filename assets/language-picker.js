@@ -81,7 +81,7 @@ document.addEventListener('change',function(event){if(event.target.matches?.('[d
 function addAnalysisLink(){
  if(document.documentElement.hasAttribute('data-localized-content'))return;
  const url='https://todoroki-equity-lab.easysquid66.chatgpt.site';
- const names={en:'Company analysis',es:'Análisis de empresas',pt:'Análise de empresas','zh-Hans':'企业分析工具','zh-Hant':'企業分析工具'};
+ const names={ko:'기업 분석 도구(일본어)',en:'Company analysis',es:'Análisis de empresas',pt:'Análise de empresas','zh-Hans':'企业分析工具','zh-Hant':'企業分析工具'};
  const locale=document.documentElement.lang||'ja';
  document.querySelectorAll('.site-header .desktop-links,.site-header .mobile-links').forEach(function(nav){
   const existing=Array.from(nav.querySelectorAll('a')).filter(function(link){

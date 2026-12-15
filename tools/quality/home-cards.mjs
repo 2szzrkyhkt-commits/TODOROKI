@@ -48,10 +48,11 @@ for (const reducedMotion of ['no-preference', 'reduce']) {
  const before = await transforms();
  await page.waitForTimeout(350);
  const after = await transforms();
- for (let i = 0; i < before.length; i++) assert.notEqual(before[i], after[i]);
+ if (reducedMotion === 'reduce') assert.deepEqual(after, ['none','none']);
+ else for (let i = 0; i < before.length; i++) assert.notEqual(before[i], after[i]);
  assert.equal(await page.locator('#news-ticker .news-ticker-group').count(), 2);
  assert.equal(await page.locator('.news-ticker-group[aria-hidden="true"] a:not([tabindex="-1"])').count(), 0);
 }
 assert.deepEqual(errors,[]);assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth+2),false);
-await page.locator('#latest-articles').screenshot({path:`quality-results/home-cards-${width}.png`});evidence.push({width,cards:6,ranking_paths:['fallback','fresh'],images_loaded:imagesLoaded,text_only_cards:6-imagesLoaded,links_exist:6,ticker_moves:true,reduced_motion_autoplay:true,errors});await context.close();}}finally{await browser.close();server.close();}
-await fs.writeFile('quality-results/home-cards.json',JSON.stringify(evidence,null,2));console.log('homepage 390/1440: fresh and fallback ranking, 12 cards/links, existing thumbnail loading and text-only cards, ticker autoplay with both motion settings, no JS errors or viewport overflow passed');
+await page.locator('#latest-articles').screenshot({path:`quality-results/home-cards-${width}.png`});evidence.push({width,cards:6,ranking_paths:['fallback','fresh'],images_loaded:imagesLoaded,text_only_cards:6-imagesLoaded,links_exist:6,ticker_moves:true,reduced_motion_static:true,errors});await context.close();}}finally{await browser.close();server.close();}
+await fs.writeFile('quality-results/home-cards.json',JSON.stringify(evidence,null,2));console.log('homepage 390/1440: fresh and fallback ranking, 12 cards/links, existing thumbnail loading and text-only cards, ticker autoplay and static reduced motion, no JS errors or viewport overflow passed');

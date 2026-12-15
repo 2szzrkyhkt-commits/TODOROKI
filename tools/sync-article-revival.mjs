@@ -116,7 +116,10 @@ export async function synchronizeArticles({write = true, now = Date.now()} = {})
       list(picks, 'related_article_click')+'</ul></section>' : '';
     const original = pages.get(url);
     let html = region(original, 'related', content, inMain);
-    html = region(html, 'assets', content ? styles : '', (html, text) => before(html, '</head>', text));
+    const authored = region(original, 'assets', '', inMain);
+    const assets = authored.includes('/assets/article-events.js')
+      ? styles.split('<script')[0] : styles;
+    html = region(html, 'assets', content ? assets : '', (html, text) => before(html, '</head>', text));
     if (html !== original) replacements.set(url, html);
     inventory.push({url,title,published,observedBy:evidence,topics,timeSensitive,description,
       internalArticleLinks:[...outbound].filter(target => articles.has(target)).length,

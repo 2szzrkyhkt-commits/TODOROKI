@@ -168,13 +168,38 @@
 /* All pages use the homepage header and the same navigation targets. */
 (()=>{'use strict';
 if(document.currentScript?.hasAttribute?.('data-todoroki-consent-only')===true || document.documentElement?.hasAttribute?.('data-localized-content'))return;
-const markup="<header class=\"site-header\">\n  <div class=\"wrap brand-row\">\n    <a class=\"logo\" href=\"/\" aria-label=\"TODOROKI トップページ\">TODOROKI</a>\n    <nav class=\"desktop-links\" aria-label=\"メインメニュー\">\n      <a href=\"/#latest-articles\">新着記事</a>\n      <a href=\"/#articles\">基礎</a>\n      <a href=\"/#themes\">テーマ</a>\n      <a href=\"/#pdf-library\">用語・PDF</a>\n      <a href=\"/#study\">学ぶ</a>\n      <a href=\"/#company-analysis\">ツール</a>\n    </nav>\n    <label class=\"todoroki-language-picker\">🌐 <select data-todoroki-language aria-label=\"表示言語 / Language\"><option value=\"ja\" selected>日本語</option><option value=\"en\">English</option><option value=\"es\">Español</option><option value=\"pt\">Português</option><option value=\"zh-Hant\">繁體中文</option><option value=\"zh-Hans\">简体中文</option></select></label>\n    <a class=\"account-link\" href=\"/login\">\n      <svg viewBox=\"0 0 20 20\" aria-hidden=\"true\"><circle cx=\"10\" cy=\"6\" r=\"3\"/><path d=\"M4 18v-2a6 6 0 0 1 12 0v2\"/></svg>\n      ログイン\n    </a>\n  </div>\n  <nav class=\"mobile-links\" aria-label=\"メインメニュー\">\n    <a href=\"/#latest-articles\">新着記事</a>\n    <a href=\"/#articles\">基礎</a>\n    <a href=\"/#themes\">テーマ</a>\n      <a href=\"/#pdf-library\">用語・PDF</a>\n    <a href=\"/#study\">学ぶ</a>\n    <a href=\"/#company-analysis\">ツール</a>\n  </nav>\n</header>";
+const markup="<header class=\"site-header\">\n  <div class=\"wrap brand-row\">\n    <a class=\"logo\" href=\"/\" aria-label=\"TODOROKI トップページ\">TODOROKI</a>\n    <nav class=\"desktop-links\" aria-label=\"メインメニュー\">\n      <a href=\"/#latest-articles\">新着記事</a>\n      <a href=\"/#articles\">基礎</a>\n      <a href=\"/#themes\">テーマ</a>\n      <a href=\"/#pdf-library\">用語・PDF</a>\n      <a href=\"/#study\">学ぶ</a>\n      <a href=\"/#company-analysis\">ツール</a>\n    </nav>\n    <label class=\"todoroki-language-picker\">🌐 <select data-todoroki-language aria-label=\"表示言語 / Language\"><option value=\"ja\" selected>日本語</option><option value=\"en\">English</option><option value=\"es\">Español</option><option value=\"pt\">Português</option><option value=\"zh-Hant\">繁體中文</option><option value=\"zh-Hans\">简体中文</option><option value=\"ko\">한국어</option></select></label>\n    <a class=\"account-link\" href=\"/login\">\n      <svg viewBox=\"0 0 20 20\" aria-hidden=\"true\"><circle cx=\"10\" cy=\"6\" r=\"3\"/><path d=\"M4 18v-2a6 6 0 0 1 12 0v2\"/></svg>\n      ログイン\n    </a>\n  </div>\n  <nav class=\"mobile-links\" aria-label=\"メインメニュー\">\n    <a href=\"/#latest-articles\">新着記事</a>\n    <a href=\"/#articles\">基礎</a>\n    <a href=\"/#themes\">テーマ</a>\n      <a href=\"/#pdf-library\">用語・PDF</a>\n    <a href=\"/#study\">学ぶ</a>\n    <a href=\"/#company-analysis\">ツール</a>\n  </nav>\n</header>";
 function update(){
  const header=document.querySelector('header.site-header')||document.querySelector('body > header');
  if(!header)return;
  // Keep the explicitly authored homepage header and its OFUSE controls.
  // This does not change privacy preferences or optional-tag activation.
- if(header.dataset.preserveHeader!=='ofuse')header.outerHTML=markup;
+ if(header.dataset.preserveHeader!=='ofuse'){
+  if(document.documentElement?.lang==='ko' && header.querySelector('[data-todoroki-language]')){
+   // Keep the authored language picker and Korean home link, even when the
+   // picker script ran before this legacy header initializer.
+   const row=header.querySelector('.brand-row');
+   if(row && !row.querySelector('.account-link')){
+    const login=document.createElement('a');
+    login.className='account-link';
+    login.href='/login';
+    login.textContent='로그인';
+    row.append(login);
+   }
+   if(!header.querySelector('.mobile-links')){
+    const template=document.createElement('template');
+    template.innerHTML=markup;
+    const nav=template.content.querySelector('.mobile-links');
+    nav.setAttribute('aria-label','전체 메뉴 (일본어)');
+    const names={'#latest-articles':'새 글','#articles':'기초','#themes':'주제','#pdf-library':'용어·PDF','#study':'학습','#company-analysis':'도구'};
+    for(const link of nav.querySelectorAll('a')){
+     const target=link.getAttribute('href').slice(1);
+     link.textContent=names[target] || link.textContent;
+    }
+    header.append(nav);
+   }
+  }else header.outerHTML=markup;
+ }
  if(!document.querySelector('link[href^="/assets/site-header.css"]')){
   const css=document.createElement('link');css.rel='stylesheet';css.href='/assets/site-header.css';document.head.append(css);
  }
