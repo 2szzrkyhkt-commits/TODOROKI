@@ -59,6 +59,42 @@ try{
  assert.equal(await reader.locator('#td-ads').isDisabled(),true);
  await returning.close();
  evidence.push('two existing measurement images gated, Korean header preserved, all external requests intercepted');
+ // Use a local image response. Merely checking the src attribute misses
+ // lazy-loading regressions when the pending image has no layout box.
+ const images=await browser.newContext({viewport:{width:390,height:844}});
+ let hits=0;
+ await images.route('**/*',route=>{
+  const url=new URL(route.request().url());
+  if(url.origin===origin)return route.continue();
+  if(url.hostname==='srv2.trafficgate.net'){
+   hits++;
+   if(hits>1)return route.abort();
+   return route.fulfill({contentType:'image/svg+xml',body:'<svg xmlns="http://www.w3.org/2000/svg" width="728" height="90"/>'});
+  }
+  return route.abort();
+ });
+ const viewer=await images.newPage();
+ await viewer.goto(origin+'/price-value');
+ const slot=viewer.locator('.td-banner').first();
+ await slot.scrollIntoViewIfNeeded();
+ const reserved=await slot.evaluate(e=>e.offsetHeight);
+ assert.ok(reserved>=90);
+ assert.equal(hits,0);
+ await viewer.evaluate(()=>localStorage.setItem('todoroki_privacy_v1',JSON.stringify({version:1,time:Date.now(),analytics:false,ads:true})));
+ for(const ok of [true,false]){
+  await viewer.reload();
+  await slot.scrollIntoViewIfNeeded();
+  await viewer.waitForFunction(()=>{
+   const img=document.querySelector('.td-banner img');
+   return img?.src && img.complete && (img.naturalWidth>0 || img.style.display==='none');
+  },null,{timeout:5000});
+  await slot.locator('span').waitFor({state:ok?'hidden':'visible'});
+  assert.equal(hits,ok?1:2);
+  assert.equal(await slot.locator('img').isVisible(),ok);
+  assert.equal(await slot.evaluate(e=>e.offsetHeight),reserved);
+ }
+ await images.close();
+ evidence.push('lazy image after consent, fallback on failure, stable reserved height');
  const sensitive=await browser.newContext({storageState:{cookies:[],origins:[{origin,localStorage:[{name:'todoroki_privacy_v1',value:JSON.stringify({version:1,time:Date.now(),analytics:true,ads:true})}]}]}});
  await sensitive.route('**/*',route=>route.request().url().startsWith(origin)?route.continue():route.abort());
  const login=await sensitive.newPage();await login.goto(origin+'/login');await login.locator('#td-privacy-open').waitFor();await login.waitForTimeout(300);

@@ -155,7 +155,7 @@
   const link=img.closest('a');
   const slot=document.createElement('div');
   slot.className='td-banner';
-  slot.style.cssText='display:grid;grid-template-columns:minmax(0,1fr);align-items:center;width:100%;max-width:728px;min-height:90px';
+  slot.style.cssText='position:relative;display:grid;grid-template-columns:minmax(0,1fr);align-items:center;width:100%;max-width:728px;min-height:90px';
   link.before(slot);
   slot.append(link);
   link.style.justifySelf='start';
@@ -164,7 +164,10 @@
   fallback.textContent=img.alt || labels.advertiser;
   fallback.style.cssText='display:block;padding:10px 0;overflow-wrap:anywhere;line-height:1.5;font-size:15px';
   img.style.display='none';
-  img.addEventListener('load',()=>{img.style.display='block';fallback.style.display='none'});
+  img.addEventListener('load',()=>{
+   Object.assign(img.style,{display:'block',position:'',inset:'',opacity:'',pointerEvents:''});
+   fallback.style.display='none';
+  });
   img.addEventListener('error',()=>{img.style.display='none';fallback.style.display='block'});
   link.append(fallback);
  }
@@ -178,7 +181,13 @@
   measure.replaceWith(measure.content);
   aside.hidden=false;
  }
- if(prefs.ads&&allowBanner)banners.forEach(img=>{img.loading='lazy';img.src=img.dataset.consentSrc});
+ if(prefs.ads&&allowBanner)banners.forEach(img=>{
+  // A lazy image with display:none never intersects the viewport in Chromium.
+  // Give it a box without covering the text or expanding the link target.
+  Object.assign(img.style,{display:'block',position:'absolute',inset:'0 auto auto 0',opacity:'0',pointerEvents:'none'});
+  img.loading='lazy';
+  img.src=img.dataset.consentSrc;
+ });
  }
  let panel,analytics,ads;
  function save(a,b){try{localStorage.setItem(key,JSON.stringify({version:1,time:Date.now(),analytics:a,ads:b}))}catch{}location.reload()}
