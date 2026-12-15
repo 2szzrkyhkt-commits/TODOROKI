@@ -61,5 +61,425 @@
     "Quanto a ação precisa subir para recuperar uma queda de 20%?",
     "股价下跌20%后，需要上涨多少才能回到原价？",
     "股價下跌20%後，需要上漲多少才能回到原價？"
+  ],
+  "下がった割合より、事件後の価値と比べる": [
+    "Compare the current price with the business’s value after the breach",
+    "Compara la cotización con el valor de la empresa tras la filtración",
+    "Compare a cotação com o valor da empresa após o vazamento",
+    "用事件后的企业价值衡量当前股价",
+    "用事件後的企業價值衡量目前股價"
+  ],
+  "1株利益が80円になれば、同じ15倍でも目安は1,200円です。": [
+    "At ¥80 per share in earnings, a multiple of 15 implies a share price of ¥1,200.",
+    "Con un beneficio de 80 yenes por acción, un múltiplo de 15 implica un precio de 1.200 yenes.",
+    "Com lucro de 80 ienes por ação, um múltiplo de 15 implica um preço de 1.200 ienes.",
+    "如果每股收益降至80日元，按15倍市盈率计算，股价为1,200日元。",
+    "如果每股盈餘降至80日圓，以15倍本益比計算，股價為1,200日圓。"
+  ],
+  "停止リスクが減っても、損失額は残り得る": [
+    "A lower risk of disruption can coexist with financial losses.",
+    "Aunque baje el riesgo de interrupción, pueden quedar pérdidas.",
+    "Mesmo com menor risco de interrupção, ainda pode haver perdas.",
+    "停服风险降低后，损失仍可能存在。",
+    "停服風險降低後，損失仍可能存在。"
+  ],
+  "持株会社のGMOインターネットグループ（9449）と、サービス提供会社の4784は別の上場会社です。費用を負担する主体、親会社株主に帰属する利益への影響、各社の事業規模を分けて確認する必要があります。以下は株価回復の考え方であり、両社に同じ損失額や適正株価を当てはめるものではありません。": [
+    "GMO Internet Group (9449), the holding company, and GMO Internet (4784), the service provider, are listed separately. Check which company bears the costs, how they affect profit attributable to owners of the parent and how large each business is. The two companies may face different losses and have different fair values per share.",
+    "GMO Internet Group (9449), la sociedad matriz, y GMO Internet (4784), la empresa que presta el servicio, cotizan por separado. Conviene comprobar quién asume los costes, cómo afectan al beneficio atribuido a los accionistas de la matriz y qué tamaño tiene cada negocio. Las pérdidas y el valor razonable por acción pueden diferir entre las dos empresas.",
+    "A holding GMO Internet Group (9449) e a prestadora do serviço GMO Internet (4784) são empresas distintas, ambas listadas em bolsa. Verifique quem arca com os custos, o impacto no lucro atribuível aos acionistas da controladora e o porte de cada negócio. As perdas e o valor justo por ação podem ser diferentes para cada empresa.",
+    "控股公司GMO Internet Group（9449）和服务提供商GMO Internet（4784）是两家独立上市的公司。需要分别核实谁承担费用、费用对归属于母公司股东的净利润有何影响，以及两家公司的业务规模。下文介绍如何判断股价能否回升，两家公司的损失金额和每股合理价值可能不同。",
+    "控股公司GMO Internet Group（9449）和服務提供商GMO Internet（4784）是兩家分別上市的公司。應分別確認費用由誰承擔、費用對歸屬於母公司股東的淨利有何影響，以及兩家公司的業務規模。下文介紹如何判斷股價能否回升，兩家公司的損失金額與每股合理價值可能不同。"
+  ],
+  "翌年以降も1株利益100円を稼げれば、同じ15倍の評価に戻る可能性があります。ただし、補償で減った現金や財務余力も別途確認します。": [
+    "If the company can still earn ¥100 per share from the following year onward, the market might again pay 15 times earnings. Check separately how much cash and financial flexibility remain after compensation.",
+    "Si la empresa sigue ganando 100 yenes por acción a partir del año siguiente, el mercado podría volver a pagar 15 veces el beneficio. Comprueba también la liquidez y el margen financiero que quedan tras las indemnizaciones.",
+    "Se a empresa ainda conseguir lucrar 100 ienes por ação a partir do ano seguinte, o mercado poderá voltar a pagar 15 vezes o lucro. Confira também quanto caixa e flexibilidade financeira restam após as indenizações.",
+    "如果从次年起仍能实现每股收益100日元，市盈率可能回到15倍。还要单独评估赔偿后剩余的现金和财务余力。",
+    "如果從次年起仍能維持每股盈餘100日圓，本益比可能回到15倍。還要另行評估賠償後剩餘的現金與財務餘裕。"
+  ],
+  "2．顧客離れで、毎年の利益が減らないか": [
+    "2. Could customer losses reduce annual earnings?",
+    "2. ¿Puede la pérdida de clientes reducir el beneficio anual?",
+    "2. A perda de clientes pode reduzir o lucro anual?",
+    "2. 客户流失会压低每年的利润吗？",
+    "2. 客戶流失會壓低每年的獲利嗎？"
+  ],
+  "、見積もりの誤差への備えは": [
+    ". For a way to allow for errors in your estimates, see ",
+    ". Para saber cómo tener en cuenta los posibles errores de estimación, consulta ",
+    ". Para saber como levar em conta possíveis erros de estimativa, consulte ",
+    "，如何应对估算误差可参阅",
+    "，如何因應估算誤差可參閱"
+  ],
+  "開示される契約数や解約率、事業別売上・利益、翌期の見通し。": [
+    "Look for reported contract counts and cancellation rates, revenue and profit by segment and the outlook for the next fiscal year.",
+    "Consulta las cifras publicadas de contratos y tasas de cancelación, los ingresos y beneficios por segmento y las perspectivas del próximo ejercicio.",
+    "Verifique os números divulgados de contratos e as taxas de cancelamento, a receita e o lucro por segmento e as perspectivas para o próximo exercício.",
+    "关注披露的合同数量、解约率、各业务板块的收入和利润，以及下一财年的展望。",
+    "留意公司揭露的合約數量、解約率、各部門的營收與獲利，以及下一會計年度的展望。"
+  ],
+  "につながります。": [
+    ".",
+    ".",
+    ".",
+    "。",
+    "。"
+  ],
+  "営業キャッシュフローから、事業を維持する設備投資や継続的な安全対策費などを考慮し、株主に残る現金がどの程度変わるかを見ます。一時費用と継続費用を重複して差し引かないことも重要です。評価の土台は": [
+    "Start with operating cash flow and allow for the investment needed to maintain the business and ongoing security costs. Check how much cash remains for shareholders. Count each expense only once, whether recurring or temporary. For the basics of valuation, see ",
+    "Parte del flujo de caja operativo y ten en cuenta la inversión necesaria para mantener el negocio y los gastos recurrentes de seguridad. Calcula cuánto efectivo queda para los accionistas y evita descontar dos veces un mismo coste. Para entender la valoración, consulta ",
+    "Parta do fluxo de caixa operacional e considere os investimentos necessários para manter o negócio e as despesas recorrentes com segurança. Veja quanto caixa sobra para os acionistas, sem descontar a mesma despesa duas vezes. Para entender a avaliação, consulte ",
+    "从经营活动现金流出发，考虑维持业务所需的资本支出和持续的安全费用，看看留给股东的现金有何变化。应避免重复扣除一次性费用和经常性费用。估值基础可参阅",
+    "從營業活動現金流量出發，考量維持業務所需的資本支出和持續的安全費用，看看留給股東的現金有何變化。應避免重複扣除一次性費用與經常性費用。評價基礎可參閱"
+  ],
+  "安全域の解説": [
+    "our guide to the margin of safety",
+    "nuestra guía sobre el margen de seguridad",
+    "nosso guia sobre margem de segurança",
+    "《什么是安全边际》",
+    "《什麼是安全邊際》"
+  ],
+  "既存のGMO解説記事": [
+    "our earlier article on GMO",
+    "nuestro artículo anterior sobre GMO",
+    "nosso artigo anterior sobre a GMO",
+    "此前的GMO专题文章",
+    "先前的GMO專文"
+  ],
+  "費用見積もり、計上額、業績予想の変更、現金の支払い。": [
+    "Compare cost estimates, amounts recorded, revisions to earnings forecasts and actual cash payments.",
+    "Compara los costes estimados, los importes contabilizados, las revisiones de las previsiones de resultados y los pagos efectivos.",
+    "Compare os custos estimados, os valores contabilizados, as revisões das projeções de resultados e os desembolsos efetivos.",
+    "对照预计费用、已入账金额、业绩预测调整和实际现金支出。",
+    "比對預估費用、已入帳金額、財測調整與實際現金支出。"
+  ],
+  "GMOの株価が戻る可能性を判断する鍵は、事件が起きた事実だけでなく、将来の稼ぐ力がどれだけ残るかです。補償が一度きりで収まり、顧客と収益力が維持され、信用が回復すれば戻る余地があります。継続的な減益や評価の低下が残れば、問題が収束しても以前と同じ株価になるとは限りません。": [
+    "GMO’s prospects for a share price recovery depend on how much earning power remains after the breach. A one-time compensation bill, stable customer numbers and earnings, and renewed trust would make a recovery more plausible. If earnings or the multiple investors will pay stay lower, the price may fall short of its previous level even after the incident is resolved.",
+    "La recuperación de la acción de GMO depende de cuánto beneficio pueda seguir generando la empresa tras la filtración. Si las indemnizaciones son puntuales, se mantienen los clientes y la rentabilidad y vuelve la confianza, la acción podría recuperarse. Si persiste la caída de los beneficios o del múltiplo que paga el mercado, resolver el incidente puede no bastar para volver al precio anterior.",
+    "A recuperação da ação da GMO depende de quanto lucro a empresa ainda consegue gerar após o vazamento. Se as indenizações forem pontuais, a empresa mantiver os clientes e a rentabilidade e a confiança voltar, a ação poderá se recuperar. Se os lucros ou o múltiplo que o mercado aceita pagar continuarem menores, a cotação poderá ficar abaixo do nível anterior mesmo após a resolução do incidente.",
+    "判断GMO股价能否回升，关键在于事件发生后还保留了多少盈利能力。如果赔偿只是一次性支出，公司能留住客户、保持盈利能力并重获信任，股价就有回升的空间。如果利润或估值持续走低，即使事件平息，股价也未必能回到原来的水平。",
+    "判斷GMO股價能否回升，關鍵在於事件發生後還保有多少獲利能力。如果賠償只是一次性支出，公司能留住客戶、維持獲利能力並重獲信任，股價就有回升的空間。如果獲利或市場給予的評價持續下滑，即使事件平息，股價也未必能回到原來的水準。"
+  ],
+  "侵入の封じ込め、安全なサービス提供": [
+    "Containment of the breach and safe operation of the service",
+    "Contención de la intrusión y funcionamiento seguro del servicio",
+    "Contenção da invasão e operação segura do serviço",
+    "遏制入侵，确保服务安全运行",
+    "遏止入侵，確保服務安全運作"
+  ],
+  "信用への不安も残る場合：": [
+    "Lingering concerns about trust. ",
+    "Persisten las dudas sobre la empresa. ",
+    "Persistem as dúvidas sobre a empresa. ",
+    "信任尚未恢复。",
+    "信任尚未恢復。"
+  ],
+  "回復を判断するために追う開示": [
+    "Company disclosures to watch for signs of recovery",
+    "Qué información de la empresa ayuda a evaluar la recuperación",
+    "Quais informações da empresa ajudam a avaliar a recuperação",
+    "判断复苏进度要看哪些公告",
+    "判斷復甦進度要看哪些公告"
+  ],
+  "ここからはGMOの実績・予想ではなく、仕組みを示す架空の例です。平常時の1株利益が100円、市場がその15倍で評価する会社なら、株価の目安は1,500円になります。": [
+    "Consider a hypothetical company with normal earnings of ¥100 per share. At 15 times earnings, its shares would trade at ¥1,500. These figures illustrate the calculation and do not represent GMO’s results or forecasts.",
+    "Supongamos que una empresa suele ganar 100 yenes por acción. Si el mercado paga 15 veces ese beneficio, el precio sería de 1.500 yenes. Son cifras hipotéticas, sin relación con los resultados ni las previsiones de GMO.",
+    "Imagine uma empresa que normalmente lucra 100 ienes por ação. Se o mercado pagar 15 vezes esse lucro, a ação valerá 1.500 ienes. Os números são hipotéticos e não representam resultados nem projeções da GMO.",
+    "以下是假设的例子，仅用于说明计算方法，与GMO的实际业绩和预测无关。假设一家公司通常每股收益为100日元，市场给予15倍市盈率，对应的股价就是1,500日元。",
+    "以下為假設案例，僅用來說明計算方式，與GMO的實際業績和預測無關。假設一家公司平時每股盈餘為100日圓，市場給予15倍本益比，對應的股價就是1,500日圓。"
+  ],
+  "利益が継続的に減る場合：": [
+    "Lasting drop in earnings. ",
+    "Caída persistente del beneficio. ",
+    "Queda persistente do lucro. ",
+    "利润持续下滑。",
+    "獲利持續下滑。"
+  ],
+  "問題解決と株価の関係": [
+    "How each stage affects the share price",
+    "Cómo influye cada etapa en la cotización",
+    "Como cada etapa afeta a cotação",
+    "各阶段与股价的关系",
+    "各階段與股價的關係"
+  ],
+  "被害範囲、追加被害、原因、再発防止策。": [
+    "Check the extent of the damage, any further harm, the causes and measures to prevent another breach.",
+    "Revisa el alcance de los daños, los perjuicios adicionales, las causas y las medidas de prevención.",
+    "Confira a extensão dos danos, eventuais prejuízos adicionais, as causas e as medidas preventivas.",
+    "查看影响范围、新增损失、原因及防止事件重演的措施。",
+    "查看影響範圍、新增損失、原因與防止事件重演的措施。"
+  ],
+  "第4報では、希望者へ代替サービスを案内し、移行後6か月間無償で提供する方針が示されました。顧客維持につながる可能性がある一方、売上や費用への影響も確認が必要です。継続利用と有料契約への移行は分けて見ると、収益の回復を判断しやすくなります。": [
+    "In its fourth update, the company said users who opted for an alternative service would get six months free after switching. The offer could help retain customers, but its effect on revenue and costs also matters. Track continued use and conversion to paid contracts separately when assessing the recovery in earnings.",
+    "En el cuarto comunicado, la empresa anunció seis meses gratuitos a partir del cambio para quienes eligieran un servicio alternativo. La oferta podría ayudar a retener clientes, aunque conviene evaluar su efecto en los ingresos y los costes. Para valorar la recuperación, distingue a quienes siguen usando el servicio de quienes pasan a un contrato de pago.",
+    "No quarto comunicado, a empresa anunciou que os usuários que escolhessem um serviço alternativo teriam seis meses gratuitos após a migração. A oferta pode ajudar a reter clientes, mas também é preciso avaliar o efeito na receita e nos custos. Para acompanhar a recuperação, separe os usuários que continuam no serviço dos que passam a pagar.",
+    "公司在第4份通报中表示，愿意转用替代服务的用户可在迁移后免费使用6个月。此举可能有助于留住客户，也需评估对收入和费用的影响。判断盈利恢复情况时，应分别看继续使用服务和转为付费签约的人数。",
+    "公司在第4份通報中表示，願意改用替代服務的用戶可在移轉後免費使用6個月。此舉可能有助於留住客戶，也需評估對營收與費用的影響。判斷獲利恢復情況時，應分別觀察繼續使用服務與轉為付費簽約的人數。"
+  ],
+  "より長く響くのは、解約の増加、新規契約の減少、値引き、継続的な対策費などによって、毎年稼げる利益が減ることです。被害のあったサービスだけでなく、他の事業へ影響が及んでいるかも確認します。グループ全体への波及は、実際の数字が出る前から決めつけないことが大切です。": [
+    "More cancellations, fewer new contracts, discounts and recurring security costs could depress annual earnings for years. Check whether the impact extends beyond the affected service. Wait for figures before drawing conclusions about the group as a whole.",
+    "Más bajas, menos contratos nuevos, descuentos y gastos recurrentes de seguridad podrían reducir los beneficios durante años. Comprueba si el impacto alcanza a otros negocios. Antes de extrapolarlo a todo el grupo, espera a conocer los datos.",
+    "Mais cancelamentos, menos contratos novos, descontos e gastos recorrentes com segurança podem reduzir os lucros por anos. Verifique se outros negócios também foram afetados. Espere pelos números antes de tirar conclusões sobre o grupo inteiro.",
+    "解约增加、新签合同减少、降价和持续的安全投入，都可能长期压低年度利润。还要查看其他业务是否受到波及，等数据公布后再判断对整个集团的影响。",
+    "解約增加、新簽合約減少、降價與持續的安全支出，都可能長期壓低年度獲利。也要觀察其他業務是否受到波及，等數據公布後再判斷對整個集團的影響。"
+  ],
+  "補償・調査・復旧費用と資金負担": [
+    "Compensation, investigation and recovery costs and the cash needed to cover them",
+    "Costes de indemnización, investigación y recuperación y fondos necesarios",
+    "Custos de indenização, investigação e recuperação e recursos necessários",
+    "赔偿、调查和恢复服务所需费用及资金压力",
+    "賠償、調查與恢復服務所需費用及資金壓力"
+  ],
+  "確認したいのは、費用の総額と対象期間、保険などによる回収の有無、現預金、借入、営業キャッシュフローです。保険金の受領は確定した開示がある場合に織り込み、補償方針の発表だけで負担が確定したとは考えません。": [
+    "Check total costs, the period they cover, potential reimbursements, cash and deposits, debt and operating cash flow. Count insurance proceeds only once confirmed in a disclosure. Announcing a compensation policy leaves the final cost open.",
+    "Revisa el coste total, el periodo al que corresponde, los posibles reembolsos, el efectivo y los depósitos, la deuda y el flujo de caja operativo. Incluye las indemnizaciones del seguro solo cuando se confirmen públicamente. Anunciar cómo se compensará a los clientes no determina el coste final.",
+    "Confira o custo total, o período a que se refere, possíveis reembolsos, caixa e depósitos, empréstimos e fluxo de caixa operacional. Considere os pagamentos da seguradora somente após confirmação pública. O anúncio da política de indenização ainda deixa em aberto o custo final.",
+    "应核对费用总额、涉及期间、能否通过保险等途径收回部分费用，以及现金及存款、借款和经营活动现金流。只有在公告确认保险赔款后才将其计入。仅公布赔偿方案还无法确定最终负担。",
+    "應核對費用總額、涵蓋期間、能否透過保險等方式收回部分費用，以及現金及存款、借款與營業活動現金流量。保險理賠須經公告確認後才計入。僅公布賠償方案仍無法確定最終負擔。"
+  ],
+  "補償と業績への影響：": [
+    "Compensation and earnings. ",
+    "Indemnizaciones y resultados. ",
+    "Indenizações e resultados. ",
+    "赔偿和业绩影响。",
+    "賠償與業績影響。"
+  ],
+  "一時的な損失で収まる場合：": [
+    "One-time loss. ",
+    "Pérdida puntual. ",
+    "Perda pontual. ",
+    "一次性损失。",
+    "一次性損失。"
+  ],
+  "補償・復旧費用の総額が見え、財務で吸収できる。": [
+    "The company can estimate the total cost of compensation and recovery and has the resources to cover it.",
+    "La empresa puede estimar el coste total de las indemnizaciones y del restablecimiento del servicio y dispone de recursos para cubrirlo.",
+    "A empresa consegue estimar o custo total das indenizações e da retomada do serviço e tem recursos para cobri-lo.",
+    "赔偿和恢复服务的总成本逐渐明确，公司有能力承担。",
+    "賠償與恢復服務的總成本逐漸明朗，公司有能力負擔。"
+  ],
+  "GMOの株価は戻る？情報漏洩後の回復を左右する3つの条件｜TODOROKI": [
+    "Can GMO’s share price recover? Three factors to watch after the data breach | TODOROKI",
+    "¿Se recuperará la cotización de GMO? Tres factores clave tras la filtración de datos | TODOROKI",
+    "As ações da GMO podem se recuperar? Três fatores após o vazamento de dados | TODOROKI",
+    "GMO股价能否回升？数据泄露后影响股价复苏的三个因素 | TODOROKI",
+    "GMO股價能否回升？資料外洩後影響股價回穩的三個因素 | TODOROKI"
+  ],
+  "サービスが利用できる状態になることと、信用が戻ることは別です。侵入経路や被害範囲の調査、認証・権限管理の改善、外部専門家の検証など、再発防止策の具体性が判断材料になります。": [
+    "Trust can take longer to recover than the service itself. Look for specific steps, such as investigating how the breach happened and who was affected, improving authentication and access controls, and bringing in independent experts to verify the changes.",
+    "Recuperar la confianza puede llevar más tiempo que restablecer el servicio. Busca medidas concretas, como investigar la vía de acceso y el alcance de los daños, mejorar la autenticación y la gestión de permisos y recurrir a expertos externos para verificar los cambios.",
+    "Recuperar a confiança pode levar mais tempo que restabelecer o serviço. Procure medidas concretas, como investigar a origem e o alcance da invasão, melhorar a autenticação e o controle de permissões e obter uma avaliação de especialistas externos.",
+    "服务恢复后，信任可能还需要更长时间才能重建。应查看预防措施是否具体，包括调查入侵途径和影响范围、改进身份验证与权限管理，以及请外部专家核查。",
+    "服務恢復後，信任可能還需要更長時間才能重建。應檢視預防措施是否具體，包括調查入侵途徑與影響範圍、改善身分驗證與權限管理，以及請外部專家查核。"
+  ],
+  "株価回復を左右する3つの条件": [
+    "Three factors that could help the share price recover",
+    "Tres factores que pueden favorecer la recuperación de la acción",
+    "Três fatores que podem favorecer a recuperação da ação",
+    "股价回升的三个条件",
+    "股價回升的三個條件"
+  ],
+  "GMOで起きたことと、銘柄の違い": [
+    "What happened at GMO and why the two stocks differ",
+    "Qué ocurrió en GMO y por qué conviene distinguir las dos acciones",
+    "O que aconteceu na GMO e por que distinguir as duas ações",
+    "GMO发生了什么？两只股票有何不同？",
+    "GMO發生了什麼事？兩檔股票有何不同？"
+  ],
+  "対策が進んでも、利用者や取引先が安心して契約を続けられるかは、その後の行動と数字で確認します。対応費用が見え、本業の利益が保たれていても、再発への不安が残れば、市場が利益に対して付ける評価は以前より低くなる可能性があります。": [
+    "Watch what customers and business partners do next and check the contract figures. Even if the costs become clear and core earnings hold up, lingering fears of another breach could lead investors to pay less for each yen of earnings.",
+    "Observa las decisiones de los usuarios y socios comerciales y contrástalas con las cifras de contratos. Aunque se conozcan los costes y se mantenga el beneficio del negocio principal, el temor a otra filtración podría reducir el múltiplo que paga el mercado.",
+    "Acompanhe as decisões dos usuários e parceiros comerciais e confira os dados dos contratos. Mesmo com custos conhecidos e lucro estável no negócio principal, o receio de outro incidente pode reduzir o múltiplo que o mercado aceita pagar.",
+    "用户和合作伙伴是否愿意继续签约，需要从后续行动和数据中确认。即使应对成本已明确、核心业务利润保持稳定，若市场仍担心事件重演，也可能给出更低的市盈率。",
+    "用戶與合作夥伴是否願意繼續簽約，需要從後續行動與數據中確認。即使因應成本已明朗、核心業務獲利保持穩定，若市場仍擔心事件重演，也可能給予較低的本益比。"
+  ],
+  "1株利益80円に対する評価が12倍へ下がるなら、目安は960円です。": [
+    "If investors pay only 12 times earnings of ¥80 per share, the implied price falls to ¥960.",
+    "Si el mercado paga solo 12 veces el beneficio de 80 yenes por acción, el precio baja a 960 yenes.",
+    "Se o mercado pagar apenas 12 vezes o lucro de 80 ienes por ação, o preço cai para 960 ienes.",
+    "如果每股收益为80日元，市盈率降至12倍，对应股价就是960日元。",
+    "如果每股盈餘為80日圓，本益比降至12倍，對應股價就是960日圓。"
+  ],
+  "1．補償費用は、一度きりで収まるか": [
+    "1. Will compensation be a one-time expense?",
+    "1. ¿Serán las indemnizaciones un gasto puntual?",
+    "1. As indenizações serão uma despesa pontual?",
+    "1. 赔偿会是一次性支出吗？",
+    "1. 賠償會是一次性支出嗎？"
+  ],
+  "原因と再発防止策が明らかになり、信用が回復する。": [
+    "The company explains what went wrong and how it will prevent a recurrence, helping restore trust.",
+    "La empresa aclara las causas y cómo evitará que se repita el incidente, lo que ayuda a recuperar la confianza.",
+    "A empresa esclarece as causas e como evitará novos incidentes, o que ajuda a recuperar a confiança.",
+    "公司查明原因并说明如何防止事件重演，客户信任逐步恢复。",
+    "公司釐清原因並說明如何避免事件重演，客戶信任逐步恢復。"
+  ],
+  "段階": [
+    "Stage",
+    "Etapa",
+    "Etapa",
+    "阶段",
+    "階段"
+  ],
+  "顧客離れが落ち着き、本業の収益力が保たれる。": [
+    "Customer losses slow and the core business retains its earning power.",
+    "Se frena la pérdida de clientes y el negocio principal mantiene su rentabilidad.",
+    "A perda de clientes desacelera e o negócio principal mantém sua capacidade de gerar lucro.",
+    "客户流失趋缓，核心业务保持盈利能力。",
+    "客戶流失趨緩，核心業務維持獲利能力。"
+  ],
+  "この3点が改善すれば回復を期待しやすくなります。ただし、事件前の株価が割高だった場合や市場全体が下落する場合は、同じ価格に戻らないこともあります。": [
+    "Progress on all three fronts would improve the prospects for a recovery. Even then, the shares may fall short of their previous price if they were overvalued before the breach or the broader market declines.",
+    "Si mejoran los tres factores, aumentan las posibilidades de recuperación. Aun así, la acción podría quedar por debajo del precio anterior si estaba sobrevalorada antes de la filtración o si cae el mercado en general.",
+    "Avanços nos três pontos aumentariam as chances de recuperação. Mesmo assim, a ação pode ficar abaixo do preço anterior se estava supervalorizada antes do incidente ou se o mercado como um todo cair.",
+    "这三方面都有改善，股价回升的可能性就会增大。不过，如果事件发生前股价已偏高，或整体市场下跌，股价仍可能无法回到原来的水平。",
+    "這三方面都有改善，股價就較有機會回升。不過，如果事件發生前股價已偏高，或整體市場下跌，股價仍可能無法回到原來的水準。"
+  ],
+  "収益・信用の回復": [
+    "Recovery of earnings and trust",
+    "Recuperación de los beneficios y de la confianza",
+    "Recuperação dos lucros e da confiança",
+    "盈利和信任恢复",
+    "獲利與信任恢復"
+  ],
+  "数字の例：同じ事件でも価値への影響は違う": [
+    "How the same incident can lead to different valuations",
+    "Cómo un mismo incidente puede dar lugar a distintas valoraciones",
+    "Como um mesmo incidente pode levar a avaliações diferentes",
+    "算例：同一事件如何影响估值",
+    "試算：同一事件如何影響估值"
+  ],
+  "GMOの事業・事件の経緯を読む →": [
+    "GMO’s business and the timeline of the breach →",
+    "La actividad de GMO y la cronología del incidente →",
+    "Os negócios da GMO e a cronologia do incidente →",
+    "了解GMO的业务和事件经过 →",
+    "瞭解GMO的業務與事件經過 →"
+  ],
+  "また、費用を計上する時期と、実際に現金を支払う時期は一致しないことがあります。特別損失として処理されても株主への経済的負担が消えるわけではなく、利益と資金繰りの両方を見ます。": [
+    "The company may record an expense in one period and pay it in another. Shareholders still bear the economic cost when the company classifies it as an extraordinary loss. Check both earnings and liquidity.",
+    "La empresa puede reconocer un gasto en un periodo y pagarlo en otro. Clasificarlo como pérdida extraordinaria mantiene la carga económica para los accionistas. Conviene revisar tanto el beneficio como la liquidez.",
+    "A empresa pode reconhecer a despesa em um período e pagá-la em outro. Mesmo que a classifique como perda extraordinária, o custo econômico permanece para os acionistas. Observe o lucro e a liquidez.",
+    "确认费用和实际支付现金的时间可能不同。即使计入特别损失，股东仍需承担经济成本，因此要同时查看利润和资金周转情况。",
+    "認列費用與實際支付現金的時間可能不同。即使列為特別損失，股東仍須承擔經濟成本，因此要同時檢視獲利與資金周轉情況。"
+  ],
+  "契約動向、利益、再発防止の実効性": [
+    "Contract trends, earnings and how well preventive measures work",
+    "Evolución de los contratos, beneficios y eficacia de las medidas preventivas",
+    "Evolução dos contratos, lucro e eficácia das medidas preventivas",
+    "合同数量变化、利润和预防措施的效果",
+    "合約數量變化、獲利與預防措施的成效"
+  ],
+  "将来の利益と市場評価が戻るかを確認": [
+    "Watch for a recovery in expected earnings and market valuation.",
+    "Comprueba si se recuperan las expectativas de beneficios y la valoración del mercado.",
+    "Observe se as expectativas de lucro e a avaliação do mercado se recuperam.",
+    "观察预期利润和市场估值能否回升。",
+    "觀察預期獲利與市場評價能否回升。"
+  ],
+  "これはPERによる簡単な感応度の例で、適正株価の算定ではありません。「元の価格」ではなく、事件後の利益と財務に対して現在の価格がどうかを考えるためのものです。": [
+    "This simple example shows how the price changes with earnings and the price-to-earnings ratio. It gives no estimate of fair value. Compare the current price with earnings and financial strength after the breach.",
+    "Este ejemplo muestra cómo varía el precio al cambiar el beneficio y el PER. No calcula el valor razonable. Compara el precio actual con los beneficios y la solidez financiera tras el incidente.",
+    "O exemplo ilustra como o preço varia com o lucro e a relação preço/lucro (P/L). Ele não estima o valor justo. Compare a cotação atual com os lucros e a solidez financeira após o incidente.",
+    "这个例子只说明每股收益和市盈率变化对股价的影响，并未估算合理股价。判断当前价格是否合适，应结合事件后的盈利和财务状况。",
+    "這個例子只說明每股盈餘與本益比變化對股價的影響，並未估算合理股價。判斷目前價格是否合適，應考量事件後的獲利與財務狀況。"
+  ],
+  "株価が大きく下がっても、将来の利益がそれ以上に傷つけば割安とはいえません。一方、一時的な費用が中心で本業の稼ぐ力が保たれるなら、市場が不安を大きく織り込みすぎている可能性もあります。これは今後の開示で確かめる仮説です。": [
+    "A steep price drop can still leave a stock expensive if future earnings fall even more. If most costs are temporary and the core business can keep generating profits, the market may have overreacted. Future disclosures will help test that idea.",
+    "Una caída pronunciada de la acción podría dejarla cara si los beneficios futuros caen aún más. Si la mayoría de los costes son temporales y se mantiene la rentabilidad del negocio principal, el mercado podría haber reaccionado en exceso. Habrá que contrastarlo con los próximos informes.",
+    "Mesmo após uma queda acentuada, a ação pode continuar cara se os lucros futuros caírem ainda mais. Se a maior parte dos custos for temporária e o negócio principal preservar a rentabilidade, o mercado pode ter exagerado na reação. Os próximos informes ajudarão a avaliar essa hipótese.",
+    "如果未来利润降幅更大，即使股价大跌，也未必便宜。若费用大多是临时性的，核心业务仍能保持盈利能力，市场就可能高估了风险。这一假设要靠后续披露的信息来验证。",
+    "如果未來獲利降幅更大，即使股價重挫，也未必便宜。若費用多為一次性支出，核心業務仍能維持獲利能力，市場就可能高估了風險。這項假設要靠後續揭露的資訊來驗證。"
+  ],
+  "株価を見る視点": [
+    "What it means for the stock",
+    "Implicaciones para la acción",
+    "Efeito na cotação",
+    "如何看待股价",
+    "如何解讀股價"
+  ],
+  "3．原因と再発防止策で、信用を取り戻せるか": [
+    "3. Can identifying the cause and preventing a recurrence restore trust?",
+    "3. ¿Ayudará aclarar las causas y prevenir nuevos incidentes a recuperar la confianza?",
+    "3. Esclarecer as causas e evitar novos incidentes pode restaurar a confiança?",
+    "3. 查明原因并防止事件重演，能否重获信任？",
+    "3. 釐清原因並防止事件重演，能否重獲信任？"
+  ],
+  "GMOの株価は戻る？情報漏洩後の回復を左右する3つの条件": [
+    "Can GMO’s share price recover? Three factors to watch after the data breach",
+    "¿Se recuperará la cotización de GMO? Tres factores clave tras la filtración de datos",
+    "As ações da GMO podem se recuperar? Três fatores após o vazamento de dados",
+    "GMO股价能否回升？数据泄露后影响股价复苏的三个因素",
+    "GMO股價能否回升？資料外洩後影響股價回穩的三個因素"
+  ],
+  "「問題解決」を3つに分ける": [
+    "Three stages of recovery after the breach",
+    "Tres etapas de la recuperación tras la filtración",
+    "Três etapas da recuperação após o vazamento",
+    "如何分三个阶段判断事件进展",
+    "如何分三個階段判斷事件進展"
+  ],
+  "価格と企業価値の違い": [
+    "the difference between price and business value",
+    "la diferencia entre precio y valor de la empresa",
+    "a diferença entre preço e valor da empresa",
+    "《价格与企业价值的区别》",
+    "《價格與企業價值的差異》"
+  ],
+  "株価は将来を見込んで動くため、正式な収束宣言より先に上がることもあります。反対に、収束発表後でも想定以上の費用や減益が分かれば下落し得ます。「解決した日」がそのまま株価の転換点になるわけではありません。": [
+    "Share prices reflect expectations. The price could rise before the company declares the incident over, or fall afterward if costs exceed expectations or earnings disappoint. The announcement date may have little to do with the turning point for the stock.",
+    "La cotización refleja las expectativas. Puede subir antes de que la empresa dé por cerrado el incidente o caer después si los costes superan lo previsto o los beneficios decepcionan. El cambio de tendencia puede producirse en otra fecha.",
+    "A cotação reflete as expectativas. Pode subir antes que a empresa declare o fim do incidente ou cair depois, se os custos superarem o previsto ou o lucro ficar aquém do esperado. A mudança de tendência pode ocorrer em outra data.",
+    "股价反映市场预期，可能在公司正式宣布事件结束前就已上涨。如果之后披露的费用高于预期或利润降幅过大，股价也可能回落。事件结束的日期未必就是股价的转折点。",
+    "股價反映市場預期，可能在公司正式宣布事件結束前就已上漲。如果之後公布的費用高於預期或獲利降幅過大，股價也可能回落。事件結束的日期未必就是股價的轉折點。"
+  ],
+  "不確実性が減るが、負担の大きさも重要": [
+    "Uncertainty falls. The size of the bill still matters.",
+    "Se reduce la incertidumbre. La cuantía sigue siendo importante.",
+    "A incerteza diminui. O valor da despesa ainda importa.",
+    "不确定性有所降低，仍要看负担有多大。",
+    "不確定性降低，仍要看負擔有多大。"
+  ],
+  "補償、外部調査、システム刷新には費用がかかります。一度きりの損失でも、会社の現金が減るため企業価値への影響はあります。ただし、その後の利益が維持されるなら、毎年利益が落ちる場合とは評価が異なります。": [
+    "Compensation, independent investigations and system upgrades cost money. Even a one-time loss reduces cash and affects the value of the business. The impact on valuation depends on whether future earnings hold up or decline year after year.",
+    "Las indemnizaciones, la investigación externa y la renovación de los sistemas tienen un coste. Incluso una pérdida puntual reduce la caja y afecta al valor de la empresa. El efecto en la valoración depende de si los beneficios se mantienen después o caen año tras año.",
+    "Indenizações, investigações externas e a renovação dos sistemas têm um custo. Mesmo uma perda pontual reduz o caixa e afeta o valor da empresa. O efeito na avaliação depende de os lucros se manterem depois ou caírem ano após ano.",
+    "赔偿、外部调查和系统更新都需要资金。即使是一次性损失，也会消耗现金，影响企业价值。此后利润能否保持稳定，还是会逐年下滑，会影响估值。",
+    "賠償、外部調查與系統更新都需要資金。即使是一次性損失，也會消耗現金，影響企業價值。後續獲利能否維持穩定，或是會逐年下滑，都會影響估值。"
+  ],
+  "顧客と本業の動向：": [
+    "Customers and core operations. ",
+    "Clientes y negocio principal. ",
+    "Clientes e negócio principal. ",
+    "客户和核心业务动向。",
+    "客戶與核心業務動向。"
+  ],
+  "で整理しています。": [
+    ".",
+    ".",
+    ".",
+    "。",
+    "。"
+  ],
+  "事件の調査報告：": [
+    "Investigation reports. ",
+    "Informes de investigación. ",
+    "Relatórios da investigação. ",
+    "事件调查报告。",
+    "事件調查報告。"
+  ],
+  "｜事件の状況は10月28日公表の第14報までを確認": [
+    " | Covers company updates through the 14th report on October 28",
+    " | Información hasta el comunicado n.º 14 del 28 de octubre",
+    " | Informações até o comunicado nº 14, de 28 de outubro",
+    "｜事件进展截至10月28日公布的第14份通报",
+    "｜事件進展截至10月28日公布的第14份通報"
+  ],
+  "技術面の収束": [
+    "Technical recovery",
+    "Recuperación técnica",
+    "Recuperação técnica",
+    "技术问题得到控制",
+    "技術問題獲得控制"
   ]
 }
