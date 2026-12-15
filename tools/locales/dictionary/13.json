@@ -105,11 +105,11 @@
     "04|考慮折扣指數"
   ],
   "04｜株価と割安基準": [
-    "04|Stock Price and Discount Standards",
-    "04|Precio de stock y estándares de descuento",
-    "04|Preço de stock e padrões de desconto",
-    "04|股票价格和折扣标准",
-    "04|價格與折扣標準"
+    "04 | Share price and valuation criteria",
+    "04 | Cotización y criterios de valoración",
+    "04 | Preço da ação e critérios de avaliação",
+    "04｜股价与低估值标准",
+    "04｜股價與低估值標準"
   ],
   "04｜財務・キャッシュフロー": [
     "04|Financial and Cash Flows",
@@ -525,23 +525,23 @@
     "自由現金流（經營現金流減有形及無形資產購置支出）"
   ],
   "GMOとはどんな会社？サイバー攻撃問題から考えるネット社会の安全性": [
-    "What kind of company is GMO? Safety of the Internet Society from the viewpoint of cyber-attack problems",
-    "¿Qué tipo de empresa es GMO? Seguridad de la Internet Society desde el punto de vista de los problemas de ciberataque",
-    "Que tipo de empresa é o OGM? Segurança da Sociedade da Internet do ponto de vista de problemas de ataque cibernético",
-    "转基因是什么样的公司?从网络攻击问题的角度来看互联网社会的安全",
-    "GMO 是哪種類型的公司?網際網路社會從網路攻擊問題的觀點出發的安全"
+    "What does GMO do? What the cyberattack tells us about online safety",
+    "¿A qué se dedica GMO? Qué nos enseña el ciberataque sobre la seguridad en internet",
+    "O que faz a GMO? O que o ataque cibernético revela sobre a segurança na internet",
+    "GMO 是一家什么公司？从网络攻击事件看互联网安全",
+    "GMO 是一家什麼公司？從網路攻擊事件看網路安全"
   ],
   "GMOの不正アクセス問題を例に、情報漏洩で下がった株価が回復する条件を解説。補償費用、顧客離れ、再発防止と、事件後の企業価値を整理します。": [
-    "Using the problem of unauthorized access of GMOs as an example, I explained the conditions for the recovery of stock prices that have declined due to information leakage. We will organize compensation costs, customer churn, recurrence prevention, and post-incident corporate value.",
-    "Utilizando el problema del acceso no autorizado de los OMG como ejemplo, expliqué las condiciones para la recuperación de los precios de las acciones que han disminuido debido a la fuga de información. Organizaremos los costos de compensación, la rotación de clientes, la prevención de recurrencia y el valor corporativo posterior al incidente.",
-    "Usando o problema do acesso não autorizado de OGMs como exemplo, expliquei as condições para a recuperação dos preços das ações que diminuíram devido a vazamento de informações. Organizaremos os custos de compensação, a rotatividade do cliente, a prevenção de recorrência e o valor corporativo pós-incidente.",
-    "以未经授权获取转基因生物的问题为例,我解释了因信息泄漏而导致股票价格下跌的恢复条件。我们将组织赔偿成本,客户流失,反复预防和事件后企业价值。",
-    "以非法取得基因改造生物的問題為例,我解釋了因資訊外洩而導致股價下跌的復甦條件。我們將負責籌辦薪酬成本、客戶流失、預防復發,以及公司後價值。"
+    "Can a share price recover after a data breach? The GMO case illustrates how compensation costs, customer losses and measures to prevent another breach affect the value of the business.",
+    "¿Puede recuperarse una acción tras una filtración de datos? El caso de GMO muestra cómo influyen en el valor de la empresa las indemnizaciones, la pérdida de clientes y las medidas para evitar otro incidente.",
+    "Uma ação pode se recuperar após um vazamento de dados? O caso da GMO mostra como as indenizações, a perda de clientes e as medidas para evitar novos incidentes afetam o valor da empresa.",
+    "以 GMO 遭未经授权访问的事件为例，分析数据泄露后股价回升的条件，以及赔偿成本、客户流失和防范措施对企业价值的影响。",
+    "以 GMO 遭未經授權存取的事件為例，分析資料外洩後股價回升的條件，以及賠償成本、客戶流失和防範措施對企業價值的影響。"
   ],
   "GMOの事業は、インターネットを利用するための基盤を広く支えることにある。今回の問題は、デジタル社会での利便性と顧客の資産・情報を守る責任が切り離せないことを示している。今後は補償の実施状況だけでなく、原因究明と再発防止策の具体性が焦点となる。": [
     "GMO’s business is to broadly support the foundation for the use of the Internet. This issue shows that convenience in a digital society and the responsibility to protect the assets and information of customers are inseparable. In the future, the focus will be on not only the implementation status of compensation, but also the investigation of the cause and the specificity of measures to prevent recurrence.",
-    "El negocio de los OGM es apoyar ampliamente la base para el uso de Internet. Este número muestra que la conveniencia en una sociedad digital y la responsabilidad de proteger los activos y la información de los clientes son inseparables. En el futuro, la atención se centrará no sólo en el estado de aplicación de la indemnización, sino también en la investigación de la causa y la especificidad de las medidas para evitar que se repita.",
-    "O negócio da OGM é apoiar amplamente a base para o uso da Internet. Esta questão mostra que a conveniência numa sociedade digital e a responsabilidade de proteger os ativos e informações dos clientes são inseparáveis. No futuro, o foco será não apenas no status de implementação da compensação, mas também na investigação da causa e na especificidade das medidas para evitar a recorrência.",
+    "GMO proporciona infraestructura esencial para el uso de internet. El incidente muestra que ofrecer servicios digitales cómodos conlleva la responsabilidad de proteger los activos y la información de los clientes. Además del pago de las indemnizaciones, habrá que seguir la investigación de las causas y evaluar las medidas concretas para evitar que vuelva a ocurrir.",
+    "A GMO fornece infraestrutura essencial para o uso da internet. O incidente mostra que a conveniência dos serviços digitais traz a responsabilidade de proteger os bens e os dados dos clientes. Além de acompanhar o pagamento das indenizações, será importante avaliar a investigação das causas e as medidas concretas para evitar novos incidentes.",
     "GMO的业务是广泛支持使用互联网的基础。这个问题表明,数字社会的便利性和保护客户资产和信息的责任是不可分割的。今后,重点将不仅放在赔偿落实状况上,更注重调查原因和措施的具体情况,防止再次发生。",
     "GMO 的業務是廣泛支持網際網路使用的基礎。此議題顯示,數位社會的便利性以及保護客戶資產與資訊的責任密不可分。未來,重點將不僅放在賠償的執行狀態上,更關注調查原因以及防止復發措施的具體性。"
   ],

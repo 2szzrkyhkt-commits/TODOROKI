@@ -1,0 +1,83 @@
+// Run after the normal site build, with the quality workflow's Playwright.
+import {chromium} from 'playwright';
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import path from 'node:path';
+import {fileURLToPath} from 'node:url';
+
+const root=fileURLToPath(new URL('../../',import.meta.url));
+const langs=['ja','en','es','pt','zh-Hans','zh-Hant','ko'];
+const slugs=fs.readdirSync(root).filter(f=>/^gmo-.*\.html$/.test(f)).map(f=>f.slice(0,-5));
+const base='https://todoroki-gold.com';
+const prefix=l=>l==='ja'?'':'/'+l;
+const browser=await chromium.launch();
+try{
+  const ctx=await browser.newContext({serviceWorkers:'block'});
+  await ctx.route('**/*',route=>{
+    const url=new URL(route.request().url());
+    if(url.origin!==base)return route.abort();
+    if(url.pathname.startsWith('/api/'))return route.fulfill({json:{optionalAllowed:false}});
+    let file=path.join(root,url.pathname);
+    if(file.endsWith('/'))file+='index.html';
+    if(!path.extname(file))file+='.html';
+    if(!file.startsWith(root)||!fs.existsSync(file))return route.fulfill({status:404});
+    return route.fulfill({path:file,contentType:file.endsWith('.mjs')?'application/javascript':undefined});
+  });
+  const errors=[];
+  for(const width of [320,390,1280]){
+    const page=await ctx.newPage();
+    page.on('pageerror',e=>errors.push(e.message));
+    await page.setViewportSize({width,height:850});
+    for(const slug of slugs){
+      await page.goto(base+'/'+slug);
+      for(const [i,lang] of langs.entries()){
+        const url=base+prefix(lang)+'/'+slug;
+        const picker=page.locator('select[data-todoroki-language]:visible').first();
+        assert.equal(page.url(),url);
+        assert.equal(await picker.inputValue(),lang);
+        const metrics=await page.evaluate(()=>{
+          const title=document.querySelector('h1'),box=title.getBoundingClientRect();
+          const picker=[...document.querySelectorAll('[data-todoroki-language]')].find(n=>n.offsetWidth);
+          const rect=picker.getBoundingClientRect();
+          return {
+            title:title.innerText,canonical:document.querySelector('link[rel=canonical]').href,
+            overflow:Math.max(document.documentElement.scrollWidth-innerWidth,box.right-innerWidth,-box.left,rect.right-innerWidth,-rect.left),
+            body:document.querySelector('main').innerText,related:[...document.querySelectorAll('main a[href*="/gmo-"]')].map(a=>a.textContent.trim())
+          };
+        });
+        assert.equal(metrics.canonical,url);
+        assert.match(metrics.title,/GMO/);
+        assert(metrics.overflow<=1,url+' overflow at '+width+': '+metrics.overflow);
+        assert(metrics.body.length>380,url);
+        assert(metrics.related.every(Boolean),url);
+        if(slug.includes('recovery')){
+          assert.match(metrics.body.normalize('NFKC'),/25%/);
+          assert(metrics.related.some(a=>a.includes('GMO')||lang==='ko'),url);
+        }
+        const next=langs[(i+1)%langs.length];
+        await Promise.all([page.waitForURL(base+prefix(next)+'/'+slug),picker.selectOption(next)]);
+      }
+      console.log(width,slug,'7 editions and language switches OK');
+    }
+    for(const lang of langs.slice(0,-1)){
+      await page.goto(base+prefix(lang)+'/compound-interest/');
+      for(const [id,value] of Object.entries({initial:100000,monthly:0,rate:5,years:1})){
+        await page.fill('#'+id,String(value));
+      }
+      await page.click('#calculate');
+      const total=await page.locator('#total').innerText();
+      assert.equal(total.replace(/\D/g,''),'105000',[lang,width,total].join(' '));
+      await page.goto(base+prefix(lang)+'/site-map');
+      const input=page.locator('#page-query');
+      await input.fill('ＧＭＯ');
+      for(const filter of [lang,'ko']){
+        await page.selectOption('#page-language',filter);
+        const hits=await page.locator('#site-map-entries a:visible').evaluateAll(links=>links.map(a=>a.pathname));
+        for(const slug of slugs)assert(hits.includes(prefix(filter)+'/'+slug),[width,lang,filter,slug,hits].join(' '));
+      }
+    }
+    await page.close();
+  }
+  assert.deepEqual(errors,[]);
+  console.log('84 article views and switches, 36 directory filters and 18 calculator runs passed.');
+}finally{await browser.close();}

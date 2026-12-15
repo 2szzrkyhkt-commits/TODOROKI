@@ -1,4 +1,5 @@
 // Build static localized pages from the Japanese publication, without a translation service.
+import {checkNames,loadDictionary,protectNames} from './company-names.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import {fileURLToPath} from 'node:url';
@@ -23,13 +24,7 @@ const missing = new Set();
 // Each Japanese source string maps to [en, es, pt, zh-Hans, zh-Hant].
 // Use --inventory after the two discovery steps to list the required source strings.
 // Files in dictionary/ are grouped by the first 32 SHA-256 bits modulo 32, in hex.
-const strings = Object.create(null);
-if (!inventory) {
-  const directory = path.join(here, 'dictionary');
-  for (const file of fs.readdirSync(directory).filter(name => name.endsWith('.json')).sort()) {
-    Object.assign(strings, JSON.parse(fs.readFileSync(path.join(directory, file), 'utf8')));
-  }
-}
+const strings = inventory ? null : loadDictionary(path.join(here,'dictionary'),locales);
 const normalizedSources=new Map();
 const read = file => normalizedSources.get(file) ?? fs.readFileSync(path.join(root,file),'utf8');
 const outputs=new Map();
@@ -85,8 +80,10 @@ function translate(value,locale) {
     }[locale];
     if(translatedCount)return value.replace(/\S[\s\S]*\S|\S/u,()=>translatedCount);
   }
+  const rule=protectNames(key);
   const result=Object.hasOwn(strings,key) && strings[key][locales.indexOf(locale)];
   if(!result) {missing.add(key);return value;}
+  checkNames(rule,result,locale);
   return value.replace(/\S[\s\S]*\S|\S/u,()=>result);
 }
 function filename(route) {return route.endsWith('/')? route.slice(1)+'index.html':route.slice(1)+'.html';}
@@ -113,6 +110,18 @@ function alternates(head,route) {
     add(head,'<link rel="alternate" hreflang="'+locale+'" href="'+origin+pathname+'">');
   }
 }
+// A Korean article can be indexed in the Japanese directory or recommended
+// alongside its Japanese counterpart. Keep its destination, localize the
+// caption from the source article, and mark the destination language.
+function labelKoreanEditions(html) {
+  return html.replace(/(<a\b[^>]*href="\/ko\/(gmo-[a-z0-9-]+)"[^>]*>)([^<]+)<\/a>/g,
+    (all,open,slug,label)=>{
+      const field=label.includes('TODOROKI')?'title':'h1';
+      const article=read(slug+'.html');
+      const title=article.match(new RegExp('<'+field+'[^>]*>([^<]+)</'+field+'>'))?.[1];
+      return title ? open+title+'<span> (KO)</span></a>' : all;
+    });
+}
 function japaneseAlternates(route) {
   const file=filename(route);
   let source=read(file).replace(/<link\b(?=[^>]*\bhreflang=)[^>]*>\r?\n?/gi,'');
@@ -126,7 +135,7 @@ function japaneseAlternates(route) {
     if(/<\/header>/i.test(source))source=source.replace(/<\/header>/i,picker+'</header>');
     else source=source.replace(/<body\b[^>]*>/i,match=>match+picker);
   }
-  return source.replace('</head>',links+'\n</head>');
+  return labelKoreanEditions(source).replace('</head>',links+'\n</head>');
 }
 function languagePicker(route,locale) {
   const choices=['ja',...locales,'ko'].map((lang,index)=>
@@ -211,6 +220,8 @@ function localDocument(route,locale) {
       if(attr(node,'rel')==='canonical')set(node,'href',origin+metaPath);
     }
     if(tag==='meta'){
+      if(route.startsWith('/gmo-')&&attr(node,'property')==='og:locale')
+        set(node,'content',({en:'en_US',es:'es_ES',pt:'pt_BR','zh-Hans':'zh_CN','zh-Hant':'zh_TW'})[locale]);
       if(attr(node,'property')==='og:url')set(node,'content',origin+metaPath);
       if(['description','og:title','og:description','twitter:title','twitter:description'].includes(attr(node,'name')||attr(node,'property')))
         set(node,'content',translate(attr(node,'content')||'',locale));
@@ -256,7 +267,7 @@ function localDocument(route,locale) {
           for(const [key,val] of Object.entries(value)){
             if(key==='inLanguage')value[key]=locale;
             else if(['headline','description','name','text','articleSection'].includes(key)&&typeof val==='string')value[key]=translate(val,locale);
-            else if(['url','@id'].includes(key)&&typeof val==='string'&&val.startsWith(origin))value[key]=origin+localUrl(val,route,locale);
+            else if((['url','@id'].includes(key)||(route.startsWith('/gmo-')&&key==='mainEntityOfPage'))&&typeof val==='string'&&val.startsWith(origin))value[key]=origin+localUrl(val,route,locale);
             else walk(val);
           }
         }
