@@ -150,6 +150,12 @@ try {
           assert.equal(await row.evaluate(e => getComputedStyle(e).overflowX), 'auto');
           assert(await row.evaluate(e => { if (e.scrollWidth <= e.clientWidth) return true; e.scrollLeft = 10; const moved = e.scrollLeft > 0; e.scrollLeft = 0; return moved; }));
         }
+        // WebKit can apply the CSS preference before dispatching the media
+        // query change event. Require both videos to stop within one second.
+        await page.waitForFunction(() => {
+          const videos = [...document.querySelectorAll('.hero-video, .end-video video')];
+          return videos.length === 2 && videos.every(video => video.paused);
+        }, null, {timeout:1000});
         assert(await page.locator('video').evaluateAll(videos => videos.every(v => v.paused)));
         continue;
       }
