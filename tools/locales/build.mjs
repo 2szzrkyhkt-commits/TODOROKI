@@ -234,6 +234,11 @@ function localDocument(route,locale) {
         if(node.parentNode && attr(node.parentNode,'id')==='home-article-catalog')set(node,'data-article-path',href);
         let target=localUrl(href,route,locale);
         if(target===null && route==='/us-equity' && attr(node,'id')==='us-equity-launch')target='/us-equity#us-equity-launch';
+        // An unavailable sharing action must not look like a live button.
+        if(target===null&&node.childNodes?.some(n=>n.value?.trim()==='LINEで送る')){
+          remove(node);
+          return false;
+        }
         if(target===null){
           node.nodeName=node.tagName='span';
           node.attrs=node.attrs.filter(a=>!['href','target','rel','download','onclick'].includes(a.name));

@@ -215,5 +215,26 @@
     "Este registro parte da revisão de 29 de outubro de 2026. Em 16 de dezembro de 2026, acrescentamos 16 guias de economia comportamental e um relatório tributário por setor. A presença de referências e a verificação de afirmações são avaliadas separadamente.",
     "本表以2026年10月29日的检查为基础，2026年12月16日新增16份行为经济学教材和1份行业法人税报告。是否列出参考资料与数字及主张是否经过核实分开记录。",
     "本表以2026年10月29日的檢查為基礎，2026年12月16日新增16份行為經濟學教材與1份產業法人稅報告。是否列出參考資料與數字及主張是否經過核實分開記錄。"
+  ],
+  "05. 一度きりの利益でPERはどう変わるか": [
+    "05. How a one-time gain changes the P/E ratio",
+    "05. Cómo afecta una ganancia puntual al PER",
+    "05. Como um ganho pontual afeta o P/L",
+    "05. 一次性收益如何影响市盈率",
+    "05. 一次性收益如何影響本益比"
+  ],
+  "架空の会社の株価は1,200円、直近の通期の1株当たり利益は120円。実績PERは1,200÷120＝10倍だ。ところが、利益のうち1株当たり40円は土地を売ったときの税引き後の利益だった。": [
+    "A hypothetical company trades at ¥1,200. It earned ¥120 per share in its last fiscal year, so its trailing P/E is 1,200 ÷ 120 = 10. Selling land contributed ¥40 per share after tax.",
+    "Una empresa ficticia cotiza a 1.200 yenes. Ganó 120 yenes por acción en el último ejercicio, así que su PER histórico es 1.200 ÷ 120 = 10. La venta de un terreno aportó 40 yenes por acción después de impuestos.",
+    "A ação de uma empresa fictícia custa 1.200 ienes. O lucro por ação no último exercício foi de 120 ienes, logo o P/L histórico é 1.200 ÷ 120 = 10. A venda de um terreno rendeu 40 ienes por ação após impostos.",
+    "假设一家公司的股价为1,200日元，上个财年的每股收益为120日元，市盈率为1,200÷120＝10倍。其中，出售土地带来的税后收益为每股40日元。",
+    "假設一家公司的股價為1,200日圓，上個會計年度的每股盈餘為120日圓，本益比為1,200÷120＝10倍。其中，出售土地的稅後收益為每股40日圓。"
+  ],
+  "この売却益だけを除くと、1株当たり利益は80円で、同じ株価でも1,200÷80＝15倍になる。これは比較用の試算だ。来期も80円稼げるかは、本業の販売数量や原価を別に確かめる必要がある。": [
+    "Excluding only that gain leaves ¥80 per share. At the same price the adjusted multiple is 1,200 ÷ 80 = 15. This is a comparison. To assess whether ¥80 is sustainable next year, check sales volumes and costs in the core business.",
+    "Al excluir solo esa ganancia quedan 80 yenes por acción. Al mismo precio, el PER ajustado es 1.200 ÷ 80 = 15. Es una comparación. Para estimar si podrá ganar 80 yenes el próximo año, hay que revisar las unidades vendidas y los costes del negocio principal.",
+    "Excluindo apenas esse ganho, restam 80 ienes por ação. Ao mesmo preço, o P/L ajustado é 1.200 ÷ 80 = 15. É uma comparação. Para avaliar se a empresa poderá ganhar 80 ienes no próximo ano, verifique o volume de vendas e os custos da atividade principal.",
+    "只扣除这笔收益后，每股收益为80日元。股价不变，调整后的市盈率为1,200÷80＝15倍。这个估算仅供比较。要判断下个财年能否赚到每股80日元，还需查看主营业务的销量和成本。",
+    "只扣除這筆收益後，每股盈餘為80日圓。股價不變，調整後的本益比為1,200÷80＝15倍。這項試算僅供比較。要評估下個年度能否賺到每股80日圓，還需檢視本業的銷量和成本。"
   ]
 }

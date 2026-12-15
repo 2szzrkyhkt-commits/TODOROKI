@@ -60,3 +60,10 @@ class ReaderValue(unittest.TestCase):
         picks = home.split('<ul class="earnings-picks-list">', 1)[1].split('</ul>', 1)[0]
         self.assertGreaterEqual(len(ranked), 3)
         self.assertEqual(re.findall('href="([^"]+)"', picks), list(dict.fromkeys(u for u, _ in ranked))[:3])
+
+    def test_intro_lesson_sequence_and_comparison(self):
+        article = read('investment.html')
+        self.assertEqual(re.findall(r'<h2[^>]*>([0-9]+)\.', article), [f'{n:02d}' for n in range(1, 8)])
+        self.assertIn('1,200÷120＝10倍', article)
+        self.assertIn('1,200÷80＝15倍', article)
+        self.assertEqual(1200 / (120 - 40), 15)
