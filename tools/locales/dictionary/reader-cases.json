@@ -1,0 +1,219 @@
+{
+  "同じ増収でも、利益はどう変わる？": [
+    "What can the same sales growth hide?",
+    "¿Qué puede ocultar el mismo aumento de ventas?",
+    "O que o mesmo crescimento de vendas pode esconder?",
+    "同样的营收增长，利润有什么不同？",
+    "同樣的營收成長，利潤有何不同？"
+  ],
+  "架空の2社はともに売上高が100から110に増えました。前期の営業利益は両社とも10。今期はA社が11、B社が8です。売上高だけで2社を同じように評価できるでしょうか。": [
+    "Two hypothetical companies both grew sales from 100 to 110. Both earned 10 in operating profit last year. This year A earned 11 and B earned 8. Does the sales figure tell the same story for both?",
+    "Dos empresas ficticias aumentaron sus ventas de 100 a 110. Ambas obtuvieron un beneficio operativo de 10 el año anterior. Este año A obtuvo 11 y B obtuvo 8. ¿Bastan las ventas para compararlas?",
+    "Duas empresas fictícias elevaram as vendas de 100 para 110. Ambas tiveram lucro operacional de 10 no ano anterior. Neste ano, A obteve 11 e B obteve 8. É possível compará-las apenas pelas vendas?",
+    "两家虚构公司的营收都从100增至110，上期营业利润均为10。本期A公司为11，B公司为8。仅凭营收就能对两家公司作出相同评价吗？",
+    "兩家假想公司的營收都從100增至110，上期營業利益均為10。本期A公司為11，B公司為8。只看營收就能對兩家公司做出相同評價嗎？"
+  ],
+  "営業利益率で比べる": [
+    "Compare operating margins",
+    "Comparar los márgenes operativos",
+    "Comparar as margens operacionais",
+    "比较营业利润率",
+    "比較營業利益率"
+  ],
+  "A社は11÷110で10%を維持。B社は8÷110で約7.3%に低下しました。B社の営業費用は90から102へ増え、売上の伸びを2上回っています。次に決算書で原価と販管費を分け、どちらが増えたかを確かめます。": [
+    "A held its margin at 10% (11 ÷ 110). B fell to about 7.3% (8 ÷ 110). B’s operating costs rose from 90 to 102, outpacing the sales increase by 2. Check cost of sales and selling and administrative expenses separately to see where the increase occurred.",
+    "A mantuvo su margen en el 10% (11 ÷ 110). El de B bajó a cerca del 7,3% (8 ÷ 110). Los costes operativos de B pasaron de 90 a 102, un aumento 2 unidades mayor que el de las ventas. Conviene separar el coste de ventas de los gastos comerciales y administrativos para localizar el cambio.",
+    "A manteve a margem de 10% (11 ÷ 110). A margem de B caiu para cerca de 7,3% (8 ÷ 110). Os custos e despesas operacionais de B passaram de 90 para 102, alta de 2 unidades a mais que a das vendas. Confira separadamente o custo das vendas e as despesas comerciais e administrativas.",
+    "A公司的营业利润率为11÷110，维持在10%。B公司为8÷110，降至约7.3%。B公司的营业成本和费用从90增至102，增量比营收多2。接下来可在报表中分别核对销售成本和销售管理费用。",
+    "A公司的營業利益率為11÷110，維持在10%。B公司為8÷110，降至約7.3%。B公司的營業成本和費用從90增至102，增量比營收多2。接著可在報表中分別核對銷貨成本與推銷及管理費用。"
+  ],
+  "決算書を読む5つの手順": [
+    "Five steps for reading financial statements",
+    "Cinco pasos para leer los estados financieros",
+    "Cinco passos para ler as demonstrações financeiras",
+    "阅读财务报表的五个步骤",
+    "閱讀財務報表的五個步驟"
+  ],
+  "米国企業の数字を比べる前に": [
+    "Before comparing U.S. companies",
+    "Antes de comparar empresas estadounidenses",
+    "Antes de comparar empresas dos EUA",
+    "比较美国公司之前",
+    "比較美國公司之前"
+  ],
+  "架空の年次報告書で、A社の営業キャッシュフローは120、設備投資は80。単位は百万ドルです。B社では同じ項目が95,000と45,000で、単位は千ドルです。": [
+    "In two fictional annual reports, A shows operating cash flow of 120 and capital spending of 80 in millions of dollars. B reports 95,000 and 45,000 in thousands of dollars.",
+    "En dos informes anuales ficticios, A registra un flujo de caja operativo de 120 y una inversión en activos fijos de 80, en millones de dólares. B registra 95.000 y 45.000, en miles de dólares.",
+    "Em dois relatórios anuais fictícios, A registra fluxo de caixa operacional de 120 e investimento em ativos fixos de 80, em milhões de dólares. B registra 95.000 e 45.000, em milhares de dólares.",
+    "在两份虚构的年报中，A公司的经营现金流为120，资本支出为80，单位是百万美元。B公司的对应数字为95,000和45,000，单位是千美元。",
+    "在兩份假想年報中，A公司的營業現金流量為120，資本支出為80，單位是百萬美元。B公司的對應數字為95,000和45,000，單位是千美元。"
+  ],
+  "手元に残る金額が大きいのはどちら？": [
+    "Which company has more cash left after investment?",
+    "¿A qué empresa le queda más efectivo tras invertir?",
+    "Qual empresa retém mais caixa após investir?",
+    "哪家公司的投资后剩余现金更多？",
+    "哪家公司的投資後剩餘現金較多？"
+  ],
+  "ここでは設備投資を正の支出額とし、営業キャッシュフローから引きます。百万ドルにそろえるとA社は120−80＝40、B社は（95,000−45,000）÷1,000＝50。営業キャッシュフローはA社が大きく、投資後に残る額はB社が1,000万ドル多くなります。": [
+    "Treat capital spending as a positive outflow and subtract it from operating cash flow. In millions, A has 120 − 80 = 40 and B has (95,000 − 45,000) ÷ 1,000 = 50. A generates more operating cash, yet B has $10 million more left after investment.",
+    "Resta la inversión como desembolso positivo del flujo operativo. En millones, A obtiene 120 − 80 = 40 y B (95.000 − 45.000) ÷ 1.000 = 50. A genera más efectivo operativo y a B le quedan 10 millones de dólares más tras invertir.",
+    "Subtraia o investimento, expresso como desembolso positivo, do fluxo operacional. Em milhões, A tem 120 − 80 = 40 e B tem (95.000 − 45.000) ÷ 1.000 = 50. A gera mais caixa operacional e B retém 10 milhões de dólares a mais após o investimento.",
+    "将资本支出记为正数，从经营现金流中扣除。统一为百万美元后，A为120−80＝40，B为（95,000−45,000）÷1,000＝50。A的经营现金流较大，但B投资后多剩下1,000万美元。",
+    "將資本支出記為正數，從營業現金流量中扣除。統一以百萬美元計，A為120−80＝40，B為（95,000−45,000）÷1,000＝50。A的營業現金流量較大，但B投資後多剩下1,000萬美元。"
+  ],
+  "支出が負の値で載っている場合は二重に引かないようにします。設備投資が未収録なら差額は保留です。投資が少ない理由も、更新時期のずれか事業の縮小かで見方が変わります。": [
+    "If spending is already negative, avoid subtracting it twice. Leave the difference uncalculated if spending is missing. Lower spending can reflect either a later replacement cycle or a shrinking business.",
+    "Si la inversión ya figura con signo negativo, evita restarla dos veces. Si falta, deja el resultado sin calcular. Una inversión menor puede deberse al calendario de renovación o a una reducción de la actividad.",
+    "Se o investimento já aparece com sinal negativo, evite subtraí-lo duas vezes. Se faltar o dado, deixe o resultado em aberto. O gasto menor pode refletir o calendário de renovação ou uma redução da atividade.",
+    "支出已记为负数时，避免重复扣减。缺少资本支出数据时暂不计算差额。投资减少可能源于设备更新的时间差，也可能是业务收缩。",
+    "支出已記為負數時，避免重複扣減。缺少資本支出資料時，暫不計算差額。投資減少可能源於設備更新的時間差，也可能是業務縮減。"
+  ],
+  "値上げで客足が落ちても売上は増える？": [
+    "Can sales rise while customer visits fall?",
+    "¿Pueden aumentar las ventas con menos visitas?",
+    "As vendas podem crescer com menos visitas?",
+    "客流减少时，提价还能使营收增长吗？",
+    "來客數減少時，漲價還能讓營收增加嗎？"
+  ],
+  "架空の飲食店で、日数の同じ2か月を比べます。前月は客数1,000人、客単価1,000円で売上100万円。今月は客単価が10%上がり、客数が8%減りました。": [
+    "Compare two equal-length months at a fictional restaurant. Last month 1,000 visits at ¥1,000 each generated ¥1 million. This month spending per visit rose 10% and visits fell 8%.",
+    "Compara dos meses de igual duración en un restaurante ficticio. El primer mes, 1.000 visitas de 1.000 yenes generaron un millón de yenes. Este mes el gasto por visita subió un 10% y las visitas cayeron un 8%.",
+    "Compare dois meses de igual duração em um restaurante fictício. No mês anterior, 1.000 visitas com gasto médio de 1.000 ienes geraram um milhão de ienes. Neste mês, o gasto por visita subiu 10% e as visitas caíram 8%.",
+    "以一家虚构的餐厅为例，比较天数相同的两个月。上月客流为1,000人次，人均消费1,000日元，营收100万日元。本月人均消费上涨10%，客流减少8%。",
+    "以一家假想餐廳為例，比較天數相同的兩個月。上月來客數為1,000人次，平均消費1,000日圓，營收100萬日圓。本月平均消費上漲10%，來客數減少8%。"
+  ],
+  "増減率を足さずに計算する": [
+    "Work it out by multiplying the changes",
+    "Calcular multiplicando los factores",
+    "Calcular multiplicando os fatores",
+    "用乘法计算变化",
+    "用乘法計算變化"
+  ],
+  "920人×1,100円＝101万2,000円。売上の伸びは1.2%です。値上げのニュースを読むときは、既存店の客数、客単価、原材料費の順に確認します。仕入れ費用が分からなければ、利益の増減はまだ判断できません。": [
+    "920 × ¥1,100 gives ¥1,012,000, a 1.2% increase. When reading about a price rise, check visits at existing stores, spending per visit and input costs. Without the cost figures, the change in profit remains open.",
+    "920 × 1.100 yenes dan 1.012.000 yenes, un aumento del 1,2%. Al leer sobre una subida de precios, revisa visitas en tiendas comparables, gasto por visita y coste de insumos. Sin los costes no puede determinarse la variación del beneficio.",
+    "920 × 1.100 ienes resultam em 1.012.000 ienes, alta de 1,2%. Ao ler sobre um reajuste, confira visitas nas mesmas lojas, gasto médio e custos de insumos. Sem os custos, a variação do lucro permanece em aberto.",
+    "920人次×1,100日元＝1,012,000日元，营收增长1.2%。看到提价新闻时，依次核对可比门店的客流、人均消费及原材料成本。缺少成本数据就无法判断利润变化。",
+    "920人次×1,100日圓＝1,012,000日圓，營收成長1.2%。看到漲價新聞時，依序核對同店來客數、平均消費及原料成本。缺少成本資料就無法判斷利潤變化。"
+  ],
+  "同じ株価で、価値の見積もりを変えたら？": [
+    "What if the value estimate changes at the same price?",
+    "¿Y si cambia la valoración con el mismo precio?",
+    "E se a estimativa de valor mudar com o mesmo preço?",
+    "股价不变，估值变化会怎样？",
+    "股價不變，估值改變會怎樣？"
+  ],
+  "株価を1,200円に固定し、安全域を（推定価値−株価）÷推定価値で計算します。推定価値が1,500円なら20%、1,200円なら0%、1,000円なら−20%です。最後のケースでは、株価が推定価値を20%上回ります。": [
+    "Keep the price at ¥1,200. Calculate the margin of safety as (estimated value − price) ÷ estimated value. Values of ¥1,500, ¥1,200 and ¥1,000 give 20%, 0% and −20%. In the last case the price is 20% above estimated value.",
+    "Fija el precio en 1.200 yenes. El margen de seguridad es (valor estimado − precio) ÷ valor estimado. Con valores de 1.500, 1.200 y 1.000 yenes se obtiene 20%, 0% y −20%. En el último caso el precio supera la valoración en un 20%.",
+    "Mantenha o preço em 1.200 ienes. A margem de segurança é (valor estimado − preço) ÷ valor estimado. Valores de 1.500, 1.200 e 1.000 ienes resultam em 20%, 0% e −20%. No último caso, o preço supera a estimativa em 20%.",
+    "股价固定为1,200日元。安全边际＝（估值−股价）÷估值。估值依次为1,500、1,200、1,000日元时，结果为20%、0%、−20%。最后一种情况下，股价比估值高20%。",
+    "股價固定為1,200日圓。安全邊際＝（估值−股價）÷估值。估值依序為1,500、1,200、1,000日圓時，結果為20%、0%、−20%。最後一種情況下，股價比估值高20%。"
+  ],
+  "40%割安なら、元の価値に戻ると40%上がる？": [
+    "Does a 40% discount imply a 40% gain back to value?",
+    "¿Un descuento del 40% implica una subida del 40% hasta el valor estimado?",
+    "Um desconto de 40% implica uma alta de 40% até o valor estimado?",
+    "折价40%后，涨40%就能回到估值吗？",
+    "折價40%後，漲40%就能回到估值嗎？"
+  ],
+  "1,200円から2,000円への上昇率は800÷1,200で約66.7%。安全域の分母は推定価値、上昇率の分母は購入価格です。これは計算上の比較で、実際にその価格へ戻る保証はありません。": [
+    "A move from ¥1,200 to ¥2,000 is 800 ÷ 1,200, or about 66.7%. The discount uses estimated value as its base. The gain uses the purchase price. This arithmetic does not predict a recovery.",
+    "Pasar de 1.200 a 2.000 yenes equivale a 800 ÷ 1.200, cerca del 66,7%. El descuento se calcula sobre el valor estimado y la subida sobre el precio de compra. El cálculo no predice una recuperación.",
+    "Uma alta de 1.200 para 2.000 ienes equivale a 800 ÷ 1.200, cerca de 66,7%. O desconto usa o valor estimado como base e a alta usa o preço de compra. O cálculo não prevê uma recuperação.",
+    "从1,200日元涨至2,000日元，涨幅为800÷1,200，约66.7%。安全边际的分母是估值，涨幅的分母是买入价。这项计算并不保证股价会回升。",
+    "從1,200日圓漲至2,000日圓，漲幅為800÷1,200，約66.7%。安全邊際的分母是估值，漲幅的分母是買入價。這項計算不保證股價會回升。"
+  ],
+  "半年後に使うお金を運用する前に": [
+    "Before investing money due in six months",
+    "Antes de invertir dinero que necesitarás en seis meses",
+    "Antes de investir o dinheiro que será usado em seis meses",
+    "投资半年后要用的钱之前",
+    "投資半年後要用的錢之前"
+  ],
+  "手元に12万円あり、半年後に10万円を支払うとします。12万円すべてを運用して支払日に20%下がっていたら、残るのは9万6,000円。必要な額に4,000円足りません。": [
+    "Suppose you have ¥120,000 and owe ¥100,000 in six months. If you invest it all and the value falls 20% by the due date, you have ¥96,000, a shortfall of ¥4,000.",
+    "Imagina que tienes 120.000 yenes y debes pagar 100.000 dentro de seis meses. Si inviertes todo y el valor cae un 20% al vencimiento, quedan 96.000 yenes. Faltan 4.000.",
+    "Imagine que você tem 120.000 ienes e deve pagar 100.000 daqui a seis meses. Se investir tudo e o valor cair 20% até o vencimento, restam 96.000 ienes. Faltam 4.000.",
+    "假设手头有12万日元，半年后要支付10万日元。如果全部投资，到期时市值下跌20%，将只剩96,000日元，还差4,000日元。",
+    "假設手上有12萬日圓，半年後要支付10萬日圓。如果全數投資，到期時市值下跌20%，只剩96,000日圓，還差4,000日圓。"
+  ],
+  "先に10万円を取り分けると？": [
+    "What if you set aside ¥100,000 first?",
+    "¿Qué cambia si reservas 100.000 yenes primero?",
+    "E se você separar 100.000 ienes antes?",
+    "先留出10万日元会怎样？",
+    "先預留10萬日圓會怎樣？"
+  ],
+  "取り分けた額が変わらず、残り2万円だけが20%下がると合計は11万6,000円です。税・手数料・利息は除いています。支払日から逆算し、いつまでに現金を用意する必要があるかを書き出してみましょう。": [
+    "If the reserve stays intact and only ¥20,000 falls 20%, you have ¥116,000 in total. This ignores taxes, fees and interest. Work back from the due date to find the last day you can have cash ready.",
+    "Si la reserva queda intacta y solo los 20.000 yenes restantes caen un 20%, conservas 116.000 en total. Se excluyen impuestos, comisiones e intereses. Parte de la fecha de pago para decidir cuándo debes disponer del efectivo.",
+    "Se a reserva ficar intacta e apenas os 20.000 ienes restantes caírem 20%, o total será de 116.000. Impostos, tarifas e juros foram excluídos. Conte para trás a partir do vencimento e defina quando o dinheiro deve estar disponível.",
+    "预留款不变，只有剩余2万日元下跌20%，合计还剩116,000日元。这里不计税费和利息。请从付款日倒推，写下最晚需要备好现金的日期。",
+    "預留款不變，只有剩餘2萬日圓下跌20%，合計還剩116,000日圓。此處不計稅費和利息。請從付款日回推，寫下最晚需要備妥現金的日期。"
+  ],
+  "数字の出どころと検算方法": [
+    "How to trace and check a figure",
+    "Cómo rastrear y comprobar una cifra",
+    "Como localizar e conferir um número",
+    "如何追溯和复核数字",
+    "如何追溯及驗算數字"
+  ],
+  "執筆・編集の責任はTODOROKIが負います。原稿の整理や翻訳にはAIを使うことがあります。個別の企業や公的機関による監修を示すものではありません。": [
+    "TODOROKI takes editorial responsibility for this site. AI may assist with organizing drafts and translating text. A company or public body mentioned here has not necessarily reviewed the material.",
+    "TODOROKI asume la responsabilidad editorial. Podemos utilizar IA para organizar borradores y traducir textos. Las entidades mencionadas no necesariamente han revisado el contenido.",
+    "A responsabilidade editorial é da TODOROKI. Podemos usar IA para organizar rascunhos e traduzir textos. As instituições mencionadas não necessariamente revisaram o conteúdo.",
+    "内容由TODOROKI负责撰写和编辑。整理草稿和翻译时可能使用AI。提及企业或公共机构并不代表其审核过内容。",
+    "內容由TODOROKI負責撰寫與編輯。整理草稿與翻譯時可能使用AI。提及企業或公家機關不代表其審閱過內容。"
+  ],
+  "たとえば決算記事の「利益率」を確かめるには、資料名と対象期を見て、同じ連結範囲の利益を売上高で割ります。会社予想を使った場合は、実績が発表されると結果が変わります。": [
+    "To check a profit margin, identify the report and period, then divide profit by sales for the same reporting group. If the calculation uses a company forecast, actual results may change the answer.",
+    "Para comprobar un margen, identifica el informe y el periodo y divide el beneficio entre las ventas del mismo perímetro de consolidación. Si se usa una previsión de la empresa, el resultado real puede diferir.",
+    "Para conferir uma margem, identifique o relatório e o período e divida o lucro pelas vendas do mesmo conjunto de empresas consolidadas. Se o cálculo usar uma projeção, o resultado real pode mudar a resposta.",
+    "复核利润率时，先确认报告和期间，再用相同合并范围内的利润除以营收。若使用公司预测值，实际业绩公布后结果可能改变。",
+    "驗算利潤率時，先確認報告與期間，再用相同合併範圍的利潤除以營收。若使用公司預測值，實際業績公布後結果可能改變。"
+  ],
+  "数値や訳語が異なるときは、ページ名・言語・該当箇所と比較した資料の年月を下のお問い合わせフォームでお知らせください。証券口座番号や取引履歴は不要です。": [
+    "If a figure or translation appears inconsistent, use the contact form below. Include the page, language, passage and date of the document you compared. Please omit account numbers and transaction records.",
+    "Si detectas una discrepancia en una cifra o traducción, usa el formulario de contacto e indica la página, el idioma, el pasaje y la fecha del documento comparado. Omite los números de cuenta y el historial de operaciones.",
+    "Se encontrar divergências em números ou traduções, use o formulário abaixo. Informe página, idioma, trecho e data do documento comparado. Omita dados da conta e histórico de operações.",
+    "发现数字或译文有出入时，请通过下方联系表格告知页面、语言、具体位置及对照资料的年月。请勿填写证券账户号码或交易记录。",
+    "發現數字或譯文有出入時，請透過下方聯絡表單告知頁面、語言、具體位置及對照資料的年月。請勿填寫證券帳號或交易紀錄。"
+  ],
+  "巻末の参考文献・出典欄を確認。個々の主張と原典の突合は別途必要です。": [
+    "The bibliography at the end was located. Individual claims still require comparison with the originals.",
+    "Se localizó la bibliografía al final. Cada afirmación requiere cotejo con las obras originales.",
+    "A bibliografia foi localizada no final. Cada afirmação ainda precisa ser conferida nas obras originais.",
+    "已找到文末参考文献栏。各项主张仍需逐一核对原文。",
+    "已找到文末參考文獻欄。各項主張仍須逐一核對原文。"
+  ],
+  "演習形式の教材です。本文の文字抽出では出典欄を確認できませんでした。": [
+    "Practice material. Text extraction did not identify a references section.",
+    "Material de ejercicios. No se detectó una sección de referencias en el texto extraído.",
+    "Material de exercícios. O texto extraído não revelou uma seção de referências.",
+    "练习材料。提取的正文中未找到参考资料栏。",
+    "練習教材。擷取的正文中未找到參考資料欄。"
+  ],
+  "日本の業種別法人税額TOP10｜国税庁・令和6年度": [
+    "Top 10 industries by corporate tax in Japan, FY2024 National Tax Agency data",
+    "Los 10 sectores con mayor impuesto de sociedades en Japón, datos fiscales de 2024 de la Agencia Tributaria Nacional",
+    "Os dez setores com maior imposto de renda corporativo no Japão, dados da Agência Tributária Nacional do exercício de 2024",
+    "日本法人税额前十行业｜国税厅2024年度数据",
+    "日本法人稅額前十名產業｜國稅廳2024年度資料"
+  ],
+  "国税庁「令和6年度分 会社標本調査」の出典表記を確認。順位はTODOROKIの独自集計です。": [
+    "The PDF cites the National Tax Agency’s FY2024 Corporation Sample Survey. TODOROKI compiled the ranking.",
+    "El PDF cita la encuesta de sociedades del ejercicio 2024 de la Agencia Tributaria Nacional. TODOROKI elaboró la clasificación.",
+    "O PDF cita a pesquisa por amostragem de empresas do exercício de 2024 da Agência Tributária Nacional. A classificação foi compilada pela TODOROKI.",
+    "已确认文中引用国税厅2024年度公司抽样调查。排名由TODOROKI自行整理。",
+    "已確認文中引用國稅廳2024年度公司抽樣調查。排名由TODOROKI自行整理。"
+  ],
+  "2026年10月29日の点検をもとに、2026年12月16日に行動経済学の教材16件と業種別法人税額の資料1件を追加しました。出典欄の有無と、そこに書かれた数値や主張の検証状況は区別しています。": [
+    "This register builds on the October 29, 2026 review. We added 16 behavioral economics guides and one industry tax report on December 16, 2026. Finding a reference and verifying a claim are separate checks.",
+    "Este registro parte de la revisión del 29 de octubre de 2026. El 16 de diciembre de 2026 añadimos 16 guías de economía conductual y un informe fiscal por sectores. Distinguimos la presencia de referencias de la verificación de las afirmaciones.",
+    "Este registro parte da revisão de 29 de outubro de 2026. Em 16 de dezembro de 2026, acrescentamos 16 guias de economia comportamental e um relatório tributário por setor. A presença de referências e a verificação de afirmações são avaliadas separadamente.",
+    "本表以2026年10月29日的检查为基础，2026年12月16日新增16份行为经济学教材和1份行业法人税报告。是否列出参考资料与数字及主张是否经过核实分开记录。",
+    "本表以2026年10月29日的檢查為基礎，2026年12月16日新增16份行為經濟學教材與1份產業法人稅報告。是否列出參考資料與數字及主張是否經過核實分開記錄。"
+  ]
+}

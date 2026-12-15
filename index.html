@@ -536,7 +536,16 @@ body#page-top > .site-header::before {
 <link rel="stylesheet" href="/assets/article-revival.css?v=20261216-motion">
 <script defer src="/assets/article-events.js"></script>
 <script type="module" src="/assets/article-ticker.mjs?v=20261205-ticker7"></script>
-<link rel="alternate" hreflang="ko" href="https://todoroki-gold.com/ko/"><link rel="stylesheet" href="/assets/design-system.css"></head>
+<link rel="alternate" hreflang="ko" href="https://todoroki-gold.com/ko/"><link rel="stylesheet" href="/assets/design-system.css"><style id="reading-case-style">
+.reading-case{box-sizing:border-box;max-width:46rem;margin:1.5rem auto 2rem;padding:1.1rem clamp(1rem,3vw,1.6rem);border-left:3px solid #c1a15d;background:#181713;color:#f4f0e6;text-align:left;overflow-wrap:anywhere}
+.reading-case h3{margin:0 0 .6rem;font-size:1.15rem;line-height:1.55;color:#ffdfa0}
+.reading-case p{font:inherit;line-height:1.85;color:#e2e0d7;margin:.55rem 0}
+.reading-case a,.reading-case summary{color:#f1cf86;text-decoration:underline;text-underline-offset:.22em}
+.reading-case summary{padding:.6rem 0;line-height:1.6;cursor:pointer}
+.reading-case :is(a,summary):focus-visible{outline:2px solid #f5d481;outline-offset:3px}
+@media print{.reading-case,.reading-case *{background:white;color:black}}
+</style>
+</head>
 
 <body id="page-top">
 <div id="td-splash" hidden aria-hidden="true"><span class="td-splash-label">TODOROKI</span></div>
@@ -659,20 +668,20 @@ body#page-top > .site-header::before {
   <div class="wrap">
     <h2 id="latest-earnings-title" class="section-title">最新の決算分析</h2>
     <div class="rule"></div>
+<section id="case-profit" class="reading-case" aria-labelledby="case-profit-title"><h3 id="case-profit-title">同じ増収でも、利益はどう変わる？</h3><p>架空の2社はともに売上高が100から110に増えました。前期の営業利益は両社とも10。今期はA社が11、B社が8です。売上高だけで2社を同じように評価できるでしょうか。</p><details><summary>営業利益率で比べる</summary><p>A社は11÷110で10%を維持。B社は8÷110で約7.3%に低下しました。B社の営業費用は90から102へ増え、売上の伸びを2上回っています。次に決算書で原価と販管費を分け、どちらが増えたかを確かめます。</p></details><p><a href="/fundamental-analysis">決算書を読む5つの手順</a></p></section>
     <!-- Keep the three static fallback links aligned with the data-earnings-analysis cards in the catalog. -->
-    <ul class="earnings-picks-list"><li><a href="/fj-next-8935-valuation-20261201"><time datetime="2026-12-01">2026.12.01</time><span>FJネクストHD（8935）は割安か？営業利益48.3％増と1,800円の安全域</span></a></li><li><a href="/sansei-6307-valuation-20261201"><time datetime="2026-12-01">2026.12.01</time><span>サンセイ（6307）は割安か？自己資本比率79.1％、400円以下の安全域を検証</span></a></li><li><a href="/japex-1662-valuation-20261130"><time datetime="2026-11-30">2026.11.30</time><span>石油資源開発（1662）は割安か？1,500円以下で買いを検討する理由</span></a></li></ul>
+    <ul class="earnings-picks-list"><li><a href="/new-cosmos-6824-valuation-20261208"><time datetime="2026-12-08">2026.12.08</time><span>新コスモス電機（6824）は割安か？自己資本比率73.8％と半導体需要を検証</span></a></li><li><a href="/densan-3640-valuation-20261208"><time datetime="2026-12-08">2026.12.08</time><span>電算（3640）は割安か？営業利益46.2％減でも営業CF173.4％増となった理由</span></a></li><li><a href="/fj-next-8935-valuation-20261201"><time datetime="2026-12-01">2026.12.01</time><span>FJネクストHD（8935）は割安か？営業利益48.3％増と1,800円の安全域</span></a></li></ul>
     <a class="earnings-picks-more" href="#latest-articles">新着・よく読まれた記事へ →</a>
   </div>
 </section>
 
 <section id="latest-articles" aria-labelledby="latest-articles-title" style="scroll-margin-top: 145px;"><div class="wrap"><h2 id="latest-articles-title" class="section-title">ARTICLES｜新着・よく読まれた記事</h2><div class="rule"></div><div class="cards" id="latest-article-shortlist">
-  <!-- Script-free picks are non-earnings articles, so future earnings features cannot duplicate them. -->
-  <a href="/ai-gold-rush-bits-atoms" class="card-link"><article class="card"><span class="tag">TECHNOLOGY / <time datetime="2026-11-12">2026.11.12</time></span><h3>AIの次のゴールドラッシュ｜ビットとアトム</h3></article></a>
-  <a href="/us-midterm-election-2026-checks-balances" class="card-link"><article class="card"><span class="tag">POLITICS / <time datetime="2026-11-05">2026.11.05</time></span><h3>米国中間選挙で議会が変わる</h3></article></a>
-  <a href="/yen-carry-trade-fx-outlook-2026" class="card-link"><article class="card"><span class="tag">ECONOMY / <time datetime="2026-11-03">2026.11.03</time></span><h3>円キャリートレードと為替見通し</h3></article></a>
-  <a href="/monetary-policy-weekly-20261030" class="card-link"><article class="card"><span class="tag">ECONOMY / <time datetime="2026-10-30">2026.10.30</time></span><h3>金利据え置きでも安心できない？</h3></article></a>
-  <a href="/gasoline-subsidy-outlook-2026" class="card-link"><article class="card"><span class="tag">CURRENT AFFAIRS / <time datetime="2026-10-29">2026.10.29</time></span><h3>ガソリン補助金が底をつく？</h3></article></a>
-  <a href="/ai-bubble-collapse-or-correction" class="card-link"><article class="card"><span class="tag">CURRENT AFFAIRS / <time datetime="2026-10-28">2026.10.28</time></span><h3>AIバブルは崩壊したのか？</h3></article></a>
+  <a href="/ubi-ai" class="card-link"><article class="card"><span class="tag">ECONOMY / <time datetime="2026-12-14">2026.12.14</time></span><h3>UBIとは？ AI時代に働かなくても生活できる社会は実現するのか</h3></article></a>
+  <a href="/nvidia-jensen-huang-ceo-return-2026" class="card-link"><article class="card"><span class="tag">BUSINESS / <time datetime="2026-11-27">2026.11.27</time></span><h3>NVIDIA株31.5％急騰｜ジェンスン・フアンCEO復帰と日本株13銘柄への影響</h3><p>NVIDIAのCEO復帰を公式開示で確認。AI半導体、光通信、電力関連の日本株13銘柄と企業統治リスクを分析。</p></article></a>
+  <a href="/ceo-profiles-by-industry" class="card-link"><article class="card"><span class="tag">BUSINESS / <time datetime="2026-11-27">2026.11.27</time></span><h3>分野別・現役社長列伝</h3><p>半導体から金融まで、現役社長7人の経歴と経営の着眼点。</p></article></a>
+  <a href="/ai-gold-rush-bits-atoms" class="card-link"><article class="card"><img class="article-thumbnail" src="/assets/thumb-ai-gold-rush-bits-atoms.svg" alt="" width="640" height="360" loading="lazy" decoding="async"><span class="tag">TECHNOLOGY / <time datetime="2026-11-12">2026.11.12</time></span><h3>AIの次のゴールドラッシュ｜ビットとアトム</h3><p>Microsoft・NVIDIA・Caterpillarを例に、設備投資・FCF・企業価値を読み解く。</p></article></a>
+  <a href="/us-midterm-election-2026-checks-balances" class="card-link"><article class="card"><span class="tag">POLITICS / <time datetime="2026-11-05">2026.11.05</time></span><h3>米国中間選挙で議会が変わる</h3><p>民主党が上下両院を奪還。トランプ大統領への議会の抑制と金融市場への影響を解説。</p></article></a>
+  <a href="/yen-carry-trade-fx-outlook-2026" class="card-link"><article class="card"><span class="tag">ECONOMY / <time datetime="2026-11-03">2026.11.03</time></span><h3>円キャリートレードと為替見通し</h3><p>円高・円安の3シナリオと、巻き戻しが株式市場に与える影響を解説。</p></article></a>
 </div>
 <p id="latest-empty" hidden></p>
 <p id="home-popular-period" hidden></p>
