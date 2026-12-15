@@ -247,15 +247,32 @@ function money() {
 function audit() {
   const stopped = state.stops.filter(target => target !== 'ALL');
   const audits = state.events.filter(e => e.action === '監査' || e.result === '失敗');
-  const slots = state.slots.map(s => fold(row(s.slot + '　' + s.name, el('span','tag',
-    s.enabled == null ? unknown : s.enabled ? '有効' : '無効')),
-    pairs({'予定':s.schedule,'直近の実行':jst(s.last),'記録上の状態':runStatus[s.status] || unknown})));
+  const history = state.history;
+  const precise = value => value.replace('T', ' ').replace(/[+]09:00$/, '');
+  const windowNote = history
+    ? precise(history.since) + ' 〜 ' + precise(history.observed_at) + '（日本時間）。記録のない予約は未確認です。'
+    : '予約ごとの履歴は未取得です。';
+  const slots = state.slots.map(s => {
+    const c = history?.counts.find(x => x.slot === s.slot);
+    const title = c ? c.expected ? '記録 ' + (c.expected - c.missing) + ' / ' + c.expected
+      : '期間内の予約なし' : '履歴未取得';
+    return fold(row(s.slot + '　' + s.name, el('span','tag',
+      (s.enabled ? '有効' : '無効') + '・' + title)),
+      pairs({'予定':s.schedule, '取得時の直近予約':jst(s.last),
+        '記録上の状態':(runStatus[s.status] || unknown) + (c && s.last && !c.last ? '（期間外・集計対象外）' : '')}),
+      c?.expected ? pairs({'期間内の予約':c.expected,'実行完了':c.completed,'更新なし':c.no_update,
+        '実行中':c.in_progress,'失敗':c.failed,'未確認':c.unknown}) : null,
+      c?.early ? hint('15分を超える早発 ' + c.early + '件。失敗以外は未確認として集計しました。') : null,
+      c?.recent.length ? hint('失敗・実行中・未確認の予約（直近5件まで）') : null,
+      ...(c?.recent || []).map(r => div('line', jst(r.time) + '　' + runStatus[r.status])));
+  });
   content.append(heading('監査と安全管理', '停止・再開の対象はローカル検証のみです。', control('ALL')),
     panel('停止状況', hint('対象　' + display(state.stops.map(label))),
       div('actions', ...stopped.map(control))),
     panel('警告と未解決の問題', ...(state.alerts.length
       ? state.alerts.map(a => div('line warn', a)) : [hint('警告の記録はありません。')])),
-    panel('既存の定期タスク', hint('取得時の記録です。設定の有効化と業務の成功は別に確認します。'), ...slots),
+    panel('既存の定期タスク', hint(windowNote),
+      hint('予約の実行完了と、業務の成果や公開状況は別に確認します。'), ...slots),
     panel('監査と失敗の記録', eventList(audits)),
     panel('操作履歴', eventList(state.events)));
 }
