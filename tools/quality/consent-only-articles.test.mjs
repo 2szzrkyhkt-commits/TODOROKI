@@ -67,8 +67,8 @@ for(const slug of pages)test(`${slug}: existing opt-in never causes optional req
   }
 });
 
-test('existing unmarked pages still apply current consent and regional behavior',async()=>{
-  const allowed=await execute('/generic',false,true);
+test('reviewed article still applies current consent and regional behavior',async()=>{
+  const allowed=await execute('/accounting-postulates',false,true);
   assert.deepEqual(allowed.requestUrls,['/api/privacy/region']);
   assert.equal(allowed.scriptUrls.length,2);
   assert.ok(allowed.scriptUrls.some(src=>src.includes('googlesyndication.com')));
@@ -77,9 +77,9 @@ test('existing unmarked pages still apply current consent and regional behavior'
   assert.equal(allowed.header.children.length,1);
   const [link]=allowed.header.children[0].children;
   assert.equal(link.children[0].tag,'img');
-  const refusal=await execute('/generic',false,false);
+  const refusal=await execute('/accounting-postulates',false,false);
   assert.deepEqual(refusal.scriptUrls,[]);
-  const regional=await execute('/generic',false,true,false);
+  const regional=await execute('/accounting-postulates',false,true,false);
   assert.deepEqual(regional.scriptUrls,[]);
   assert.ok(regional.nodes.get('td-ads').disabled);
 });

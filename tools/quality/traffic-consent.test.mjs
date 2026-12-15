@@ -129,7 +129,7 @@ test('permitted analytics opt-in queues exactly one config per target document',
 });
 
 test('advertising permission does not imply analytics permission', async () => {
-  const page = createDocument({storage: storageWith(preference(false, true))});
+  const page = createDocument({pathname:'/accounting-postulates',storage: storageWith(preference(false, true))});
   await page.finishRegion();
   assert.equal(typeof page.window.gtag, 'undefined');
   assert.deepEqual(page.commands(), []);
@@ -192,6 +192,8 @@ test('region denial, failed lookup, GPC and sensitive pages block a saved opt-in
 test('expired, malformed and unsupported-version preferences do not activate analytics', async () => {
   for (const value of [
     preference(true, true, {time: Date.now() - 15552000001}),
+    preference(true, true, {time: Date.now() + 60000}),
+    preference(true, true, {time: String(Date.now())}),
     preference(true, true, {version: 2}), '{invalid',
   ]) {
     const page = createDocument({storage: storageWith(value)});
