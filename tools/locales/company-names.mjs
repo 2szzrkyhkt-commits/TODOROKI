@@ -41,8 +41,8 @@ function entities(text) {
 export function protectNames(source) {
   const key=source.normalize('NFKC');
   const names=entities(key);
-  if(!names.length)return null;
   const codes=key.match(stockCodes)??[];
+  if(!names.length && !codes.length)return null;
   if(biology.test(key) && !commercial.test(key) && !codes.length && !names.some(n=>n.company))return null;
   return {source,names,codes};
 }

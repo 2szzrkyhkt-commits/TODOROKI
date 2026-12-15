@@ -72,3 +72,26 @@ test('sorted overrides, duplicate definitions and masked errors',t=>{
   save('02.json','{"GMOの株価":[],"GMOの株価":'+JSON.stringify(row)+'}');
   assert.throws(load,/duplicate/);
 });
+test('standalone tickers stay associated even without an issuer in the source',()=>{
+  for(const id of ['9449','4784','3769']){
+    const source='証券コード '+id;
+    check(source,'Ticker '+id);
+    assert.throws(()=>check(source,'Ticker 0000'),/stock codes changed/);
+    assert.throws(()=>check(source,'No code'),/stock codes changed/);
+  }
+  assert.equal(protectNames('137691'),null);
+});
+
+test('code-only references accept normalization, preserve multiplicity and reject unrelated issuers',()=>{
+  const source='（４７８４）';
+  for (const lang of ['ja',...languages,'ko']){
+    check(source,'4784',lang);
+    check('4784','４７８４',lang);
+    assert.throws(()=>check(source,'3769',lang),/stock codes changed/);
+    assert.throws(()=>check('4784 / 4784','4784',lang),/stock codes changed/);
+    assert.throws(()=>check('4784','4784 / 4784',lang),/stock codes changed/);
+  }
+  check(source,'GMO Internet (4784)');
+  assert.throws(()=>check(source,'GMO Payment Gateway (3769)'),/unexpected company/);
+  for (const number of ['137691','19449','47840']) assert.equal(protectNames(number),null);
+});
