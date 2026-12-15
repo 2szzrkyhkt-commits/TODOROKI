@@ -9,7 +9,7 @@ const articles = ['accounting-postulates', 'us-pce-october-2026', 'company-data-
 // No network or outbound visits. Exercise all three closures, including the
 // shared header, with the same stored choices used on a return visit.
 async function visit(pathname, {lang='ja', consentOnly=false, region=true, gpc=false,
-                               ads=true, analytics=true, empty=false, control=false, count=0}={}) {
+                               ads=true, analytics=true, empty=null, hidden=null, missing=null, control=false, count=0}={}) {
   const scripts=[], nodes=new Map(), header={dataset:{},outerHTML:'original',querySelector:()=>({querySelector:()=>true})};
   let saved;
   const el=()=>({style:{}, append(){}, before(){}, addEventListener(){}, setAttribute(){},focus(){}});
@@ -20,7 +20,7 @@ async function visit(pathname, {lang='ja', consentOnly=false, region=true, gpc=f
     createElement:tag=>({...el(),tag}),addEventListener(){},
     head:{append:n=>{if(n.tag==='script')scripts.push(n.src)}},body:el(),
     getElementById:id=>{if(!nodes.has(id))nodes.set(id,el());return nodes.get(id)},
-    querySelector:s=>['main h1','main p'].includes(s)?{textContent:empty?' ':'article'}:s==='header.site-header'?header:s.startsWith('main ')&&control?el():null,
+    querySelector:s=>s===missing?null:['main h1','main p[data-reader-intro]','main p[data-reader-body]'].includes(s)?{textContent:empty===s?' ':'article',closest:()=>hidden===s?{}:null}:s==='header.site-header'?header:s.startsWith('main ')&&control?el():null,
     querySelectorAll:s=>s.includes('trafficgate')?banners:[]
   };
   vm.runInNewContext(source,{
@@ -41,7 +41,15 @@ test('only reviewed Japanese narrative pages can load the existing tag once',asy
     const html=fs.readFileSync(new URL('../../'+name+'.html',import.meta.url),'utf8');
     assert.doesNotMatch(html,/data-consent-src|rel="[^"]*sponsored|data-todoroki-consent-only/);
     for(const ext of ['', '/', '.html']) assert.equal((await visit('/'+name+ext)).auto,1);
-    for(const options of [{empty:true},{control:true},{count:1},{ads:false},{consentOnly:true},{gpc:true},{region:false}]){
+    for(const key of ['intro','body']){
+      assert.equal(html.split('data-reader-'+key).length,2);
+    }
+    for(const selector of ['main h1','main p[data-reader-intro]','main p[data-reader-body]']){
+      for(const reason of ['empty','hidden','missing']){
+        assert.equal((await visit('/'+name,{[reason]:selector})).auto,0,name+' '+selector+' '+reason);
+      }
+    }
+    for(const options of [{control:true},{count:1},{ads:false},{consentOnly:true},{gpc:true},{region:false}]){
       assert.equal((await visit('/'+name,options)).auto,0);
     }
   }

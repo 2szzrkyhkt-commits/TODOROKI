@@ -141,8 +141,11 @@
  const banners=document.querySelectorAll('a[href*="trafficgate.net"] img[data-consent-src]');
  const publicJapanese=!consentOnly&&!localized&&!sensitive&&declaredLocale==='ja';
  const allowAuto=publicJapanese&&narrative.has(articlePath)&&!banners.length&&
-  !!document.querySelector('main h1')?.textContent.trim()&&
-  !!document.querySelector('main p')?.textContent.trim()&&
+  // Dates, categories and related links alone must never qualify.
+  ['main h1','main p[data-reader-intro]','main p[data-reader-body]'].every(selector=>{
+   const node=document.querySelector(selector);
+   return !!node?.textContent.trim()&&!node.closest('[hidden],[aria-hidden="true"]');
+  })&&
   !document.querySelector('main :is(input,textarea,button,select,form,table,canvas,iframe,video,[role="button"]), a[rel~="sponsored"], [data-consent-src]');
  const allowBanner=publicJapanese&&banners.length===1&&
   !document.querySelector('main :is(input,textarea,form,canvas,iframe)')&&/^\/[a-z0-9-]*$/.test(articlePath)&&

@@ -56,7 +56,7 @@ function createDocument({pathname = '/', storage = new Map(), gpc = false} = {})
     ...eventTarget(),
     currentScript: {hasAttribute: () => false},
     documentElement: {lang: 'ja'}, readyState: 'loading',
-    querySelectorAll: () => [], querySelector: s => ['main h1','main p'].includes(s) ? {textContent:'article'} : null,
+    querySelectorAll: () => [], querySelector: s => ['main h1','main p[data-reader-intro]','main p[data-reader-body]'].includes(s) ? {textContent:'article',closest:()=>null} : null,
     getElementById: node,
     createElement: tag => ({tag, style: {}, children: [], append(child) { this.children.push(child); }}),
     head: {append: element => { if (element.tag === 'script') scriptUrls.push(element.src); }},

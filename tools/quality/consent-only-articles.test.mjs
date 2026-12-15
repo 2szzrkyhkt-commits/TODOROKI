@@ -29,7 +29,7 @@ async function execute(pathname, marked, allow, region=true){
     currentScript:{hasAttribute:name=>marked&&name==='data-todoroki-consent-only'},
     documentElement:{lang:'ja'},readyState:'complete',
     querySelectorAll:()=>[],
-    querySelector:selector=>['main h1','main p'].includes(selector)?{textContent:'article'}:selector.includes('header')?header:null,
+    querySelector:selector=>['main h1','main p[data-reader-intro]','main p[data-reader-body]'].includes(selector)?{textContent:'article',closest:()=>null}:selector.includes('header')?header:null,
     createElement:makeElement,
     head:{append:element=>{if(element.tag==='script')scriptUrls.push(element.src);}},
     body:{append:element=>body.push(element)},
