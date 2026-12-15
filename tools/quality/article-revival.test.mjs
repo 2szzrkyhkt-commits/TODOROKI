@@ -54,6 +54,9 @@ test('maintains original link targets and filters non-articles, self links and d
     for (const candidate of candidates) {
       assert(byUrl.has(candidate.url));
       assert.notEqual(candidate.url,url);
+      // The existing recovery backlink is part of the reviewed GMO link set.
+      if (url==='/gmo-cyberattack-2026' && candidate.url==='/ko/gmo-stock-recovery-data-breach') continue;
+      assert.equal(candidate.url.startsWith('/ko/'), url.startsWith('/ko/'), url+' → '+candidate.url);
     }
   }
 });

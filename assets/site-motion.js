@@ -1,9 +1,10 @@
 /* Play decorative videos only while they are visible. */
 (() => {
   const videos = document.querySelectorAll('.hero-video, .end-video video');
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)');
   const visible = new Set();
   function update(video) {
-    if (document.hidden || !visible.has(video)) {
+    if (reduce.matches || document.hidden || !visible.has(video)) {
       video.pause();
     } else {
       video.play().catch(() => {});
@@ -17,5 +18,6 @@
     }
   });
   videos.forEach(video => observer.observe(video));
+  reduce.addEventListener('change', () => videos.forEach(update));
   document.addEventListener('visibilitychange', () => videos.forEach(update));
 })();
