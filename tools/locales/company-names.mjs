@@ -12,17 +12,19 @@ export const companies = [
 const forms = companies.flatMap(company=>['ja','en','ko'].map(lang=>({
   company, lang, name:company[lang]
 }))).sort((a,b)=>b.name.length-a.name.length);
-const brand=/(?<![a-z])GMO(?![a-z])/g;
+// Full names come from the registry. A short brand can also stand alone.
+const escapeRegex=s=>s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
+const brand=new RegExp('(?<![a-zA-Z])(?:'+[...forms.map(f=>f.name),'GMO'].map(escapeRegex).join('|')+')(?![a-zA-Z])','g');
 const stockCodes=new RegExp('(?<![0-9])(?:'+companies.map(c=>c.code).join('|')+')(?![0-9])','g');
 const biology=/遺伝子(?:組[み換替えか]+|改変|操作)|組換え(?:食品|作物)|農作物|食品|農業|大豆|トウモロコシ|作物|非GMO|GMO(?:食品|作物|大豆|トウモロコシ)|\b(?:non-GMO|genetically modified)\b/i;
 const commercial=/株価|銘柄|会社|決算|売上|事業|企業|利益|サービス|サイバー|不正アクセス/;
-const wrong=/(?:ＧＭＯ|GMO\s*(?:互联(?:网|網)|互聯網|網際網路|支付[网網閘]|網路集團)|GMO(?:Internet|Payment)|GMO Internet(?: Group)? Holdings)|(?<![a-z])(?:OGMs?|OMGs?|GMOs)(?![a-z])|transg[êé]nic[oa]s?|gen[ée]tica(?:lly|mente)\s+modifi|genetically\s+(?:modified|engineered)|[转轉]基因|基因(?:改造|改良|修饰|修飾|重組|重组)|遺伝子(?:組|改変|操作)|유전자\s*(?:변형|조작|재조합|변환)/iu;
+const malformedBrand=/(?:ＧＭＯ|GMO\s*(?:互联(?:网|網)|互聯網|網際網路|支付[网網閘]|網路集團)|GMO(?:Internet|Payment)|GMO Internet(?: Group)? Holdings)/iu;
+const wrong=/(?<![a-z])(?:OGMs?|OMGs?|GMOs)(?![a-z])|transg[êé]nic[oa]s?|gen[ée]tica(?:lly|mente)\s+modifi|genetically\s+(?:modified|engineered)|[转轉]基因|基因(?:改造|改良|修饰|修飾|重組|重组)|遺伝子(?:組|改変|操作)|유전자\s*(?:변형|조작|재조합|변환)/iu;
 
 function entities(text) {
   // Longest match first, so the holding company cannot satisfy a 4784 check.
   return Array.from(text.matchAll(brand),m=>{
-    const form=forms.find(f=>text.startsWith(f.name,m.index) &&
-      !/[a-z]/i.test(text.charAt(m.index+f.name.length)));
+    const form=forms.find(f=>f.name===m[0]);
     if(!form)return {name:'GMO'};
     const suffix=text.slice(m.index+form.name.length);
     const before=text.slice(0,m.index);
@@ -37,11 +39,11 @@ function entities(text) {
 }
 
 export function protectNames(source) {
-  if(!/GMO|ＧＭＯ/.test(source))return null;
   const key=source.normalize('NFKC');
   const names=entities(key);
+  if(!names.length)return null;
   const codes=key.match(stockCodes)??[];
-  if(!names.length || (biology.test(key) && !commercial.test(key) && !codes.length && !names.some(n=>n.company)))return null;
+  if(biology.test(key) && !commercial.test(key) && !codes.length && !names.some(n=>n.company))return null;
   return {source,names,codes};
 }
 
@@ -50,7 +52,7 @@ export function checkNames(rule, value, lang) {
   const fail=reason=>{throw Error(lang+' '+reason+' for '+rule.source.slice(0,75));};
   if(typeof value!=='string'||!value.trim())fail('missing translation');
   const text=value.normalize('NFKC');
-  if(/ＧＭＯ/.test(value)||(!biology.test(rule.source)&&wrong.test(text)))fail('GMO mistranslation');
+  if(malformedBrand.test(value)||(!biology.test(rule.source)&&wrong.test(text)))fail('GMO mistranslation');
   if(lang!=='ja'&&/[ぁ-んァ-ヶ]/u.test(text))fail('untranslated Japanese');
   if(/https?:\/\/|<\s*a\b/i.test(text)&&!(/https?:\/\/|<\s*a\b/i.test(rule.source)))fail('unexpected link');
   const found=entities(text);
@@ -59,7 +61,7 @@ export function checkNames(rule, value, lang) {
       fail('unexpected name '+form.name);
   }
   for(const expected of rule.names){
-    const index=found.findIndex(f=>expected.company?f.company===expected.company:true);
+    const index=found.findIndex(f=>expected.company ? f.company===expected.company : f.name.startsWith(expected.name));
     if(index<0)fail('missing '+expected.name);
     found.splice(index,1);
   }
@@ -96,7 +98,7 @@ export function loadDictionary(directory,locales) {
 
 // Only use on company article fields, never as a global scientific-term ban.
 export function checkCompanyText(value,lang){
-  if(wrong.test(value))throw Error('GMO mistranslation in '+lang+' output: '+value.slice(0,90));
+  if(malformedBrand.test(value)||wrong.test(value))throw Error('GMO mistranslation in '+lang+' output: '+value.slice(0,90));
   if(lang!=='ja' && /[ぁ-んァ-ヶ]/u.test(value))throw Error('Japanese in '+lang+' output: '+value.match(/.{0,10}[ぁ-んァ-ヶ].{0,10}/u)[0]);
   entities(value.normalize('NFKC'));
 }
