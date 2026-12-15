@@ -85,6 +85,17 @@ def execute(data, state, log):
         if not s["enabled"] or s["status"] in ("failed", "unknown") or s["schedule"] == "時刻要確認":
             alerts.append(f"枠{s['slot']} 設定・履歴を確認")
     log("CONTROL", "監査", "実行枠", "確認", f"有効 {sum(s['enabled'] for s in slots.values())}／5。実行成功と業務完了は別判定")
+    if "history" in data:
+        history = summary["history"] = data["history"]
+        for c in history["counts"]:
+            if c["unknown"] or c["failed"]:
+                alerts.append(f"枠{c['slot']} 予約履歴の未確認 {c['unknown']}件・失敗 {c['failed']}件・早発 {c['early']}件")
+        expected = sum(c["expected"] for c in history["counts"])
+        missing = sum(c["missing"] for c in history["counts"])
+        failed = sum(c["failed"] for c in history["counts"])
+        unknown = sum(c["unknown"] for c in history["counts"])
+        log("CONTROL", "監査", "予約履歴", "要確認" if unknown or failed else "照合",
+            f"予約 {expected}件・記録 {expected-missing}件・未確認 {unknown}件・失敗 {failed}件／" + history["evidence"])
     active = {j["id"] for j in queue if j["stage"] == "割当済み・未実行"}
     books_id = "T38" if "T38" in active else "財務月次"
     search_id = "T06" if "T06" in active else "集客週次"
@@ -158,6 +169,11 @@ def run(ledger, data, revision=None):
             require(data["mode"] == prior["mode"] and data["as_of"] >= prior["as_of"])
             require({j["id"] for j in prior["jobs"]} <= {j["id"] for j in data["jobs"]})
             require(set(state["live_ids"]) <= set(data["tasks"]))
+        if "history" in data and "last_observed" in state:
+            require(datetime.fromisoformat(data["history"]["observed_at"]) >=
+                    datetime.fromisoformat(state["last_observed"]))
+            if data["history"]["observed_at"] == state["last_observed"]:
+                require(digest(data["history"]) == state["last_observed_digest"])
         token = digest([key, state["stops"], state["roles"]])
         if token == state.get("successful"):
             return False
@@ -173,6 +189,9 @@ def run(ledger, data, revision=None):
             log("CONTROL", "監査", "ALL", "失敗", f"隔離／{type(exc).__name__}。入力と監査差を修正後、CEOが再開")
             return False
         state["attempts"].pop(token, None)
+        if "history" in data:
+            state["last_observed"] = data["history"]["observed_at"]
+            state["last_observed_digest"] = digest(data["history"])
         state.update(report=summary, updated=now(), successful=token, live_ids=list(data["tasks"]))
         log("COO", "報告", data["version"], "照合済", digest(summary))
         return True

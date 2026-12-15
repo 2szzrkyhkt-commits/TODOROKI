@@ -148,5 +148,9 @@ def snapshot(folder, document):
     data.update(meta, tasks=tasks, doc=hashlib.sha256(raw).hexdigest())
     data["jobs"] = jobs(data["jobs"], tasks)
     data["slots"] = schedules(data["slots"])
+    history = folder / "history.json"
+    if history.exists() or history.is_symlink():
+        from history import reconcile
+        data["history"] = reconcile(load(history), data["slots"], data["as_of"])
     require(len(data["revenue"]) <= 10000)
     return data
