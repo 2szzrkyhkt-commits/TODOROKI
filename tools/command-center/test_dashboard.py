@@ -21,3 +21,11 @@ class DashboardTests(unittest.TestCase):
     def test_malformed_marker_on_own_line(self):
         with self.assertRaises(ValueError):
             snapshot.build('- [ ] A <!-- todo:T01 project:B -->\n- [ ] C <!-- todo:T02 -->')
+
+    def test_exports_are_excluded_from_asset_and_page_discovery(self):
+        root = pathlib.Path(__file__).resolve().parents[2]
+        report = dashboard.render(snapshot.build('- [ ] A <!-- todo:T01 project:Demo -->'))
+        self.assertIn('name="robots" content="noindex,nofollow,noarchive"', report)
+        self.assertIn('/command-center-results/**', (root/'.assetsignore').read_text().splitlines())
+        self.assertIn('/command-center-results/', (root/'.gitignore').read_text().splitlines())
+        self.assertIn('/tools/**', (root/'.assetsignore').read_text().splitlines())

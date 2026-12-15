@@ -25,6 +25,7 @@ def render(data):
     # Only generated table markup enters the template. Titles are escaped above.
     return """<!doctype html><html lang="ja"><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow,noarchive">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
 <title>TODOROKI 開発司令塔（非公開）</title>
 <style>

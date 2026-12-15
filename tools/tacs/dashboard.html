@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="robots" content="noindex,nofollow,noarchive">
+  <meta name="format-detection" content="telephone=no,email=no,address=no,date=no">
+  <title>TACS ｜ TODOROKI</title>
+  <link rel="stylesheet" href="/ui.css">
+  <script defer src="/ui.js"></script>
+</head>
+<body>
+  <header>
+    <div class="wrap mast">
+      <div class="brand">TODOROKI <b>TACS</b></div>
+      <span class="local">非公開</span>
+      <button id="logout" disabled>ログアウト</button>
+    </div>
+    <nav class="wrap" aria-label="経営管理">
+      <button data-page="home" aria-current="page">経営</button>
+      <button data-page="org">組織</button>
+      <button data-page="jobs">業務</button>
+      <button data-page="money">財務</button>
+      <button data-page="audit">監査</button>
+    </nav>
+  </header>
+  <div class="wrap">
+    <div class="row sync">
+      <span id="stamp">記録を取得しています…</span>
+      <button id="refresh">最新を取得</button>
+    </div>
+    <div id="notice" role="status"></div>
+    <main id="content" tabindex="-1"></main>
+    <footer>TODOROKI AI CORPORATION SYSTEM<br>非公開・ローカル検証用 ｜ 本番への書き込みなし</footer>
+  </div>
+  <dialog aria-labelledby="dialog-name" aria-describedby="scope">
+    <form id="decision">
+      <h2 id="dialog-name"></h2>
+      <p id="scope"></p>
+      <label for="reason">理由（機密情報や個人情報を含めない）</label>
+      <input id="reason" required autocomplete="off" maxlength="80">
+      <p id="error" role="alert"></p>
+      <div class="row">
+        <button type="button" id="cancel" autofocus>キャンセル</button>
+        <button type="submit" id="confirm">決定</button>
+      </div>
+    </form>
+  </dialog>
+</body>
+</html>
