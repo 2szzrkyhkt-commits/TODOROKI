@@ -78,6 +78,28 @@ try{
     }
     await page.close();
   }
+  // Reproduce a language selection before the deferred handler is available.
+  const early = await ctx.newPage();
+  early.on('pageerror', err => errors.push([early.url(),err.message]));
+  let release;
+  const ready = new Promise(resolve => { release = resolve; });
+  await early.route('**/assets/language-picker.js', async route => {
+    await ready;
+    await route.fallback();
+  });
+  await early.goto(base+'/zh-Hans/price-value',{waitUntil:'commit'});
+  const control = early.locator('select[data-todoroki-language]');
+  try {
+    await control.focus();
+    await control.selectOption('ko');
+    assert.equal(await control.inputValue(),'ko');
+  } finally { release(); }
+  await early.waitForURL(base+'/ko/price-value',{timeout:10000});
+  assert.equal(await control.inputValue(),'ko');
+  await control.selectOption('ja');
+  await early.waitForURL(base+'/price-value',{timeout:10000});
+  assert.equal(await control.inputValue(),'ja');
+  await early.close();
   assert.deepEqual(errors,[]);
   console.log('84 article views and switches, 36 directory filters and 18 calculator runs passed.');
 }finally{await browser.close();}
