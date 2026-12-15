@@ -23,7 +23,7 @@ def build(text):
                       "production": "unverified", "public_page": "unverified",
                       "evidence": [], "requires_approval": None})
     # A malformed TODO marker must never be silently dropped from the ledger.
-    marker_count = len(re.findall(r"<!--\\s*todo:", text, re.I))
+    marker_count = len(re.findall(r"<!--\s*todo:", text, re.I))
     if marker_count != len(tasks):
         raise ValueError(f"Malformed or unsupported TODO markers: {marker_count - len(tasks)}")
     if not tasks:
