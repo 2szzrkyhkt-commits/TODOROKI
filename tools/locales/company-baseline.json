@@ -1,0 +1,74 @@
+{
+  "gmo-cyberattack-2026": {
+    "links": {
+      "ja": "98cc62a09d5cf5dc99e23dec",
+      "en": "b7b0411a6b53ba2a49059a13",
+      "es": "fed5d2ee8841b30517479125",
+      "pt": "a1a8ba543d2bb3479336fcb6",
+      "zh-Hans": "67f3c6791faf4ed2d51c0823",
+      "zh-Hant": "d0c915adf3d875d14c9ed214",
+      "ko": "c253d00c20adafb55bec49e1"
+    },
+    "tables": {}
+  },
+  "gmo-internet-4784-valuation-2026-nov": {
+    "links": {
+      "ja": "092f73c2659ef1733ca9415d",
+      "en": "4bcf2daf5e06f359b94b4d0c",
+      "es": "cf611a68688156b93df629d2",
+      "pt": "742091e9cefac05a6179ed46",
+      "zh-Hans": "231f5a74fe0156550cc4d77b",
+      "zh-Hant": "fe61647baeffe3127bca29ec",
+      "ko": "e30bfffb5c83989b6b9fec06"
+    },
+    "tables": {
+      "ja": "3f81c037495e1002e290c273",
+      "en": "c66d1c8046b2bee3d8bc4e62",
+      "es": "75f3b130407aa45e30f5ea4a",
+      "pt": "cd6e3d45b6f568a21e7edd20",
+      "zh-Hans": "3f81c037495e1002e290c273",
+      "zh-Hant": "3f81c037495e1002e290c273",
+      "ko": "3f81c037495e1002e290c273"
+    }
+  },
+  "gmo-payment-gateway-3769-valuation-2026-nov": {
+    "links": {
+      "ja": "a01a14fb4b7faac5958841da",
+      "en": "4bcf2daf5e06f359b94b4d0c",
+      "es": "cf611a68688156b93df629d2",
+      "pt": "742091e9cefac05a6179ed46",
+      "zh-Hans": "231f5a74fe0156550cc4d77b",
+      "zh-Hant": "fe61647baeffe3127bca29ec",
+      "ko": "2531f9a98b8d9326d5f550cf"
+    },
+    "tables": {
+      "ja": "db86fcd07f1763ff26cb9bfa",
+      "en": "e5cdf703bf9818e3893413aa",
+      "es": "d84db80410e1901c1c4dfb2e",
+      "pt": "661efce64dbf0d175c9e1123",
+      "zh-Hans": "a55d734adf0d9fd6862dd1fb",
+      "zh-Hant": "a55d734adf0d9fd6862dd1fb",
+      "ko": "db86fcd07f1763ff26cb9bfa"
+    }
+  },
+  "gmo-stock-recovery-data-breach": {
+    "links": {
+      "ja": "026c0056048d12ab2893fe96",
+      "en": "6c606adfdd32ffedf8a4ca44",
+      "es": "923f21fd8ccb2ff9ebddcf00",
+      "pt": "044939fcf16cef31a029f841",
+      "zh-Hans": "567fe280efba1bd497e57048",
+      "zh-Hant": "54f8715aebb6d09ffc217392",
+      "ko": "0d0f25498617f1807e812114"
+    },
+    "tables": {
+      "ja": "5307a86f889f9084bce219e5",
+      "en": "5307a86f889f9084bce219e5",
+      "es": "5307a86f889f9084bce219e5",
+      "pt": "5307a86f889f9084bce219e5",
+      "zh-Hans": "5307a86f889f9084bce219e5",
+      "zh-Hant": "5307a86f889f9084bce219e5",
+      "ko": "5307a86f889f9084bce219e5"
+    }
+  }
+}
