@@ -1,4 +1,4 @@
-import { fetchTreasury10YYield } from './treasury-10y.js';
+import { fetchTreasury10YYield, validObservationDate } from './treasury-10y.js';
 
 const allowedOrigins = new Set([
   'https://todoroki-equity-lab.easysquid66.chatgpt.site',
@@ -60,13 +60,24 @@ async function saveObservation(db, current) {
   await db.prepare(`INSERT OR IGNORE INTO treasury_dgs10_history
     (observation_date, annual_percent, fetched_at) VALUES (?, ?, ?)`)
     .bind(current.observationDate, current.annualPercent, current.fetchedAt).run();
-  await db.prepare(`INSERT INTO treasury_dgs10_state
+  // Use one conditional state write. A late response must not roll back a newer
+  // observation. A persisted future/invalid observation must not block recovery.
+  const result = await db.prepare(`INSERT INTO treasury_dgs10_state
     (id, observation_date, annual_percent, last_successful_fetch_at, last_attempt_at, status)
     VALUES (1, ?, ?, ?, ?, 'current')
     ON CONFLICT(id) DO UPDATE SET observation_date=excluded.observation_date,
       annual_percent=excluded.annual_percent, last_successful_fetch_at=excluded.last_successful_fetch_at,
-      last_attempt_at=excluded.last_attempt_at, status='current'`)
+      last_attempt_at=excluded.last_attempt_at, status='current'
+    WHERE excluded.observation_date > treasury_dgs10_state.observation_date
+       OR (excluded.observation_date = treasury_dgs10_state.observation_date
+           AND excluded.last_successful_fetch_at >= treasury_dgs10_state.last_successful_fetch_at)
+       OR treasury_dgs10_state.observation_date > substr(treasury_dgs10_state.last_successful_fetch_at,1,10)
+       OR substr(treasury_dgs10_state.last_successful_fetch_at,1,10) > date('now')
+       OR date(treasury_dgs10_state.observation_date,'+0 days') IS NOT treasury_dgs10_state.observation_date
+       OR strftime('%Y-%m-%dT%H:%M:%fZ',treasury_dgs10_state.last_successful_fetch_at,'+0 days')
+          IS NOT treasury_dgs10_state.last_successful_fetch_at`)
     .bind(current.observationDate, current.annualPercent, current.fetchedAt, current.fetchedAt).run();
+  if (result?.meta?.changes === 0) return 'older';
   return true;
 }
 
@@ -84,10 +95,15 @@ export async function treasuryYieldApi(request, env, fetchImpl = fetch, now = ()
   if (request.method !== 'GET') return json({ error: 'Method not allowed' }, 405, origin);
 
   const fetchedAt = now().toISOString();
+  let failureCode = 'upstream_unavailable';
   try {
     const current = await fetchTreasury10YYield(fetchImpl, now);
     let historySaved = false;
     try { historySaved = await saveObservation(env.DB, current); } catch { /* current data remains usable if the history store is unavailable */ }
+    if (historySaved === 'older') {
+      failureCode = 'older_observation';
+      throw new Error('DGS10 response predates last observation');
+    }
     const previous = current.previous ? {
       date: current.previous.observationDate,
       percent: current.previous.annualPercent
@@ -108,15 +124,20 @@ export async function treasuryYieldApi(request, env, fetchImpl = fetch, now = ()
       if (env.DB) {
         await ensureHistory(env.DB);
         await env.DB.prepare(`INSERT OR IGNORE INTO treasury_dgs10_fetch_failures (attempted_at, error_code)
-          VALUES (?, 'upstream_unavailable')`).bind(fetchedAt).run();
-        await env.DB.prepare(`UPDATE treasury_dgs10_state SET last_attempt_at=?, status='stale' WHERE id=1`)
-          .bind(fetchedAt).run();
+          VALUES (?, ?)`).bind(fetchedAt, failureCode).run();
+        await env.DB.prepare(`UPDATE treasury_dgs10_state SET last_attempt_at=?, status='stale'
+          WHERE id=1 AND last_attempt_at <= ?`)
+          .bind(fetchedAt, fetchedAt).run();
       }
     } catch { /* keep serving a saved observation if status logging is unavailable */ }
     try {
       const stored = await latestStored(env.DB);
-      if (stored && /^\d{4}-\d{2}-\d{2}$/.test(stored.observation_date) &&
-          Number.isFinite(stored.annual_percent) && stored.annual_percent > 0) {
+      // Only reuse a value that could have been observed on its original fetch date.
+      const savedAt = Date.parse(stored?.last_successful_fetch_at);
+      if (Number.isFinite(savedAt) && new Date(savedAt).toISOString() === stored.last_successful_fetch_at &&
+          savedAt <= Date.parse(fetchedAt) &&
+          validObservationDate(stored.observation_date, new Date(savedAt).toISOString().slice(0, 10)) &&
+          Number.isFinite(stored.annual_percent) && stored.annual_percent > 0 && stored.annual_percent < 100) {
         return json({
           date: stored.observation_date,
           percent: stored.annual_percent,
