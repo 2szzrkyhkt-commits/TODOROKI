@@ -71,3 +71,8 @@
   .news-ticker-group { gap: 16px; padding-inline: 10px; }
   .news-ticker-group a { font-size: 13px; }
 }
+@media (prefers-reduced-motion: reduce) {
+  .news-ticker[data-ticker-ready] .news-ticker-track { animation: none; }
+  .news-ticker[data-ticker-ready] .news-ticker-window { overflow-x: auto; }
+  .news-ticker [aria-hidden="true"] { display: none; }
+}

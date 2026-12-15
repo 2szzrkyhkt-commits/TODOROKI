@@ -59,7 +59,18 @@ for(const lang of langs){
     const composed='/pdf/'+encodeURIComponent('グローバル化_黒金PDF.pdf'.normalize('NFD'));
     assert.equal(referenceHref(composed,lang),'/pdf/'+lang+'/globalization.pdf');
     const glossary=prepare('/glossary');
-    assert.equal([...glossary.matchAll(/class="entry"/g)].length,323);
+    // Later editions include articles outside the original list.
+    const original=[];
+    function collect(n){
+      if(n.tagName==='article')original.push(n);
+      for(const child of n.childNodes||[])collect(child);
+    }
+    collect(parse(read('glossary.html')));
+    const expectedIds=original.map(n=>n.attrs.find(a=>a.name==='id')?.value);
+    assert.equal(original.length,324);
+    assert.equal(new Set(expectedIds.filter(Boolean)).size,323);
+    assert.ok(expectedIds.includes('term-stealth-marketing'));
+    assert.equal([...glossary.matchAll(/class="entry"/g)].length,expectedIds.length);
     const tree=parse(glossary);
     function entriesContainer(n) {
       if(n.attrs?.some(a=>a.name==='id'&&a.value==='entries'))return n;
@@ -68,7 +79,8 @@ for(const lang of langs){
         if(found)return found;
       }
     }
-    assert.equal(entriesContainer(tree).childNodes.filter(n=>n.tagName==='article').length,323);
+    const entries=entriesContainer(tree).childNodes.filter(n=>n.tagName==='article');
+    assert.deepEqual(entries.map(n=>n.attrs.find(a=>a.name==='id')?.value),expectedIds);
     assert.ok(glossary.includes('id="term-expected-utility"'));
     const sources=prepare('/sources');
     assert.equal([...sources.matchAll(/<details data-keywords=/g)].length,source.pdfs.length);

@@ -47,3 +47,88 @@
 .site-header .header-account-panel{position:absolute;top:calc(100% + 6px);right:0;width:max-content;max-width:80vw;padding:8px;border:1px solid #655329;border-radius:5px;background:#15120d;color:#f4d77b}
 .site-header .header-account-panel button{min-height:40px;padding:6px 12px;border:1px solid #655329;border-radius:5px;background:#211c10;color:inherit;font:inherit;cursor:pointer}
 .site-header .header-account-panel p{margin:6px 0 0;font-size:12px}
+
+/* TODOROKI DESIGN SYSTEM · shared type, surfaces and navigation */
+:root {
+  --td-ink: #f6f3ec;
+  --td-soft: #c9c7c1;
+  --td-accent: #efd080;
+  --td-action: #ebc367;
+  --td-canvas: #0b0c0e;
+  --td-surface: #15171a;
+  --td-edge: #393b40;
+  --td-danger: #ffb4a5;
+  --td-positive: #86ddba;
+  --td-focus: #fff2bb;
+  --td-space: .5rem;
+  --td-hit: 44px;
+  --td-corner: 5px;
+  --td-display: Georgia, "Yu Mincho", "Noto Serif CJK JP", serif;
+}
+.site-header.site-header::before { background:var(--td-accent); }
+.site-header.site-header .brand-row { min-height:68px; }
+.site-header.site-header .desktop-links a { font-size:.875rem; padding-block:10px; color:var(--td-ink); }
+.site-header.site-header .desktop-links a:hover,
+.site-header.site-header .mobile-links a:hover { color:var(--td-accent); text-decoration:underline; text-underline-offset:5px; }
+.site-header.site-header :is(.todoroki-language-picker,.account-link) {
+  min-height:var(--td-hit);
+  border-radius:var(--td-corner);
+}
+.site-header.site-header .todoroki-language-picker select { min-height:32px; padding-block:2px; }
+.site-header.site-header :is(.desktop-links,.mobile-links) a:focus-visible { outline-offset:-2px; }
+.site-header .brand-row > * { min-width:0; }
+.site-header.site-header .header-account-panel { overflow-wrap:anywhere; }
+@media (max-width:1200px) {
+  .site-header.site-header .brand-row { min-height:56px; flex-wrap:wrap; gap:4px 8px; padding-block:5px; }
+  .site-header.site-header .mobile-links a { min-height:44px; font-size:.875rem; color:var(--td-ink); }
+}
+@media (max-width:600px) {
+  .site-header.site-header .brand-row { width:96%; }
+  .site-header.site-header .logo { font-size:clamp(.875rem,4vw,1.125rem); letter-spacing:.07em; }
+  .site-header.site-header .todoroki-language-picker { gap:3px; padding:3px 5px; }
+  .site-header.site-header .todoroki-language-picker select { min-width:0; width:6.3rem; max-width:28vw; font-size:.8125rem; }
+  .site-header.site-header .account-link { white-space:normal; font-size:.8125rem; line-height:1.25; padding:5px 7px; text-align:center; gap:4px; }
+  .site-header.site-header .header-account { min-width:0; flex:0 1 auto; }
+  .site-header.site-header .header-account summary { overflow-wrap:anywhere; }
+  .site-header.site-header .brand-row { column-gap:4px; }
+}
+@media (max-width:365px) {
+  .site-header.site-header .todoroki-language-picker { font-size:0; gap:0; }
+  .site-header.site-header .todoroki-language-picker select { max-width:30vw; }
+}
+@media (max-width:480px) {
+  html[data-localized-content] .site-header.localized-site-header .brand-row {
+    grid-template-columns:auto minmax(0,1fr) minmax(0,auto);
+  }
+  .site-header.localized-site-header .todoroki-language-picker { justify-self:center; }
+  .site-header.localized-site-header .todoroki-language-picker select { max-width:100%; min-width:0; }
+  .site-header.localized-site-header .header-account { max-width:26vw; justify-self:end; }
+  .site-header.localized-site-header .account-link { overflow-wrap:anywhere; max-width:100%; }
+}
+/* Editorial pages. Keep data and product screens out of the reading column. */
+main#article-top { padding-block:clamp(1.75rem,4vw,3.25rem) 5rem; }
+main#article-top > .category { color:var(--td-accent); font-size:.8125rem; }
+main#article-top > h1 { font-size:clamp(1.8rem,3.5vw,2.75rem); line-height:1.35; margin:.45em 0 .65em; text-wrap:balance; }
+main#article-top > .lead { font-size:1.0625rem; line-height:1.8; margin:1rem 0 1.75rem; }
+main#article-top > h2 { margin-block:1.75em .65em; line-height:1.45; font-size:clamp(1.2rem,2vw,1.5rem); }
+main#article-top > p { line-height:1.85; overflow-wrap:anywhere; }
+main :is(table, time, .metric, .amount), .td-number { font-variant-numeric:tabular-nums lining-nums; }
+main :is(.localized-table-scroll,.example-table,.table-wrap) { min-width:0; max-width:100%; overflow-x:auto; }
+main table tbody tr:focus-within, main table tbody tr:hover { outline:1px solid currentColor; outline-offset:-1px; }
+main .revival-section { background:transparent; border:0; border-top:2px solid var(--td-accent); border-radius:0; padding:1rem 0; }
+main .revival-section a { line-height:1.55; padding-block:.5rem; text-underline-offset:.22em; }
+body > footer .todoroki-info-nav { display:flex; flex-wrap:wrap; justify-content:center; gap:4px 1.25rem; }
+body > footer .todoroki-info-nav a { display:inline-flex; align-items:center; min-height:44px; font-size:.875rem; }
+body > footer { padding-bottom:max(4.5rem,env(safe-area-inset-bottom)); overflow-wrap:anywhere; }
+@media(max-width:365px) {
+  .site-header.site-header .account-link { padding-inline:4px; font-size:.75rem; }
+  .site-header.site-header .account-link svg { display:none; }
+  .site-header.site-header .brand-row { gap:2px; }
+}
+/* Standalone Korean editions keep their authored links on small screens. */
+@media(max-width:1200px) {
+  html:lang(ko) .site-header:not(:has(.mobile-links)) .desktop-links {
+    display:flex; order:2; flex:1 0 100%; min-width:0; flex-wrap:wrap; margin:0; gap:0 14px;
+  }
+  html:lang(ko) .site-header:not(:has(.mobile-links)) .desktop-links a { white-space:normal; }
+}

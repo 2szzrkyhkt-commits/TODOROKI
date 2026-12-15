@@ -141,6 +141,18 @@ try {
     );
     for (const reducedMotion of ['no-preference', 'reduce', 'no-preference']) {
       await page.emulateMedia({reducedMotion});
+      if (reducedMotion === 'reduce') {
+        await page.waitForFunction(() => [...document.querySelectorAll('.news-ticker-track')]
+          .every(track => getComputedStyle(track).animationName === 'none'));
+        assert.deepEqual(await readTransforms(), ['none', 'none']);
+        assert.equal(await page.locator('.news-ticker-group[aria-hidden="true"]:visible').count(), 0);
+        for (const row of await page.locator('.news-ticker-window').all()) {
+          assert.equal(await row.evaluate(e => getComputedStyle(e).overflowX), 'auto');
+          assert(await row.evaluate(e => { if (e.scrollWidth <= e.clientWidth) return true; e.scrollLeft = 10; const moved = e.scrollLeft > 0; e.scrollLeft = 0; return moved; }));
+        }
+        assert(await page.locator('video').evaluateAll(videos => videos.every(v => v.paused)));
+        continue;
+      }
       await motionReady();
       const initial = await readTransforms();
       await page.waitForFunction(before => [...document.querySelectorAll('.news-ticker-track')]
@@ -170,7 +182,7 @@ try {
     await page.goto(origin+'/price-value');
     assert((await page.locator('main [data-article-event="related_article_click"]').count())>0);
     assert.deepEqual(errors,[]);
-    console.log(JSON.stringify({width,newest:newest.length,archive:archive.length,sameDirection:true,autoplayWithBothMotionSettings:true,keyboardFocusStopsRow:true,realLinkNavigation:true}));
+    console.log(JSON.stringify({width,newest:newest.length,archive:archive.length,sameDirection:true,autoplay:true,reducedMotionStatic:true,keyboardFocusStopsRow:true,realLinkNavigation:true}));
     await context.close();
   }
   // Run against the production-order build, after localized HTML has been generated.
@@ -222,8 +234,10 @@ try {
           const positions = () => page.locator('.news-ticker-track').evaluateAll(tracks=>tracks.map(track=>new DOMMatrix(getComputedStyle(track).transform).m41));
           const before = await positions();
           await page.waitForTimeout(180);
-          assert((await positions()).every((x,i)=>x<before[i]),language+' ticker direction');
+          if (reducedMotion === 'reduce') assert.deepEqual(await positions(), [0,0]);
+          else assert((await positions()).every((x,i)=>x<before[i]),language+' ticker direction');
         }
+        await page.emulateMedia({reducedMotion:'no-preference'});
         await page.keyboard.press('Tab');
         for (const row of rows) {
           const first = row.locator('.news-ticker-group:not([aria-hidden]) a').first();
