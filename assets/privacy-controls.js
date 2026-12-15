@@ -15,7 +15,7 @@
    optional:"広告・解析の設定（任意）",
    readOnly:"このページでは広告・解析を読み込みません。このページで選択は変更できません。",
    blocked:"この地域・プライバシー設定・ページでは任意タグを配信しません。",
-   adFree:"このページでは広告を配信しません。",
+   adFree:"このページでは任意の広告タグ・広告画像を読み込みません。記事内のPRリンクは表示される場合があります。",
    advertiser:"広告主のサイトを見る"
   },
   "en":{
@@ -122,35 +122,70 @@
   }
  };
  const declaredLocale=document.documentElement.lang || 'ja';
- const prefix=location.pathname.match(/^\/(en|es|pt|zh-Hans|zh-Hant)(?=\/|$)/i)?.[1];
+ const prefix=location.pathname.match(/^\/(en|es|pt|zh-Hans|zh-Hant|ko)(?=\/|$)/i)?.[1];
  const locale=Object.keys(copy).find(lang=>lang.toLowerCase()===(prefix||declaredLocale).toLowerCase()) || 'ja';
  const labels=copy[locale];
- const localized=!!prefix || document.documentElement.hasAttribute?.('data-localized-content')===true;
+ const localized=!!prefix || locale!=='ja' || document.documentElement.hasAttribute?.('data-localized-content')===true;
  const path=prefix ? location.pathname.slice(prefix.length+1) : location.pathname;
  const dataUsePath=(localized && locale!=='ja' && locale!=='ko' ? '/'+locale : '')+'/data-use';
  const key='todoroki_privacy_v1',sensitive=/^\/(?:login|privacy|contact|data-use)(?:\.html)?\/?$/.test(path);let region={optionalAllowed:false},prefs={analytics:false,ads:false},initial=true,ready=false,activated=false;
- try{const p=JSON.parse(localStorage.getItem(key));if(p&&p.version===1&&Date.now()-p.time<15552000000){prefs={analytics:p.analytics===true,ads:p.ads===true};initial=false}}catch{}
+ try{const p=JSON.parse(localStorage.getItem(key));if(p&&p.version===1&&Number.isFinite(p.time)&&p.time<=Date.now()&&Date.now()-p.time<15552000000){prefs={analytics:p.analytics===true,ads:p.ads===true};initial=false}}catch{}
  function script(src){const s=document.createElement('script');s.async=true;s.src=src;s.crossOrigin='anonymous';document.head.append(s)}
- // Keep affiliate links readable while images are disabled, blocked or loading.
- document.querySelectorAll('a[href*="trafficgate.net"] img[data-consent-src]').forEach(img=>{
+ // Keep existing consent, regional and GPC gates. A new page is never
+ // eligible just because it shares this script with an editorial page.
+ const narrative=new Set([
+  '/accounting-postulates','/us-pce-october-2026',
+  '/company-data-leak-prevention','/ceo-profiles-by-industry'
+ ]);
+ const articlePath=path.replace(/\/$/,'').replace(/\.html$/,'') || '/';
+ const banners=document.querySelectorAll('a[href*="trafficgate.net"] img[data-consent-src]');
+ const publicJapanese=!consentOnly&&!localized&&!sensitive&&declaredLocale==='ja';
+ const allowAuto=publicJapanese&&narrative.has(articlePath)&&!banners.length&&
+  !document.querySelector('main :is(input,textarea,button,select,form,table,canvas,iframe,video,[role="button"]), a[rel~="sponsored"], [data-consent-src]');
+ const allowBanner=publicJapanese&&banners.length===1&&
+  !document.querySelector('main :is(input,textarea,form,canvas,iframe)')&&/^\/[a-z0-9-]*$/.test(articlePath)&&
+  !/^\/(?:admin|private|dashboard|manage|internal|account|tools?|calculators?|simulator|equity|us-equity|premium|login|contact|privacy|data-use|break-even|compound-interest)(?:-|$)/.test(articlePath);
+ const measure=publicJapanese&&['/behavioral-economics','/selling-at-a-loss'].includes(articlePath)
+  ? document.querySelector('aside template[data-ad-measurement]') : null;
+ const noAds=!allowAuto&&!allowBanner&&!measure;
+
+ // The wrapper reserves the creative's footprint. Only the actual text or
+ // image is a link. Never stretch the clickable area across empty space.
+ function prepareBanner(img){
   const link=img.closest('a');
+  const slot=document.createElement('div');
+  slot.className='td-banner';
+  slot.style.cssText='display:grid;grid-template-columns:minmax(0,1fr);align-items:center;width:100%;max-width:728px;min-height:90px';
+  link.before(slot);
+  slot.append(link);
+  link.style.justifySelf='start';
+  link.style.maxWidth='100%';
   const fallback=document.createElement('span');
   fallback.textContent=img.alt || labels.advertiser;
-  fallback.style.cssText='display:block;padding:10px 0;overflow-wrap:anywhere';
+  fallback.style.cssText='display:block;padding:10px 0;overflow-wrap:anywhere;line-height:1.5;font-size:15px';
   img.style.display='none';
   img.addEventListener('load',()=>{img.style.display='block';fallback.style.display='none'});
   img.addEventListener('error',()=>{img.style.display='none';fallback.style.display='block'});
   link.append(fallback);
- });
+ }
+ banners.forEach(prepareBanner);
  function activate(){if(!ready||activated||sensitive||navigator.globalPrivacyControl===true||!region.optionalAllowed)return;activated=true;
  if(prefs.analytics){window.dataLayer=window.dataLayer||[];window.gtag=function(){window.dataLayer.push(arguments)};window.gtag('js',new Date());window.gtag('config','G-ZNSX8VRZ2S',{allow_google_signals:false,allow_ad_personalization_signals:false});script('https://www.googletagmanager.com/gtag/js?id=G-ZNSX8VRZ2S')}
- if(prefs.ads&&!localized){script('https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7179318481718851');document.querySelectorAll('[data-consent-src]').forEach(img=>{img.loading='eager';img.src=img.dataset.consentSrc})}}
+ if(prefs.ads&&allowAuto)script('https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7179318481718851');
+ if(prefs.ads&&measure){
+  // Keep the affiliate's original link and pixel together and unmodified.
+  const aside=measure.parentElement;
+  measure.replaceWith(measure.content);
+  aside.hidden=false;
+ }
+ if(prefs.ads&&allowBanner)banners.forEach(img=>{img.loading='lazy';img.src=img.dataset.consentSrc});
+ }
  let panel,analytics,ads;
  function save(a,b){try{localStorage.setItem(key,JSON.stringify({version:1,time:Date.now(),analytics:a,ads:b}))}catch{}location.reload()}
- function ui(){const holder=document.createElement('div');holder.innerHTML=`<style>#td-privacy-open{position:fixed;bottom:10px;left:12px;z-index:9998;background:#111;color:#f4d77b;border:1px solid #846a2e;border-radius:5px;padding:8px 12px;font:12px system-ui;cursor:pointer}#td-privacy-panel{position:fixed;left:12px;bottom:58px;z-index:9999;width:min(440px,calc(100% - 24px));max-height:75vh;overflow:auto;background:#111;border:1px solid #b18d32;border-radius:10px;color:#f4f1e8;padding:20px;box-shadow:0 10px 50px #0009;font:14px/1.7 system-ui}#td-privacy-panel[hidden]{display:none}#td-privacy-panel h2{font-size:18px;margin:0 0 8px}#td-privacy-panel label{display:flex;gap:9px;margin:10px 0}#td-privacy-panel input{width:18px}#td-privacy-panel button{margin:6px 5px 0 0;border:1px solid #aa8732;background:#1c180e;color:#f4d77b;padding:9px 13px;border-radius:5px;cursor:pointer}#td-privacy-panel a{color:#f4d77b}</style><button id="td-privacy-open" type="button" aria-expanded="false">${labels.open}</button><section id="td-privacy-panel" aria-labelledby="td-privacy-title" hidden><h2 id="td-privacy-title">${labels.title}</h2><p>${labels.description}</p><label><input id="td-analytics" type="checkbox">${labels.analytics}</label><label><input id="td-ads" type="checkbox">${labels.advertising}</label><p id="td-region" style="font-size:12px"></p><p><a href="${dataUsePath}">${labels.dataUse}</a></p><button id="td-reject" type="button">${labels.reject}</button><button id="td-save" type="button">${labels.save}</button><button id="td-close" type="button">${labels.close}</button></section>`;document.body.append(holder);panel=document.getElementById('td-privacy-panel');analytics=document.getElementById('td-analytics');ads=document.getElementById('td-ads');analytics.checked=prefs.analytics;ads.checked=prefs.ads&&!localized;
- if(localized){ads.disabled=true;document.getElementById('td-region').textContent=labels.adFree;}
+ function ui(){const holder=document.createElement('div');holder.innerHTML=`<style>#td-privacy-open{position:fixed;bottom:10px;left:12px;z-index:9998;background:#111;color:#f4d77b;border:1px solid #846a2e;border-radius:5px;padding:8px 12px;font:12px system-ui;cursor:pointer}#td-privacy-panel{position:fixed;left:12px;bottom:58px;z-index:9999;width:min(440px,calc(100% - 24px));max-height:75vh;overflow:auto;background:#111;border:1px solid #b18d32;border-radius:10px;color:#f4f1e8;padding:20px;box-shadow:0 10px 50px #0009;font:14px/1.7 system-ui}#td-privacy-panel[hidden]{display:none}#td-privacy-panel h2{font-size:18px;margin:0 0 8px}#td-privacy-panel label{display:flex;gap:9px;margin:10px 0}#td-privacy-panel input{width:18px}#td-privacy-panel button{margin:6px 5px 0 0;border:1px solid #aa8732;background:#1c180e;color:#f4d77b;padding:9px 13px;border-radius:5px;cursor:pointer}#td-privacy-panel a{color:#f4d77b}</style><button id="td-privacy-open" type="button" aria-expanded="false">${labels.open}</button><section id="td-privacy-panel" aria-labelledby="td-privacy-title" hidden><h2 id="td-privacy-title">${labels.title}</h2><p>${labels.description}</p><label><input id="td-analytics" type="checkbox">${labels.analytics}</label><label><input id="td-ads" type="checkbox">${labels.advertising}</label><p id="td-region" style="font-size:12px"></p><p><a href="${dataUsePath}">${labels.dataUse}</a></p><button id="td-reject" type="button">${labels.reject}</button><button id="td-save" type="button">${labels.save}</button><button id="td-close" type="button">${labels.close}</button></section>`;document.body.append(holder);panel=document.getElementById('td-privacy-panel');analytics=document.getElementById('td-analytics');ads=document.getElementById('td-ads');analytics.checked=prefs.analytics;ads.checked=prefs.ads&&!noAds;
+ if(noAds){ads.disabled=true;document.getElementById('td-region').textContent=labels.adFree;}
  function open(v){panel.hidden=!v;document.getElementById('td-privacy-open').setAttribute('aria-expanded',String(v));if(v)document.getElementById(consentOnly?'td-close':'td-reject').focus()}
- document.getElementById('td-privacy-open').onclick=()=>open(panel.hidden);document.getElementById('td-reject').onclick=()=>save(false,false);document.getElementById('td-save').onclick=()=>save(analytics.checked,localized?prefs.ads:ads.checked);document.getElementById('td-close').onclick=()=>open(false);document.addEventListener('keydown',e=>{if(e.key==='Escape')open(false)});if(initial&&!sensitive){const trigger=document.getElementById('td-privacy-open');trigger.setAttribute('aria-label',labels.openLabel);trigger.textContent=labels.optional;}
+ document.getElementById('td-privacy-open').onclick=()=>open(panel.hidden);document.getElementById('td-reject').onclick=()=>save(false,false);document.getElementById('td-save').onclick=()=>save(analytics.checked,noAds?prefs.ads:ads.checked);document.getElementById('td-close').onclick=()=>open(false);document.addEventListener('keydown',e=>{if(e.key==='Escape')open(false)});if(initial&&!sensitive){const trigger=document.getElementById('td-privacy-open');trigger.setAttribute('aria-label',labels.openLabel);trigger.textContent=labels.optional;}
  }
  ui();
  // These explicitly marked pages had no optional tags. Read-only choices
@@ -167,7 +202,9 @@
 
 /* All pages use the homepage header and the same navigation targets. */
 (()=>{'use strict';
-if(document.currentScript?.hasAttribute?.('data-todoroki-consent-only')===true || document.documentElement?.hasAttribute?.('data-localized-content'))return;
+if(document.currentScript?.hasAttribute?.('data-todoroki-consent-only')===true ||
+   document.documentElement?.hasAttribute?.('data-localized-content') ||
+   document.documentElement?.lang==='ko')return;
 const markup="<header class=\"site-header\">\n  <div class=\"wrap brand-row\">\n    <a class=\"logo\" href=\"/\" aria-label=\"TODOROKI トップページ\">TODOROKI</a>\n    <nav class=\"desktop-links\" aria-label=\"メインメニュー\">\n      <a href=\"/#latest-articles\">新着記事</a>\n      <a href=\"/#articles\">基礎</a>\n      <a href=\"/#themes\">テーマ</a>\n      <a href=\"/#pdf-library\">用語・PDF</a>\n      <a href=\"/#study\">学ぶ</a>\n      <a href=\"/#company-analysis\">ツール</a>\n    </nav>\n    <label class=\"todoroki-language-picker\">🌐 <select data-todoroki-language aria-label=\"表示言語 / Language\"><option value=\"ja\" selected>日本語</option><option value=\"en\">English</option><option value=\"es\">Español</option><option value=\"pt\">Português</option><option value=\"zh-Hant\">繁體中文</option><option value=\"zh-Hans\">简体中文</option></select></label>\n    <a class=\"account-link\" href=\"/login\">\n      <svg viewBox=\"0 0 20 20\" aria-hidden=\"true\"><circle cx=\"10\" cy=\"6\" r=\"3\"/><path d=\"M4 18v-2a6 6 0 0 1 12 0v2\"/></svg>\n      ログイン\n    </a>\n  </div>\n  <nav class=\"mobile-links\" aria-label=\"メインメニュー\">\n    <a href=\"/#latest-articles\">新着記事</a>\n    <a href=\"/#articles\">基礎</a>\n    <a href=\"/#themes\">テーマ</a>\n      <a href=\"/#pdf-library\">用語・PDF</a>\n    <a href=\"/#study\">学ぶ</a>\n    <a href=\"/#company-analysis\">ツール</a>\n  </nav>\n</header>";
 function update(){
  const header=document.querySelector('header.site-header')||document.querySelector('body > header');
@@ -188,7 +225,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 if(document.currentScript?.hasAttribute('data-todoroki-consent-only') ||
    document.currentScript?.hasAttribute('data-todoroki-no-support'))return;
 if(document.documentElement?.hasAttribute?.('data-localized-content') ||
-   /^\/(?:en|es|pt|zh-Hans|zh-Hant)(?:\/|$)/i.test(location.pathname) ||
+   /^\/(?:en|es|pt|zh-Hans|zh-Hant|ko)(?:\/|$)/i.test(location.pathname) ||
    /^\/(?:login|privacy|contact|data-use)(?:\.html)?\/?$/.test(location.pathname))return;
 
 const destination='https://ofuse.me/todoroki_gold';

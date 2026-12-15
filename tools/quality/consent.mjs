@@ -6,6 +6,9 @@ import assert from 'node:assert/strict';
 const source=await fs.readFile('assets/privacy-controls.js','utf8');
 const server=createServer(async(req,res)=>{
  if(req.url==='/assets/privacy-controls.js'){res.setHeader('Content-Type','application/javascript');res.end(source);return;}
+ if(['/behavioral-economics','/selling-at-a-loss','/accounting-postulates','/ko/price-value','/price-value'].includes(req.url)){
+  res.setHeader('Content-Type','text/html; charset=utf-8');res.end(await fs.readFile('.'+req.url+'.html'));return;
+ }
  if(req.url==='/business-ma'){res.setHeader('Content-Type','text/html');res.end(await fs.readFile('business-ma.html'));return;}
  if(req.url.startsWith('/assets/')&&!req.url.includes('..')){
   const path=new URL(req.url,'http://localhost').pathname;
@@ -23,13 +26,39 @@ try{
   if(route.request().url().startsWith(origin))return route.continue();
   external.push(route.request().url().split('?')[0]);return route.abort();
  });
- const page=await context.newPage();await page.goto(origin);await page.locator('#td-privacy-open').waitFor();await page.waitForTimeout(300);
+ const page=await context.newPage();await page.goto(origin+'/accounting-postulates');await page.locator('#td-privacy-open').waitFor();await page.waitForTimeout(300);
  assert.equal(external.length,0);evidence.push('default denies optional requests');
  await page.locator('#td-privacy-open').click();await page.locator('#td-ads').check();await page.locator('#td-save').click();await page.waitForLoadState();await page.waitForTimeout(300);
  assert.equal(external.filter(u=>u.includes('adsbygoogle')).length,1);evidence.push('one ad-loader request after explicit choice, external request intercepted');
  await page.locator('#td-privacy-open').click();await page.locator('#td-reject').click();await page.waitForLoadState();await page.waitForTimeout(300);
  assert.equal(await page.locator('script[src*="adsbygoogle"]').count(),0);evidence.push('reject removes loader on reload');
+ for(const slug of ['behavioral-economics','selling-at-a-loss']){
+  await page.goto(origin+'/'+slug);
+  assert.equal(await page.locator('template[data-ad-measurement]').count(),1);
+  assert.equal(external.filter(u=>u.includes('.a8.net/')).length,0);
+ }
  await context.close();
+ const returning=await browser.newContext();
+ const attempted=[];
+ await returning.route('**/*',route=>{
+  const url=route.request().url();
+  if(url.startsWith(origin+'/'))return route.continue();
+  attempted.push(url);return route.abort();
+ });
+ const reader=await returning.newPage();
+ await reader.goto(origin+'/price-value');
+ await reader.evaluate(()=>localStorage.setItem('todoroki_privacy_v1',JSON.stringify({version:1,time:Date.now(),analytics:false,ads:true})));
+ for(const slug of ['behavioral-economics','selling-at-a-loss']){
+  attempted.length=0;
+  await Promise.all([reader.waitForEvent('requestfailed',r=>r.url().includes('.a8.net/')),reader.goto(origin+'/'+slug)]);
+  assert.equal(attempted.filter(u=>u.includes('.a8.net/')).length,1);
+  assert.equal(attempted.filter(u=>u.includes('adsbygoogle')).length,0);
+ }
+ await reader.goto(origin+'/ko/price-value');
+ assert.equal(await reader.locator('header.site-header a.logo').getAttribute('href'),'/ko/');
+ assert.equal(await reader.locator('#td-ads').isDisabled(),true);
+ await returning.close();
+ evidence.push('two existing measurement images gated, Korean header preserved, all external requests intercepted');
  const sensitive=await browser.newContext({storageState:{cookies:[],origins:[{origin,localStorage:[{name:'todoroki_privacy_v1',value:JSON.stringify({version:1,time:Date.now(),analytics:true,ads:true})}]}]}});
  await sensitive.route('**/*',route=>route.request().url().startsWith(origin)?route.continue():route.abort());
  const login=await sensitive.newPage();await login.goto(origin+'/login');await login.locator('#td-privacy-open').waitFor();await login.waitForTimeout(300);

@@ -144,7 +144,9 @@ async function setConsent(page, allow) {
   await page.locator('#td-privacy-panel').waitFor({state: 'visible'});
   if (allow) {
     await page.locator('#td-analytics').check();
-    await page.locator('#td-ads').uncheck();
+    const ads = page.locator('#td-ads');
+    if (await ads.isEnabled()) await ads.uncheck();
+    else assert.equal(await ads.isChecked(), false);
   }
   await Promise.all([
     page.waitForNavigation({waitUntil: 'load'}),
