@@ -26,7 +26,7 @@ try {
     else if (!extname(file)) file += '.html';
     return existsSync(file) ? route.fulfill({path:file}) : route.fulfill({status:404});
   });
-  for (const [width,height] of [[320,640],[390,844],[1366,900]]) {
+  for (const [width,height] of [[320,640],[390,844],[768,1024],[1366,900]]) {
     const page = await context.newPage();
     page.on('pageerror', err => errors.push([page.url(),err.message]));
     await page.setViewportSize({width,height});
@@ -47,7 +47,10 @@ try {
           lang:document.documentElement.lang, picker:picker?.value,
           overflow:document.documentElement.scrollWidth-innerWidth,
           blocked, count:actions.length, title:document.querySelector('h1')?.innerText,
-          motion:visible('.hero-video,.end-video video').some(v=>!v.paused),
+          decorations:document.querySelectorAll('.hero video, #about video, .end-video, .ofuse-header-button img, .todoroki-support img').length,
+          retiredAssets:performance.getEntriesByType('resource').filter(e =>
+            /\/(bull-mobile\.mp4|todoroki-hero-clean\.mp4|market-open\.webp|site-motion\.js|todoroki-ofuse-button-3\.png)$/.test(new URL(e.name).pathname)
+          ).length,
           empty:visible('.site-header .mobile-links a').some(el=>!el.textContent.trim()&&!el.ariaLabel),
           kana:/[ぁ-んァ-ヺ]/.test(visible('.revival-section').map(el=>el.innerText).join('')),
           events:document.querySelectorAll('script[src="/assets/article-events.js"]').length
@@ -55,9 +58,11 @@ try {
       });
       assert.equal(result.lang,lang,key);
       if (result.picker!==undefined) assert.equal(result.picker,lang,key);
-      assert(result.overflow<=1 && !result.empty && !result.motion, key+JSON.stringify(result));
+      assert(result.overflow<=1 && !result.empty, key+JSON.stringify(result));
       if (lang==='ko') assert(!result.kana && result.events<=1,key);
       if (route.startsWith('/gmo-')) assert.match(result.title,/GMO/,key);
+      assert.equal(result.retiredAssets,0,key);
+      assert.equal(result.decorations,0,key);
       if (route==='/' && lang!=='ko') {
         assert.equal(result.count,2,key);
         assert.equal(result.blocked,0,key);

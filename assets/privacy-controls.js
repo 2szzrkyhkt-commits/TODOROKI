@@ -219,23 +219,13 @@ if(document.documentElement?.hasAttribute?.('data-localized-content') ||
 const destination='https://ofuse.me/todoroki_gold';
 const labels={
  ja:'とどろきを応援する',
+ ko:'TODOROKI 응원하기',
  en:'Support TODOROKI',
  es:'Apoyar a TODOROKI',
  pt:'Apoiar TODOROKI',
  'zh-hans':'支持 TODOROKI',
  'zh-hant':'支持 TODOROKI'
 };
-function useSupportImage(link){
- if(link.querySelector('img'))return;
- const img=document.createElement('img');
- img.src='/assets/todoroki-ofuse-button-3.png';
- img.alt=link.textContent.trim();
- img.width=1209;
- img.height=238;
- img.decoding='async';
- link.classList.add('todoroki-support-image');
- link.replaceChildren(img);
-}
 function place(header){
  if(!header || header.querySelector('a[href="'+destination+'"]'))return;
  const block=document.createElement('div');
@@ -245,7 +235,6 @@ function place(header){
  link.rel='noreferrer';
  const locale=document.documentElement.lang.toLowerCase();
  link.textContent=labels[locale] || labels[locale.split('-')[0]] || labels.en;
- useSupportImage(link);
  block.append(link);
  header.append(block);
 }
@@ -259,13 +248,13 @@ function addSupportLinks(){
  const style=document.createElement('style');
  style.textContent=`
  .todoroki-support{display:flex;justify-content:center;margin:0;padding:0 12px 4px}
- .todoroki-support > a.todoroki-support-image{
-  display:inline-flex;align-items:center;min-height:44px;width:200px;max-width:100%;
-  padding:0;border:0;border-radius:6px;background:transparent;color:#f4d77b;text-decoration:none
+ .todoroki-support > a{
+  display:inline-flex;align-items:center;justify-content:center;min-height:44px;max-width:100%;
+  padding:5px 14px;border:1px solid #8e7948;border-radius:5px;color:#f4d77b;
+  font-size:14px;font-weight:700;line-height:1.4;text-align:center;text-decoration:none
  }
- .todoroki-support-image > img{display:block;width:100%;height:auto}
- .todoroki-support-image:hover{filter:brightness(1.12)}
- .todoroki-support-image:focus-visible{outline:2px solid #f4d77b;outline-offset:3px}
+ .todoroki-support > a:hover{background:#211c10}
+ .todoroki-support > a:focus-visible{outline:2px solid #f4d77b;outline-offset:3px}
  `;
  document.head.append(style);
 }

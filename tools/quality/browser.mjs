@@ -44,11 +44,12 @@ for(const [name,engine] of Object.entries(weekly?{chromium,firefox,webkit}:{chro
      const links=[...document.querySelectorAll('header.site-header a.ofuse-header-button')];
      const [link]=links, image=link?.querySelector('img'), box=link?.getBoundingClientRect();
      return {count:links.length, label:link?.getAttribute('aria-label')||'',
-      imageLoaded:Boolean(image?.complete&&image.naturalWidth>0),
+      // A PR may still be checking the live, pre-deployment image button.
+      hasContent:image ? Boolean(image.complete&&image.naturalWidth>0) : Boolean(link?.innerText.trim()),
       visible:Boolean(link&&getComputedStyle(link).visibility==='visible'&&box?.width&&box.height),
       fitsViewport:Boolean(box&&box.left>=0&&box.right<=document.documentElement.clientWidth+1)};
     });
-    add(29,support.count!==1||!support.label||!support.imageLoaded||!support.visible||!support.fitsViewport
+    add(29,support.count!==1||!support.label||!support.hasContent||!support.visible||!support.fitsViewport
      ?[{path,name,width,support}]:[],{path,name,width,support});
     // Use a fresh page so prior mouse/search/axe interactions cannot mask the starting tab order.
     const keyboardPage=await context.newPage();

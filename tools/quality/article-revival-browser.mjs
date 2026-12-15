@@ -41,12 +41,13 @@ try {
     const support=page.locator('header.site-header a.ofuse-header-button');
     assert.equal(await support.count(),1);
     assert(await support.isVisible());
-    const supportImage=await support.locator('img').evaluate(async image=>{
-      await image.decode();
-      const box=image.getBoundingClientRect();
-      return {loaded:image.naturalWidth>0,within:box.left>=0&&box.right<=innerWidth+1};
-    });
-    assert.deepEqual(supportImage,{loaded:true,within:true});
+    assert.equal(await support.innerText(), 'TODOROKIを応援する');
+    assert.equal(await support.locator('img').count(), 0);
+    assert(await support.evaluate(link => {
+      const box = link.getBoundingClientRect();
+      return box.left >= 0 && box.right <= innerWidth + 1 && box.height >= 44 && link.scrollWidth <= link.clientWidth + 1;
+    }));
+    assert.equal(await page.locator('.hero video, #about video, .end-video').count(), 0);
 
     for (const id of ['news-ticker', 'archive-ticker']) {
       const row = page.locator('#'+id);
@@ -150,12 +151,6 @@ try {
           assert.equal(await row.evaluate(e => getComputedStyle(e).overflowX), 'auto');
           assert(await row.evaluate(e => { if (e.scrollWidth <= e.clientWidth) return true; e.scrollLeft = 10; const moved = e.scrollLeft > 0; e.scrollLeft = 0; return moved; }));
         }
-        // WebKit can apply the CSS preference before dispatching the media
-        // query change event. Require both videos to stop within one second.
-        await page.waitForFunction(() => {
-          const videos = [...document.querySelectorAll('.hero-video, .end-video video')];
-          return videos.length === 2 && videos.every(video => video.paused);
-        }, null, {timeout:1000});
         assert(await page.locator('video').evaluateAll(videos => videos.every(v => v.paused)));
         continue;
       }
