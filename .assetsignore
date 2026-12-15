@@ -29,3 +29,6 @@
 
 /tool-entry-v2.mjs
 /home-popular.mjs
+
+# Local Command Center exports are private and must never become static assets.
+/command-center-results/**
