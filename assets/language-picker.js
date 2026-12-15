@@ -74,7 +74,24 @@ document.querySelectorAll('header.site-header').forEach(function(header){
   });
  });
 });
-document.querySelectorAll('[data-todoroki-language]').forEach(function(select){select.replaceChildren();locales.forEach(function(pair){const opt=document.createElement('option');opt.value=pair[0];opt.textContent=pair[1];select.appendChild(opt)});select.value=current;});
+// A reader can operate the server-rendered picker before this deferred script runs.
+// Only honor an active edit on this page, never a stale selection from history.
+let earlyChoice;
+document.querySelectorAll('[data-todoroki-language]').forEach(function(select){
+ const initial=select.querySelector('option[selected]')?.value;
+ if(document.activeElement===select && initial===current && select.value!==current &&
+    locales.some(([code])=>code===select.value) &&
+    performance.getEntriesByType('navigation')[0]?.type==='navigate'){
+  earlyChoice=select.value;
+ }
+ select.replaceChildren();
+ locales.forEach(function(pair){
+  const opt=document.createElement('option');
+  opt.value=pair[0];opt.textContent=pair[1];select.appendChild(opt);
+ });
+ select.value=earlyChoice||current;
+});
+if(earlyChoice)changeLanguage(earlyChoice);
 document.addEventListener('change',function(event){if(event.target.matches?.('[data-todoroki-language]'))changeLanguage(event.target.value)});
 })();
 (function(){'use strict';
