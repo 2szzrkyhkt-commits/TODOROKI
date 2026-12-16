@@ -27,7 +27,7 @@ for (const path of ['assets/privacy-controls.js','assets/site-header.js']) {
     def test_homepage_text_and_responsive_styles(self):
         s=(ROOT/'index.html').read_text()
         self.assertIn('data-preserve-header="ofuse"',s)
-        self.assertRegex(s, r'<a id="todoroki-support" [^>]*>TODOROKIを応援する</a>')
+        self.assertRegex(s, r'<a id="todoroki-support" [^>]*>とどろきを応援する</a>')
         self.assertEqual(s.count('href="https://ofuse.me/todoroki_gold"'),1)
         css=s.index('.ofuse-header-slot{')
         self.assertGreater(css,s.index('href="/assets/site-header.css"'))
