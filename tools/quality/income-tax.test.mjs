@@ -28,4 +28,7 @@ for(const b of [0,1000,...tops])for(const d of [-1001,-1000,-1,0,1,999,1000]){
 }
 for(const [n,rate] of [[1949999,5],[1950000,10],[3299999,10],[3300000,20],[6949999,20],[6950000,23],[8999999,23],[9000000,33],[17999999,33],[18000000,40],[39999999,40],[40000000,45]])equal(calc(String(n)).ratePercent,rate);
 equal(calc(String(RULE.maxInput)).tax,143704000);
+// Metadata is a language-neutral reference, never a public source address.
+equal(RULE.source, 'NTA-2260');
+assert.doesNotMatch(JSON.stringify(RULE), /https?:|www[.]/i);assertions++;
 console.log('T22 income-tax: '+assertions+' assertions passed; NTA examples, every 1000-yen point, band edges, rounding and invalid inputs.');
