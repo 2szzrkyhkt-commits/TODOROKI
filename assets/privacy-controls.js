@@ -236,7 +236,9 @@ function place(header){
  const locale=document.documentElement.lang.toLowerCase();
  link.textContent=labels[locale] || labels[locale.split('-')[0]] || labels.en;
  block.append(link);
- header.append(block);
+ const row=header.querySelector('.brand-row');
+ if(row)row.insertBefore(block,row.querySelector(':scope > .todoroki-language-picker'));
+ else header.append(block);
 }
 function addSupportLinks(){
  const header=document.querySelector('header.site-header');
@@ -245,18 +247,10 @@ function addSupportLinks(){
  });
  if(!header || header.dataset.preserveHeader==='ofuse')return;
  place(header);
- const style=document.createElement('style');
- style.textContent=`
- .todoroki-support{display:flex;justify-content:center;margin:0;padding:0 12px 4px}
- .todoroki-support > a{
-  display:inline-flex;align-items:center;justify-content:center;min-height:44px;max-width:100%;
-  padding:5px 14px;border:1px solid #8e7948;border-radius:5px;color:#f4d77b;
-  font-size:14px;font-weight:700;line-height:1.4;text-align:center;text-decoration:none
+ if(header.querySelector('a[href="'+destination+'"]')){
+  header.setAttribute?.('data-support-ready','');
+  document.querySelectorAll('[data-td-support-fallback]').forEach(fallback=>fallback.remove());
  }
- .todoroki-support > a:hover{background:#211c10}
- .todoroki-support > a:focus-visible{outline:2px solid #f4d77b;outline-offset:3px}
- `;
- document.head.append(style);
 }
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',addSupportLinks,{once:true});
 else addSupportLinks();

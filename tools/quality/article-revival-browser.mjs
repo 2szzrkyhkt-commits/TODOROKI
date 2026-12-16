@@ -7,6 +7,10 @@ const local = !process.env.REVIVAL_BASE_URL;
 const engine = process.env.PLAYWRIGHT_ENGINE === 'webkit' ? webkit : chromium;
 const browser = await engine.launch(process.env.CHROMIUM_PATH ? {executablePath:process.env.CHROMIUM_PATH} : {});
 try {
+  if (local && process.env.GITHUB_EVENT_NAME==='pull_request' && !process.env.TICKER_LONG_SMOKE) {
+    const {inspectSupport}=await import('./support-browser.mjs');
+    await inspectSupport(browser);
+  }
   for (const width of [390, 412, 1440, ...(local ? [1920] : [])]) {
     const sparse = width === 1920;
     const context = await browser.newContext({viewport:{width,height:900},hasTouch:width < 500});
@@ -41,7 +45,7 @@ try {
     const support=page.locator('header.site-header a.ofuse-header-button');
     assert.equal(await support.count(),1);
     assert(await support.isVisible());
-    assert.equal(await support.innerText(), 'TODOROKIを応援する');
+    assert.equal(await support.innerText(), 'とどろきを応援する');
     assert.equal(await support.locator('img').count(), 0);
     assert(await support.evaluate(link => {
       const box = link.getBoundingClientRect();
