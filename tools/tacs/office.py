@@ -5,6 +5,8 @@ import check
 import finance
 import hr
 import investment
+import tax_department
+from history import stamp
 from intake import JST, canonical, compare, digest, now, require, safe
 
 ROUTES = {
@@ -96,6 +98,14 @@ def execute(data, state, log):
         unknown = sum(c["unknown"] for c in history["counts"])
         log("CONTROL", "監査", "予約履歴", "要確認" if unknown or failed else "照合",
             f"予約 {expected}件・記録 {expected-missing}件・未確認 {unknown}件・失敗 {failed}件／" + history["evidence"])
+    if "tax" in data:
+        if stopped(state, "DATA"):
+            alerts.append("税法の集計は停止中。最新の収録状況は未確認")
+        else:
+            tax = summary["tax"] = data["tax"]
+            log("DATA", "取込", "T20", "集計受領", tax["as_of"] + "／" + digest(tax))
+            if tax["signals"]:
+                alerts.append(f"税法の要確認事項 {len(tax['signals'])}件。税法画面で内容を確認")
     active = {j["id"] for j in queue if j["stage"] == "割当済み・未実行"}
     books_id = "T38" if "T38" in active else "財務月次"
     search_id = "T06" if "T06" in active else "集客週次"
@@ -158,6 +168,8 @@ def execute(data, state, log):
 def run(ledger, data, revision=None):
     """Atomic snapshots. Bad inputs never replace the last known good report."""
     # Duplicate serializations and line order must not generate new work or marks.
+    if "tax" in data:
+        tax_department.validate(data["tax"], data["as_of"])
     normalized = sorted(set(map(canonical, data["revenue"])))
     key = digest([VERSION, dict(data, revenue=normalized)])
     with ledger.change(revision) as (state, history, log):
@@ -174,6 +186,11 @@ def run(ledger, data, revision=None):
                     datetime.fromisoformat(state["last_observed"]))
             if data["history"]["observed_at"] == state["last_observed"]:
                 require(digest(data["history"]) == state["last_observed_digest"])
+        if "tax" in data and "tax_cutoff" in state:
+            moment = stamp(data["tax"]["as_of"])
+            require(moment >= stamp(state["tax_cutoff"]))
+            if moment == stamp(state["tax_cutoff"]):
+                require(digest(data["tax"]) == state["tax_digest"])
         token = digest([key, state["stops"], state["roles"]])
         if token == state.get("successful"):
             return False
@@ -192,6 +209,9 @@ def run(ledger, data, revision=None):
         if "history" in data:
             state["last_observed"] = data["history"]["observed_at"]
             state["last_observed_digest"] = digest(data["history"])
+        if "tax" in summary:
+            state["tax_cutoff"] = summary["tax"]["as_of"]
+            state["tax_digest"] = digest(summary["tax"])
         state.update(report=summary, updated=now(), successful=token, live_ids=list(data["tasks"]))
         log("COO", "報告", data["version"], "照合済", digest(summary))
         return True
@@ -296,5 +316,6 @@ def view(ledger):
         summary["alerts"].insert(0, "停止中 " + "・".join(s["stops"]) + "。表示は直近の照合結果")
     if summary["as_of"] < now()[:10]:
         summary["alerts"].insert(0, "過去の資料です。最新状況は未確認")
-    return dict(summary, staff=staff, stops=s["stops"], events=events[::-1],
+    tax_roles = tax_department.roster(staff, summary["slots"], s["stops"])
+    return dict(summary, staff=staff, tax_roles=tax_roles, stops=s["stops"], events=events[::-1],
                 revision=revision, updated=s["updated"], candidates=candidates)

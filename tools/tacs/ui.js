@@ -180,7 +180,8 @@ function org() {
       control(dept), div('tree', ...members.map(person))));
   }
   content.append(heading('AI組織', state.staff.length + 'の論理的役割 ／ 部門と社員ごとに停止できます。'),
-    proposals, panel('組織図・社員台帳', el('b','kicker','CEO　人間'), tree));
+    proposals, panel('組織図・社員台帳', el('b','kicker','CEO　人間'), tree,
+      btn('税法部門の兼務を確認', () => show('tax'))));
 }
 function jobs() {
   const search = el('input'), filter = el('select'), count = hint(''), list = div('');
@@ -244,6 +245,40 @@ function money() {
         el('b', '', yen(m.profit)), m.progress == null ? null : hint('達成率 ' + pct(m.progress)),
         progress(m.progress, 100, m.start.slice(0,7) + ' 達成率'))))));
 }
+function tax() {
+  const report = state.tax;
+  const names = {
+    taxes: '税目収録率', laws: '法令収録率', articles: '条文収録率', circulars: '通達収録率',
+    ordinances: '自治体条例収録率', past_laws: '過去法令収録率', calculations: '計算機能実装率',
+    reliefs: '控除・特例対応率', tests: 'テスト合格率', audits: '独立監査合格率',
+    defects: '未解決不具合', missing: '未取得資料',
+  };
+  const number = v => Number.isSafeInteger(v) ? v.toLocaleString('ja-JP') : unknown;
+  const delta = v => v == null ? '比較なし' : (v > 0 ? '+' : '') + number(v) + '件';
+  const observed = report?.observations || [];
+  const signals = report?.signals || [];
+  const updated = report ? '集計の最終更新　' + jst(report.as_of) + ' JST' : '集計は未取得です。';
+  content.append(heading('税法部門 ｜ 日本版', updated, el('span', 'tag high', '海外展開は保留')),
+    hint('全国の母数が未確定の項目は率を保留します。保存した版数・資料数は網羅率の分子に含めません。'));
+  if (signals.length) content.append(panel('変動・要確認事項', paged(signals, s => div('line warn', s))));
+  if (observed.length) content.append(panel('原資料の観測値', div('tax-grid', ...observed.map(r =>
+    div('line', el('h3', '', r.label), row(el('b', '', number(r.count)), hint('前回比　' + delta(r.delta))))))));
+  const metrics = new Map((report?.metrics || []).map(m => [m.id, m]));
+  content.append(panel('収録範囲と品質', div('tax-grid', ...Object.entries(names).map(([id, name]) => {
+    const m = metrics.get(id);
+    const countOnly = ['defects','missing'].includes(id);
+    const value = countOnly ? number(m?.count) : pct(m?.percent);
+    const passed = ['tests','audits'].includes(id);
+    const format = countOnly ? null : row(hint((passed ? '合格' : '対応済み') + ' ／ 対象総数'),
+      el('b', '', number(m?.count) + ' ／ ' + number(m?.total)));
+    return div('line', row(el('h3', '', name), el('b', 'badge', value)), format,
+      m && m.label !== name && !name.startsWith(m.label) ? hint('対象　' + m.label) : null,
+      hint('前回比　' + delta(m?.delta)), hint(m?.state || '資料未取得'));
+  }))), panel('税法部門の担当', hint('既存の担当者が12職務を兼務します。独立品質監査はCEO直属です。'),
+    ...state.tax_roles.map(r => fold(row(r.title, el('span', 'tag', r.status)),
+      pairs({'担当': r.owner, '本務の報告先': r.boss, '連携枠': r.slot, '役割': r.duty}))),
+    btn('組織と停止状態を確認', () => show('org'))));
+}
 function audit() {
   const stopped = state.stops.filter(target => target !== 'ALL');
   const audits = state.events.filter(e => e.action === '監査' || e.result === '失敗');
@@ -284,7 +319,7 @@ function show(next = page) {
     else tab.removeAttribute('aria-current');
   }
   content.replaceChildren();
-  ({home, org, jobs, money, audit})[page]();
+  ({home, org, jobs, money, tax, audit})[page]();
   if (state.stops.length) content.prepend(div('notice', '停止中　' + state.stops.map(label).join(' ／ ')));
   if (!document.activeElement?.closest('nav')) content.focus({preventScroll: true});
   window.scrollTo(0, 0);

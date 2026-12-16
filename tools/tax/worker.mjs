@@ -1,7 +1,7 @@
 import {advancePublicCatalog} from './public-catalog.mjs';
 import {persistCombinedStatus} from './public-feed.mjs';
 import {isLawXml} from './xml.mjs';
-import {historyTick,getHistory,renderHistory,createEgovFetcher} from './history.mjs';
+import {historyTick,getHistory,getDatedHistory,renderHistory,renderDatedHistory,createEgovFetcher} from './history.mjs';
 import {ntaTick,ntaURL} from './nta.mjs';
 const BASE = 'https://laws.e-gov.go.jp/api/2';
 const CATEGORIES = ['013', '036'];
@@ -144,7 +144,7 @@ export async function listNtaCatalog(env,{cursor}={}) {
 }
 const ntaEscape=value=>String(value).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 export function renderNtaCatalog(data){
-  return '<!doctype html><html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>国税庁 保存資料一覧</title><h1>国税庁 保存資料一覧</h1><p>'+ntaEscape(data.notice)+'</p><p>今回確認 '+data.page_scanned+'件／未確認 '+data.unverified+'件</p><ul>'+data.pages.map(m=>'<li><a rel="noreferrer" href="'+ntaEscape(m.source_url)+'">'+ntaEscape(m.title)+'</a> <time>'+ntaEscape(m.checked_at)+'</time> '+m.bytes+' bytes <code>'+ntaEscape(m.sha256)+'</code></li>').join('')+'</ul>'+(data.next_cursor?'<a href="/nta-catalog?cursor='+ntaEscape(encodeURIComponent(data.next_cursor))+'">次の保存資料</a>':'<p>この一覧の末尾です。</p>')+'</html>';
+  return '<!doctype html><html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>国税庁 保存資料一覧</title><h1>国税庁 保存資料一覧</h1><p>'+ntaEscape(data.notice)+'</p><p>今回確認 '+data.page_scanned+'件／未確認 '+data.unverified+'件</p><ul>'+data.pages.map(m=>'<li>'+ntaEscape(m.title)+' <time>'+ntaEscape(m.checked_at)+'</time> '+m.bytes+' bytes <code>'+ntaEscape(m.sha256)+'</code></li>').join('')+'</ul>'+(data.next_cursor?'<a href="/nta-catalog?cursor='+ntaEscape(encodeURIComponent(data.next_cursor))+'">次の保存資料</a>':'<p>この一覧の末尾です。</p>')+'</html>';
 }
 
 export async function tick(env) {
@@ -181,16 +181,42 @@ async function authorized(request,env) {
   const [a,b]=await Promise.all([crypto.subtle.digest('SHA-256',enc.encode(request.headers.get('Authorization')||'')),crypto.subtle.digest('SHA-256',enc.encode('Bearer '+env.SETUP_TOKEN))]);
   const aa=new Uint8Array(a),bb=new Uint8Array(b);let mismatch=0;for(let i=0;i<aa.length;i++)mismatch|=aa[i]^bb[i];return mismatch===0;
 }
+// Keep provenance and upstream error text in private storage, including on old snapshots.
+function statusSummary(value){
+  const result={};
+  for(const name of ['saved','total_saved','completed_scans','skipped','queue_remaining','catalog_total'])
+    if(Number.isSafeInteger(value?.[name]))result[name]=value[name];
+  result.phase=['collect','idle','failed','blocked','rate_limited'].includes(value?.phase)?value.phase:value?'unknown':'not_started';
+  if(typeof value?.at==='string'&&Number.isFinite(Date.parse(value.at)))result.at=new Date(value.at).toISOString();
+  if(value?.nta){
+    result.nta={};
+    for(const name of ['known','pages_saved','queue_remaining','completed_scans','limited_scans','unqueued_link_observations'])
+      if(Number.isSafeInteger(value.nta[name]))result.nta[name]=value.nta[name];
+    for(const name of ['state','blocked','discovery_limit'])
+      if(typeof value.nta[name]==='string'&&/^[a-zA-Z_]{1,50}$/.test(value.nta[name]))result.nta[name]=value.nta[name];
+  }
+  return result;
+}
 const taxWorker = {
   async scheduled(controller,env,ctx) {ctx.waitUntil(tick(env));},
   async fetch(request,env) {
     const path=new URL(request.url).pathname;
-    if(request.method==='GET'&&path==='/status')return Response.json(await env.TAX.get('status','json')||{phase:'not_started'}, {headers:{'Cache-Control':'no-store','X-Robots-Tag':'noindex'}});
+    if(request.method==='GET'&&path==='/status')return Response.json(statusSummary(await env.TAX.get('status','json')), {headers:{'Cache-Control':'no-store','X-Robots-Tag':'noindex'}});
     if(request.method==='GET'&&path==='/history') {
       if(!await authorized(request,env))return Response.json({error:'Unauthorized'},{status:401,headers:{'Cache-Control':'no-store','X-Robots-Tag':'noindex'}});
       try{
-       const data=await getHistory(env,new URL(request.url).searchParams.get('law_id'));
        const headers={'Cache-Control':'no-store','X-Robots-Tag':'noindex','X-Content-Type-Options':'nosniff','Content-Security-Policy':"default-src 'none'; style-src 'unsafe-inline'; base-uri 'none'; frame-ancestors 'none'; form-action 'none'"};
+       const params=new URL(request.url).searchParams;
+       const law=params.get('law_id');
+       if(params.getAll('law_id').length!==1||[...params.keys()].some(k=>k!=='law_id'&&k!=='as_of'))throw Error('invalid query');
+       if(params.has('as_of')){
+        if(params.getAll('as_of').length!==1)throw Error('ambiguous history query');
+        const dated=await getDatedHistory(env,law,params.get('as_of'));
+        const status=dated.state==='not_collected'?404:200;
+        if(request.headers.get('Accept')?.includes('text/html'))return new Response(renderDatedHistory(dated),{status,headers:{...headers,'Content-Type':'text/html; charset=utf-8'}});
+        return Response.json(dated,{status,headers});
+       }
+       const data=await getHistory(env,law);
        if(request.headers.get('Accept')?.includes('text/html'))return new Response(renderHistory(data),{status:data?200:404,headers:{...headers,'Content-Type':'text/html; charset=utf-8'}});
        return Response.json(data??{state:'not_collected'},{status:data?200:404,headers});
       }catch{return Response.json({error:'Invalid or unavailable law history'},{status:400,headers:{'Cache-Control':'no-store'}});}

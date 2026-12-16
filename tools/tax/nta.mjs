@@ -83,6 +83,51 @@ function rateLimitUntil(header,now,fallback,previous=0) {
   }
   return Math.max(previous||0,fallback,deadline);
 }
+// Only the old admission limit can be migrated. Do not clear an access,
+// storage or retry stop, change a deadline, or seed missing targets.
+function resumeKnownQueue(state,knownURLs,now) {
+  if(state.blocked!=='URL_BUDGET'||state.schema!==1||state.rate_limit_until>now||state.next_at>now||
+     !Array.isArray(state.known)||knownURLs.size!==state.known.length||knownURLs.size>MAX_URLS||
+     !Array.isArray(state.queue)||!state.queue.length||state.queue.length>knownURLs.size||
+     !Number.isSafeInteger(state.bytes)||state.bytes<0||state.bytes>MAX_BYTES)return;
+  const pending=new Set();
+  for(const q of state.queue){
+    if(typeof q?.url!=='string'||!knownURLs.has(q.url)||pending.has(q.url)||
+       !Number.isSafeInteger(q.due)||q.due<0||!Number.isSafeInteger(q.attempts)||q.attempts<0)return;
+    pending.add(q.url);
+  }
+  state.discovery_limit=state.blocked;
+  delete state.blocked;
+}
+// A URL can leave the queue only once per pass. A page receipt in the same
+// pass as a still-queued URL therefore predates a lost state write or a failed
+// page readback. Restore its byte reservation once, never the page count until
+// the raw and metadata have both verified. This uses the existing page read.
+function pageReceipt(state,item,previous,id,hash,changed) {
+  const pass=state.scans+(state.limited_scans||0);
+  const prior=previous?.receipt;
+  const review=()=>{state.blocked='ACCOUNTING_REVIEW';throw Error(state.blocked);};
+  if(!Number.isSafeInteger(pass)||pass<0)review();
+  if(prior!=null){
+    if(!Number.isSafeInteger(prior.pass)||prior.pass<0||prior.pass>pass||
+       typeof prior.first!=='boolean'||typeof prior.debit!=='boolean')review();
+    if(prior.pass===pass){
+      if(previous.url!==item.url||previous.raw_key!==PREFIX+'raw:'+id+':'+previous.sha256||
+         !/^[a-f0-9]{64}$/.test(previous.sha256)||!Number.isSafeInteger(previous.bytes)||
+         previous.bytes<=0||previous.bytes>4*1024*1024)review();
+      const reserved=item.reserved_raw_keys||[];
+      if(prior.debit&&!reserved.includes(previous.raw_key)){
+        if(state.bytes+previous.bytes>MAX_BYTES)review();
+        state.bytes+=previous.bytes;
+        item.reserved_raw_keys=[...reserved,previous.raw_key];
+      }
+      // Do not overwrite the only recovery evidence with a different version.
+      if(hash!==previous.sha256)review();
+      return prior;
+    }
+  }
+  return {pass,first:!previous,debit:changed};
+}
 export async function ntaTick(env,{fetcher=fetch,now,clock}={}) {
   // Explicit now keeps existing fixtures deterministic; production samples real
   // time again at response receipt rather than shortening Retry-After by latency.
@@ -90,7 +135,9 @@ export async function ntaTick(env,{fetcher=fetch,now,clock}={}) {
   now??=readClock();
   const kv=env.TAX;
   let state=await kv.get(PREFIX+'state','json')||{schema:1,queue:NTA_SEEDS.map(url=>({url,attempts:0,due:0})),known:[...NTA_SEEDS],saved:0,bytes:0,scans:0};
-  let report={at:new Date(now).toISOString(),state:'collecting',saved:0,checked:0,failed:[],verified:[],notice:NOTICE};
+  let report={at:new Date(now).toISOString(),state:'collecting',saved:0,checked:0,failed:[],verified:[],notice:NOTICE,unqueued_link_observations:0};
+  const knownURLs=new Set(state.known);
+  if(state.blocked==='URL_BUDGET')resumeKnownQueue(state,knownURLs,now);
   if(state.blocked||state.rate_limit_until>now||state.next_at>now)return {...report,state:state.blocked?'blocked':state.rate_limit_until>now?'rate_limited':'waiting',...summary(state,now)};
   let robotsReady=true;
   if(!state.robots||now-state.robots.at>=24*3600000){
@@ -108,7 +155,6 @@ export async function ntaTick(env,{fetcher=fetch,now,clock}={}) {
       robotsAllows(text,NTA_SEEDS[0]);state.robots={at:now,text,sha256:await sha(raw)};
     }catch(e){robotsReady=false;report.failed.push({url:'https://www.nta.go.jp/robots.txt',code:/^(HTTP_(401|403|429)|RETRY_AFTER_UNREPRESENTABLE)$/.test(e.message)?e.message:'ROBOTS_UNAVAILABLE'});}
   }
-  const knownURLs=new Set(state.known);
   // Two documents at most, plus one robots refresh per day, on the existing cadence.
   for(let n=0;robotsReady&&n<2;n++) {
     // Existing queues may contain hundreds of Tax Answer URLs before any circular.
@@ -138,17 +184,24 @@ export async function ntaTick(env,{fetcher=fetch,now,clock}={}) {
       if(pdf){if(new TextDecoder().decode(raw.slice(0,5))!=='%PDF-'||!new TextDecoder().decode(raw.slice(-1024)).includes('%%EOF'))throw Error('INVALID_PDF');}
       else html=ntaHTML(raw,type);
       const links=html?ntaLinks(html,item.url):[];
-      const additions=links.filter(u=>!knownURLs.has(u));
-      if(state.known.length+additions.length>MAX_URLS){state.blocked='URL_BUDGET';throw Error('URL_BUDGET');}
+      // Cap queue admission, not verification of an already admitted page.
+      // Keep ALL links in private metadata. For later reconciliation subtract
+      // known from page.links. Older versions remain in raw:<id>:<hash>.
+      const candidates=links.filter(u=>!knownURLs.has(u));
+      const additions=candidates.slice(0,Math.max(0,MAX_URLS-state.known.length));
+      const unqueued=candidates.length-additions.length;
       const id=await sha(new TextEncoder().encode(item.url)),hash=await sha(raw),key=PREFIX+'raw:'+id+':'+hash;
       const previous=await kv.get(PREFIX+'page:'+id,'json');
       const changed=previous?.sha256!==hash;
+      const receipt=pageReceipt(state,item,previous,id,hash,changed);
       // Queue-local reservations survive failed metadata saves. Never reduce legacy totals.
       const reserved=Array.isArray(item.reserved_raw_keys)&&item.reserved_raw_keys.includes(key);
       if(changed&&!reserved&&state.bytes+raw.length>MAX_BYTES){state.blocked='STORAGE_BUDGET';throw Error('STORAGE_BUDGET');}
       const title=html?html.match(/<h1\b[^>]*>([\s\S]*?)<\/h1\s*>/i)?.[1].replace(/<[^>]*>/g,'').replace(/\s+/g,' ').trim():null;
       const encoding=pdf?null:ntaEncoding(raw,type);
       const meta={url:item.url,source:'国税庁',source_url:item.url,checked_at:report.at,sha256:hash,bytes:raw.length,raw_key:key,content_type:type,encoding,title:title||'国税庁公式資料',links,license_url:'https://www.nta.go.jp/chuijiko/copy.htm',notice:NOTICE};
+      meta.receipt=receipt;
+      if(unqueued)meta.unqueued_link_count=unqueued;
       if(changed){
         // Reserve before writing so a failed metadata write cannot undercount storage.
         if(!reserved){
@@ -159,8 +212,13 @@ export async function ntaTick(env,{fetcher=fetch,now,clock}={}) {
       }
       else {const old=await kv.get(key,'arrayBuffer');if(!old||await sha(old)!==hash)throw Error('READBACK_MISMATCH');}
       await saveVerified(kv,PREFIX+'page:'+id,JSON.stringify(meta));
+      if(unqueued){
+        state.discovery_limit='URL_BUDGET';
+        // Per verified source in this tick, not a distinct document count.
+        report.unqueued_link_observations+=unqueued;
+      }
       if(changed)report.saved++;
-      if(!previous)state.saved++;
+      if(receipt.first)state.saved++;
       state.queue.splice(at,1);state.known.push(...additions);
       for(const url of additions)knownURLs.add(url);
       state.queue.push(...additions.map(url=>({url,attempts:0,due:0})));
@@ -168,7 +226,7 @@ export async function ntaTick(env,{fetcher=fetch,now,clock}={}) {
       report.verified.push(report.last_verified);
     } catch(e) {
       // Do not rotate/dequeue a failed target or mistake it for a completed scan.
-      const code=/^(HTTP_\d+|SIZE_LIMIT|CONTENT_TYPE|INVALID_HTML|INVALID_PDF|READBACK_MISMATCH|URL_BUDGET|STORAGE_BUDGET|ROBOTS_DISALLOW)$/.test(e.message)?e.message:'FETCH_OR_STORAGE_FAILED';
+      const code=/^(HTTP_\d+|SIZE_LIMIT|CONTENT_TYPE|INVALID_HTML|INVALID_PDF|READBACK_MISMATCH|ACCOUNTING_REVIEW|STORAGE_BUDGET|ROBOTS_DISALLOW)$/.test(e.message)?e.message:'FETCH_OR_STORAGE_FAILED';
       item.attempts++;item.due=Math.max(Number.isFinite(e.retryAt)?e.retryAt:0,now+Math.min(24*3600000,3600000*2**Math.min(item.attempts-1,5)));
       if(e.rateLimited){
         try{state.rate_limit_until=rateLimitUntil(e.retryAfter,e.receivedAt,Math.max(item.due,e.receivedAt+Math.min(24*3600000,3600000*2**Math.min(item.attempts-1,5))),state.rate_limit_until);item.due=state.rate_limit_until;}
@@ -179,7 +237,13 @@ export async function ntaTick(env,{fetcher=fetch,now,clock}={}) {
       if(state.blocked||e.rateLimited)break;
     }
   }
-  if(robotsReady&&!state.blocked&&!(state.rate_limit_until>now)&&!state.queue.length){state.scans++;state.next_at=now+24*3600000;state.queue=state.known.map(url=>({url,attempts:0,due:0}));report.state='scan_complete';}
+  if(robotsReady&&!state.blocked&&!(state.rate_limit_until>now)&&!state.queue.length){
+    // A known-only pass must never imply closure. Keep this flag across
+    // refreshes until the archived overflow has been independently reconciled.
+    if(state.discovery_limit){state.limited_scans=(state.limited_scans||0)+1;report.state='scan_limited';}
+    else {state.scans++;report.state='scan_complete';}
+    state.next_at=now+24*3600000;state.queue=state.known.map(url=>({url,attempts:0,due:0}));
+  }
   const diagnostics=summary(state,now);
   // Priority: permanent block, host cooldown, observed failure, completed scan, due-wait.
   // Queue deadlines are diagnostic only; never advance retries or add requests.
@@ -200,6 +264,7 @@ function summary(s,now){
     if(item.due<=now)due_count++;
     else if(item.due>now){deferred_count++;if(next_retry_at===null||item.due<next_retry_at)next_retry_at=item.due;}
   }
-  return {known:s.known.length,pages_saved:s.saved,queue_remaining:s.queue.length,stored_version_bytes:s.bytes,completed_scans:s.scans,blocked:s.blocked||null,next_at:s.next_at||null,rate_limit_until:s.rate_limit_until||null,due_count,deferred_count,next_retry_at};
+  return {known:s.known.length,pages_saved:s.saved,queue_remaining:s.queue.length,stored_version_bytes:s.bytes,completed_scans:s.scans,blocked:s.blocked||null,next_at:s.next_at||null,rate_limit_until:s.rate_limit_until||null,due_count,deferred_count,next_retry_at,
+    discovery_limit:s.discovery_limit||null,limited_scans:s.limited_scans||0};
 }
 

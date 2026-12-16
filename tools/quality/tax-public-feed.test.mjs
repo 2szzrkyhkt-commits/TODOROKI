@@ -47,3 +47,20 @@ test('same-origin RPC strips private URLs and fields from response and cached da
   const bad = {TAX_PUBLIC_FEED: {catalog: async () => ({updated, rows: [{...row, title: 'https://example.org'}]})}};
   assert.equal((await taxPublicFeed(new Request(endpoint), bad, null)).status, 503);
 });
+
+test('old current flags cannot override peers, a later repeal or an inconsistent date', async () => {
+  const {publicMetadata} = await import('../../assets/tax-public-metadata.mjs');
+  const current = '現行版（公式区分）';
+  const old = {...row, state: current, number:row.number.replace('20261201','20260101'), effective:'2026-01-01'};
+  const project = (...rows) => publicMetadata({updated:'2026-12-01T01:01:00Z', rows}).rows;
+  const both = project(old, {...row,state:current});
+  assert.ok(both.every(r => r.state !== current));
+  assert.deepEqual(project(...both), both);
+  assert.equal(project(old)[0].state, current);
+  assert.notEqual(project(old, {...row,state:'廃止・失効版'})[0].state, current);
+  for (const effective of ['2026-02-30', '2026-12-02', null, '2026-01-01'])
+    assert.equal(project({...row, effective, state:current})[0].state, '施行日未確認');
+  assert.throws(()=>publicMetadata({updated:'2026-02-30T03:30:00Z',rows:[row]}));
+  assert.equal(publicMetadata({updated, rows:[{...row,state:current}]}).rows[0].state,'施行日未確認');
+  assert.equal(old.state,current);
+});

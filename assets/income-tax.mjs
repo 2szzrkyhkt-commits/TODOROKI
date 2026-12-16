@@ -1,5 +1,5 @@
 // NTA No.2260, law reference 2026-04-01; checked 2026-11-17.
-export const RULE=Object.freeze({id:'nta-2260-2026',year:2026,lawAsOf:'2026-04-01',checkedAt:'2026-11-17',source:'https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2260.htm',maxInput:330000000});
+export const RULE=Object.freeze({id:'nta-2260-2026',year:2026,lawAsOf:'2026-04-01',checkedAt:'2026-11-17',source:'国税庁 No.2260',maxInput:330000000});
 const bands=[
  [40000000,45,4796000],[18000000,40,2796000],[9000000,33,1536000],
  [6950000,23,636000],[3300000,20,427500],[1950000,10,97500],[0,5,0]
