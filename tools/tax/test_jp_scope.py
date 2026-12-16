@@ -1,5 +1,6 @@
 import unittest
-from jp_scope import reconcile, SCOPE
+from jp_scope import reconcile, review_inventory, SCOPE
+from test_jp_progress import record
 
 OLD = '000AC0000000001_20100101_000AC0000000002'
 OTHER = '000AC0000000001_20200301_000AC0000000003'
@@ -13,6 +14,16 @@ def note(**changes):
 
 
 class ReviewScope(unittest.TestCase):
+    def test_complete_listing_only(self):
+        data = record() | dict(as_of='2020-02-28T15:00:00Z', catalog_laws=1,
+                               laws=[OLD[:15]], revisions=[OLD], raw=[OLD])
+        self.assertEqual(review_inventory(data, {}, DAY)['revisions']['pending'], [OLD])
+        for patch in (dict(complete_listing=False), dict(raw=[OTHER]), dict(raw=[OLD, OTHER]),
+                      dict(revisions=[]), dict(laws=[]), dict(catalog_laws=2),
+                      dict(as_of='2020-02-28T14:59:59Z'), dict(complete_listing=1)):
+            with self.assertRaises(ValueError):
+                review_inventory(data | patch, {}, DAY)
+
     def check_group(self, group, **changes):
         result = reconcile([OLD], {OLD: note(**changes)}, DAY)
         self.assertEqual(result['revisions'][group], [OLD])

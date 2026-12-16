@@ -6,7 +6,7 @@ from pathlib import Path
 import re
 
 from jp_law import JST, day, read_json, require
-from jp_progress import REV
+from jp_progress import REV, validate
 
 SCOPE = read_json(Path(__file__).with_suffix('.json'))
 EFFECTS = ('force', 'application', 'transition')
@@ -52,6 +52,15 @@ def reconcile(revisions, reviews, cutoff):
     return dict(history_start=start, as_of=cutoff, retain_all=True, revisions=groups)
 
 
+def review_inventory(inventory, reviews, cutoff):
+    stamp, ids = validate(inventory)
+    require(day(cutoff) <= stamp.astimezone(JST).date().isoformat(), 'stale inventory')
+    require(ids['revisions'] and ids['revisions'] == ids['raw']
+            and {r[:15] for r in ids['revisions']} == ids['laws']
+            and len(ids['revisions']) == inventory['catalog_laws'], 'inconsistent inventory')
+    return reconcile(inventory['revisions'], reviews, cutoff)
+
+
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('cutoff')
@@ -61,6 +70,6 @@ if __name__ == '__main__':
     try:
         inventory = read_json(args.inventory)
         reviews = read_json(args.reviews) if args.reviews else {}
-        print(json.dumps(reconcile(inventory['revisions'], reviews, args.cutoff)))
-    except (OSError, ValueError, LookupError, TypeError, RecursionError):
+        print(json.dumps(review_inventory(inventory, reviews, args.cutoff)))
+    except (OSError, ValueError, LookupError, TypeError, RecursionError, OverflowError):
         parser.exit(2, '保留・期間と確認記録を再点検してください\n')
