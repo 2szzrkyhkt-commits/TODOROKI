@@ -104,49 +104,13 @@ a {
 /* 表紙 */
 
 .hero {
-  position: relative;
-  min-height: 85vh;
-  display: flex;
-  align-items: center;
-  justify-content: center;
+  padding: 0;
   text-align: center;
-  overflow: hidden;
-  background: #000;
-}
-
-.hero-video {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: contain;
-  object-position: center;
-  z-index: 0;
-}
-
-.hero::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: 1;
-  background:
-    linear-gradient(
-      90deg,
-      rgba(0,0,0,0.70),
-      rgba(0,0,0,0.25),
-      rgba(0,0,0,0.60)
-    ),
-    linear-gradient(
-      0deg,
-      rgba(0,0,0,0.80),
-      transparent 65%
-    );
+  background: #0b0c0e;
 }
 
 .hero-inner {
-  position: relative;
-  z-index: 2;
-  padding: 90px 0;
+  padding: 32px 0;
 }
 
 .eyebrow {
@@ -244,31 +208,11 @@ section {
 /* About TODOROKI */
 
 .about {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 45px;
-  align-items: center;
+  max-width: 46rem;
 }
 
 .about p {
   color: #cccccc;
-}
-
-/* 締めの動画 */
-
-.end-video {
-  position: relative;
-  width: 100%;
-  height: 350px;
-  overflow: hidden;
-  background: #000;
-}
-
-.end-video video {
-  display: block;
-  width: 100%;
-  height: 100%;
-  object-fit: contain;
 }
 
 /* SNS */
@@ -324,15 +268,8 @@ footer {
 /* スマートフォン */
 
 @media (max-width: 720px) {
-
-
-
-  .hero {
-    min-height: 75vh;
-  }
-
   .hero-inner {
-    padding: 75px 0;
+    padding: 20px 0;
   }
 
   .hero p {
@@ -343,13 +280,8 @@ footer {
     padding: 55px 0;
   }
 
-  .cards,
-  .about {
+  .cards {
     grid-template-columns: 1fr;
-  }
-
-  .end-video {
-    height: 280px;
   }
 
   .social-links a {
@@ -420,20 +352,6 @@ footer {
 <!-- 表紙 -->
 
 <section class="hero">
-
-  <video
-    class="hero-video"
-    autoplay
-    muted
-    loop
-    playsinline
-    preload="auto">
-
-    <source
-      src="/todoroki-hero-clean.mp4"
-      type="video/mp4">
-
-  </video>
 
   <div class="wrap hero-inner">
 
@@ -622,25 +540,6 @@ footer {
       <p>We look beyond short-term price changes to business value, social change and capital flows.</p>
 
       <p>Complex topics, explained simply.</p>
-
-    </div>
-
-    <!-- 締めの動画 -->
-
-    <div class="end-video">
-
-      <video
-        autoplay
-        muted
-        loop
-        playsinline
-        preload="auto">
-
-        <source
-          src="/todoroki-hero-clean.mp4"
-          type="video/mp4">
-
-      </video>
 
     </div>
 
