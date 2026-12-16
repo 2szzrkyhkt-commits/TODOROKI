@@ -1,0 +1,51 @@
+{
+  "必要数量を売った場合の売上高": [
+    "Revenue at the required whole-unit volume",
+    "Ingresos al vender las unidades enteras necesarias",
+    "Receita ao vender a quantidade inteira necessária",
+    "卖出所需整数件数时的销售额",
+    "售出所需整數件數時的銷售額"
+  ],
+  "必要数量を売った場合の営業利益": [
+    "Operating profit at that volume",
+    "Beneficio operativo al vender esa cantidad",
+    "Lucro operacional nessa quantidade",
+    "按该销量计算的营业利润",
+    "按該銷量計算的營業利益"
+  ],
+  "最後の2項目は、目標利益に必要な数量を整数に切り上げて計算します。金額は表示時に1円単位に四捨五入します。": [
+    "The last two results use the whole number of units needed to reach the profit target, rounded up. Amounts are rounded to the nearest yen for display.",
+    "Los dos últimos resultados usan la cantidad necesaria para alcanzar el beneficio objetivo, redondeada hacia arriba a unidades enteras. Los importes se muestran redondeados al yen más cercano.",
+    "Os dois últimos resultados usam a quantidade necessária para atingir o lucro desejado, arredondada para cima em unidades inteiras. Os valores são exibidos com arredondamento para o iene mais próximo.",
+    "最后两项按达到目标利润所需的销量向上取整后计算。金额仅在显示时四舍五入到日元整数位。",
+    "最後兩項以達到目標利潤所需的銷量無條件進位至整數後計算。金額僅在顯示時四捨五入至日圓整數位。"
+  ],
+  "初期値の例です。入力を変更したら「計算する」を押してください。": [
+    "This example uses the initial values. Recalculate after changing the inputs.",
+    "Este ejemplo usa los valores iniciales. Vuelve a calcular cuando cambies los datos.",
+    "Este exemplo usa os valores iniciais. Recalcule após alterar os dados.",
+    "本例使用初始值。更改输入后请重新计算。",
+    "本例使用初始值。變更輸入後請重新計算。"
+  ],
+  "あと1個で利益はどう変わる？": [
+    "What difference does one more sale make?",
+    "¿Cómo cambia el beneficio al vender una unidad más?",
+    "Como o lucro muda ao vender mais uma unidade?",
+    "多卖一件，利润会怎样变化？",
+    "多賣一件，利潤會怎樣變化？"
+  ],
+  "固定費1,000円、販売単価500円、単位変動費200円、目標利益300円で試しましょう。1個売ると固定費の回収と利益に300円を充てられます。4個では営業利益は200円。5個なら売上高2,500円、営業利益500円となり、目標を200円上回ります。": [
+    "Try fixed costs of JPY 1,000, a unit price of JPY 500, a variable cost of JPY 200 per unit and a profit target of JPY 300. Each sale contributes JPY 300 toward fixed costs and profit. Four sales earn JPY 200 in operating profit. Five bring in JPY 2,500 in revenue and JPY 500 in operating profit, beating the target by JPY 200.",
+    "Prueba con costes fijos de 1.000 JPY, un precio unitario de 500 JPY, un coste variable de 200 JPY por unidad y un beneficio objetivo de 300 JPY. Cada unidad aporta 300 JPY para cubrir costes fijos y generar beneficio. Con cuatro unidades, el beneficio operativo es de 200 JPY. Con cinco, los ingresos son de 2.500 JPY y el beneficio operativo de 500 JPY, 200 JPY por encima del objetivo.",
+    "Use custos fixos de 1.000 JPY, preço de 500 JPY por unidade, custo variável de 200 JPY por unidade e meta de lucro de 300 JPY. Cada venda contribui com 300 JPY para cobrir custos fixos e gerar lucro. Quatro unidades rendem 200 JPY de lucro operacional. Com cinco, a receita é de 2.500 JPY e o lucro operacional é de 500 JPY, superando a meta em 200 JPY.",
+    "试算固定成本1,000日元、销售单价500日元、单位变动成本200日元、目标利润300日元的情况。每卖一件，就有300日元可用于弥补固定成本和创造利润。卖出4件时营业利润为200日元。卖出5件时销售额为2,500日元，营业利润为500日元，超过目标200日元。",
+    "試算固定成本1,000日圓、銷售單價500日圓、單位變動成本200日圓、目標利潤300日圓的情況。每賣一件，就有300日圓可用於攤抵固定成本和創造利潤。賣出4件時營業利益為200日圓。賣出5件時銷售額為2,500日圓，營業利益為500日圓，超過目標200日圓。"
+  ],
+  "金額は0円から1兆円まで、小数点以下12桁以内で入力してください。販売単価は単位変動費より大きくしてください。": [
+    "Enter amounts from JPY 0 to JPY 1 trillion with up to 12 decimal places. The unit price must exceed the variable cost per unit.",
+    "Introduce importes entre 0 y 1.000.000.000.000 JPY con un máximo de 12 decimales. El precio unitario debe superar el coste variable por unidad.",
+    "Insira valores entre 0 e 1.000.000.000.000 JPY com até 12 casas decimais. O preço unitário deve superar o custo variável por unidade.",
+    "金额须在0至1万亿日元之间，最多保留12位小数。销售单价必须高于单位变动成本。",
+    "金額須在0至1兆日圓之間，最多保留12位小數。銷售單價必須高於單位變動成本。"
+  ]
+}
