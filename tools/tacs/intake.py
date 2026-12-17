@@ -148,6 +148,11 @@ def snapshot(folder, document):
     data.update(meta, tasks=tasks, doc=hashlib.sha256(raw).hexdigest())
     data["jobs"] = jobs(data["jobs"], tasks)
     data["slots"] = schedules(data["slots"])
+    supplemental = folder / "continuity.json"
+    if supplemental.exists() or supplemental.is_symlink():
+        from ledger import location
+        location(folder)
+        data["continuity"] = load(supplemental)
     history = folder / "history.json"
     if history.exists() or history.is_symlink():
         from history import reconcile

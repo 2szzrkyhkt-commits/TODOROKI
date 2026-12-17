@@ -118,10 +118,29 @@ function home() {
       meeting = key;
       next.replaceWith(meetingNotes());
     }), el('ul', '', ...state.meetings[meeting].map(note => el('li', '', note))));
+    if (meeting === 'week') next.append(learning());
     return next;
   }
   content.append(heading('経営概況', stopped ? '全体停止中' : state.stops.length ? '一部停止中' : 'ローカル検証環境', control('ALL')),
     div('split', revenue, ops), div('split', top, checks), meetingNotes());
+}
+function learning() {
+  const c = state.continuity, w = c.week;
+  const value = (v, suffix) => v == null ? '未計測' : v.toLocaleString('ja-JP') + suffix;
+  return div('',
+    el('h2', '', '組織の振り返り'),
+    hint(w.start + ' ～ ' + w.end + ' とその前週。基準日までに完了した週の確認標本のみ。'),
+    hint('最終取込 ' + jst(c.observed) + ' ／ 検証記録 ' + c.reviewed + '件。本人性・根拠は別途照合。採点や承認には使いません。'),
+    fold('担当・部門の指標', hint('対象週の未計測項目　' + display(w.unmeasured)),
+      hint('同じ業務・職務の標本構成が揃った場合だけ差を表示。実施条件は別途確認。'),
+      paged(w.metrics, r => fold(r.group + '　' + r.metric + '　' + value(r.after, r.unit),
+        pairs({'前週':value(r.before,r.unit), '対象週':value(r.after,r.unit),
+          '差':value(r.delta,r.unit ? 'ポイント' : ''), '標本数（前週／対象週）':r.counts})))),
+    fold('再発防止・改善の記録　' + c.lessons.length + '件',
+      paged(c.lessons, r => fold(r.date + '　' + r.job + '　' + r.lesson.topic,
+        pairs({'原因':r.lesson.cause, '影響':r.lesson.impact, '対処':r.lesson.fix,
+          '予防・再利用':r.lesson.prevention, '検証結果':r.lesson.test,
+          '担当と照合役': [r.by,r.check], '資料と検証記録':[r.ref,r.proof]})))));
 }
 function paged(records, render) {
   if (!records.length) return hint('該当する記録はありません。');
@@ -148,6 +167,7 @@ function person(p) {
   return fold(row(p.name, el('span', 'tag', stateTag)),
     pairs({'社員ID':p.id, '役職':p.title, '上司':p.boss,'担当業務':p.duty,'目標':p.goal,'KPI':p.kpi,'実行予定':p.schedule,'連携枠':p.slot,
       '手段':p.tools,'参照範囲':p.data,'権限':p.permissions,'禁止事項':p.forbidden,'承認事項':p.approvals,
+      '成果物':p.product,'完了条件':p.acceptance,'引き継ぎ':p.transfer,
       'プロンプト版':p.version,'指示':p.prompt,'実行回数':p.runs,'失敗':p.failures,'費用':yen(p.cost),
       '評価':p.score == null ? '評価保留' : p.grade + '　' + p.score + '点'}),
     p.reason ? hint(p.reason) : null,
@@ -199,6 +219,10 @@ function jobs() {
       list.append(fold(row(div('', el('small', '', j.priority + '　' + j.id + '　担当 ' + j.owner), j.title),
         el('span', j.priority === 'P0' ? 'tag high' : 'tag', j.status)),
         pairs({'次の作業':j.next, '期限':j.due, '進捗':j.stage,'完了条件':j.criterion,'司令塔の参考順位':j.triage,'先行業務':j.dependencies, '証拠・成果物':j.evidence, '台帳':j.source, '連携枠':j.slot}),
+        j.status === '完了' ? null : div('', el('h3', '', '引き継ぎ'),
+          pairs({'次担当候補':j.recipient, '制約':j.gate}),
+          j.handover ? pairs({'確認済み':j.handover.done, '残件':j.handover.remaining,
+            '関連記録':j.handover.ref, '課題':j.handover.issue, '承認待ち':j.handover.pending}) : null),
         eventList(state.events.filter(e => e.target === j.id))));
     }
     count.textContent = list.childElementCount + '件を表示 ／ 業務台帳 ' + items.length + '件';
@@ -212,7 +236,9 @@ function jobs() {
     panel('正本TODO', pairs({'対象':todo.total, '完了':todo.done,
       '未完了': todo.total == null || todo.done == null ? null : todo.total - todo.done}, 'stats'),
     hint('正本と業務台帳には同じ案件が含まれるため、合算しません。')),
-    panel('優先順位と工程', div('filters', search, filter), count, list));
+    panel('優先順位と工程',
+      hint('引き継ぎ補足なし　' + display(state.continuity.missing) + '。記録は参照用です。実行前に承認範囲を照合してください。'),
+      div('filters', search, filter), count, list));
 }
 function money() {
   const f = state.finance, p = f[period];

@@ -255,3 +255,29 @@ def evaluate(employee_id, records, reviewer):
     return {"score": score, "grade": grade, "stop": False, "count": len(records),
             "reason": "教育・役割変更・統合・停止を検討" if score < 70 else "独立確認済み",
             "averages": [round(sums[i] / len(records), 2) for i in range(len(WEIGHTS))]}
+
+
+# Read-only card fields, derived even for a ledger created by an older version.
+# The signed role definition, prompt and actual permissions stay unchanged.
+_PRODUCTS = {
+    "COO": "優先順位・担当・依存関係一覧", "CSO": "前週との比較と採否案",
+    "RESEARCH": "調査範囲と比較表", "PLAN": "採算・工数・代替案",
+    "CFO": "確定利益と欠測一覧", "BOOK": "入金・確定・速報の照合表", "COST": "費用・上限の差分",
+    "CTO": "影響範囲と復旧手順", "DEV": "変更差分と再検査結果", "DATA": "出所別の差分と欠測",
+    "QA": "再現条件と合否", "CMO": "施策別の評価と課題", "SEO": "期間別の流入比較",
+    "ADS": "掲載条件の照合結果", "GROWTH": "施策と観測成果の対応表",
+    "EDITOR": "校正結果と確認待ち", "WRITER": "原稿と根拠の対応表", "LANG": "言語別の差分表",
+    "PUBLISH": "入稿候補と仕様検査結果", "LEADER": "分析結果と判断の留保点",
+    "SCOUT": "候補と除外理由", "FUNDAMENTAL": "指標別の検算表", "REGIME": "時点と鮮度の一覧",
+    "QUANT": "時系列の検証記録", "SKEPTIC": "反証と代替仮説", "RISK": "制限超過と停止条件",
+    "ENGINEER": "再現手順と差分", "AUDITOR": "別経路での再計算結果", "CHRO": "職務重複の照合表",
+    "TRAIN": "再現試験と予防策", "REVIEW": "根拠付きの評価内訳", "LEGAL": "適用時期と要確認事項",
+    "POLICY": "規約と許可範囲の差分", "AUDIT": "独立監査結果と限界",
+    "CHECK": "原資料との不一致一覧", "CONTROL": "権限・履歴の逸脱記録",
+}
+
+
+def contract(role):
+    product = _PRODUCTS.get(role["id"], "模擬検証の結果")
+    return dict(product=product, acceptance=role["goal"] + "。成果物に版・根拠・残件を明記",
+                transfer=f"検査後は{role['boss']}へ。不一致は担当に差し戻し、要決裁は実行前に保留")

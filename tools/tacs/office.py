@@ -2,6 +2,7 @@
 from datetime import date, datetime
 
 import check
+import continuity
 import finance
 import hr
 import investment
@@ -164,6 +165,9 @@ def run(ledger, data, revision=None):
         if not state:
             state.update(roles=hr.roster(), stops=[], candidates=[], marks=[], attempts={})
         require(not stopped(state, "COO", "AUDIT", "CHECK", "CONTROL"))
+        if "continuity" in data:
+            notes, memory = continuity.prepare(data, state)
+            key = digest([VERSION, dict(data, revenue=normalized, continuity=memory)])
         prior = state.get("report")
         if prior:
             require(data["mode"] == prior["mode"] and data["as_of"] >= prior["as_of"])
@@ -188,6 +192,13 @@ def run(ledger, data, revision=None):
             state["stops"] = sorted(set(state["stops"]) | {"ALL"})
             log("CONTROL", "監査", "ALL", "失敗", f"隔離／{type(exc).__name__}。入力と監査差を修正後、CEOが再開")
             return False
+        if "continuity" in data:
+            for job in summary["jobs"]:
+                if job["id"] in notes:
+                    job["handover"] = notes[job["id"]]
+            state["learning"] = memory
+            log("COO", "引継照合", data["version"], "記録",
+                f"補足 {len(notes)}件・検証記録累計 {len(memory['reviews'])}件／" + memory["signature"])
         state["attempts"].pop(token, None)
         if "history" in data:
             state["last_observed"] = data["history"]["observed_at"]
@@ -284,7 +295,7 @@ def view(ledger):
         result = hr.evaluate(rid, [m for m in s["marks"] if m["employee"] == rid], "CEO")
         if result["stop"] and not stopped(s, rid):
             result["reason"] = "重大違反歴あり。再開後の評価は保留"
-        staff.append(dict(role, score=result["score"], grade=result["grade"], reason=result["reason"], runs=len({
+        staff.append(dict(role, **hr.contract(role), score=result["score"], grade=result["grade"], reason=result["reason"], runs=len({
             e["run"] for e in events if e["actor"] == rid}), cost=0,
             failures=sum(e["actor"] == rid and e["result"] == "失敗" for e in events),
             status="停止中" if stopped(s, rid) else role["status"]))
@@ -292,6 +303,7 @@ def view(ledger):
                        version=c["role"]["version"], training=c["role"]["simulation"], status=c["status"])
                   for c in s["candidates"]]
     summary = s["report"]
+    summary["continuity"] = continuity.project(s, summary)
     if s["stops"]:
         summary["alerts"].insert(0, "停止中 " + "・".join(s["stops"]) + "。表示は直近の照合結果")
     if summary["as_of"] < now()[:10]:

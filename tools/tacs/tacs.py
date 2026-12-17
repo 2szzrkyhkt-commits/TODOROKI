@@ -44,10 +44,10 @@ def main():
     parser = argparse.ArgumentParser(description="TACS ローカル検証環境")
     parser.add_argument("--home", type=Path, required=True, help="専用台帳の保管先")
     sub = parser.add_subparsers(dest="action", required=True)
-    for action in ("run", "serve", "demo", "status", "backup", "restore", "propose", "assess"):
+    for action in ("run", "serve", "basis", "demo", "status", "backup", "restore", "propose", "assess"):
         p = sub.add_parser(action)
-        if action in ("run", "serve"):
-            p.add_argument("--input", type=Path, required=action == "run")
+        if action in ("run", "serve", "basis"):
+            p.add_argument("--input", type=Path, required=action != "serve")
             p.add_argument("--todo", type=Path, default=Path(__file__).resolve().parents[2] /
                            "docs" / "TODOROKI-TODO.md")
         if action in ("backup", "restore"):
@@ -60,6 +60,10 @@ def main():
             p.add_argument("points", type=int, nargs=6)
             p.add_argument("--serious", action="store_true")
     args = parser.parse_args()
+    if args.action == "basis":
+        from continuity import basis
+        print(basis(snapshot(args.input, args.todo)))
+        return
     if args.action not in ("demo", "run"):
         require((args.home / "tacs.sqlite").is_file())
     with closing(Ledger(args.home)) as db:
