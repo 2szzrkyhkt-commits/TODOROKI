@@ -138,3 +138,23 @@ footer { color: var(--muted); font-size: .77rem; letter-spacing: .05em; padding:
   .tree .tree { margin: 0; padding-left: 5px; border-left: 0 }
   .tree .tree summary::after { display: none }
 }
+
+.department-cards { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 16px; margin-bottom: 16px }
+.department-cards section { margin: 0 }
+.department-cards .stats { grid-template-columns: repeat(2,minmax(0,1fr)); margin-bottom: 16px }
+.division-table { width: 100%; border-collapse: collapse; margin-block: 16px }
+.division-table th, .division-table td { padding: 10px 4px; text-align: right; border-bottom: 1px solid var(--line) }
+.division-table th:first-child { text-align: left }
+.division-table thead { color: var(--muted); font-size: .9rem }
+.aptitude { padding-block: 8px 12px }
+.aptitude .row { margin-top: 8px; font-size: .92rem }
+.aptitude progress { margin-block: 6px 12px }
+@media (max-width: 790px) {
+  .department-cards { grid-template-columns: 1fr }
+  .division-table { display: none }
+}
+@media (max-width: 500px) {
+  #logout, #refresh { flex: 0 0 7rem }
+  #stamp { flex: 1 1 9rem }
+  .switch button { flex: 1; padding-inline: .4rem }
+}

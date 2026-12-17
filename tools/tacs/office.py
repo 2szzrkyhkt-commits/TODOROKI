@@ -5,6 +5,7 @@ import check
 import continuity
 import finance
 import hr
+import hr_evidence
 import investment
 from intake import JST, canonical, compare, digest, now, require, safe
 
@@ -168,6 +169,9 @@ def run(ledger, data, revision=None):
         if "continuity" in data:
             notes, memory = continuity.prepare(data, state)
             key = digest([VERSION, dict(data, revenue=normalized, continuity=memory)])
+        if "personnel" in data:
+            learning = memory if "continuity" in data else state.get("learning", {})
+            personnel = hr_evidence.prepare(data, state, learning.get("reviews", {}), history)
         prior = state.get("report")
         if prior:
             require(data["mode"] == prior["mode"] and data["as_of"] >= prior["as_of"])
@@ -199,6 +203,11 @@ def run(ledger, data, revision=None):
             state["learning"] = memory
             log("COO", "引継照合", data["version"], "記録",
                 f"補足 {len(notes)}件・検証記録累計 {len(memory['reviews'])}件／" + memory["signature"])
+        if "personnel" in data:
+            state["personnel"] = personnel
+            log("CHRO", "人事資料照合", data["version"], "参照のみ", digest(personnel))
+        if "personnel" in state:
+            state["personnel_current"] = "personnel" in data
         state["attempts"].pop(token, None)
         if "history" in data:
             state["last_observed"] = data["history"]["observed_at"]
@@ -304,6 +313,7 @@ def view(ledger):
                   for c in s["candidates"]]
     summary = s["report"]
     summary["continuity"] = continuity.project(s, summary)
+    summary["organization"] = hr_evidence.project(s, summary, events)
     if s["stops"]:
         summary["alerts"].insert(0, "停止中 " + "・".join(s["stops"]) + "。表示は直近の照合結果")
     if summary["as_of"] < now()[:10]:

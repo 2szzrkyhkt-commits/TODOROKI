@@ -153,6 +153,11 @@ def snapshot(folder, document):
         from ledger import location
         location(folder)
         data["continuity"] = load(supplemental)
+    personnel = folder / "personnel.json"
+    if personnel.exists() or personnel.is_symlink():
+        from ledger import location
+        location(folder)
+        data["personnel"] = load(personnel)
     history = folder / "history.json"
     if history.exists() or history.is_symlink():
         from history import reconcile
