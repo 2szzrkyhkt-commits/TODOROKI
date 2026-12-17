@@ -16,7 +16,7 @@ LESSON = {"topic", "cause", "impact", "fix", "prevention", "test"}
 
 
 def basis(data):
-    return digest({k: v for k, v in data.items() if k != "continuity"})
+    return digest({k: v for k, v in data.items() if k not in ("continuity", "personnel")})
 
 
 def fields(obj, names):

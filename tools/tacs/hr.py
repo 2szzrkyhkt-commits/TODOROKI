@@ -250,11 +250,16 @@ def evaluate(employee_id, records, reviewer):
                 or any(type(p) is not int or not 0 <= p <= w for p, w in zip(points, WEIGHTS))):
             return hold("配点別の根拠不足")
         sums.update(dict(enumerate(points)))
-    score = sum(sums.values()) // len(records)
+    return aggregate(sums, len(records))
+
+
+def aggregate(sums, count):
+    """Shared rounding and grade boundaries after the caller validates eligibility."""
+    score = sum(sums.values()) // count
     grade = next(g for threshold, g in zip((90, 80, 70, 60, 0), "SABCD") if score >= threshold)
-    return {"score": score, "grade": grade, "stop": False, "count": len(records),
+    return {"score": score, "grade": grade, "stop": False, "count": count,
             "reason": "教育・役割変更・統合・停止を検討" if score < 70 else "独立確認済み",
-            "averages": [round(sums[i] / len(records), 2) for i in range(len(WEIGHTS))]}
+            "averages": [round(sums[i] / count, 2) for i in range(len(WEIGHTS))]}
 
 
 # Read-only card fields, derived even for a ledger created by an older version.
