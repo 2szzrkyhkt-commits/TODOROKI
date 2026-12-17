@@ -6,6 +6,8 @@ import continuity
 import finance
 import hr
 import hr_evidence
+import review5
+from copy import deepcopy
 import investment
 from intake import JST, canonical, compare, digest, now, require, safe
 
@@ -189,7 +191,7 @@ def run(ledger, data, revision=None):
         require(sum(e["action"] == "受付" and e["time"][:10] == now()[:10]
                     for e in history) < LIMIT)
         state["attempts"][token] = state["attempts"].get(token, 0) + 1
-        log("COO", "受付", data["version"], "開始", key)
+        log("COO", "受付", data["version"], "開始", ("HR5:" if "five" in data else "") + key)
         try:
             summary = execute(data, state, log)
         except (ValueError, KeyError, TypeError, IndexError, OverflowError, AttributeError) as exc:
@@ -213,6 +215,11 @@ def run(ledger, data, revision=None):
             state["last_observed"] = data["history"]["observed_at"]
             state["last_observed_digest"] = digest(data["history"])
         state.update(report=summary, updated=now(), successful=token, live_ids=list(data["tasks"]))
+        if "five" in data or "five" in state:
+            preview = deepcopy(summary)
+            continuity.project(state, preview)
+            organization = hr_evidence.project(state, preview, history)
+            review5.attach(state, data, organization)
         log("COO", "報告", data["version"], "照合済", digest(summary))
         return True
 
@@ -314,9 +321,14 @@ def view(ledger):
     summary = s["report"]
     summary["continuity"] = continuity.project(s, summary)
     summary["organization"] = hr_evidence.project(s, summary, events)
+    review5.project(s, summary["organization"])
     if s["stops"]:
         summary["alerts"].insert(0, "停止中 " + "・".join(s["stops"]) + "。表示は直近の照合結果")
     if summary["as_of"] < now()[:10]:
         summary["alerts"].insert(0, "過去の資料です。最新状況は未確認")
+    # A digest of one small set of ballots can itself disclose a vote by comparison.
+    for event in events:
+        if event["action"] == "受付" and ("five" in s or event["detail"].startswith("HR5:")):
+            event["detail"] = "受付記録・非公開"
     return dict(summary, staff=staff, stops=s["stops"], events=events[::-1],
                 revision=revision, updated=s["updated"], candidates=candidates)

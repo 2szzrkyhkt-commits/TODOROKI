@@ -223,9 +223,49 @@ function business() {
     ...Object.entries(o.other).map(([k,f]) => fold(k === 'HQ' ? '全社共通' : k,
       el('h3','','月間'), moneyDetails(f.month), el('h3','','週間'), moneyDetails(f.week)))), lines);
 }
+// Single-account view. Never infer restricted scores from present or missing fields.
+function fivePanel(model) {
+  const weights = div('five-weights');
+  for (const [key, weight] of Object.entries(model.weights)) {
+    weights.append(div('', el('small', '', key), el('b', '', weight + '点')));
+  }
+  const columns = ['担当・所属', '業務評価', '推薦昇進', '社内スカウト', '次の確認'];
+  const body = el('tbody');
+  const cards = div('five-cards');
+  const unit = key => state.organization.cards.find(c => c.id === key)?.name || key;
+  for (const item of model.cards) {
+    const cells = [
+      item.uid + '　' + item.role + ' ／ ' + unit(item.division),
+      item.work == null ? '保留' : item.work + '点',
+      (item.recommended ? '推薦あり' : '通常審査') + ' ／ ' +
+        (item.promotion ? item.promotion + '候補' : '候補なし'),
+      item.moves.length ? item.moves.map(unit).join(' ／ ') : '候補なし',
+      item.hold ? '保留・要確認' : item.moves.length > 1 ? 'COOが受入先を比較' :
+        item.moves.length ? '引き継ぎと工数' : item.promotion ? '上位職務の検査' : '実績と根拠'
+    ];
+    const tone = item.hold ? 'warn' : 'badge';
+    body.append(el('tr', '', ...cells.map((v,i) => el('td', i === 4 ? tone : '', v))));
+    cards.append(div('five-card', el('b', '', cells[0]),
+      pairs(Object.fromEntries(columns.slice(1).map((title,i) => [title,cells[i+1]])))));
+  }
+  const table = el('table', 'five-table', el('thead', '',
+    el('tr', '', ...columns.map(title => el('th', '', title)))), body);
+  const chair = model.committees.map(c => row(el('b', '', c.role),
+    el('span', c.decision === '保留' ? 'warn' : 'badge', c.decision),
+    hint(c.targets.length ? c.targets.map(unit).join(' ／ ') : '配属先は未決定')));
+  return div('five',
+    panel('360度評価と逆評価', row(el('span','kicker','参考点の配分'), hint(model.version + '　' + model.day)),
+      weights, hint(model.privacy), hint('逆評価は5点枠にのみ反映。業務評価と職位は変わりません。')),
+    panel('推薦昇進と社内スカウト', hint('推薦は審査のきっかけです。件数による加点はありません。'),
+      ...(model.cards.length ? [table, cards] : [hint('今回の対象はありません。')])),
+    panel('採用委員会', hint('5席中4席以上と受入先・独立監査の賛成が必要です。最終決裁はCEOが行います。'),
+      ...(chair.length ? chair : [hint('審査中の新職務はありません。')])));
+}
+
 function talent() {
   const o = state.organization;
   organizationHeader('人事候補と個体別評価');
+  if (o.five) content.append(fivePanel(o.five));
   const tally = p => p.score == null ? '保留' : p.grade + '　' + p.score + '点';
   const wait = panel('審査とCEO判断',hint('異動案はCHRO審査、COO調整、独立監査を経てCEOが決裁します。昇進の決裁もCEOが行います。'));
   const matters = [];
