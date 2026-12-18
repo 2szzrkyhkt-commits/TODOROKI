@@ -15,14 +15,14 @@ import {readCanonicalTreasury} from '../../equity/treasury-common-feed.js';
 
 const clock = time => () => new Date(time);
 const req = () => new Request('https://example.test/api/treasury-10y');
-const point = (period,value,ts,source='2026-12-04 15:00:00-06')=>({
+const point = (period,value,ts,source='2026-12-04 15:16:00-06')=>({
  period,value,status:value===null?'not_available':'available',retrievedAt:ts,updatedAt:ts,sourceUpdatedAt:source
 });
 function packet(period,value,ts,source){
  return {id:'FRED-DGS10',unit:'percent',job:'source:FRED-DGS10',lastSuccessAt:ts,lastAttemptAt:ts,failures:0,
  points:[point(period,value,ts,source)]};
 }
-const S1='2026-12-04T21:10:00.000Z',S2='2026-12-04T21:20:00.000Z',S3='2026-12-04T21:30:00.000Z';
+const S1='2026-12-04T21:17:00.000Z',S2='2026-12-04T21:22:00.000Z',S3='2026-12-04T21:30:00.000Z';
 const A1='2026-12-04T22:00:00.000Z',A2='2026-12-04T22:01:00.000Z',A3='2026-12-04T22:02:00.000Z';
 function deferred(){let resolve;const promise=new Promise(r=>resolve=r);return {promise,resolve};}
 function fixture(t){
@@ -59,7 +59,7 @@ function fixture(t){
    if(gate)await gate.promise;
    if(src instanceof Error)throw src;
    return Response.json(src);
-  },clock(time));
+  },typeof time==='function'?time:clock(time));
   return response.json();
  };
  const state=()=>connections[0].prepare('SELECT * FROM treasury_dgs10_state').get();
@@ -85,7 +85,7 @@ test('parallel network completion: older observation completes after latest; onl
 test('parallel same observation revision: later retrieval wins and late earlier retrieval is not archived',async t=>{
  const f=fixture(t),gate=deferred();
  const old=f.api(0,packet('2026-12-03',4.7,S1),A1,gate);
- const recent=await f.api(1,packet('2026-12-03',4.8,S2,'2026-12-04 15:15:00-06'),A2);
+ const recent=await f.api(1,packet('2026-12-03',4.8,S2,'2026-12-04 15:20:00-06'),A2);
  assert.equal(recent.valuationEligible,true);
  gate.resolve();const rejected=await old;
  assert.equal(rejected.valuationEligible,false);
@@ -108,7 +108,7 @@ test('transactional rollback across D1-like batch: state and history unchanged w
 
 test('correction roundtrip A→B→A must preserve all three accepted change events',async t=>{
  const f=fixture(t);
- for(const [v,ts,at,pub] of [[4.7,S1,A1,'2026-12-04 15:00:00-06'],[4.8,S2,A2,'2026-12-04 15:15:00-06'],[4.7,S3,A3,'2026-12-04 15:25:00-06']]){
+ for(const [v,ts,at,pub] of [[4.7,S1,A1,'2026-12-04 15:16:00-06'],[4.8,S2,A2,'2026-12-04 15:20:00-06'],[4.7,S3,A3,'2026-12-04 15:25:00-06']]){
   assert.equal((await f.api(0,packet('2026-12-03',v,ts,pub),at)).valuationEligible,true);
  }
  assert.equal(f.state().annual_percent,4.7);
@@ -159,9 +159,9 @@ test('duplicate accepted version is idempotent despite repeated GET requests', a
 });
 test('source metadata cannot regress even on a newer observation date', async t=>{
  const f=fixture(t);
- const initial=await f.api(0,packet('2026-12-03',4.8,S2,'2026-12-04 15:15:00-06'),A1);
+ const initial=await f.api(0,packet('2026-12-03',4.8,S2,'2026-12-04 15:20:00-06'),A1);
  assert.equal(initial.valuationEligible,true);
- const rejected=await f.api(1,packet('2026-12-04',4.9,S3,'2026-12-04 15:00:00-06'),A2);
+ const rejected=await f.api(1,packet('2026-12-04',4.9,S3,'2026-12-04 15:16:00-06'),A2);
  assert.equal(rejected.valuationEligible,false);
  assert.equal(rejected.failureCode,'older_observation');
  assert.equal(f.state().annual_percent,4.8);
@@ -200,4 +200,15 @@ test('actual parallel worker threads contend on one SQLite WAL DB; one same-rele
   assert.equal(sql.prepare('SELECT COUNT(*) n FROM treasury_dgs10_canonical_versions').get().n,1);
   assert.equal(sql.prepare('SELECT COUNT(*) n FROM treasury_dgs10_failure_events').get().n,1);
  }finally{await Promise.all(workers.map(w=>w.terminate()));}
+});
+
+test('expiry crossing while D1 persistence runs must fail closed even if fetched before cutoff',async t=>{
+ const f=fixture(t);
+ const times=['2026-12-07T21:14:59.990Z','2026-12-07T21:14:59.999Z','2026-12-07T21:15:00.001Z'];
+ let call=0;
+ const now=()=>new Date(times[Math.min(call++,times.length-1)]);
+ const result=await f.api(0,packet('2026-12-03',4.7,S1),now);
+ assert.equal(result.valuationEligible,false);
+ assert.equal(result.percent,null);
+ assert.notEqual(result.status,'current');
 });

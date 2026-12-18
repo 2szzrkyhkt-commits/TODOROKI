@@ -232,6 +232,10 @@ export async function treasuryYieldApi(request, env, fetchImpl = fetch, now = ()
       failureCode = 'storage_unavailable';
       throw new Error('Canonical rate has not been persisted');
     }
+    if(canonical&&!(Date.parse(current.validUntil)>now().getTime())){
+      failureCode='expired_during_request';
+      throw new Error('Canonical rate expired during persistence');
+    }
     const previous = current.previous ? {
       date: current.previous.observationDate,
       percent: current.previous.annualPercent

@@ -51,6 +51,14 @@ export function expectedRelease(now) {
  // provider publication metadata for that date exists, rather than guessing.
  return onOrBefore(Number(p.hour)*60+Number(p.minute)>=915?today:priorDay(today));
 }
+function scheduledCutoff(day){
+ if(!day)return null;
+ for(const hour of [20,21]){
+  const ms=Date.parse(day+'T'+hour+':15:00Z'),p=chicagoParts(new Date(ms));
+  if(p.year+'-'+p.month+'-'+p.day===day&&p.hour==='15'&&p.minute==='15')return ms;
+ }
+ return null;
+}
 function nextReleaseCutoff(now) {
  const today=chicagoDate(now);
  for(let i=0;i<8;i++){
@@ -103,7 +111,7 @@ export function readCanonicalTreasury(data, now = new Date()) {
     (!knownDay(p.period)||isReleaseDay(p.period)));
   const validUntil=Math.min(nextReleaseCutoff(now),last+96*3600000,publication+7*86400000);
   const fresh=Boolean(validUntil>now.getTime()&&expected&&expectedObservation&&
-    chicagoDate(new Date(publication))>=expected&&result.observationDate>=expectedObservation&&
+    scheduledCutoff(expected)!==null&&publication>=scheduledCutoff(expected)&&result.observationDate>=expectedObservation&&
     now-last<96*3600000&&now-publication<7*86400000);
   const status=data.failures>0?'collector_failed':unknownMissing?'nonpublication_unverified':fresh?'current':'freshness_unverified';
   return {...result, fetchedAt:data.lastSuccessAt, sourceUpdatedAt:new Date(publication).toISOString(),
