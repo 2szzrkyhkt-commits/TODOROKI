@@ -86,7 +86,7 @@ def sheets(ledger):
         start = c["onboarding"]
         issue(c,"採用",dict(現職="新規職務",希望先=unit(c["target"]),理由=c["gap"],
             提案と版=c["run"]+" ／ "+c["hash"][:12],業務評価と参考点="実績なし。多面評価は対象外",
-            審査根拠=f'標準5課題 {c["exam"]["score"]}点 ／ 5席中{c["yes"]}席賛成',
+            審査根拠=f'標準5課題 {c["exam"]["score"]}点 ／ {c["attendees"]}席中{c["yes"]}席賛成',
             反対意見=join(c["dissent"]),不足と再確認=join(c["issues"]),
             費用と品質=amount(c["cost"])+" ／ "+start["pass_rule"],
             範囲と指導役=join([start["scope"],start["mentor"]]),

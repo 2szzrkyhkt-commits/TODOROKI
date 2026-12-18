@@ -54,7 +54,7 @@ class Feedback(Fixtures):
         private,org=split_data(self.db,d)
         score=private["cases"][0]["review"]
         self.assertEqual(90,score["total"])
-        self.assertEqual([90,80,90,100,80,100],[score["components"][k] for k in r.WEIGHTS])
+        self.assertEqual([90,80,90,100,81,100],[score["components"][k] for k in r.WEIGHTS])
         self.assertEqual(org["people"][0]["latest"]["score"],90)
         self.assertEqual(self.db.read()[0]["marks"],[])
         self.assertEqual(len(self.db.read()[0]["roles"]),36)
@@ -85,7 +85,7 @@ class Feedback(Fixtures):
 
     def test_equal_weight_by_person_and_round_once(self):
         g={"上司":[[1,1,0,0,0]],"同僚":[[0]*5,[1]*5,[2]*5],
-           "部下":[[1]*5,[2]*5,[3]*5],"監査":[[2,1,2,1,1]],"他部署":[[3]*5]}
+           "部下":[[1]*7,[2]*7,[3]*7],"監査":[[2,1,2,1,1]],"他部署":[[3]*5]}
         self.assertEqual(r.scores(85,g,True)["total"],65.8)
         self.assertEqual(r.tenth(Fraction(1235,100)),12.4)
         g["部下"][0][2]=None
@@ -120,7 +120,7 @@ class Feedback(Fixtures):
         sim.refresh(d)
         self.assertIn("同一モデル",str(self.case(d)["issues"]))
         for item in nominate(d)["ratings"][-2:]:
-            item["answers"]=[0]*5
+            item["answers"]=[0]*len(r.ITEMS[item["relation"]])
         self.assertIn("低評価",str(self.case(d)["issues"]))
 
     def test_A7_recusal_repeat_origin_stale_work(self):

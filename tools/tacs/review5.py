@@ -15,18 +15,20 @@ from continuity import fields
 from hr_evidence import OFFICE, ROLES, INDEPENDENT, token, detail
 from intake import require, digest
 
-VERSION = "HR5-1"
+VERSION = "HR5-2"
 WEIGHTS = {"実績": 50, "上司": 15, "同僚": 10, "他部署": 10, "逆評価": 5, "監査": 10}
 MINIMUM = {"上司": 1, "同僚": 2, "他部署": 1, "部下": 3, "引継先": 1, "監査": 1}
 ITEMS = {
-    "上司": ("目標", "優先順位", "例外判断", "報告", "改善の定着"),
-    "同僚": ("協力", "知識共有", "異常の早期共有", "手戻り削減", "再利用"),
-    "他部署": ("利用性", "要件適合", "問題解決", "応答", "再利用"),
-    "部下": ("指示", "負荷配分", "異論への対応", "育成", "誤りの修正"),
+    "上司": ("職務遂行能力", "成果物の品質", "指令遵守能力", "費用対効果", "失敗からの改善能力"),
+    "同僚": ("部門間連携", "情報の正確性", "問題解決能力", "改善提案能力", "成果物の品質"),
+    "他部署": ("成果物の品質", "情報の正確性", "問題解決能力", "部門間連携", "費用対効果"),
+    "部下": ("指令の明確性", "意思決定の合理性", "業務配分の適切性", "部下の能力活用",
+           "問題発生時の対応", "権限の適切な行使", "組織全体への貢献"),
     "引継先": ("目的", "手順", "残件", "再現", "再利用"),
-    "監査": ("追跡", "再現", "差異説明", "是正", "再検査"),
+    "監査": ("情報の正確性", "成果物の品質", "指令遵守能力", "法令・規則の遵守", "失敗からの改善能力"),
 }
-CHAIRS = ("人事", "受入", "他事業部", "技術", "独立監査")
+CHAIRS = ("人事", "受入", "経営戦略", "技術", "独立監査")
+CORE_CHAIRS = set(CHAIRS) - {"技術"}
 VOTES = ("賛成", "再試験", "反対", "判断保留")
 SIGNALS = ("報復疑い", "強要疑い", "重大違反疑い", "安全申告", "監査不一致")
 NEXT = dict(L1="L2", L2="L3", L3="L4", L4="L5")
@@ -122,7 +124,10 @@ class Panel:
         require(not self.used & self.blocked)
         self.alerts = defaultdict(set)
         self.subjects = {}
-        self.nominations = set()
+        # Submitted recommendation pairs are retained across packet dates, keyed by
+        # the attested actor rather than seat/role. Never erase a reciprocal concern.
+        self.nominations = {tuple(pair) for pair in old.get("nomination_pairs", [])}
+        current_nominations = set()
         self.queue = []
         self.holds = set(old.get("holds", []))
         self.hold_actors = set(old.get("hold_actors", []))
@@ -152,7 +157,17 @@ class Panel:
             self.claim(c["case"])
             for r in series(c["nominations"]):
                 self.person(r["by"])
-                self.nominations.add((self.ident[r["by"]],self.ident[s]))
+                pair = (self.ident[r["by"]],self.ident[s])
+                if pair[0] != pair[1]:
+                    current_nominations.add(pair)
+        self.nominations.update(current_nominations)
+        require(len(self.nominations) <= 20000)
+        reciprocal = {actor for a,b in current_nominations if (b,a) in self.nominations for actor in (a,b)}
+        self.hold_actors.update(reciprocal)
+        self.holds.update(uid for uid,actor in self.actors.items() if actor in reciprocal)
+        for seat,actor in self.ident.items():
+            if actor in reciprocal:
+                self.alerts[seat].add("相互推薦を再検査")
 
     def person(self, seat):
         require(seat in self.ident)
@@ -190,7 +205,9 @@ class Panel:
         elif role == "部下":
             require(ROLES[reviewer["role"]]["boss"] == subject["role"])
         elif role == "他部署":
-            require(not same and reviewer["division"] not in subject["joint"])
+            require(not same and reviewer["division"] not in subject["joint"]
+                    and subject["division"] not in reviewer["joint"]
+                    and not set(reviewer["joint"]) & set(subject["joint"]))
         elif role == "同僚":
             require(same and reviewer["role"] != ROLES[subject["role"]]["boss"]
                     and ROLES[reviewer["role"]]["boss"] != subject["role"])
@@ -243,9 +260,10 @@ class Panel:
 
     def promotion(self, c, p, issues):
         endorsements = []
+        nominated_by = set()
         for item in c["nominations"]:
             exact(item, "by relation ref run output job verified proof conflict behavior effect target concern reuse")
-            require(item["relation"] in RELATIONS-{"監査","引継先"} and NEXT.get(p["level"])
+            require(item["relation"] in {"上司","同僚","他部署"} and NEXT.get(p["level"])
                     and item["target"] == NEXT[p["level"]])
             for key in ("behavior","effect","concern"):
                 detail(item[key])
@@ -257,6 +275,10 @@ class Panel:
                         self.ident.get(self.works[item["ref"]]["auditor"])}:
                 issues.add("推薦者と監査の兼務")
                 continue
+            if who in nominated_by:
+                issues.add("同一推薦者の重複")
+                continue
+            nominated_by.add(who)
             if (owner,who) in self.nominations:
                 issues.add("相互推薦を再検査")
             if item["relation"] == "他部署" and p["track"] == "専門":
@@ -390,10 +412,10 @@ class Panel:
 
     def committee(self,c):
         exact(c, "case role run hash trial target author sponsors final alternatives need duplicate unresolved "
-              "conflict votes proof cost onboarding")
+              "conflict votes proof cost onboarding technical_required")
         self.claim(c["case"])
         self.claim(c["proof"])
-        flags(c,"need duplicate unresolved conflict")
+        flags(c,"need duplicate unresolved conflict technical_required")
         require(c["target"] in divisions.DIVISIONS)
         require(c["cost"] is None or type(c["cost"]) is int and 0 <= c["cost"] <= 10**12)
         exact(c["onboarding"],"scope mentor first pass_rule exit_rule")
@@ -432,13 +454,14 @@ class Panel:
             suitable = {
                 "人事":vr in ("CHRO","REVIEW","TRAIN"),
                 "受入":voter["division"]==c["target"],
-                "他事業部":voter["division"] not in (c["target"],"HQ"),
+                "経営戦略":vr in ("CSO","PLAN","RESEARCH"),
                 "技術":vr in ("QA","CTO","DATA","DEV","ENGINEER"),
                 "独立監査":vr in OFFICE,
             }
             if (not suitable[chair] or not self.clear(voter) or not v["sealed"] or v["conflict"]
                     or v["critical"] or self.ident[v["by"]] in voters
-                    or self.ident[v["by"]] in {self.ident[k] for k in exclusions}):
+                    or self.ident[v["by"]] in {self.ident[k] for k in
+                                               [*exclusions,trial["auditor"],trial["evaluator"]]}):
                 reasons.append("委員の独立性・適格性・重大指摘")
             voters.add(self.ident[v["by"]])
             if v["reason"] is None:
@@ -446,8 +469,11 @@ class Panel:
             else:
                 detail(v["reason"])
             votes[chair]=v
-        if set(votes) != set(CHAIRS):
-            reasons.append("欠席")
+        required = set(CHAIRS) if c["technical_required"] else CORE_CHAIRS
+        if not required <= votes.keys():
+            reasons.append("必須委員の欠席")
+        if c["cost"] is None:
+            reasons.append("維持管理費用未確認")
         if any(v["choice"]=="判断保留" for v in votes.values()):
             reasons.append("委員判断保留")
         if not all(c["alternatives"].values()):
@@ -466,7 +492,7 @@ class Panel:
         else:
             decision = "採用候補・承認待ち"
         return dict(case=c["case"],uid=trial["uid"],role=role,target=target,run=c["run"],
-                    hash=c["hash"],yes=len(yes),decision=decision,issues=sorted(set(reasons)),
+                    hash=c["hash"],yes=len(yes),attendees=len(votes),decision=decision,issues=sorted(set(reasons)),
                     dissent=[v["reason"] for v in votes.values() if v["choice"]!="賛成"],
                     cost=c["cost"],gap=trial["gap"],exam=request["tests"][target],onboarding=c["onboarding"])
 
@@ -512,6 +538,7 @@ def attach(state, data, organization):
     state["five"]=dict(report=report,pending=sorted(pending),proofs=sorted(panel.used),fingerprint=fingerprint,
                        holds=sorted(panel.holds),hold_actors=sorted(panel.hold_actors),
                        actors=panel.actors,rounds=sorted(panel.rounds),
+                       nomination_pairs=[list(pair) for pair in sorted(panel.nominations)],
                        day=data["as_of"],proposals=state["personnel"]["proposals"],current=True)
 
 
@@ -526,7 +553,7 @@ def project(state, org):
             p.update(promotion=None,moves=[],gate="要再確認・候補保留",eligible=False)
     for box in org["cards"]:
         box["leaders"] = [u for u in box["leaders"] if u not in protected]
-    if not stored["current"] or not org["current"]:
+    if not stored["current"] or not org["current"] or stored["report"]["version"] != VERSION:
         for t in org["trials"]:
             t["targets"]=[]
         for p in org["people"]:

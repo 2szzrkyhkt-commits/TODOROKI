@@ -244,12 +244,38 @@ def propose(ledger, gap):
                                 "expires": date.fromisoformat(now()[:10]).toordinal()+7})
 
 
+def committee_ready(state, events, organization=None):
+    """Return CEO-reviewable test allocations, never an approval or execution.
+    Legacy isolated mock ledgers may still demonstrate the pre-HR5 lifecycle.
+    Actual records or a ledger that has enrolled in HR5 require committee clearance.
+    """
+    report = state.get("report", {})
+    if state["stops"] or report.get("mode") not in ("模擬", "実資料"):
+        return set()
+    pending = {c["role"]["id"] for c in state["candidates"] if c["status"] == "承認待ち"
+               and c["expires"] >= date.fromisoformat(now()[:10]).toordinal()}
+    if report["mode"] == "模擬" and "five" not in state:
+        return pending
+    if report["mode"] == "実資料" and report["as_of"] != now()[:10]:
+        return set()
+    if organization is None:
+        summary = deepcopy(report)
+        continuity.project(state, summary)
+        organization = hr_evidence.project(state, summary, events)
+        review5.project(state, organization)
+    panel = organization.get("five", {})
+    if panel.get("version") != review5.VERSION:
+        return set()
+    return pending & {row["role"] for row in panel["committees"]
+                      if row["decision"] == "採用候補・承認待ち" and row["targets"]}
+
+
 def control(ledger, command):
     require(set(command) == {"action", "target", "reason", "revision"})
     action, target = command["action"], command["target"]
     reason = safe(command["reason"], 80)
     require(type(command["revision"]) is int)
-    with ledger.change(command["revision"]) as (s, _, log):
+    with ledger.change(command["revision"]) as (s, events, log):
         if action in ("stop", "resume"):
             require(target in {"ALL", *[p[k] for p in s["roles"] for k in ("id", "dept")]})
             require((action == "resume") == (target in s["stops"]))
@@ -264,6 +290,7 @@ def control(ledger, command):
             require(len(match) == 1 and match[0]["status"] == "承認待ち")
             c = match[0]
             if action == "accept":
+                require(target in committee_ready(s, events))
                 require(c["expires"] >= date.fromisoformat(now()[:10]).toordinal())
                 require(digest(c["role"]) == c["hash"])
                 hr.validate_candidate(c["role"], s["roles"])
@@ -322,6 +349,9 @@ def view(ledger):
     summary["continuity"] = continuity.project(s, summary)
     summary["organization"] = hr_evidence.project(s, summary, events)
     review5.project(s, summary["organization"])
+    ready = committee_ready(s, events, summary["organization"])
+    for c in candidates:
+        c["accept_ready"] = c["id"] in ready
     if s["stops"]:
         summary["alerts"].insert(0, "停止中 " + "・".join(s["stops"]) + "。表示は直近の照合結果")
     if summary["as_of"] < now()[:10]:

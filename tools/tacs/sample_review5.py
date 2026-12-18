@@ -60,7 +60,7 @@ def employee(manager=False,n=10,score=90,level="L2"):
     w=h["work"][-1]
     work={key:w[key] for key in ("ref","run","output","job")}
     def rate(actor,kind,value=12):
-        row=[3,3,3,3,value-12]
+        row=[3,3,3,3,value-12] if kind != "部下" else [3,3,3,3,2,2,1]
         c["ratings"].append(dict(by=actor+"-V1",relation=kind,verified=True,conflict=False,**work,
                                proof="RATE-"+actor,origin="PROC-"+actor,answers=row,instruction=None))
     rate("BOSS","上司")
@@ -108,7 +108,7 @@ def committee(db, critical=False):
     c=dict(case="CASE-02",role="CAPTION",hash=trial["hash"],trial="TRIAL-1",target="D4",
            run=hr_evidence.proposal_runs(events)["CAPTION"],author="AUTHOR-V1",sponsors=["BOSS-V1"],
            final="FINAL-V1",alternatives=dict(transfer=True,joint=True,education=True,improve=True),
-           need=True,duplicate=False,conflict=False,unresolved=False,proof="RECRUIT-1",cost=0,
+           need=True,duplicate=False,conflict=False,unresolved=False,proof="RECRUIT-1",cost=0,technical_required=True,
            onboarding=dict(scope="模擬字幕",mentor="編集担当",first="配属翌日",pass_rule="時間一致",exit_rule="不一致で終了"),
            votes=[])
     for chair,key in zip(r.CHAIRS,("HR-SEAT","CLIENT","OUTSIDE","QUALITY","VETO")):

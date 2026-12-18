@@ -258,7 +258,7 @@ function fivePanel(model) {
       weights, hint(model.privacy), hint('逆評価は5点枠にのみ反映。業務評価と職位は変わりません。')),
     panel('推薦昇進と社内スカウト', hint('推薦は審査のきっかけです。件数による加点はありません。'),
       ...(model.cards.length ? [table, cards] : [hint('今回の対象はありません。')])),
-    panel('採用委員会', hint('5席中4席以上と受入先・独立監査の賛成が必要です。最終決裁はCEOが行います。'),
+    panel('採用委員会', hint('必須4席（技術委員は必要時に追加）。4席の場合は全員、5席の場合は4席以上かつ受入先・独立監査の賛成が必要です。最終決裁はCEOが行います。'),
       ...(chair.length ? chair : [hint('審査中の新職務はありません。')])));
 }
 
@@ -339,7 +339,7 @@ function org() {
       pairs({'社員ID':c.id,'担当案':c.duty,'版':c.version,'模擬試験': training
         ? display(training.total) + '件中、教育前 ' + display(training.before) + '件 → 教育後 ' + display(training.after) + '件合格' : unknown}),
       training?.cause ? hint('改善前の問題　' + training.cause) : null,
-      isWaiting(c) ? div('actions', btn(actionNames.accept, () => ask('accept', c.id), 'primary'),
+      isWaiting(c) ? div('actions', c.accept_ready ? btn(actionNames.accept, () => ask('accept', c.id), 'primary') : hint('採用委員会の審査・対象版の確認待ち'),
         btn(actionNames.reject, () => ask('reject', c.id))) : null,
       fold('履歴', eventList(state.events.filter(e => e.target === c.id)))));
   }
