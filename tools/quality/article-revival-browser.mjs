@@ -37,6 +37,38 @@ try {
       try { await route.fulfill({path:/\.[a-z]+$/i.test(path) ? path : path+'.html',contentType:type}); }
       catch { await route.fulfill({status:404}); }
     });
+    if (local && process.env.GITHUB_EVENT_NAME === 'pull_request' && !sparse) {
+      const guide = await context.newPage();
+      for (const w of (width === 390 ? [320,375,390] : [width])) {
+        await guide.setViewportSize({width:w,height:900});
+        await guide.goto(origin+'/boki-roadmap-2027');
+        const result = await guide.evaluate(async () => {
+          const image = document.querySelector('article img');
+          await image.decode();
+          const p = image.nextElementSibling;
+          return {
+            fits:document.documentElement.scrollWidth <= innerWidth,
+            image:image.naturalWidth, below:p.getBoundingClientRect().top >= image.getBoundingClientRect().bottom,
+            clear:getComputedStyle(p).clear, float:getComputedStyle(image).float,
+            links:[...document.querySelectorAll('article a')].every(a=>a.origin===location.origin),
+            tables:document.querySelectorAll('article table').length
+          };
+        });
+        assert.deepEqual(result,{fits:true,image:1200,below:true,clear:'both',float:'none',links:true,tables:5});
+        console.log('Bookkeeping roadmap layout OK', w);
+      }
+      if (width === 390) {
+        await guide.locator('article a[href="#practice"]').click();
+        await guide.locator('article a[href="/boki1#learn"]').click();
+        await guide.locator('#search').fill('回収と売上を分ける');
+        await guide.getByText('回収と売上を分ける',{exact:true}).first().waitFor({state:'visible'});
+        await guide.locator('button[data-view="quiz"]').click();
+        await guide.locator('#quiz-search').fill('売掛金');
+        assert.match(await guide.locator('#quiz-count').innerText(),/[1-9]\d*問/);
+        console.log('Bookkeeping roadmap practice OK');
+      }
+      await guide.close();
+    }
     const page = await context.newPage();
     const errors = [];
     page.on('pageerror',error => errors.push(error.message));

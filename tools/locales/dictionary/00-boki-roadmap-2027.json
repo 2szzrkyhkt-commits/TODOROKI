@@ -1,0 +1,870 @@
+{
+ "2027年版｜社会人の簿記独学ロードマップ！3級・2級・1級の勉強法と費用": [
+  "Nissho Bookkeeping 2027 for working adults: study plans and costs for Grades 3, 2 and 1",
+  "Contabilidad Nissho 2027 para trabajadores: estudio y costes de los niveles 3, 2 y 1",
+  "Contabilidade Nissho 2027 para quem trabalha: estudo e custos dos níveis 3, 2 e 1",
+  "2027年在职自学日商簿记：3级、2级、1级学习方法和费用",
+  "2027年在職自學日商簿記：3級、2級、1級學習方法和費用"
+ ],
+ "2027年の日商簿記を週5時間で始める社会人へ。3級から1級の勉強時間、統一試験の日程、ネット試験の休止期間、4月の出題変更、受験料と無料教材の使い方を紹介します。": [
+  "Start Nissho Bookkeeping with five hours a week. Compare study time, 2027 exam dates, CBT breaks, April changes, fees and free resources.",
+  "Empieza con cinco horas semanales. Compara tiempos, fechas de 2027, pausas del examen digital, cambios de abril, tasas y recursos gratuitos.",
+  "Comece com cinco horas semanais. Compare prazos, datas de 2027, pausas da prova digital, mudanças de abril, taxas e recursos gratuitos.",
+  "每周用5小时入门。比较各级学习时间、2027年统考日期、机考暂停期、4月调整、报名费和免费教材。",
+  "每週用5小時入門。比較各級學習時間、2027年統考日期、電腦考試暫停期、4月調整、報名費和免費教材。"
+ ],
+ "簿記独学ガイド": [
+  "Bookkeeping guide",
+  "Guía de contabilidad",
+  "Guia de contabilidade",
+  "簿记自学指南",
+  "簿記自學指南"
+ ],
+ "冬の朝、開いた帳簿と鉛筆、取引の伝票と硬貨": [
+  "An open ledger, pencil, slips and coins on a winter morning",
+  "Libro abierto, lápiz, comprobantes y monedas en una mañana de invierno",
+  "Livro aberto, lápis, comprovantes e moedas numa manhã de inverno",
+  "冬日早晨的账簿、铅笔、凭证和硬币",
+  "冬日早晨的帳簿、鉛筆、憑證和硬幣"
+ ],
+ "1月から週5時間取れるなら、まずは6月13日の3級を目標にしましょう。20週で100時間。2月28日までの約8週では40時間ほどなので、初めての決算問題にも落ち着いて取り組める日程を選びます。": [
+  "With five hours a week from January, aim for Grade 3 on June 13. That gives you 100 hours in 20 weeks versus about 40 by February 28, leaving room to practise closing entries.",
+  "Con cinco horas semanales desde enero, apunta al nivel 3 del 13 de junio. Tendrás 100 horas en 20 semanas frente a unas 40 hasta el 28 de febrero, con margen para practicar el cierre.",
+  "Com cinco horas semanais desde janeiro, mire o nível 3 em 13 de junho. São 100 horas em 20 semanas contra cerca de 40 até 28 de fevereiro, com tempo para treinar o encerramento.",
+  "从1月起每周学5小时，建议以6月13日的3级为目标。20周有100小时，到2月28日仅约40小时。多留时间练习结账。",
+  "從1月起每週學5小時，建議以6月13日的3級為目標。20週有100小時，到2月28日僅約40小時。多留時間練習結帳。"
+ ],
+ "日程と休止期間": [
+  "Dates and breaks",
+  "Fechas y pausas",
+  "Datas e pausas",
+  "日期和暂停期",
+  "日期和暫停期"
+ ],
+ "独学の予算": [
+  "Study budget",
+  "Presupuesto",
+  "Orçamento",
+  "自学预算",
+  "自學預算"
+ ],
+ "年間計画": [
+  "Year plan",
+  "Plan anual",
+  "Plano anual",
+  "年度计划",
+  "年度計畫"
+ ],
+ "無料教材で練習": [
+  "Free practice",
+  "Práctica gratis",
+  "Prática gratuita",
+  "免费练习",
+  "免費練習"
+ ],
+ "最初の10分で、売上と入金を分ける": [
+  "First 10 minutes: sales and receipts",
+  "Primeros 10 minutos: ventas y cobros",
+  "Primeiros 10 minutos: vendas e recebimentos",
+  "前10分钟：区分销售和收款",
+  "前10分鐘：區分銷售和收款"
+ ],
+ "営業先に商品を1万円で掛け売りし、翌月に普通預金へ入金されました。売上は何回でしょうか。帳簿に次の2行を書き、右側の科目を見比べてください。売上側の仕訳だけを示し、税は省きます。": [
+  "You sell goods on credit for ¥10,000 and receive payment next month. How many sales? Write these entries and compare the credits. Only the revenue side is shown, ignoring tax.",
+  "Vendes a crédito por ¥10.000 y cobras al mes siguiente. ¿Cuántas ventas hay? Anota los asientos y compara el haber. Solo se muestra el ingreso, sin impuestos.",
+  "Você vende a prazo por ¥10.000 e recebe no mês seguinte. Quantas vendas há? Anote os lançamentos e compare os créditos. Apenas a receita, sem impostos.",
+  "赊销商品1万日元，下月收到银行转账。销售共几次？写下两笔分录，比较贷方。仅列收入部分，忽略税金。",
+  "賒銷商品1萬日圓，下月收到銀行轉帳。銷售共幾次？寫下兩筆分錄，比較貸方。僅列收入部分，忽略稅金。"
+ ],
+ "取引": [
+  "Event",
+  "Hecho",
+  "Evento",
+  "交易",
+  "交易"
+ ],
+ "借方": [
+  "Debit",
+  "Debe",
+  "Débito",
+  "借方",
+  "借方"
+ ],
+ "貸方": [
+  "Credit",
+  "Haber",
+  "Crédito",
+  "贷方",
+  "貸方"
+ ],
+ "販売時": [
+  "Sale",
+  "Venta",
+  "Venda",
+  "销售",
+  "銷售"
+ ],
+ "売掛金 10,000": [
+  "Receivables 10,000",
+  "Clientes 10,000",
+  "Clientes 10,000",
+  "应收账款 10,000",
+  "應收帳款 10,000"
+ ],
+ "売上 10,000": [
+  "Sales 10,000",
+  "Ventas 10,000",
+  "Vendas 10,000",
+  "销售收入 10,000",
+  "銷貨收入 10,000"
+ ],
+ "入金時": [
+  "Payment",
+  "Cobro",
+  "Recebimento",
+  "收款",
+  "收款"
+ ],
+ "普通預金 10,000": [
+  "Bank 10,000",
+  "Banco 10,000",
+  "Banco 10,000",
+  "银行存款 10,000",
+  "銀行存款 10,000"
+ ],
+ "売上は1回。入金で消えるのは、代金を受け取る権利である売掛金です。営業なら未回収額の確認に、経営企画なら利益が出ても現金が足りない理由の説明に使えます。": [
+  "One sale. Payment clears the receivable, your right to collect. Sales teams can track outstanding balances and planners can explain cash shortages despite profits.",
+  "Una venta. El cobro cancela el derecho a cobrar. Ventas puede vigilar saldos pendientes y planificación explicar por qué falta efectivo pese al beneficio.",
+  "Uma venda. O pagamento liquida o direito a receber. Vendas acompanha valores pendentes e o planejamento explica a falta de caixa mesmo com lucro.",
+  "只有一次销售。收款后应收账款结清。销售人员可核对未收款，企划人员可解释盈利却缺现金的原因。",
+  "只有一次銷售。收款後應收帳款結清。業務人員可核對未收款，企劃人員可解釋獲利卻缺現金的原因。"
+ ],
+ "日商簿記は何級から？ 科目と受験料": [
+  "Which grade? Subjects and fees",
+  "¿Qué nivel elegir? Materias y tasas",
+  "Qual nível? Matérias e taxas",
+  "选哪一级？科目和报名费",
+  "選哪一級？科目和報名費"
+ ],
+ "級": [
+  "Grade",
+  "Nivel",
+  "Nível",
+  "级别",
+  "級別"
+ ],
+ "試験科目": [
+  "Subjects",
+  "Materias",
+  "Matérias",
+  "科目",
+  "科目"
+ ],
+ "時間": [
+  "Time",
+  "Duración",
+  "Duração",
+  "时长",
+  "時間"
+ ],
+ "税込受験料": [
+  "Fee incl. tax",
+  "Tasa con impuestos",
+  "Taxa com impostos",
+  "含税报名费",
+  "含稅報名費"
+ ],
+ "商業簿記": [
+  "Commercial bookkeeping",
+  "Contabilidad comercial",
+  "Contabilidade comercial",
+  "商业簿记",
+  "商業簿記"
+ ],
+ "60分": [
+  "60 min",
+  "60 min",
+  "60 min",
+  "60分钟",
+  "60分鐘"
+ ],
+ "3,300円": [
+  "¥3,300",
+  "¥3,300",
+  "¥3,300",
+  "3,300日元",
+  "3,300日圓"
+ ],
+ "商業簿記・工業簿記（原価計算を含む）": [
+  "Commercial and industrial bookkeeping incl. costing",
+  "Contabilidad comercial e industrial con costes",
+  "Contabilidade comercial e industrial com custos",
+  "商业及工业簿记（含成本计算）",
+  "商業及工業簿記（含成本計算）"
+ ],
+ "90分": [
+  "90 min",
+  "90 min",
+  "90 min",
+  "90分钟",
+  "90分鐘"
+ ],
+ "5,500円": [
+  "¥5,500",
+  "¥5,500",
+  "¥5,500",
+  "5,500日元",
+  "5,500日圓"
+ ],
+ "商業簿記・会計学／工業簿記・原価計算": [
+  "Commercial bookkeeping and accounting / Industrial bookkeeping and costing",
+  "Contabilidad comercial y teoría / Industrial y costes",
+  "Contabilidade comercial e teoria / Industrial e custos",
+  "商业簿记与会计学／工业簿记与成本计算",
+  "商業簿記與會計學／工業簿記與成本計算"
+ ],
+ "各90分": [
+  "90 min each",
+  "90 min por parte",
+  "90 min por bloco",
+  "各90分钟",
+  "各90分鐘"
+ ],
+ "8,800円": [
+  "¥8,800",
+  "¥8,800",
+  "¥8,800",
+  "8,800日元",
+  "8,800日圓"
+ ],
+ "年齢・学歴を問わず、どの級からでも受験できます。合格基準は各級とも総得点の70％以上。1級は休憩を挟む前後半の両方を受け、さらに4科目それぞれで40％以上が必要です。": [
+  "Start at any grade regardless of age or education. All require 70% overall. Grade 1 requires both halves with a break and at least 40% in each of four subjects.",
+  "Sin límite de edad o estudios, puedes empezar por cualquier nivel. Se exige un 70% global. El nivel 1 exige ambas partes con descanso y un 40% en cada una de las cuatro materias.",
+  "Qualquer nível é aberto a todas as idades e escolaridades. Exigem-se 70% no total. No nível 1 faça os dois blocos com intervalo e obtenha ao menos 40% em cada uma das quatro matérias.",
+  "年龄学历不限，可直接报考任一级。总分须达到70%。1级须参加中间有休息的两场考试，且四科各达到40%。",
+  "年齡學歷不限，可直接報考任一級。總分須達到70%。1級須參加中間有休息的兩場考試，且四科各達到40%。"
+ ],
+ "2027年の統一試験とネット試験": [
+  "2027 paper and computer exams",
+  "Exámenes en papel y digitales de 2027",
+  "Provas em papel e digitais de 2027",
+  "2027年统考和机考",
+  "2027年統考和電腦考試"
+ ],
+ "統一試験は会場で受ける紙の試験。申込期間は地域で異なるため、約3か月前に受験地の商工会議所で確認しましょう。": [
+  "Paper exams are held at venues. Check local chamber registration dates about three months ahead.",
+  "Las pruebas en papel son presenciales. Consulta los plazos de la cámara local unos tres meses antes.",
+  "As provas em papel são presenciais. Consulte os prazos da câmara local cerca de três meses antes.",
+  "统考为现场笔试。各地报名时间不同，请提前约3个月向当地商工会议所确认。",
+  "統考為現場筆試。各地報名時間不同，請提前約3個月向當地商工會議所確認。"
+ ],
+ "統一試験（日曜）": [
+  "Paper exam (Sun)",
+  "Papel (domingo)",
+  "Papel (domingo)",
+  "统考（周日）",
+  "統考（週日）"
+ ],
+ "実施級": [
+  "Grades",
+  "Niveles",
+  "Níveis",
+  "级别",
+  "級別"
+ ],
+ "ネット試験休止（両端を含む）": [
+  "CBT unavailable, inclusive",
+  "Sin prueba digital, inclusive",
+  "Sem prova digital, inclusive",
+  "机考暂停期（含首尾）",
+  "電腦考試暫停期（含首尾）"
+ ],
+ "2月28日（第175回）": [
+  "Feb 28 (#175)",
+  "28 feb (175)",
+  "28 fev (175)",
+  "2月28日（第175次）",
+  "2月28日（第175次）"
+ ],
+ "2・3級": [
+  "2, 3",
+  "2, 3",
+  "2, 3",
+  "2、3级",
+  "2、3級"
+ ],
+ "2月22日〜3月3日": [
+  "Feb 22–Mar 3",
+  "22 feb–3 mar",
+  "22 fev–3 mar",
+  "2月22日到3月3日",
+  "2月22日至3月3日"
+ ],
+ "年度切替": [
+  "Year change",
+  "Cambio de curso",
+  "Virada de ano letivo",
+  "年度切换",
+  "年度切換"
+ ],
+ "なし": [
+  "None",
+  "Ninguno",
+  "Nenhum",
+  "无",
+  "無"
+ ],
+ "4月1日〜13日": [
+  "Apr 1–13",
+  "1–13 abr",
+  "1–13 abr",
+  "4月1日至13日",
+  "4月1日至13日"
+ ],
+ "6月13日（第176回）": [
+  "Jun 13 (#176)",
+  "13 jun (176)",
+  "13 jun (176)",
+  "6月13日（第176次）",
+  "6月13日（第176次）"
+ ],
+ "1〜3級": [
+  "1–3",
+  "1–3",
+  "1–3",
+  "1至3级",
+  "1至3級"
+ ],
+ "6月7日〜16日": [
+  "Jun 7–16",
+  "7–16 jun",
+  "7–16 jun",
+  "6月7日至16日",
+  "6月7日至16日"
+ ],
+ "11月21日（第177回）": [
+  "Nov 21 (#177)",
+  "21 nov (177)",
+  "21 nov (177)",
+  "11月21日（第177次）",
+  "11月21日（第177次）"
+ ],
+ "11月15日〜24日": [
+  "Nov 15–24",
+  "15–24 nov",
+  "15–24 nov",
+  "11月15日至24日",
+  "11月15日至24日"
+ ],
+ "2・3級のネット試験は自宅受験ではなく、会場のパソコンを使います。休止期間を除き、会場の空席から日時を選べます。1級は統一試験のみ。": [
+  "Grades 2 and 3 use a test centre computer, never a home device. Choose available slots outside breaks. Grade 1 is paper only.",
+  "Los niveles 2 y 3 permiten reservar un ordenador en un centro fuera de las pausas. No se rinde desde casa. El nivel 1 solo en papel.",
+  "Nos níveis 2 e 3, reserve um horário fora das pausas e use o computador do centro. Não há prova em casa. Nível 1 só em papel.",
+  "2、3级机考使用考场电脑，不能在家考。暂停期外按空位预约。1级仅统考。",
+  "2、3級使用考場電腦，不能在家考。暫停期外按空位預約。1級僅統考。"
+ ],
+ "4月に受験範囲が変わります": [
+  "New syllabus in April",
+  "Cambios en abril",
+  "Mudanças em abril",
+  "4月调整考试范围",
+  "4月調整考試範圍"
+ ],
+ "3月31日までは2026年度の区分表。4月1日からは2027年度の確定版です。紙の手形・小切手の扱いが変わり、販売のつど売上原価に振り替える処理が3級に移ります。新リース会計基準への対応でも、2級は借手側に限られます。6月を目指すなら最初から新範囲対応の教材を選びましょう。": [
+  "The 2026 syllabus runs through March 31. From April 1 the final 2027 syllabus changes paper bills and cheques and moves recording cost of sales at each sale to Grade 3. New lease rules cover lessees only at Grade 2. Use updated books for June.",
+  "Hasta el 31 de marzo rige el programa 2026. Desde el 1 de abril cambia el tratamiento de efectos y cheques físicos y el coste por venta pasa al nivel 3. Los nuevos arrendamientos solo cubren al arrendatario en el nivel 2. Para junio usa material actualizado.",
+  "Até 31 de março vale o programa de 2026. Em 1º de abril muda o tratamento de títulos e cheques em papel e o custo por venda passa ao nível 3. No nível 2 a nova norma de arrendamento cobre só o arrendatário. Para junho use material atualizado.",
+  "截至3月31日适用2026年度范围，4月1日起适用2027年度定稿。纸质票据和支票处理有变，逐笔结转销售成本移至3级。新租赁准则在2级仅考承租方。6月考生从一开始就用新版教材。",
+  "截至3月31日適用2026年度範圍，4月1日起適用2027年度定稿。紙本票據和支票處理有變，逐筆結轉銷貨成本移至3級。新租賃準則在2級僅考承租方。6月考生從一開始就用新版教材。"
+ ],
+ "教材と手数料を足すといくら？": [
+  "Books and fees",
+  "Libros y tasas",
+  "Livros e taxas",
+  "教材与手续费",
+  "教材與手續費"
+ ],
+ "ネット試験のインターネット申込では、事務手数料が550円から2027年4月1日正午の申込分より770円になります。基準は申込日時です。会場への直接申込や統一試験の手数料は各窓口で確認してください。": [
+  "The online CBT booking fee rises from ¥550 to ¥770 for bookings from noon on April 1, 2027. Booking time counts. Check direct and paper fees locally.",
+  "La gestión digital del examen por ordenador sube de ¥550 a ¥770 para reservas desde el mediodía del 1 de abril de 2027. Consulta otras vías localmente.",
+  "A taxa de reserva online da prova digital sobe de ¥550 para ¥770 a partir do meio-dia de 1º de abril de 2027. Vale a hora da reserva. Consulte outras taxas no local.",
+  "机考网上报名手续费从2027年4月1日中午起由550日元涨至770日元，以报名时间为准。现场报名和统考请咨询当地。",
+  "電腦考試網路報名手續費從2027年4月1日中午起由550日圓漲至770日圓，以報名時間為準。現場報名和統考請洽當地。"
+ ],
+ "独学の仮予算": [
+  "Example",
+  "Ejemplo",
+  "Exemplo",
+  "自学预算",
+  "自學預算"
+ ],
+ "教材費の例": [
+  "Books",
+  "Libros",
+  "Livros",
+  "教材示例",
+  "教材範例"
+ ],
+ "受験1回を含む計": [
+  "With one exam",
+  "Con un examen",
+  "Com uma prova",
+  "含一次考试",
+  "含一次考試"
+ ],
+ "3級・ネット": [
+  "3 CBT",
+  "3 digital",
+  "3 digital",
+  "3级机考",
+  "3級電腦考試"
+ ],
+ "3,000円": [
+  "¥3,000",
+  "¥3,000",
+  "¥3,000",
+  "3,000日元",
+  "3,000日圓"
+ ],
+ "7,070円": [
+  "¥7,070",
+  "¥7,070",
+  "¥7,070",
+  "7,070日元",
+  "7,070日圓"
+ ],
+ "2級・ネット": [
+  "2 CBT",
+  "2 digital",
+  "2 digital",
+  "2级机考",
+  "2級電腦考試"
+ ],
+ "6,000円": [
+  "¥6,000",
+  "¥6,000",
+  "¥6,000",
+  "6,000日元",
+  "6,000日圓"
+ ],
+ "12,270円": [
+  "¥12,270",
+  "¥12,270",
+  "¥12,270",
+  "12,270日元",
+  "12,270日圓"
+ ],
+ "1級・統一": [
+  "1 paper",
+  "1 papel",
+  "1 papel",
+  "1级统考",
+  "1級統考"
+ ],
+ "18,000円": [
+  "¥18,000",
+  "¥18,000",
+  "¥18,000",
+  "18,000日元",
+  "18,000日圓"
+ ],
+ "26,800円": [
+  "¥26,800",
+  "¥26,800",
+  "¥26,800",
+  "26,800日元",
+  "26,800日圓"
+ ],
+ "教材は1冊1,500円で2冊・4冊・12冊と仮定した計算例です。ネットは改定後の770円込み。統一の申込手数料、交通費、電卓、再受験料は別枠です。6月の3級統一なら教材込みで6,300円に別枠分を足します。": [
+  "Assume 2, 4 or 12 books at ¥1,500 each. CBT includes ¥770. Add paper booking fees, travel, calculator and retakes. June Grade 3 on paper starts at ¥6,300 with books before extras.",
+  "Se suponen 2, 4 o 12 libros a ¥1.500. La prueba digital incluye ¥770. Añade gestión en papel, viajes, calculadora y repeticiones. Nivel 3 en junio en papel: ¥6.300 con libros más extras.",
+  "Supomos 2, 4 ou 12 livros de ¥1.500. A prova digital inclui ¥770. Some taxas da prova em papel, transporte, calculadora e novas tentativas. Nível 3 em junho em papel: ¥6.300 com livros mais extras.",
+  "假设每册1,500日元，各买2、4、12册。机考含新手续费770日元。统考手续费、交通、计算器及重考另计。6月3级统考含书费6,300日元，另加杂费。",
+  "假設每冊1,500日圓，各買2、4、12冊。電腦考試含新手續費770日圓。統考手續費、交通、計算機及重考另計。6月3級統考含書費6,300日圓，另加雜費。"
+ ],
+ "週に何時間なら間に合う？": [
+  "How many hours per week?",
+  "¿Cuántas horas semanales?",
+  "Quantas horas por semana?",
+  "每周学多久？",
+  "每週學多久？"
+ ],
+ "仮の学習量": [
+  "Planned hours",
+  "Horas previstas",
+  "Horas previstas",
+  "假定学时",
+  "假設時數"
+ ],
+ "週5時間": [
+  "5 h/week",
+  "5 h/sem",
+  "5 h/sem",
+  "每周5小时",
+  "每週5小時"
+ ],
+ "週10時間": [
+  "10 h/week",
+  "10 h/sem",
+  "10 h/sem",
+  "每周10小时",
+  "每週10小時"
+ ],
+ "100時間": [
+  "100 h",
+  "100 h",
+  "100 h",
+  "100小时",
+  "100小時"
+ ],
+ "20週": [
+  "20 wk",
+  "20 sem",
+  "20 sem",
+  "20周",
+  "20週"
+ ],
+ "10週": [
+  "10 wk",
+  "10 sem",
+  "10 sem",
+  "10周",
+  "10週"
+ ],
+ "250時間": [
+  "250 h",
+  "250 h",
+  "250 h",
+  "250小时",
+  "250小時"
+ ],
+ "50週": [
+  "50 wk",
+  "50 sem",
+  "50 sem",
+  "50周",
+  "50週"
+ ],
+ "25週": [
+  "25 wk",
+  "25 sem",
+  "25 sem",
+  "25周",
+  "25週"
+ ],
+ "600時間": [
+  "600 h",
+  "600 h",
+  "600 h",
+  "600小时",
+  "600小時"
+ ],
+ "120週": [
+  "120 wk",
+  "120 sem",
+  "120 sem",
+  "120周",
+  "120週"
+ ],
+ "60週": [
+  "60 wk",
+  "60 sem",
+  "60 sem",
+  "60周",
+  "60週"
+ ],
+ "2027年の年間学習ロードマップ": [
+  "Your 2027 study plan",
+  "Plan de estudio 2027",
+  "Plano de estudos para 2027",
+  "2027年学习路线",
+  "2027年學習路線"
+ ],
+ "1〜2月｜3級の仕訳から元帳へ": [
+  "Jan–Feb: journals to ledgers, Grade 3",
+  "Ene–feb: del diario al mayor, nivel 3",
+  "Jan–fev: do diário ao razão, nível 3",
+  "1至2月：3级分录到账簿",
+  "1至2月：3級分錄到總帳"
+ ],
+ "伝票から日付と金額を拾い、現金取引と掛取引を仕訳します。週末は売掛金だけを元帳に集め、未回収額を答え合わせします。": [
+  "Journal cash and credit sales from slips. At weekends post receivables to the ledger and check what remains unpaid.",
+  "Anota ventas al contado y a crédito con sus comprobantes. El fin de semana pasa las cuentas al mayor y revisa lo pendiente.",
+  "Registre vendas à vista e a prazo pelos comprovantes. No fim de semana leve os recebíveis ao razão e confira o saldo.",
+  "按凭证记录现金和赊销交易，周末过账并核对未收款。",
+  "按憑證記錄現金和賒銷交易，週末過帳並核對未收款。"
+ ],
+ "3〜4月｜試算表から決算へ": [
+  "Mar–Apr: trial balance to closing",
+  "Mar–abr: del balance de comprobación al cierre",
+  "Mar–abr: do balancete ao encerramento",
+  "3至4月：试算平衡到结账",
+  "3至4月：試算平衡到結帳"
+ ],
+ "残高を試算表に集め、減価償却などの決算整理を加えます。売掛金は貸借対照表、売上は損益計算書のどこに残るかを指で追ってみましょう。": [
+  "Collect balances, adjust for depreciation and trace receivables to the balance sheet and sales to the income statement.",
+  "Reúne saldos, ajusta la depreciación y localiza clientes en el balance y ventas en resultados.",
+  "Reúna saldos, ajuste a depreciação e localize recebíveis no balanço e vendas no resultado.",
+  "汇总余额，调整折旧，分别在资产负债表和利润表中找出应收账款和销售收入。",
+  "彙總餘額，調整折舊，分別在資產負債表和損益表中找出應收帳款和銷貨收入。"
+ ],
+ "5〜6月｜60分で通して解く": [
+  "May–Jun: 60-minute practice",
+  "May–jun: simulacros de 60 minutos",
+  "Mai–jun: simulados de 60 minutos",
+  "5至6月：60分钟模拟",
+  "5至6月：60分鐘模擬"
+ ],
+ "時間切れと知識不足を分けます。前者なら解く順番を変え、後者なら間違えた仕訳を翌朝もう一度。6月に間に合わなければ休止明けのネット試験も候補です。": [
+  "Separate timing from knowledge gaps. Change task order or redo errors next morning. If June is too soon, consider CBT after the break.",
+  "Distingue falta de tiempo y de conocimientos. Cambia el orden o repite errores al día siguiente. Si junio es pronto, considera la prueba digital tras la pausa.",
+  "Separe falta de tempo e de conteúdo. Mude a ordem ou refaça erros na manhã seguinte. Se junho for cedo, considere a prova digital após a pausa.",
+  "区分超时和知识缺口。前者调整顺序，后者次晨重做。赶不上6月统考可考虑暂停期后的机考。",
+  "區分超時和知識缺口。前者調整順序，後者次晨重做。趕不上6月統考可考慮暫停期後的電腦考試。"
+ ],
+ "7〜12月｜2級の工業簿記を並行する": [
+  "Jul–Dec: add Grade 2 industrial bookkeeping",
+  "Jul–dic: incorpora contabilidad industrial de nivel 2",
+  "Jul–dez: acrescente contabilidade industrial do nível 2",
+  "7至12月：并行学习2级工业簿记",
+  "7至12月：並行學習2級工業簿記"
+ ],
+ "材料から仕掛品、製品、売上原価へと原価を追い、商業簿記は個別決算から連結へ。7月から11月21日まで約20週なら週10時間でも約200時間。250時間を見込むなら年末以降も視野に入れましょう。": [
+  "Trace materials through work in progress to finished goods and cost of sales. Move from separate to consolidated accounts. About 20 weeks until Nov 21 at 10 hours give 200 hours. Allow until year-end or later for 250.",
+  "Sigue materiales, producción en curso, productos y coste de ventas. Pasa de cuentas individuales a consolidadas. Unas 20 semanas hasta el 21 de noviembre a 10 horas dan 200 horas. Para 250 prevé fin de año o después.",
+  "Siga materiais, produção em processo, produtos e custo das vendas. Passe das contas individuais às consolidadas. Cerca de 20 semanas até 21 de novembro a 10 horas dão 200 horas. Para 250 preveja o fim do ano ou depois.",
+  "追踪材料、在产品、产成品和销售成本，从个别报表学到合并。到11月21日约20周，每周10小时也只有约200小时。计划250小时可考虑年底以后。",
+  "追蹤材料、在製品、製成品和銷貨成本，從個別報表學到合併。到11月21日約20週，每週10小時也只有約200小時。計畫250小時可考慮年底以後。"
+ ],
+ "2級を学んだ人の1級対策": [
+  "Grade 1 after Grade 2",
+  "Del nivel 2 al 1",
+  "Do nível 2 ao 1",
+  "2级之后如何准备1级",
+  "2級之後如何準備1級"
+ ],
+ "商業簿記の計算には会計学の理由を一言添え、工業簿記の集計から原価計算の差異分析に進みます。週末は90分ずつ前後半を解き、合計点と各科目の最低点を別々に確認してください。": [
+  "Explain the theory behind each entry and move from cost totals to variance analysis. Practise both 90-minute halves and check the total and each subject separately.",
+  "Explica la teoría de cada asiento y pasa de sumar costes a analizar desviaciones. Practica dos bloques de 90 minutos y revisa total y mínimos por materia.",
+  "Explique a teoria de cada lançamento e avance dos custos à análise de variações. Treine dois blocos de 90 minutos e confira total e mínimos por matéria.",
+  "为分录说明理论依据，从成本汇总到差异分析。分两场各练90分钟，分别核对总分和各科最低分。",
+  "為分錄說明理論依據，從成本彙總到差異分析。分兩場各練90分鐘，分別核對總分和各科最低分。"
+ ],
+ "仕事と両立する週5時間の作り方": [
+  "Fit five hours around work",
+  "Cinco horas junto al trabajo",
+  "Cinco horas junto ao trabalho",
+  "上班族如何安排每周5小时",
+  "上班族如何安排每週5小時"
+ ],
+ "平日4日を30分ずつ、土日を90分ずつにすると合計5時間。残る平日1日は残業の振替用に空けます。忙しい週は新しい章を休み、前週の誤答を1問だけ解き直しましょう。": [
+  "Try 30 minutes on four weekdays and 90 each weekend day. Reserve one weekday for overtime. In busy weeks redo one missed question.",
+  "Prueba 30 minutos cuatro días y 90 el sábado y el domingo. Reserva un día para imprevistos. En semanas difíciles repite un error.",
+  "Tente 30 minutos em quatro dias úteis e 90 no sábado e no domingo. Reserve um dia para imprevistos. Em semanas difíceis refaça uma questão.",
+  "工作日4天各30分钟，周末两天各90分钟，留一天应付加班。忙时重做一道错题。",
+  "工作日4天各30分鐘，週末兩天各90分鐘，留一天應付加班。忙時重做一道錯題。"
+ ],
+ "無料教材を使う3ステップ": [
+  "Three free study steps",
+  "Tres pasos gratuitos",
+  "Três passos gratuitos",
+  "免费学习三步法",
+  "免費學習三步驟"
+ ],
+ "決算書の見方で、売上と現金の行き先を確認する": [
+  "Trace sales and cash in the statements",
+  "Sigue ventas y efectivo en los estados",
+  "Acompanhe vendas e caixa nas demonstrações",
+  "从财报追踪销售和现金",
+  "從財報追蹤銷售和現金"
+ ],
+ "会計公準で、会社と個人のお金を分ける理由を読む": [
+  "Learn why business and personal funds are separate",
+  "Aprende a separar fondos personales y empresariales",
+  "Veja por que separar finanças pessoais e empresariais",
+  "了解企业和个人资金为何分开",
+  "了解企業和個人資金為何分開"
+ ],
+ "簿記1級 学習ノートで「回収と売上を分ける」を検索する": [
+  "Search Grade 1 notes for collecting receivables versus sales",
+  "Busca cobros frente a ventas en los apuntes del nivel 1",
+  "Busque recebimentos e vendas nas notas do nível 1",
+  "在1级笔记搜索收款与销售",
+  "在1級筆記搜尋收款與銷售"
+ ],
+ "「確認問題に挑戦」に切り替え、「売掛金」を検索し、入金時の貸方を答えます。2026年12月18日確認時点で全体に解説194件・確認問題189問。1級向けの補助教材です。各級の全範囲や新年度への完全対応を示す件数ではありません。": [
+  "Switch to exercises and search for receivables. What is credited on collection? On Dec 18, 2026 the Grade 1 supplement had 194 lessons and 189 questions. Full coverage of all grades or the new syllabus is not guaranteed.",
+  "Busca cuentas por cobrar en ejercicios. ¿Qué se abona al cobrar? El 18 de diciembre de 2026 había 194 lecciones y 189 preguntas de apoyo al nivel 1. No implican cobertura total ni actualización completa.",
+  "Busque contas a receber nos exercícios. O que se credita na cobrança? Em 18 de dezembro de 2026 havia 194 lições e 189 questões de apoio ao nível 1. Não garantem cobertura total ou atualização completa.",
+  "在练习中搜索应收账款，回答收款时贷记什么。截至2026年12月18日，1级辅助材料共194篇讲解、189道题，不能代表覆盖所有级别或新版大纲。",
+  "在練習中搜尋應收帳款，回答收款時貸記什麼。截至2026年12月18日，1級輔助教材共194篇講解、189道題，不能代表涵蓋所有級別或新版大綱。"
+ ],
+ "会計の無料PDF 2点": [
+  "Two free accounting PDFs",
+  "Dos PDF gratuitos",
+  "Dois PDFs gratuitos",
+  "两份免费会计PDF",
+  "兩份免費會計PDF"
+ ],
+ "無料PDF一覧": [
+  "Free PDF library",
+  "Biblioteca gratuita",
+  "Biblioteca gratuita",
+  "免费PDF目录",
+  "免費PDF目錄"
+ ],
+ "教材の根拠と利用条件": [
+  "Sources and terms",
+  "Fuentes y condiciones",
+  "Fontes e condições",
+  "教材依据及使用条款",
+  "教材依據及使用條款"
+ ],
+ "初心者からよくある質問": [
+  "Beginner questions",
+  "Preguntas frecuentes",
+  "Perguntas frequentes",
+  "初学者常见问题",
+  "初學者常見問題"
+ ],
+ "独学と通信講座、どう選ぶ？": [
+  "Self-study or a course?",
+  "¿Por libre o con curso?",
+  "Estudo individual ou curso?",
+  "自学还是报班？",
+  "自學還是報班？"
+ ],
+ "解説を読んで翌日に自力で解けるなら、独学で続けてみましょう。同じ理由で何度も止まるなら、質問回数や添削の有無、受講期限と総額で講座を比較します。教材ページには広告がありますが、購入せずに練習できます。": [
+  "If you can solve it unaided the next day, continue alone. If stuck, compare question limits, feedback, duration and total cost. The notes carry ads. No purchase is required.",
+  "Si al día siguiente lo resuelves sin ayuda, sigue por libre. Si te atascas, compara consultas, correcciones, plazos y coste total. Hay anuncios en los apuntes. No se exige comprar.",
+  "Se resolver sem ajuda no dia seguinte, siga sozinho. Se travar, compare dúvidas, correções, prazos e custo total. Há anúncios no material. Não é preciso comprar.",
+  "次日能独立解题可继续自学。反复卡住时比较答疑次数、批改、期限和总价。教材页含广告，无需购买即可练习。",
+  "次日能獨立解題可繼續自學。反覆卡住時比較答疑次數、批改、期限和總價。教材頁含廣告，無需購買即可練習。"
+ ],
+ "3級を飛ばして2級を受けてもいい？": [
+  "Can I skip Grade 3?",
+  "¿Puedo saltarme el nivel 3?",
+  "Posso pular o nível 3?",
+  "能跳过3级吗？",
+  "能跳過3級嗎？"
+ ],
+ "受験できます。冒頭の2行を見ずに書き、試算表から決算書を作れるか試してください。難しければ3級の決算整理に戻ると、2級の連結仕訳も追いやすくなります。": [
+  "Yes. Try the first two entries from memory and prepare statements from a trial balance. Review Grade 3 adjustments before consolidation if needed.",
+  "Sí. Repite los dos asientos de memoria y prepara estados desde el balance de comprobación. Repasa ajustes antes de consolidar si hace falta.",
+  "Sim. Refaça os lançamentos de memória e prepare demonstrações a partir do balancete. Revise ajustes antes de consolidar se preciso.",
+  "可以。默写开头分录并用试算表编报表。有困难先复习3级调整分录再学合并。",
+  "可以。默寫開頭分錄並用試算表編報表。有困難先複習3級調整分錄再學合併。"
+ ],
+ "合格後は何に使える？": [
+  "After passing",
+  "Después de aprobar",
+  "Após a aprovação",
+  "合格后怎么用？",
+  "合格後怎麼用？"
+ ],
+ "身近な会社の決算書で売上高と売掛金の前年からの増減を比べましょう。売掛金の伸びが大きければ、取引条件や決算直前の販売時期を確認します。増加だけで回収遅れとは決められません。": [
+  "Compare annual changes in sales and receivables. If receivables grow faster, check payment terms and late-period sales before assuming collection delays.",
+  "Compara cambios anuales de ventas y cuentas por cobrar. Si estas crecen más, revisa plazos y ventas de fin de año antes de concluir que hay retrasos.",
+  "Compare variações anuais de vendas e recebíveis. Se estes crescerem mais, veja prazos e vendas no fim do período antes de presumir atraso.",
+  "比较销售和应收账款同比变化。后者增幅更大时核对付款条件及期末销售，不能直接断定逾期。",
+  "比較銷售和應收帳款年增率。後者增幅較大時核對付款條件及期末銷售，不能直接斷定逾期。"
+ ],
+ "試験情報は2026年12月18日に日本商工会議所と試験申込窓口の案内で確認。申込前に最新の要項をご確認ください。": [
+  "Exam details checked with JCCI and the booking provider on Dec 18, 2026. Check current rules before booking.",
+  "Datos verificados con JCCI y el gestor el 18 de diciembre de 2026. Confirma las normas al reservar.",
+  "Dados verificados com a JCCI e o operador em 18 de dezembro de 2026. Confira as regras ao reservar.",
+  "考试信息于2026年12月18日核对日本商工会议所及报名机构公告。报名前请确认最新要求。",
+  "考試資訊於2026年12月18日核對日本商工會議所及報名機構公告。報名前請確認最新要求。"
+ ],
+ "簿記とは？ 社会人が学ぶメリット": [
+  "What is bookkeeping, and why learn it at work?",
+  "¿Qué es la contabilidad y por qué aprenderla?",
+  "O que é contabilidade e por que aprendê-la?",
+  "什么是簿记？职场人士学习的益处",
+  "什麼是簿記？職場人士學習的益處"
+ ],
+ "簿記は、事業の取引を記録し、資産・負債・純資産と収益・費用を整理する仕組みです。記録を決算書につなげることで、売上だけでなく利益、資金繰り、事業の状態を理解できます。経理・財務への転職準備、営業や経営企画、企業分析にも役立ちますが、資格だけで採用や投資成果が決まるわけではありません。": [
+  "Bookkeeping records business transactions and organizes assets, liabilities, equity, revenue and expenses. Connecting records to financial statements helps you understand profit, cash flow and business conditions, not just revenue. It is useful for accounting and finance careers, sales, planning and company analysis, but a qualification alone does not determine hiring or investment outcomes.",
+  "La contabilidad registra operaciones y organiza activos, pasivos, patrimonio, ingresos y gastos. Vincular registros y estados financieros permite entender beneficios, tesorería y situación empresarial. Ayuda en finanzas, ventas, planificación y análisis, pero el título no garantiza contratación ni resultados de inversión.",
+  "A contabilidade registra transações e organiza ativos, passivos, patrimônio líquido, receitas e despesas. Ligar registros às demonstrações ajuda a entender lucro, caixa e situação do negócio. É útil em finanças, vendas, planejamento e análise, mas a certificação não garante emprego nem resultados de investimento.",
+  "簿记记录交易并整理资产、负债、净资产、收入与费用。将记录连接到财务报表，可理解利润、现金流和经营状况。它有助于财会求职、销售、经营规划和企业分析，但资格本身不保证就业或投资成果。",
+  "簿記記錄交易並整理資產、負債、淨資產、收入與費用。將記錄連接到財務報表，可理解利潤、現金流和經營狀況。它有助於財會求職、銷售、經營規劃和企業分析，但資格本身不保證就業或投資成果。"
+ ],
+ "級別に学ぶ順番": [
+  "What to study at each grade",
+  "Orden de estudio por nivel",
+  "Ordem de estudo por nível",
+  "分级学习顺序",
+  "分級學習順序"
+ ],
+ "3級｜取引から決算書まで": [
+  "Grade 3: transactions to financial statements",
+  "Nivel 3: de las operaciones a los estados financieros",
+  "Nível 3: das transações às demonstrações",
+  "3级｜从交易到财务报表",
+  "3級｜從交易到財務報表"
+ ],
+ "基本原理と貸借対照表・損益計算書 → 勘定科目と仕訳 → 仕訳帳・元帳・補助簿 → 試算表 → 棚卸し・減価償却などの決算整理 → 財務諸表 → 総合問題・模擬試験。2027年4月以降は販売時の売上原価振替、固定資産の除却・廃棄、簡易な定率法も学びます。": [
+  "Principles and financial statements → accounts and journal entries → journals, ledgers and subsidiary books → trial balance → closing adjustments such as inventory and depreciation → statements → comprehensive problems and mock exams. From April 2027, also study cost-of-sales entries at each sale, asset retirement/disposal and basic declining-balance depreciation.",
+  "Principios y estados financieros → cuentas y asientos → diarios, mayores y auxiliares → balance de comprobación → ajustes de cierre, inventarios y depreciación → estados → ejercicios integrales y simulacros. Desde abril de 2027, estudia también el coste de ventas en cada venta, bajas de activos y depreciación decreciente básica.",
+  "Princípios e demonstrações → contas e lançamentos → diário, razão e auxiliares → balancete → ajustes de encerramento, estoques e depreciação → demonstrações → exercícios completos e simulados. A partir de abril de 2027, inclua custo das vendas a cada venda, baixa de ativos e depreciação básica por saldo decrescente.",
+  "基本原理与资产负债表、损益表 → 科目与分录 → 日记账、总账、辅助账 → 试算表 → 存货盘点、折旧等结账调整 → 财务报表 → 综合题和模拟考试。2027年4月起增加每笔销售结转成本、固定资产报废及简易余额递减折旧。",
+  "基本原理與資產負債表、損益表 → 科目與分錄 → 日記帳、總帳、輔助帳 → 試算表 → 存貨盤點、折舊等結帳調整 → 財務報表 → 綜合題和模擬考試。2027年4月起增加每筆銷售結轉成本、固定資產報廢及簡易餘額遞減折舊。"
+ ],
+ "2級｜商業簿記と工業簿記を並行": [
+  "Grade 2: commercial and industrial bookkeeping in parallel",
+  "Nivel 2: contabilidad comercial e industrial en paralelo",
+  "Nível 2: contabilidade comercial e industrial em paralelo",
+  "2级｜商业与工业簿记并行",
+  "2級｜商業與工業簿記並行"
+ ],
+ "商業簿記は株式会社の会計 → 固定資産・有価証券 → 税効果会計・決算 → 連結会計へ。工業簿記は材料費・労務費・経費と製造間接費 → 個別原価計算 → 総合原価計算 → 標準原価計算 → 直接原価計算へ進め、最後に90分の総合問題で両科目をつなぎます。": [
+  "Commercial: company accounting → fixed assets and securities → tax-effect accounting and closing → consolidation. Industrial: materials, labor, expenses and overhead → job costing → process costing → standard costing → direct costing. Finish with 90-minute integrated practice.",
+  "Comercial: contabilidad societaria → activos fijos y valores → impuestos diferidos y cierre → consolidación. Industrial: materiales, mano de obra, gastos e indirectos → costes por órdenes → por procesos → estándar → directos. Termina con ejercicios integrados de 90 minutos.",
+  "Comercial: contabilidade societária → ativos fixos e títulos → tributos diferidos e encerramento → consolidação. Industrial: materiais, mão de obra, despesas e indiretos → custeio por ordem → por processo → padrão → direto. Finalize com exercícios integrados de 90 minutos.",
+  "商业簿记：公司会计 → 固定资产和有价证券 → 递延所得税及结账 → 合并会计。工业簿记：材料、人工、费用和制造间接费 → 分批成本 → 分步成本 → 标准成本 → 直接成本。最后做90分钟综合题。",
+  "商業簿記：公司會計 → 固定資產和有價證券 → 遞延所得稅及結帳 → 合併會計。工業簿記：材料、人工、費用和製造間接費 → 分批成本 → 分步成本 → 標準成本 → 直接成本。最後做90分鐘綜合題。"
+ ],
+ "1級｜会計基準と意思決定を結び付ける": [
+  "Grade 1: connect accounting standards and business decisions",
+  "Nivel 1: conecta normas contables y decisiones",
+  "Nível 1: conecte normas contábeis e decisões",
+  "1级｜连接会计准则与决策",
+  "1級｜連接會計準則與決策"
+ ],
+ "商業簿記・会計学は会計基準と個別決算 → 企業結合・高度な連結 → キャッシュ・フロー計算書へ。工業簿記・原価計算は原価集計・配賦と差異分析 → 管理会計・意思決定会計 → 設備投資の意思決定へ。4科目を並行し、90分ずつの総合問題・模擬試験で弱点を確認します。学習順序の例であり、全出題細目の列挙ではありません。": [
+  "Commercial bookkeeping and accounting: standards and individual closing → business combinations and advanced consolidation → cash flow statements. Industrial bookkeeping and costing: cost accumulation, allocation and variance analysis → managerial and decision accounting → capital investment decisions. Study all four subjects in parallel and identify weaknesses with two 90-minute practice sessions. This is a study sequence, not an exhaustive syllabus.",
+  "Comercial y teoría: normas y cierre individual → combinaciones de negocios y consolidación avanzada → flujo de efectivo. Industrial y costes: acumulación, reparto y desviaciones → contabilidad de gestión y decisiones → inversión de capital. Estudia las cuatro materias en paralelo y practica dos bloques de 90 minutos. Es un orden, no un temario exhaustivo.",
+  "Comercial e teoria: normas e encerramento individual → combinações de negócios e consolidação avançada → fluxos de caixa. Industrial e custos: acumulação, rateio e variações → contabilidade gerencial e decisões → investimentos de capital. Estude as quatro matérias em paralelo e pratique dois blocos de 90 minutos. É uma sequência, não um programa completo.",
+  "商业簿记与会计学：会计准则、个别结账 → 企业合并及高级合并会计 → 现金流量表。工业簿记与成本计算：成本归集、分配及差异分析 → 管理会计、决策会计 → 资本投资决策。四科并行，做两段各90分钟的模拟题，识别弱项。这是学习顺序，并非完整考纲。",
+  "商業簿記與會計學：會計準則、個別結帳 → 企業合併及高階合併會計 → 現金流量表。工業簿記與成本計算：成本歸集、分配及差異分析 → 管理會計、決策會計 → 資本投資決策。四科並行，做兩段各90分鐘的模擬題，識別弱項。這是學習順序，並非完整考綱。"
+ ],
+ "つまずきやすい論点と復習法": [
+  "Difficult topics and how to revise",
+  "Temas difíciles y cómo repasar",
+  "Tópicos difíceis e como revisar",
+  "常见难点与复习方法",
+  "常見難點與複習方法"
+ ],
+ "3級の仕訳は資産・負債など何が増減したかを言葉にしてから借方・貸方を書く。2級の連結は個別決算と連結修正を分け、原価計算は数量と金額を別々に検算する。1級の会計基準は適用年度・処理理由を確認し、意思決定では過去の支出と将来の差額を区別する。誤答は知識不足、条件の読み落とし、計算ミス、時間不足に分類し、翌日と週末に解き直します。": [
+  "For Grade 3 entries, state what changes before writing debit and credit. In Grade 2 consolidation, separate individual statements from adjustments; check units and amounts separately in costing. In Grade 1, verify the applicable year and rationale of standards; distinguish past spending from future incremental amounts in decisions. Categorize errors as knowledge, missed conditions, calculation or time, then retry the next day and at the weekend.",
+  "En nivel 3, indica qué cambia antes de anotar debe y haber. En nivel 2, separa cuentas individuales y ajustes de consolidación; comprueba unidades e importes por separado. En nivel 1, verifica año y razón de las normas y distingue gastos pasados de diferencias futuras. Clasifica errores por conocimiento, condiciones, cálculo o tiempo y repite al día siguiente y el fin de semana.",
+  "No nível 3, diga o que mudou antes de lançar débito e crédito. No nível 2, separe contas individuais de ajustes de consolidação e confira quantidades e valores separadamente. No nível 1, verifique ano e fundamento das normas e distinga gastos passados de diferenças futuras. Classifique erros por conhecimento, condições, cálculo ou tempo e refaça no dia seguinte e no fim de semana.",
+  "3级先说明资产负债等如何变动，再写借贷。2级区分个别报表与合并抵销，成本计算分别核对数量和金额。1级确认准则适用年份与理由，决策时区分过去支出与未来增量。将错题分为知识、漏读条件、计算或时间问题，次日及周末重做。",
+  "3級先說明資產負債等如何變動，再寫借貸。2級區分個別報表與合併沖銷，成本計算分別核對數量和金額。1級確認準則適用年份與理由，決策時區分過去支出與未來增量。將錯題分為知識、漏讀條件、計算或時間問題，次日及週末重做。"
+ ],
+ "独学は費用と時間の自由度が高い一方、質問先や進捗管理を自分で用意します。通信講座は講義・添削・質問対応がある場合に学習を進めやすくなりますが、費用、利用期間、追加料金は講座ごとに異なります。まず無料教材で試し、必要な支援だけを選びましょう。": [
+  "Self-study offers flexibility in cost and time but requires you to organize questions and progress. Online courses may help through lessons, feedback and support; price, access period and added charges vary. Try free resources first and choose only the support you need.",
+  "El autoestudio ofrece flexibilidad en coste y horario, pero exige gestionar dudas y progreso. Un curso puede ayudar con clases, correcciones y consultas; precio, plazo y extras varían. Prueba primero recursos gratuitos y elige solo el apoyo necesario.",
+  "O estudo independente oferece flexibilidade de custo e horário, mas exige gerir dúvidas e progresso. Cursos podem ajudar com aulas, correções e suporte; preço, prazo e extras variam. Experimente recursos gratuitos primeiro e escolha só o apoio necessário.",
+  "自学在费用和时间上灵活，但需自行处理问题和管理进度。网课若提供讲解、批改和答疑，可帮助学习；价格、期限和附加费用各异。先试免费教材，仅选择所需支持。",
+  "自學在費用和時間上靈活，但需自行處理問題和管理進度。網課若提供講解、批改和答疑，可幫助學習；價格、期限和附加費用各異。先試免費教材，僅選擇所需支援。"
+ ],
+ "各級の時間は、下の級の内容を習得済みとして置いた計画用の参考値です。合格者平均や合格保証ではありません。特に1級は600時間を超える場合もあり、900時間なら週10時間で90週、1,200時間なら120週です。まず2週間、実際に机に向かえた時間を記録して週平均で割り直してください。": [
+  "These are planning assumptions for learners who already know the preceding grade, not averages or pass guarantees. Grade 1 may take more than 600 hours; 900 hours at 10 per week takes 90 weeks and 1,200 takes 120. Track your actual study time for two weeks and recalculate.",
+  "Son supuestos de planificación con el nivel anterior dominado, no promedios ni garantías. El nivel 1 puede superar 600 horas: 900 a 10 por semana son 90 semanas, y 1.200 son 120. Registra dos semanas reales y recalcula.",
+  "São hipóteses de planejamento com o nível anterior dominado, não médias nem garantias. O nível 1 pode exigir mais de 600 horas: 900 a 10 por semana são 90 semanas, e 1.200 são 120. Registre duas semanas reais e recalcule.",
+  "这些是假设前一级已掌握的计划值，并非平均值或合格保证。1级可能超过600小时；每周10小时，900小时需90周，1200小时需120周。记录两周实际时间后重新计算。",
+  "這些是假設前一級已掌握的計畫值，並非平均值或合格保證。1級可能超過600小時；每週10小時，900小時需90週，1200小時需120週。記錄兩週實際時間後重新計算。"
+ ]
+}
