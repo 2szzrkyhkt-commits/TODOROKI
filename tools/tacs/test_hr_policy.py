@@ -432,6 +432,8 @@ class Shadow(TestCase):
         self.assertEqual([], self.card()["moves"])
 
     def test_actual_mode_never_consumes_mock_work(self):
+        from test_authority import Harness
+        self.db = Harness(self).db
         self.d.update(mode="実資料")
         self.h.update(mode="実資料")
         reseal(self.d)

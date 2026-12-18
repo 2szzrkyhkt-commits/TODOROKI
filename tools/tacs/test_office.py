@@ -169,20 +169,26 @@ class Operation(unittest.TestCase):
         self.assertEqual(office.view(self.db)["stops"], [])
 
     def test_score_requires_distinct_evidence(self):
+        from test_authority import Harness
+        h = Harness(self)
+        self.db = h.db
+        def assess(who,run,points,serious=False):
+            cmd=dict(action="assess",target=who,run=run,points=points,serious=serious,revision=self.db.read()[2])
+            office.assessment(self.db,who,run,points,serious,h.permit(cmd))
         self.data.update(mode="実資料")  # Exercise the production-data branch with a synthetic fixture.
         points = [23, 22, 15, 15, 9, 10]
         for i in range(3):
             self.data["revenue"][0]["amount"] = i+10
             self.assertTrue(office.run(self.db, self.data))
             rid = office.view(self.db)["events"][0]["run"]
-            office.assessment(self.db, "BOOK", rid, points)
+            assess("BOOK", rid, points)
             member = next(p for p in office.view(self.db)["staff"] if p["id"] == "BOOK")
             self.assertEqual(member["score"], 94 if i == 2 else None)
         self.data["revenue"][0]["id"] = "new"
         office.run(self.db, self.data)
         with self.assertRaises(ValueError):
-            office.assessment(self.db, "BOOK", office.view(self.db)["events"][0]["run"], points)
-        office.assessment(self.db, "CFO", rid, points, True)
+            assess("BOOK", office.view(self.db)["events"][0]["run"], points)
+        assess("CFO", rid, points, True)
         self.assertIn("CFO", office.view(self.db)["stops"])
 
     def test_web_access(self):
