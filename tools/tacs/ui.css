@@ -158,3 +158,22 @@ footer { color: var(--muted); font-size: .77rem; letter-spacing: .05em; padding:
   #stamp { flex: 1 1 9rem }
   .switch button { flex: 1; padding-inline: .4rem }
 }
+
+/* Read-only HR-5 supplement. Full-width table and a compact per-case layout. */
+.five-weights { display: grid; grid-template-columns: repeat(6,minmax(0,1fr)); gap: 8px; margin: 14px 0 }
+.five-weights > div { background: #101419; border-radius: 7px; padding: 10px 12px }
+.five-weights small { display: block; color: var(--muted) }
+.five-weights b { font-size: 1.17rem }
+.five-table { width: 100%; table-layout: fixed; border-collapse: collapse; margin-top: 15px }
+.five-table th,.five-table td { padding: 10px 6px; border-bottom: 1px solid var(--line); text-align: left }
+.five-table th { color: var(--muted); font-size: .86rem }
+.five-table th:first-child { width: 26% }
+.five-table th:nth-child(2) { width: 12% }
+.five-cards { display: none }
+.five-card,.five section:last-child .row { border-top: 1px solid var(--line); margin-top: 12px; padding-top: 12px }
+@media (max-width: 790px) {
+  .five-table { display: none }
+  .five-cards { display: block }
+  .five-weights { grid-template-columns: repeat(3,minmax(0,1fr)) }
+  .five-weights > div { padding: 8px }
+}
