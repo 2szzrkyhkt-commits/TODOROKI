@@ -29,7 +29,7 @@ async function execute(pathname, marked, allow, region=true){
     currentScript:{hasAttribute:name=>marked&&name==='data-todoroki-consent-only'},
     documentElement:{lang:'ja'},readyState:'complete',
     querySelectorAll:()=>[],
-    querySelector:selector=>selector.includes('header')?header:null,
+    querySelector:selector=>['main h1','main p[data-reader-intro]','main p[data-reader-body]'].includes(selector)?{textContent:'article',closest:()=>null}:selector.includes('header')?header:null,
     createElement:makeElement,
     head:{append:element=>{if(element.tag==='script')scriptUrls.push(element.src);}},
     body:{append:element=>body.push(element)},
@@ -67,8 +67,8 @@ for(const slug of pages)test(`${slug}: existing opt-in never causes optional req
   }
 });
 
-test('existing unmarked pages still apply current consent and regional behavior',async()=>{
-  const allowed=await execute('/generic',false,true);
+test('reviewed article still applies current consent and regional behavior',async()=>{
+  const allowed=await execute('/accounting-postulates',false,true);
   assert.deepEqual(allowed.requestUrls,['/api/privacy/region']);
   assert.equal(allowed.scriptUrls.length,2);
   assert.ok(allowed.scriptUrls.some(src=>src.includes('googlesyndication.com')));
@@ -79,9 +79,9 @@ test('existing unmarked pages still apply current consent and regional behavior'
   assert.equal(link.tag,'a');
   assert.equal(link.textContent,'とどろきを応援する');
   assert.equal(link.children.length,0);
-  const refusal=await execute('/generic',false,false);
+  const refusal=await execute('/accounting-postulates',false,false);
   assert.deepEqual(refusal.scriptUrls,[]);
-  const regional=await execute('/generic',false,true,false);
+  const regional=await execute('/accounting-postulates',false,true,false);
   assert.deepEqual(regional.scriptUrls,[]);
   assert.ok(regional.nodes.get('td-ads').disabled);
 });
