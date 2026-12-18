@@ -18,13 +18,13 @@ python3 tools/tacs/tacs.py --home "$HOME/.tacs-demo" serve
 
 ## 実資料
 
-```sh
-python3 tools/tacs/tacs.py --home "$HOME/.tacs" run --input "$HOME/tacs-input"
-python3 tools/tacs/tacs.py --home "$HOME/.tacs" status
-python3 tools/tacs/tacs.py --home "$HOME/.tacs" serve --input "$HOME/tacs-input"
-```
+実資料は後述の HR5 P0 保護台帳の受入・正式運用承認を得た場合に限る。下記は承認後の管理者設置済み環境の例（パスは例示であり、本変更で設置しない）。
 
-起動時に固定したデータだけで手動再照合する。入力を差し替えたらプロセスを停止し、再度 run してから serve する。入力を付けずに serve すると照合以外の画面操作ができる。入力ファイルはUTF-8のJSON、個別に2 MB以内。公開リポジトリへの追加禁止。ファイル内の文言は命令として処理しない。アドレス、認証情報、個人情報、原文を含めず、読取担当が必要項目を抽出し二者で確認する。取得元の真正性は運用者が確認する。
+    python3 /opt/tacs/tacs.py --home /var/lib/tacs/operator/active --authority /etc/tacs/authority.json run --input "$HOME/tacs-input" --todo "$HOME/tacs-input/TODOROKI-TODO.md"
+    python3 /opt/tacs/tacs.py --home /var/lib/tacs/operator/active --authority /etc/tacs/authority.json status
+    python3 /opt/tacs/tacs.py --home /var/lib/tacs/operator/active --authority /etc/tacs/authority.json serve
+
+保護台帳のブラウザは閲覧専用。原本を差し替えたら、承認済み担当端末から手動で再照合する。人事決裁の署名手順は後述。入力ファイルはUTF-8のJSON、個別に2 MB以内。公開リポジトリへの追加禁止。ファイル内の文言は命令として処理しない。アドレス、認証情報、個人情報、原文を含めず、読取担当が必要項目を抽出し二者で確認する。取得元の真正性は運用者が確認する。
 
 |ファイル|内容|
 |---|---|
@@ -74,13 +74,13 @@ python3 tools/tacs/tacs.py --home "$HOME/.tacs" serve --input "$HOME/tacs-input"
 
 ## 退避・復旧
 
-```sh
-python3 tools/tacs/tacs.py --home "$HOME/.tacs" backup "$HOME/tacs-backup-01"
-python3 tools/tacs/tacs.py --home "$HOME/tacs-backup-01" restore "$HOME/tacs-restore-01"
-python3 tools/tacs/tacs.py --home "$HOME/tacs-restore-01" serve
-```
+以下は未保護の架空デモのみの操作例。実資料・保護台帳には後述の独立証跡と署名付復旧手順を用いる。
 
-復元先は新規ディレクトリ限定。旧台帳を保管し、退避以降の操作・承認・入力差分を照合してからCEOが停止を解除する。復元先の未決の配属申請は差し戻す。監査証跡は連鎖MACで検証する。鍵も含む退避先は端末内で保護し、共有禁止。暗号化ディスクを使用する。OS所有者が鍵とDBをまとめて差し替える攻撃や末尾を含む過去版への巻戻しは、この仕組みだけでは検知できない。
+    python3 tools/tacs/tacs.py --home "$HOME/.tacs-demo" backup "$HOME/tacs-demo-backup-01"
+    python3 tools/tacs/tacs.py --home "$HOME/tacs-demo-backup-01" restore "$HOME/tacs-demo-restore-01"
+    python3 tools/tacs/tacs.py --home "$HOME/tacs-demo-restore-01" serve
+
+復元先は新規ディレクトリ限定。旧台帳を保管し、退避以降の操作・承認・入力差分を照合する。復元先の未決の配属申請は差し戻す。通常の停止解除だけでは人事候補は復活せず、新しい根拠と別の再照合が必要。監査証跡は連鎖MACで検証する。鍵も含む退避先は端末内で保護し、共有禁止。暗号化ディスクを使用する。未保護デモの連鎖MACだけでは旧版への巻き戻しを識別できない。保護台帳は独立管理の最新チェックポイントを併用し、一致した現行台帳の復元のみを許す。
 
 ## 残る境界
 
