@@ -76,7 +76,9 @@ test('reviewed article still applies current consent and regional behavior',asyn
   assert.notEqual(allowed.header.outerHTML,'original');
   assert.equal(allowed.header.children.length,1);
   const [link]=allowed.header.children[0].children;
-  assert.equal(link.children[0].tag,'img');
+  assert.equal(link.tag,'a');
+  assert.equal(link.textContent,'とどろきを応援する');
+  assert.equal(link.children.length,0);
   const refusal=await execute('/accounting-postulates',false,false);
   assert.deepEqual(refusal.scriptUrls,[]);
   const regional=await execute('/accounting-postulates',false,true,false);

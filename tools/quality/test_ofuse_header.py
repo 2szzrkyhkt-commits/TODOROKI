@@ -24,16 +24,17 @@ for (const path of ['assets/privacy-controls.js','assets/site-header.js']) {
 }
 '''], cwd=ROOT, check=True)
 
-    def test_homepage_image_and_responsive_styles(self):
+    def test_homepage_text_and_responsive_styles(self):
         s=(ROOT/'index.html').read_text()
         self.assertIn('data-preserve-header="ofuse"',s)
-        self.assertEqual(s.count('src="/assets/todoroki-ofuse-button-3.png"'),1)
+        self.assertRegex(s, r'<a id="todoroki-support" [^>]*>とどろきを応援する</a>')
         self.assertEqual(s.count('href="https://ofuse.me/todoroki_gold"'),1)
         css=s.index('.ofuse-header-slot{')
         self.assertGreater(css,s.index('href="/assets/site-header.css"'))
         self.assertIn("@media(max-width:1200px)",s[css:])
         self.assertIn('.ofuse-header-slot{order:1;',s[css:])
         self.assertIn('@media(min-width:1201px)',s[css:])
-        self.assertTrue((ROOT/'assets/todoroki-ofuse-button-3.png').is_file())
+        self.assertNotIn('todoroki-ofuse-button-3.png',s)
+        self.assertNotIn('todoroki-ofuse-button-3.png',(ROOT/'assets/privacy-controls.js').read_text())
 
 if __name__=='__main__': unittest.main()

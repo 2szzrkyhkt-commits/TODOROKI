@@ -7,6 +7,10 @@ const local = !process.env.REVIVAL_BASE_URL;
 const engine = process.env.PLAYWRIGHT_ENGINE === 'webkit' ? webkit : chromium;
 const browser = await engine.launch(process.env.CHROMIUM_PATH ? {executablePath:process.env.CHROMIUM_PATH} : {});
 try {
+  if (local && process.env.GITHUB_EVENT_NAME==='pull_request' && !process.env.TICKER_LONG_SMOKE) {
+    const {inspectSupport}=await import('./support-browser.mjs');
+    await inspectSupport(browser);
+  }
   for (const width of [390, 412, 1440, ...(local ? [1920] : [])]) {
     const sparse = width === 1920;
     const context = await browser.newContext({viewport:{width,height:900},hasTouch:width < 500});
@@ -33,6 +37,38 @@ try {
       try { await route.fulfill({path:/\.[a-z]+$/i.test(path) ? path : path+'.html',contentType:type}); }
       catch { await route.fulfill({status:404}); }
     });
+    if (local && process.env.GITHUB_EVENT_NAME === 'pull_request' && !sparse) {
+      const guide = await context.newPage();
+      for (const w of (width === 390 ? [320,375,390] : [width])) {
+        await guide.setViewportSize({width:w,height:900});
+        await guide.goto(origin+'/boki-roadmap-2027');
+        const result = await guide.evaluate(async () => {
+          const image = document.querySelector('article img');
+          await image.decode();
+          const p = image.nextElementSibling;
+          return {
+            fits:document.documentElement.scrollWidth <= innerWidth,
+            image:image.naturalWidth, below:p.getBoundingClientRect().top >= image.getBoundingClientRect().bottom,
+            clear:getComputedStyle(p).clear, float:getComputedStyle(image).float,
+            links:[...document.querySelectorAll('article a')].every(a=>a.origin===location.origin),
+            tables:document.querySelectorAll('article table').length
+          };
+        });
+        assert.deepEqual(result,{fits:true,image:1200,below:true,clear:'both',float:'none',links:true,tables:5});
+        console.log('Bookkeeping roadmap layout OK', w);
+      }
+      if (width === 390) {
+        await guide.locator('article a[href="#practice"]').click();
+        await guide.locator('article a[href="/boki1#learn"]').click();
+        await guide.locator('#search').fill('回収と売上を分ける');
+        await guide.getByText('回収と売上を分ける',{exact:true}).first().waitFor({state:'visible'});
+        await guide.locator('button[data-view="quiz"]').click();
+        await guide.locator('#quiz-search').fill('売掛金');
+        assert.match(await guide.locator('#quiz-count').innerText(),/[1-9]\d*問/);
+        console.log('Bookkeeping roadmap practice OK');
+      }
+      await guide.close();
+    }
     const page = await context.newPage();
     const errors = [];
     page.on('pageerror',error => errors.push(error.message));
@@ -41,12 +77,13 @@ try {
     const support=page.locator('header.site-header a.ofuse-header-button');
     assert.equal(await support.count(),1);
     assert(await support.isVisible());
-    const supportImage=await support.locator('img').evaluate(async image=>{
-      await image.decode();
-      const box=image.getBoundingClientRect();
-      return {loaded:image.naturalWidth>0,within:box.left>=0&&box.right<=innerWidth+1};
-    });
-    assert.deepEqual(supportImage,{loaded:true,within:true});
+    assert.equal(await support.innerText(), 'とどろきを応援する');
+    assert.equal(await support.locator('img').count(), 0);
+    assert(await support.evaluate(link => {
+      const box = link.getBoundingClientRect();
+      return box.left >= 0 && box.right <= innerWidth + 1 && box.height >= 44 && link.scrollWidth <= link.clientWidth + 1;
+    }));
+    assert.equal(await page.locator('.hero video, #about video, .end-video').count(), 0);
 
     for (const id of ['news-ticker', 'archive-ticker']) {
       const row = page.locator('#'+id);
@@ -150,12 +187,6 @@ try {
           assert.equal(await row.evaluate(e => getComputedStyle(e).overflowX), 'auto');
           assert(await row.evaluate(e => { if (e.scrollWidth <= e.clientWidth) return true; e.scrollLeft = 10; const moved = e.scrollLeft > 0; e.scrollLeft = 0; return moved; }));
         }
-        // WebKit can apply the CSS preference before dispatching the media
-        // query change event. Require both videos to stop within one second.
-        await page.waitForFunction(() => {
-          const videos = [...document.querySelectorAll('.hero-video, .end-video video')];
-          return videos.length === 2 && videos.every(video => video.paused);
-        }, null, {timeout:1000});
         assert(await page.locator('video').evaluateAll(videos => videos.every(v => v.paused)));
         continue;
       }

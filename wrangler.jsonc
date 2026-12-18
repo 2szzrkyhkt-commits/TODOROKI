@@ -17,8 +17,6 @@
     "binding": "ASSETS",
     "run_worker_first": [
       "/api/*",
-      "/assets/bull-mobile.mp4",
-      "/todoroki-hero-clean.mp4",
       "/pdf/*",
       "/premium",
       "/premium/",

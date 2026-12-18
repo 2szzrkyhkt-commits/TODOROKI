@@ -34,7 +34,12 @@ export function verifyCompanies({paths,entries,read,attr,canonical,alternates,or
       for(const other of langs)assert.equal(alternates(nodes).get(other),origin+url(other,slug),route);
       assert.equal(label.length,1,route);
       const main=text(tag('main')[0]).normalize('NFKC');
-      const links=tag('a').map(n=>attr(n,'href')).filter(Boolean);
+      // Pin the new internal entry separately. Every original link, including
+      // the translated header, still has to match the unmodified digest.
+      const fallback=tag('a').filter(n=>attr(n,'class')==='td-support-link');
+      assert.deepEqual(fallback.map(n=>attr(n,'href')),
+        lang==='ja'||lang==='ko'?['/#todoroki-support']:[],route+' support link');
+      const links=tag('a').filter(n=>!fallback.includes(n)).map(n=>attr(n,'href')).filter(Boolean);
       assert.equal(digest(links),baseline[slug].links[lang],route+' link destinations');
       const cells=nodes.filter(n=>['th','td'].includes(n.tagName))
         .map(n=>text(n).normalize('NFKC').match(/[+−-]?\d+(?:[.,]\d+)*%?/g)||[]);
