@@ -67,6 +67,41 @@ try{
       await page.click('#calculate');
       const total=await page.locator('#total').innerText();
       assert.equal(total.replace(/\D/g,''),'105000',[lang,width,total].join(' '));
+      const calculator=base+prefix(lang)+'/break-even/';
+      await page.goto(calculator);
+      const fillBreakEven=async (fixed,price,variable,target)=>{
+        for(const [id,value] of Object.entries({fixed,price,variable,target})){
+          await page.fill('#'+id,String(value));
+        }
+        assert.equal(await page.locator('#wholeProfit').innerText(),'—');
+      };
+      const verifyResult=async (id,value)=>{
+        const shown=await page.locator('#'+id).innerText();
+        assert.equal(shown.replace(/\D/g,''),value,[lang,width,id,shown].join(' '));
+      };
+      await fillBreakEven(300,1.2,1,0);
+      await page.click('#calculate');
+      await verifyResult('qty','1500');
+      await fillBreakEven(1000,500,200,300);
+      await page.locator('#target').press('Enter');
+      assert.equal(page.url(),calculator);
+      await verifyResult('goalqty','5');
+      await verifyResult('goalsales','2167');
+      await verifyResult('wholeSales','2500');
+      await verifyResult('wholeProfit','500');
+      await fillBreakEven('1000000000000','1000000000000','999999999999.999999999999','1000000000000');
+      await page.click('#calculate');
+      await verifyResult('goalqty','2'+'0'.repeat(24));
+      const overflow=await page.evaluate(()=>Math.max(
+        document.documentElement.scrollWidth-innerWidth,
+        ...[...document.querySelectorAll('.metric')].map(n=>n.scrollWidth-n.clientWidth)
+      ));
+      assert(overflow<=1,calculator+' overflow at '+width+': '+overflow);
+      await page.fill('#price','0');
+      await page.click('#calculate');
+      const warning=await page.locator('#error').innerText();
+      assert(warning.trim() && (lang==='ja'||!/[ぁ-ヿ]/u.test(warning)),calculator+' invalid input warning');
+      assert.equal(await page.locator('#wholeSales').innerText(),'—');
       await page.goto(base+prefix(lang)+'/site-map');
       const input=page.locator('#page-query');
       await input.fill('ＧＭＯ');
@@ -101,5 +136,5 @@ try{
   assert.equal(await control.inputValue(),'ja');
   await early.close();
   assert.deepEqual(errors,[]);
-  console.log('84 article views and switches, 36 directory filters and 18 calculator runs passed.');
+  console.log('84 article views and switches, 36 directory filters and 18 checks each for compound interest and break-even passed.');
 }finally{await browser.close();}

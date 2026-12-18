@@ -158,6 +158,12 @@ def snapshot(folder, document):
         from ledger import location
         location(folder)
         data["personnel"] = load(personnel)
+    five = folder / "five.json"
+    if five.exists() or five.is_symlink():
+        from ledger import location
+        location(folder)
+        require("personnel" in data)
+        data["five"] = load(five)
     history = folder / "history.json"
     if history.exists() or history.is_symlink():
         from history import reconcile
