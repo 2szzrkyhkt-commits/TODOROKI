@@ -130,3 +130,48 @@ for(const route of supportPages){
 }
 console.log('Verified OFUSE controls and retired media on '+supportPages.size+' HTML pages.');
 verifyCompanies({paths,entries,read,attr,canonical,alternates,origin,locales});
+
+// The three entry lessons once shared most of their text in one language.
+// Check the actual generated paragraphs. Shared navigation, lists of links and
+// labels do not count. This is an editorial regression check, not a ranking rule.
+function lessonParagraphs(route) {
+  const main=entries(read(route)).find(n=>n.tagName==='main');
+  assert(main,route+' missing main');
+  const skip=new Set(['nav','aside','header','footer','script','style','a','button','template','noscript']);
+  function excluded(node){
+    return skip.has(node.tagName)||attr(node,'hidden')!==undefined||attr(node,'aria-hidden')==='true';
+  }
+  function text(node){
+    if(excluded(node))return '';
+    return node.nodeName==='#text'?node.value:(node.childNodes||[]).map(text).join('');
+  }
+  const paragraphs=new Set();
+  function collect(node){
+    if(excluded(node))return;
+    if(node.tagName==='p'){
+      const value=text(node).normalize('NFKC').replace(/[\s\p{P}]/gu,'').toLowerCase();
+      if(value)paragraphs.add(value);
+      return;
+    }
+    for(const child of node.childNodes||[])collect(child);
+  }
+  collect(main);
+  return paragraphs;
+}
+let checkedLessons=0;
+for(const lang of ['',...locales,'ko']){
+  const lessons=['investment','price-value','margin-of-safety']
+    .map(name=>(lang?'/'+lang:'')+'/'+name)
+    .filter(route=>lang!=='ko'||paths.has(route));
+  const sets=lessons.map(lessonParagraphs);
+  for(const [i,paragraphs] of sets.entries()){
+    let unique=0,total=0;
+    for(const p of paragraphs){
+      total+=p.length;
+      if(!sets.some((other,j)=>j!==i&&other.has(p)))unique+=p.length;
+    }
+    assert(unique*2>total,lessons[i]+' needs review: empty or mostly reused lesson paragraphs');
+    checkedLessons++;
+  }
+}
+console.log('Checked distinct explanatory paragraphs in '+checkedLessons+' investment lessons.');

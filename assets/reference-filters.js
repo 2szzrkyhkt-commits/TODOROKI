@@ -79,5 +79,6 @@
     if(file)try{input.value=decodeURIComponent(file).split('/').at(-1).replace(/\.pdf$/i,'');}catch{}
     const update=()=>{id('source-count').textContent=filter(rows,input)+' / '+rows.length+' PDFs';};
     input.addEventListener('input',update);update();
+    input.closest?.('label')?.removeAttribute('hidden');
   }
 })();

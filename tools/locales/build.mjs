@@ -5,7 +5,7 @@ import path from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {parse, parseFragment, serialize} from 'parse5';
 import {parse as parseScript} from 'acorn';
-import {prepareReferencePage,referenceHref} from './references.mjs';
+import {prepareReferencePage,referenceHref,withJapaneseRegister,withoutJapaneseRegister} from './references.mjs';
 import {localizeLoginErrors} from './login.mjs';
 import {renderContactInstructions} from './contact.mjs';
 import {withLocalizedHeader} from './header.mjs';
@@ -235,6 +235,11 @@ function localDocument(route,locale) {
         if(node.parentNode && attr(node.parentNode,'id')==='home-article-catalog')set(node,'data-article-path',href);
         let target=localUrl(href,route,locale);
         if(target===null && route==='/us-equity' && attr(node,'id')==='us-equity-launch')target='/us-equity#us-equity-launch';
+        // An unavailable sharing action must not look like a live button.
+        if(target===null&&node.childNodes?.some(n=>n.value?.trim()==='LINEで送る')){
+          remove(node);
+          return false;
+        }
         if(target===null){
           node.nodeName=node.tagName='span';
           node.attrs=node.attrs.filter(a=>!['href','target','rel','download','onclick'].includes(a.name));
@@ -309,6 +314,7 @@ function localDocument(route,locale) {
   if(['en','es','pt'].includes(locale))separateInlineWords(doc);
   return serialize(doc);
 }
+normalizedSources.set('sources.html',withoutJapaneseRegister(read('sources.html')));
 for(const route of routes){
   const file=filename(route);
   const source=japaneseAlternates(route);
@@ -333,6 +339,7 @@ if(!inventory){
 if(inventory)process.stdout.write(JSON.stringify([...units].sort()));
 else if(missing.size)throw Error('Missing translations for '+missing.size+' strings: '+JSON.stringify([...missing].sort()));
 else {
+  write('sources.html',withJapaneseRegister(read('sources.html')));
   flush();
   console.log('Built '+routes.size+' pages in each of '+locales.length+' languages.');
 }

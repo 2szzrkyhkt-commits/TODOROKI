@@ -28,6 +28,15 @@
 <style>
 *{box-sizing:border-box}body{margin:0;background:#080808;color:#eee8d9;font:17px/1.9 system-ui,sans-serif}a{color:#e2c16a}main{max-width:880px;margin:36px auto 80px;padding:0 22px}h1{font-size:clamp(30px,6vw,48px);line-height:1.35;color:#f4d77b}h2{font-size:23px;color:#e5c36b;margin-top:40px}.lead,.note{padding:18px;background:#17140e;border-left:3px solid #d4af37}.example{overflow-x:auto}table{border-collapse:collapse;width:100%;min-width:480px}th,td{border-bottom:1px solid #514326;padding:12px;text-align:left;vertical-align:top}footer{border-top:1px solid #514326;text-align:center;padding:25px}@media(max-width:600px){main{margin-top:25px}h2{font-size:21px}}
 </style>
+<style id="reading-case-style">
+.reading-case{box-sizing:border-box;max-width:46rem;margin:1.5rem auto 2rem;padding:1.1rem clamp(1rem,3vw,1.6rem);border-left:3px solid #c1a15d;background:#181713;color:#f4f0e6;text-align:left;overflow-wrap:anywhere}
+.reading-case h3{margin:0 0 .6rem;font-size:1.15rem;line-height:1.55;color:#ffdfa0}
+.reading-case p{font:inherit;line-height:1.85;color:#e2e0d7;margin:.55rem 0}
+.reading-case a,.reading-case summary{color:#f1cf86;text-decoration:underline;text-underline-offset:.22em}
+.reading-case summary{padding:.6rem 0;line-height:1.6;cursor:pointer}
+.reading-case :is(a,summary):focus-visible{outline:2px solid #f5d481;outline-offset:3px}
+@media print{.reading-case,.reading-case *{background:white;color:black}}
+</style>
 </head>
 <body>
 <header class="site-header"><div class="wrap brand-row"><a class="logo" href="/ko/">TODOROKI</a><nav class="desktop-links"><a href="/ko/">홈</a><a href="/ko/chiikawa-related-stocks">기업 분석</a></nav><label class="todoroki-language-picker"><select data-todoroki-language aria-label="언어"><option value="ja">日本語</option><option value="en">English</option><option value="es">Español</option><option value="pt">Português</option><option value="zh-Hans">简体中文</option><option value="zh-Hant">繁體中文</option><option value="ko" selected>한국어</option></select></label></div></header>
@@ -57,6 +66,7 @@
 <div class="example" role="region" aria-label="안전마진 계산 예시" tabindex="0"><table><thead><tr><th>항목</th><th>가정한 값</th></tr></thead><tbody><tr><td>주당 추정 가치</td><td>2,000엔</td></tr><tr><td>매입 가격</td><td>1,200엔</td></tr><tr><td>추정 가치 대비 차이</td><td>40% 낮음</td></tr></tbody></table></div>
 <p>계산은 (2,000엔 − 1,200엔) ÷ 2,000엔입니다. 다만 2,000엔이라는 가치 추정 자체가 틀릴 수 있습니다. 안전마진은 이런 불확실성에 대비하는 사고방식이며, 이익이나 원금의 보장을 뜻하지 않습니다.</p>
 </section>
+<section class="reading-case" id="case-margin" aria-labelledby="case-margin-title"><h2 id="case-margin-title">같은 주가에서 가치 추정치만 바꾸면 어떻게 될까요?</h2><p>주가를 1,200엔으로 고정하고 (추정 가치 − 주가) ÷ 추정 가치로 안전마진을 구합니다. 추정 가치가 1,500엔이면 20%, 1,200엔이면 0%, 1,000엔이면 −20%입니다. 마지막 경우에는 주가가 추정 가치보다 20% 높습니다.</p><details><summary>40% 할인된 가격이 추정 가치에 도달하려면 40% 오르면 될까요?</summary><p>1,200엔에서 2,000엔으로 오르려면 800 ÷ 1,200, 즉 약 66.7%의 상승이 필요합니다. 안전마진의 분모는 추정 가치이고 상승률의 분모는 매입 가격입니다. 실제 주가가 이 수준에 도달한다는 보장은 없습니다.</p></details></section>
 <section aria-labelledby="cheap-title">
 <h2 id="cheap-title">05. 주가가 낮다고 저평가된 것은 아니다</h2>
 <p>주가가 500엔이면 싸고 10,000엔이면 비싸다고 주당 가격만으로 판단할 수는 없습니다. 발행주식 수와 이익, 자산, 성장성은 기업마다 다르기 때문입니다.</p>
