@@ -162,9 +162,10 @@ def execute(data, state, log):
 def run(ledger, data, revision=None):
     """Atomic snapshots. Bad inputs never replace the last known good report."""
     # Duplicate serializations and line order must not generate new work or marks.
+    require(data["mode"] in ("模擬","実資料") and (data["mode"]!="実資料" or ledger.authority is not None))
     normalized = sorted(set(map(canonical, data["revenue"])))
     key = digest([VERSION, dict(data, revenue=normalized)])
-    with ledger.change(revision) as (state, history, log):
+    with ledger.change(revision,operation="run") as (state, history, log):
         if not state:
             state.update(roles=hr.roster(), stops=[], candidates=[], marks=[], attempts={})
         require(not stopped(state, "COO", "AUDIT", "CHECK", "CONTROL"))
@@ -225,7 +226,7 @@ def run(ledger, data, revision=None):
 
 
 def propose(ledger, gap):
-    with ledger.change() as (s, history, log):
+    with ledger.change(operation="propose") as (s, history, log):
         require(s.get("report") and not stopped(s, "CHRO", "TRAIN", "AUDIT", "EDITOR"))
         require(sum(c["status"] != "差し戻し" for c in s["candidates"]) < 2)
         require(sum(e["action"] == "課題分析・設計" and e["time"][:10] == now()[:10]
@@ -250,7 +251,7 @@ def committee_ready(state, events, organization=None):
     Actual records or a ledger that has enrolled in HR5 require committee clearance.
     """
     report = state.get("report", {})
-    if state["stops"] or report.get("mode") not in ("模擬", "実資料"):
+    if state["stops"] or state.get("recovery",{}).get("pending") or report.get("mode") not in ("模擬", "実資料"):
         return set()
     pending = {c["role"]["id"] for c in state["candidates"] if c["status"] == "承認待ち"
                and c["expires"] >= date.fromisoformat(now()[:10]).toordinal()}
@@ -270,13 +271,46 @@ def committee_ready(state, events, organization=None):
                       if row["decision"] == "採用候補・承認待ち" and row["targets"]}
 
 
-def control(ledger, command):
+def recovery_ready(state):
+    """A date change alone or a replay of old evidence cannot clear recovery."""
+    r = state.get("recovery",{})
+    report = state.get("report",{})
+    if not r.get("pending") or state["stops"] or report.get("as_of","")<=r["day"]:
+        return False
+    if r["personnel"] and not state.get("personnel_current"):
+        return False
+    if r["five"] and (not state.get("five",{}).get("current") or state["five"]["day"]<=r["day"]
+                      or state["five"]["fingerprint"]==r["five"] or not state["five"]["report"]["cases"]):
+        return False
+    # A separately verified, genuinely later work review must be present.
+    rows = state.get("learning",{}).get("reviews",{})
+    fresh = {k for k,v in rows.items() if k not in r["reviews"] and v["date"]>r["day"] and v["verified"] is True}
+    facts = state.get("personnel",{})
+    # Every currently attested employee must have a later independently reviewed
+    # observation linked to that employee (not an unrelated review).
+    linked = {w["seat"] for w in facts.get("work",[]) if w["ref"] in fresh}
+    subjects = set(facts.get("status",{})) if r["personnel"] else set()
+    return bool(fresh) and subjects <= linked
+
+
+def control(ledger, command, permit=None):
     require(set(command) == {"action", "target", "reason", "revision"})
     action, target = command["action"], command["target"]
     reason = safe(command["reason"], 80)
     require(type(command["revision"]) is int)
-    with ledger.change(command["revision"]) as (s, events, log):
-        if action in ("stop", "resume"):
+    with ledger.change(command["revision"],command=command,permit=permit) as (s, events, log):
+        # read() already checked the independent current marker under SQLite lock.
+        # Extract the same current tag for signed decision verification.
+        _, _, n, tag = ledger.read()
+        signed = ledger.permit(command,permit,n,tag,audit=action=="recovery-release")
+        if signed:
+            log("CEO", "署名照合", target, "一致", signed)
+        if action == "recovery-release":
+            require(target=="ALL" and recovery_ready(s))
+            # In protected mode this additionally requires an independent audit signature.
+            s["recovery"]["pending"]=False
+            log("CEO","復旧再審査","ALL","照合済",reason)
+        elif action in ("stop", "resume"):
             require(target in {"ALL", *[p[k] for p in s["roles"] for k in ("id", "dept")]})
             require((action == "resume") == (target in s["stops"]))
             if action == "stop":
@@ -302,24 +336,36 @@ def control(ledger, command):
             log("CEO", "検証配属", target, c["status"], reason + "／" + c["hash"])
 
 
-def assessment(ledger, who, run_id, points, serious=False):
-    """Local CEO attestation, referencing an observed, independently checked run."""
-    with ledger.change() as (s, events, log):
-        require(s["report"]["mode"] == "実資料" and not stopped(s, "REVIEW", "AUDIT"))
-        cohort = [e for e in events if e["run"] == run_id]
-        require(any(e["actor"] == who and e["action"] in ("実行", "集計") and e["target"] == "T38"
-                    for e in cohort) and any(e["actor"] == "CHECK" and e["result"] == "一致" for e in cohort)
-                and any(e["action"] == "報告" for e in cohort))
-        require(any(e["action"] == "実行" and e["result"] == "照合" for e in cohort))
-        evidence = next(e["detail"].split("／")[-1] for e in cohort if e["action"] == "実行")
-        require(not any(r["employee"] == who and r["evidence"] == evidence for r in s["marks"]))
-        require(len(points) == 6 and all(type(p) is int and 0 <= p <= w for p, w in zip(points, hr.WEIGHTS)))
-        s["marks"].append(dict(employee=who, run=run_id, evidence=evidence, verified_by="CHECK",
-                               points=points, serious=serious, mode="actual"))
-        grade = hr.evaluate(who, [m for m in s["marks"] if m["employee"] == who], "CEO")
-        if grade["stop"] and who not in s["stops"]:
-            s["stops"].append(who)
-        log("CEO", "評価", who, grade["grade"], grade["reason"] + "／" + run_id)
+def apply_assessment(s,events,who,run_id,points,serious=False):
+    """Pure shared assessment transition for office and the journal gate."""
+    require(s["report"]["mode"] == "実資料" and not stopped(s, "REVIEW", "AUDIT")
+            and not s.get("recovery",{}).get("pending") and type(serious) is bool)
+    cohort = [e for e in events if e["run"] == run_id]
+    require(any(e["actor"] == who and e["action"] in ("実行", "集計") and e["target"] == "T38"
+                for e in cohort) and any(e["actor"] == "CHECK" and e["result"] == "一致" for e in cohort)
+            and any(e["action"] == "報告" for e in cohort))
+    require(any(e["action"] == "実行" and e["result"] == "照合" for e in cohort))
+    evidence = next(e["detail"].split("／")[-1] for e in cohort if e["action"] == "実行")
+    require(not any(r["employee"] == who and r["evidence"] == evidence for r in s["marks"]))
+    require(type(points) is list and len(points) == 6 and all(type(p) is int and 0 <= p <= w for p, w in zip(points, hr.WEIGHTS)))
+    s["marks"].append(dict(employee=who, run=run_id, evidence=evidence, verified_by="CHECK",
+                           points=points, serious=serious, mode="actual"))
+    grade = hr.evaluate(who, [m for m in s["marks"] if m["employee"] == who], "CEO")
+    if grade["stop"] and who not in s["stops"]:
+        s["stops"].append(who)
+    return grade
+
+
+def assessment(ledger, who, run_id, points, serious=False, permit=None):
+    """Signed local CEO attestation, referencing independently checked evidence."""
+    _,_,n,tag=ledger.read()
+    command=dict(action="assess",target=who,run=run_id,points=points,serious=serious,revision=n)
+    with ledger.change(n,command=command,permit=permit) as (s,events,log):
+        signed=ledger.permit(command,permit,n,tag)
+        if signed:
+            log("CEO","署名照合",who,"一致",signed)
+        grade=apply_assessment(s,events,who,run_id,points,serious)
+        log("CEO","評価",who,grade["grade"],grade["reason"]+"／"+run_id)
 
 
 def view(ledger):
@@ -349,6 +395,19 @@ def view(ledger):
     summary["continuity"] = continuity.project(s, summary)
     summary["organization"] = hr_evidence.project(s, summary, events)
     review5.project(s, summary["organization"])
+    if s.get("recovery",{}).get("pending"):
+        org = summary["organization"]
+        for person in org["people"]:
+            person.update(promotion=None,moves=[],eligible=False,gate="復旧再照合待ち")
+        for box in org["cards"]:
+            box["leaders"]=[]
+        for trial in org["trials"]:
+            trial["targets"]=[]
+        for card in org.get("five",{}).get("cards",[]):
+            card.update(promotion=None,moves=[],hold=True,recommended=False)
+        for board in org.get("five",{}).get("committees",[]):
+            board.update(targets=[],decision="保留")
+        summary["alerts"].insert(0,"復元後の候補は保留。新資料・独立照合・代表者確認が必要")
     ready = committee_ready(s, events, summary["organization"])
     for c in candidates:
         c["accept_ready"] = c["id"] in ready
@@ -361,4 +420,6 @@ def view(ledger):
         if event["action"] == "受付" and ("five" in s or event["detail"].startswith("HR5:")):
             event["detail"] = "受付記録・非公開"
     return dict(summary, staff=staff, stops=s["stops"], events=events[::-1],
-                revision=revision, updated=s["updated"], candidates=candidates)
+                revision=revision, updated=s["updated"], candidates=candidates,
+                protected=ledger.authority is not None, recovery_pending=bool(s.get("recovery",{}).get("pending")),
+                recovery_ready=recovery_ready(s))

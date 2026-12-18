@@ -12,6 +12,7 @@ from ledger import Ledger
 from server import Local
 import investment
 import office
+from authority import Authority, parse
 
 
 def example():
@@ -26,25 +27,36 @@ def example():
                 investment=investment.example(), traffic={})
 
 
-def restore(ledger, dest):
+def restore(ledger, dest, permit=None):
+    state, _, revision, tag = ledger.read()
+    require(state.get("report"))
+    if ledger.authority:
+        dest = ledger.authority.home(dest)
+    command = dict(action="restore",target=str(Path(dest).resolve()),revision=revision)
+    signed = ledger.permit(command,permit,revision,tag,audit=bool(ledger.authority))
     ledger.backup(dest)
-    with closing(Ledger(dest)) as saved:
-        with saved.change() as (s, _, log):
+    with closing(Ledger(dest,ledger.authority,_restore_from=ledger.folder if ledger.authority else None)) as saved:
+        with saved.change(revision,command=command,permit=permit) as (s, _, log):
             require(s.get("report"))
             s["stops"] = ["ALL", *[x for x in s["stops"] if x != "ALL"]]
-            # Pending decisions must not silently survive a restore.
             for c in s["candidates"]:
                 if c["status"] == "承認待ち":
                     c["status"] = "差し戻し"
-            log("CONTROL", "復元", "ALL", "停止中", "退避時点と現行版の差分を確認しCEOが再開")
+            r = s.get("recovery",{})
+            s["recovery"] = dict(pending=True,day=max(s["report"]["as_of"],r.get("day","")),
+                                  personnel=bool(s.get("personnel")),five=s.get("five",{}).get("fingerprint"),
+                                  reviews=sorted(s.get("learning",{}).get("reviews",{})))
+            note = "新資料・独立照合・代表者の別決裁まで候補保留"
+            log("CONTROL","復元","ALL","停止中",note + ("／"+signed if signed else ""))
 
 
 def main():
     os.umask(0o077)
     parser = argparse.ArgumentParser(description="TACS ローカル検証環境")
     parser.add_argument("--home", type=Path, required=True, help="専用台帳の保管先")
+    parser.add_argument("--authority",type=Path,help="管理者保護下の信頼設定（実資料必須）")
     sub = parser.add_subparsers(dest="action", required=True)
-    for action in ("run", "serve", "basis", "demo", "status", "backup", "restore", "propose", "assess"):
+    for action in ("run", "serve", "basis", "demo", "status", "backup", "restore", "propose", "assess", "request", "decide"):
         p = sub.add_parser(action)
         if action in ("run", "serve", "basis"):
             p.add_argument("--input", type=Path, required=action != "serve")
@@ -54,6 +66,10 @@ def main():
             p.add_argument("dest", type=Path)
         if action == "propose":
             p.add_argument("gap")
+        if action in ("restore","assess","decide"):
+            p.add_argument("--permit",type=Path)
+        if action in ("request","decide"):
+            p.add_argument("command",type=Path)
         if action == "assess":
             p.add_argument("employee")
             p.add_argument("run")
@@ -66,26 +82,42 @@ def main():
         return
     if args.action not in ("demo", "run"):
         require((args.home / "tacs.sqlite").is_file())
-    with closing(Ledger(args.home)) as db:
+    auth = Authority(args.authority) if args.authority else None
+    with closing(Ledger(args.home,auth)) as db:
+        permit = parse(args.permit.read_bytes()) if getattr(args,"permit",None) else None
+        if args.action=="request":
+            require(auth is not None)
+            _,_,n,tag = db.read()
+            command = parse(args.command.read_bytes())
+            require(type(command) is dict and command.get("revision")==n)
+            print(canonical(auth.request(db.marker(n,tag),command)))
+            return
+        if args.action=="decide":
+            require(auth is not None)
+            office.control(db,parse(args.command.read_bytes()),permit)
+            return
         if args.action in ("restore", "backup"):
-            (restore if args.action == "restore" else Ledger.backup)(db, args.dest)
+            restore(db,args.dest,permit) if args.action=="restore" else db.backup(args.dest)
             return
         if args.action in ("run", "demo"):
+            data = example() if args.action == "demo" else snapshot(args.input, args.todo)
+            require(data["mode"]!="実資料" or auth is not None)
             try:
-                data = example() if args.action == "demo" else snapshot(args.input, args.todo)
                 changed = office.run(db, data)
             except (ValueError, OSError, TypeError, KeyError, RecursionError) as exc:
-                with db.change() as (_, _history, log):
-                    log("CONTROL", "取込", "資料", "失敗", type(exc).__name__ + "／原本と入力版を確認")
+                if not auth:
+                    with db.change(operation="failure") as (_, _history, log):
+                        log("CONTROL", "取込", "資料", "失敗", type(exc).__name__ + "／原本と入力版を確認")
                 raise
             print("新規照合" if changed else "更新なし")
             require("ALL" not in db.read()[0]["stops"])
         if args.action == "assess":
-            office.assessment(db, args.employee, args.run, args.points, args.serious)
+            office.assessment(db, args.employee, args.run, args.points, args.serious, permit)
         if args.action == "propose":
             office.propose(db, args.gap)
         if args.action == "serve":
             data = snapshot(args.input, args.todo) if args.input else None
+            require(data is None or (data["mode"]!="実資料" or auth is not None))
             require(sys.stdin.isatty())
             word = getpass("この起動用の合言葉を設定（16〜128文字、他サービスからの転用不可）: ")
             with Local(db, data, word) as http:
@@ -104,5 +136,5 @@ if __name__ == "__main__":
         main()
     except KeyboardInterrupt:
         pass
-    except (OSError, ValueError, TypeError, KeyError, RecursionError, sqlite3.Error):
+    except (OSError, ValueError, TypeError, KeyError, RecursionError, sqlite3.Error, RuntimeError):
         sys.exit("処理を保留。入力版・台帳の整合性・停止状態・実行上限を確認してください。")

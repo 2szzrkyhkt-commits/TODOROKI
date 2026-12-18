@@ -91,7 +91,8 @@ class Directive(Fixtures):
         self.blocked(db)
 
     def test_real_mode_legacy_accept_is_not_permitted(self):
-        db = self.fresh()
+        from test_authority import Harness
+        db = Harness(self).db
         # Synthetic data exercising real-mode control path; no real evidence or data loaded.
         d = example()
         d["mode"] = "実資料"

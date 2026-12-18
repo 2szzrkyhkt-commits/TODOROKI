@@ -83,6 +83,7 @@ function choices(labels, selected, change) {
   return box;
 }
 function control(target) {
+  if (state.protected) return hint("署名決裁は専用端末で実施");
   const paused = state.stops.includes(target);
   const name = label(target);
   return btn(name + (paused ? 'を再開' : 'を停止'), () => ask(paused ? 'resume' : 'stop', target), paused ? '' : 'warn');
@@ -339,8 +340,8 @@ function org() {
       pairs({'社員ID':c.id,'担当案':c.duty,'版':c.version,'模擬試験': training
         ? display(training.total) + '件中、教育前 ' + display(training.before) + '件 → 教育後 ' + display(training.after) + '件合格' : unknown}),
       training?.cause ? hint('改善前の問題　' + training.cause) : null,
-      isWaiting(c) ? div('actions', c.accept_ready ? btn(actionNames.accept, () => ask('accept', c.id), 'primary') : hint('採用委員会の審査・対象版の確認待ち'),
-        btn(actionNames.reject, () => ask('reject', c.id))) : null,
+      isWaiting(c) ? (state.protected ? hint(c.accept_ready ? '審査済み・署名決裁待ち' : '審査・復旧再照合待ち') : div('actions', c.accept_ready ? btn(actionNames.accept, () => ask('accept', c.id), 'primary') : hint('採用委員会の審査・対象版の確認待ち'),
+        btn(actionNames.reject, () => ask('reject', c.id)))) : null,
       fold('履歴', eventList(state.events.filter(e => e.target === c.id)))));
   }
   const groups = new Map();
@@ -388,7 +389,7 @@ function jobs() {
   render();
   const todo = state.todo;
   content.append(heading('業務台帳', '検証の完了と元の業務の完了は別に判定します。',
-    btn('手動で再照合', () => send('run', 'ALL', '手動再照合'), 'primary')),
+    state.protected ? hint('保護台帳は参照専用。照合は専用端末で実施') : btn('手動で再照合', () => send('run', 'ALL', '手動再照合'), 'primary')),
     panel('正本TODO', pairs({'対象':todo.total, '完了':todo.done,
       '未完了': todo.total == null || todo.done == null ? null : todo.total - todo.done}, 'stats'),
     hint('正本と業務台帳には同じ案件が含まれるため、合算しません。')),
@@ -459,7 +460,7 @@ function audit() {
     panel('操作履歴', eventList(state.events)));
 }
 function show(next = page) {
-  if (!state || busy) return;
+  if (!state || busy || state.protected) return;
   page = next;
   for (const tab of document.querySelectorAll('nav button')) {
     if (tab.dataset.page === page) tab.setAttribute('aria-current', 'page');
@@ -467,13 +468,14 @@ function show(next = page) {
   }
   content.replaceChildren();
   ({home, org, jobs, money, audit})[page]();
+  if (state.recovery_pending) content.prepend(div('notice', '復元後の人事候補は保留中'));
   if (state.stops.length) content.prepend(div('notice', '停止中　' + state.stops.map(label).join(' ／ ')));
   if (!document.activeElement?.closest('nav')) content.focus({preventScroll: true});
   window.scrollTo(0, 0);
 }
 
 function ask(action, target) {
-  if (!state || busy) return;
+  if (!state || busy || state.protected) return;
   pending = {action, target};
   $('#dialog-name').textContent = actionNames[action] + '　' + label(target);
   $('#scope').textContent = ['accept','reject'].includes(action)
@@ -512,7 +514,7 @@ async function refresh(message = '') {
   }
 }
 async function send(action, target, reason) {
-  if (busy || !state) return;
+  if (busy || !state || (state.protected && action !== "logout")) return;
   lock(true);
   try {
     const response = await fetch('/command', {

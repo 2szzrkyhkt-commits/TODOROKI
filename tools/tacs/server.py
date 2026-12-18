@@ -125,6 +125,8 @@ class Handler(BaseHTTPRequestHandler):
             if cmd["action"] == "logout":
                 server.expires = 0
                 return self.reply(200, {}, **{"Set-Cookie": "tacs=; Path=/; Max-Age=0; HttpOnly; SameSite=Strict"})
+            if server.ledger.authority is not None:
+                return self.reply(403, {"error":"保護台帳の更新・決裁は承認済み端末のCLIのみ"})
             if cmd["action"] == "run":
                 require(cmd["target"] == "ALL" and server.data is not None)
                 changed = office.run(server.ledger, server.data, cmd["revision"])
