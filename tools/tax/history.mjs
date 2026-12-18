@@ -1,3 +1,4 @@
+import {isLawXml} from './xml.mjs';
 const API='https://laws.e-gov.go.jp/api/2';
 const MAX_BODY=512*1024,INTERVAL=6*3600000;
 const validLaw=id=>typeof id==='string'&&/^[0-9A-Z]{15}$/.test(id);
@@ -125,12 +126,70 @@ export async function refreshHistory(env,law,{fetcher=fetch,now=new Date().toISO
  return verification;
 }
 export async function getHistory(env,law){if(!validLaw(law))throw Error('invalid law id');return await env.TAX.get('history:index:'+law,'json');}
+// Reuse the dated archive reader from the earlier T21 draft. Never infer tax eligibility.
+export async function getDatedHistory(env,law,asOf){
+ if(!validDate(asOf)||asOf.startsWith('0000'))throw Error('invalid as_of date');
+ const snapshot=await getHistory(env,law);
+ const base={law_id:law,as_of:asOf,checked_at:snapshot?.checked_at??null};
+ if(!snapshot)return {...base,state:'not_collected'};
+ const unverified=(reason,revision)=>({...base,state:'unverified',reason,...(revision?{revision_id:revision.revision_id}:{})});
+ if(snapshot.schema!==1||snapshot.law_id!==law||!Array.isArray(snapshot.revisions)||
+    !validDate(snapshot.as_of)||!/^\d{4}-\d{2}-\d{2}T\d\d:\d\d:\d\d(?:\.\d{3})?Z$/.test(snapshot.checked_at)||
+    !validDate(snapshot.checked_at.slice(0,10))||!Number.isFinite(Date.parse(snapshot.checked_at))||
+    Date.parse(snapshot.checked_at)>Date.now()||new Date(snapshot.checked_at).toISOString()!==
+    snapshot.checked_at.replace(/Z$/,snapshot.checked_at.includes('.')?'Z':'.000Z')||
+    japanDay(snapshot.checked_at)!==snapshot.as_of)return unverified('invalid_index');
+ if(asOf>snapshot.as_of)return unverified('outside_verified_date_range');
+ const rows=snapshot.revisions.filter(r=>validDate(r.enforcement_date)&&r.enforcement_date<=asOf);
+ const latest=rows.reduce((date,r)=>r.enforcement_date>date?r.enforcement_date:date,'');
+ const candidates=rows.filter(r=>r.enforcement_date===latest);
+ if(candidates.length!==1)return unverified(candidates.length?'ambiguous_revision':'revision_not_listed');
+ if(snapshot.revisions.length!==snapshot.official_revision_count||
+    snapshot.revisions.some(r=>!validDate(r.enforcement_date)||!validRevision(r.revision_id,law)||
+      r.revision_info?.law_revision_id!==r.revision_id||
+      r.revision_info.amendment_enforcement_date!==r.enforcement_date||
+      r.revision_id.split('_')[1]!==r.enforcement_date.replaceAll('-','')||
+      r.repeal_status!==r.revision_info.repeal_status||
+      r.official_status!==r.revision_info.current_revision_status)||
+
+    new Set(snapshot.revisions.map(r=>r.revision_id)).size!==snapshot.revisions.length||
+    snapshot.revisions.filter(r=>r.revision_info.current_revision_status==='CurrentEnforced').length>1)
+   return unverified('invalid_index');
+ const [row]=candidates;
+ const detail=row.revision_info;
+ if(!validDate(row.promulgation_date)||row.promulgation_date>row.enforcement_date||
+    detail.amendment_promulgate_date!==row.promulgation_date)return unverified('promulgation_unconfirmed',row);
+ if(['Repeal','Expire','LossOfEffectiveness','Suspend'].includes(detail.repeal_status)){
+  if(!validDate(detail.repeal_date)||detail.repeal_date!==row.enforcement_date||detail.remain_in_force)return unverified('ambiguous_repeal_or_suspension',row);
+  return {...base,state:'inactive',revision_id:row.revision_id};
+ }
+ if(detail.repeal_date&&(!validDate(detail.repeal_date)||detail.repeal_date<=asOf))return unverified('inconsistent_repeal_date',row);
+ if(detail.repeal_status!=='None'||!['CurrentEnforced','PreviousEnforced'].includes(detail.current_revision_status))
+   return unverified('uncertain_status',row);
+ const successor=snapshot.revisions.some(r=>r.enforcement_date>row.enforcement_date&&r.enforcement_date<=snapshot.as_of);
+ if(successor!==(row.official_status==='PreviousEnforced'))return unverified('inconsistent_successor',row);
+ const proofs=Array.isArray(snapshot.body_checks)?snapshot.body_checks.filter(p=>p.revision_id===row.revision_id):[];
+ if(proofs.length!==1||proofs[0].state!=='verified_body')return unverified('body_not_verified',row);
+ const record=await env.TAX.get('history:record:'+row.revision_id,'json');
+ if(record?.law_id!==law||record.revision_id!==row.revision_id||!/^[a-f0-9]{64}$/.test(record.sha256)||
+    proofs[0].sha256!==record.sha256||record.revision_info?.law_revision_id!==row.revision_id||
+    record.revision_info.amendment_promulgate_date!==row.promulgation_date||
+    record.revision_info.repeal_status!==row.repeal_status||
+    record.revision_info.amendment_enforcement_date!==row.enforcement_date)return unverified('body_not_verified',row);
+ const raw=await env.TAX.get('history:body:'+row.revision_id,'arrayBuffer');
+ if(!raw||raw.byteLength!==proofs[0].bytes||raw.byteLength>MAX_BODY||!isLawXml(new Uint8Array(raw))||await sha(raw)!==record.sha256)return unverified('body_not_verified',row);
+ return {...base,state:'verified',revision_id:row.revision_id,enforcement_date:row.enforcement_date,
+  scope:'施行日による保存版本文の照合のみ。経過措置・税額適用は未判定。',sha256:record.sha256,xml:new TextDecoder().decode(raw)};
+}
+export function renderDatedHistory(result){
+ return '<!doctype html><html lang="ja"><meta charset="utf-8"><meta name="robots" content="noindex"><title>指定日の税法履歴</title><h1>指定日の税法履歴</h1><p>指定日 '+esc(result.as_of)+' ／ 収録確認日時 '+esc(result.checked_at)+'</p><p>'+esc(result.revision_id??result.law_id)+'</p><p>'+esc(result.state==='verified'?'保存版本文を照合済み（税額適用は未判定）':result.state==='inactive'?'廃止・失効・停止':'未確認')+'</p>'+(result.xml?'<pre>'+esc(result.xml)+'</pre>':'')+'</html>';
+}
 const esc=s=>String(s??'未確認').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 export function renderHistory(s){
  if(!s)return '<!doctype html><meta charset="utf-8"><p>この法令の履歴は未収集です。</p>';
  const changes=(s.comparison.metadata||[]).map(r=>'<tr><th>'+esc(r.field)+'</th><td>'+esc(r.before)+'</td><td>'+esc(r.after)+'</td></tr>').join('');
  const xml=s.comparison.xml;
- return '<!doctype html><html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>税法改正履歴 | TODOROKI</title><style>body{margin:0;background:#080808;color:#eee;font:16px/1.8 system-ui}main{max-width:1000px;margin:auto;padding:24px}a{color:#e5c778}.scroll{overflow:auto}table{border-collapse:collapse;width:100%}td,th{border:1px solid #76633b;padding:10px;text-align:left}pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#17140e;padding:12px}p{overflow-wrap:anywhere}</style><main><h1>'+esc(s.title)+'：改正履歴</h1><p>確認日時 '+esc(s.checked_at)+' ／ 施行状況の表示基準日（日本時間） '+esc(s.as_of)+'</p><p>'+esc(s.scope)+'</p><p><a href="'+esc(s.source_url)+'">公式の履歴データ</a></p><div class="scroll"><table><caption>取得日と施行日を区別した公式収録版</caption><tr><th>施行日</th><th>公布日</th><th>状態</th><th>改正法令</th><th>版ID</th></tr>'+s.revisions.map(r=>'<tr><td>'+esc(r.enforcement_date)+'</td><td>'+esc(r.promulgation_date)+'</td><td>'+esc(r.state)+'</td><td>'+esc(r.amendment_title)+'</td><td>'+esc(r.revision_id)+'</td></tr>').join('')+'</table></div><h2>選択2版のメタデータ差分</h2><p>前 '+esc(s.comparison.before)+' → 後 '+esc(s.comparison.after)+'</p><div class="scroll"><table><tr><th>項目</th><th>前</th><th>後</th></tr>'+changes+'</table></div><h2>本文XMLの変更区間</h2><p>検証状態 '+esc(xml?.state??s.comparison.state)+'。XMLの文字列比較であり、条文の法的意味や税額への影響の判定ではありません。</p>'+(xml?.state==='compared'?'<p>変更区間：前 '+xml.before_chars+'文字 → 後 '+xml.after_chars+'文字。'+(xml.excerpt_truncated?'抜粋は各2,000文字まで。全文の差分表示ではありません。':'')+'</p><h3>前</h3><pre>'+esc(xml.before_excerpt)+'</pre><h3>後</h3><pre>'+esc(xml.after_excerpt)+'</pre>':'')+'</main></html>';
+ return '<!doctype html><html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>税法改正履歴 | TODOROKI</title><style>body{margin:0;background:#080808;color:#eee;font:16px/1.8 system-ui}main{max-width:1000px;margin:auto;padding:24px}a{color:#e5c778}.scroll{overflow:auto}table{border-collapse:collapse;width:100%}td,th{border:1px solid #76633b;padding:10px;text-align:left}pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#17140e;padding:12px}p{overflow-wrap:anywhere}</style><main><h1>'+esc(s.title)+'：改正履歴</h1><p>確認日時 '+esc(s.checked_at)+' ／ 施行状況の表示基準日（日本時間） '+esc(s.as_of)+'</p><p>'+esc(s.scope)+'</p><p>出典　e-Gov法令検索</p><div class="scroll"><table><caption>取得日と施行日を区別した公式収録版</caption><tr><th>施行日</th><th>公布日</th><th>状態</th><th>改正法令</th><th>版ID</th></tr>'+s.revisions.map(r=>'<tr><td>'+esc(r.enforcement_date)+'</td><td>'+esc(r.promulgation_date)+'</td><td>'+esc(r.state)+'</td><td>'+esc(r.amendment_title)+'</td><td>'+esc(r.revision_id)+'</td></tr>').join('')+'</table></div><h2>選択2版のメタデータ差分</h2><p>前 '+esc(s.comparison.before)+' → 後 '+esc(s.comparison.after)+'</p><div class="scroll"><table><tr><th>項目</th><th>前</th><th>後</th></tr>'+changes+'</table></div><h2>本文XMLの変更区間</h2><p>検証状態 '+esc(xml?.state??s.comparison.state)+'。XMLの文字列比較であり、条文の法的意味や税額への影響の判定ではありません。</p>'+(xml?.state==='compared'?'<p>変更区間：前 '+xml.before_chars+'文字 → 後 '+xml.after_chars+'文字。'+(xml.excerpt_truncated?'抜粋は各2,000文字まで。全文の差分表示ではありません。':'')+'</p><h3>前</h3><pre>'+esc(xml.before_excerpt)+'</pre><h3>後</h3><pre>'+esc(xml.after_excerpt)+'</pre>':'')+'</main></html>';
 }
 export async function historyTick(env,{verifyRoutes,egovFetch}={}){
  const state=await env.TAX.get('history:state','json')||{queue:[],cursor:null};

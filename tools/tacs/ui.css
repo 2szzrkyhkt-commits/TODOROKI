@@ -38,9 +38,9 @@ main:focus { outline: none }
 .local, .hint, .kicker, .tag, small { font-size: .84rem; color: var(--muted) }
 .local::before { content: ""; display: inline-block; width: 6px; height: 6px; border-radius: 50%; margin: 0 6px 2px; background: var(--ok) }
 #logout { margin-left: auto }
-nav { display: flex }
+nav { display: flex; flex-wrap: wrap }
 nav button {
-  border: 0; background: transparent; color: var(--muted); padding: 12px 2.1rem;
+  border: 0; background: transparent; color: var(--muted); padding: 12px 1.7rem;
   border-radius: 0; border-bottom: 3px solid transparent; font-size: 1rem;
 }
 nav [aria-current] { color: var(--gold); border-color: var(--gold) }
@@ -111,6 +111,7 @@ button[aria-pressed="true"], .primary { background: var(--gold); border-color: v
 .filters input { flex: 1 1 200px }
 .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%) }
 .history { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(128px,100%),1fr)); gap: 12px }
+.tax-grid { display: grid; gap: 0 24px; grid-template-columns: repeat(auto-fit,minmax(min(264px,100%),1fr)); margin-top: 12px }
 .history div { border-top: 1px solid var(--line); padding-top: 10px }
 .history b { display: block }
 dialog { color: var(--ink); background: var(--panel); border: 1px solid #595f65; border-radius: 12px; width: min(430px, 92%); padding: 22px }
@@ -132,6 +133,8 @@ footer { color: var(--muted); font-size: .77rem; letter-spacing: .05em; padding:
   .filters input, select { font-size: 16px }
 }
 @media (max-width: 500px) {
+  nav { display: grid; grid-template-columns: repeat(3,1fr) }
+  nav button { padding-block: 9px }
   .local { display: none }
   .mast { padding-block: 8px }
   #logout { padding-inline: 10px; font-size: .82rem }

@@ -291,5 +291,172 @@ await test('late 429 conservative fallback also starts at receipt on both paths'
  }
 });
 
+
+// Simulate a queue near the hard cap. No real target list is needed.
+const indexed=i=>doc.replace('1000',String(100000+i));
+const anchors=(...urls)=>urls.map(url=>'<a href="'+url+'">参照</a>').join('');
+async function budgetFixture({known=5000,queue=[doc,circular],patch={}}={}){
+ const kv=await oldQueue(queue);
+ const s=await kv.get('nta:state','json');
+ s.known.push(...Array.from({length:known-queue.length},(_,i)=>indexed(i)));
+ s.saved=known-queue.length;
+ await kv.put('nta:state',JSON.stringify({...s,...patch}));
+ kv.writes.length=0;
+ return kv;
+}
+await test('v1 URL_BUDGET recovers the existing backlog without more KV operations or fetches',async()=>{
+ const retained=Array.from({length:3081},(_,i)=>indexed(5000+i));
+ const kv=await budgetFixture({known:4999,queue:[doc,circular,...retained],patch:{blocked:'URL_BUDGET',bytes:123456}});
+ const read=kv.get.bind(kv);let reads=0;
+ kv.get=async(...args)=>{reads++;return read(...args);};
+ const a=indexed(9000),b=indexed(9001),links=anchors(a,a,b,doc);
+ const fx=fetcher(()=>response(html('資料',links)));
+ const r=await ntaTick({TAX:kv},{fetcher:fx.fetch,now:100000});
+ assert.equal(reads,9);assert.equal(kv.writes.length,6);assert.equal(fx.calls.length,3);
+ assert.deepEqual(fx.calls.slice(1),[doc,circular]);assert.equal(r.checked,2);assert.equal(r.saved,2);
+ assert.equal(r.state,'collecting');assert.equal(r.blocked,null);assert.equal(r.known,5000);
+ assert.equal(r.queue_remaining,3082);assert.equal(r.pages_saved,1918);assert.equal(r.completed_scans,0);
+ assert.equal(r.discovery_limit,'URL_BUDGET');assert.equal(r.unqueued_link_observations,2);
+ assert.equal(JSON.stringify(r).includes(b),false);
+ const state=await kv.get('nta:state','json');
+ assert.deepEqual(state.queue.map(q=>q.url),[...retained,a]);
+ assert.equal(state.known.includes(b),false);assert.equal(new Set(state.known).size,5000);
+ assert.equal(state.bytes,123456+2*Buffer.byteLength(html('資料',links)));
+ for(const key of kv.writes.filter(k=>k.startsWith('nta:page:'))){
+   const m=await kv.get(key,'json');
+   assert.equal(m.unqueued_link_count,1);
+   assert.deepEqual(m.links.filter(url=>!state.known.includes(url)),[b]);
+   assert.deepEqual(ntaLinks(await kv.get(m.raw_key),m.url),m.links);
+ }
+ const next=await ntaTick({TAX:kv},{fetcher:fetcher().fetch,now:200000});
+ assert.equal(next.discovery_limit,'URL_BUDGET');assert.equal(next.unqueued_link_observations,0);
+ assert.equal(next.queue_remaining,3080);assert.equal(next.pages_saved,1920);
+});
+await test('exact fit admits one target once with no premature limit',async()=>{
+ const kv=await budgetFixture({known:4999}),a=indexed(9000);
+ const fx=fetcher(()=>response(html('資料',anchors(doc,a,a))));
+ const r=await ntaTick({TAX:kv},{fetcher:fx.fetch,now:100000});
+ assert.equal(r.discovery_limit,null);assert.equal(r.unqueued_link_observations,0);
+ assert.equal(r.known,5000);assert.equal(r.queue_remaining,1);
+ assert.deepEqual((await kv.get('nta:state','json')).queue,[{url:a,due:0,attempts:0}]);
+ const next=await ntaTick({TAX:kv},{fetcher:fx.fetch,now:200000});
+ assert.equal(next.completed_scans,1);assert.equal(next.limited_scans,0);
+});
+await test('overflow retains private evidence and refreshes known pages without reporting closure',async()=>{
+ const kv=await budgetFixture(),a=indexed(9000);
+ const fx=fetcher(()=>response(html('資料',anchors(a))));
+ const r=await ntaTick({TAX:kv},{fetcher:fx.fetch,now:100000});
+ assert.equal(r.blocked,null);assert.equal(r.state,'scan_limited');assert.equal(r.completed_scans,0);
+ assert.equal(r.limited_scans,1);assert.equal(r.known,5000);assert.equal(r.queue_remaining,5000);
+ assert.equal(r.next_at,86500000);assert.equal(r.discovery_limit,'URL_BUDGET');
+ const old=await kv.get(kv.writes.find(k=>k.startsWith('nta:page:')),'json');
+ const wait=await ntaTick({TAX:kv},{fetcher:fx.fetch,now:r.next_at-1});
+ assert.equal(wait.state,'waiting');assert.equal(wait.discovery_limit,'URL_BUDGET');
+ assert.equal(fx.calls.length,3);assert.equal(kv.writes.length,6);
+ const fresh=await ntaTick({TAX:kv},{fetcher:fetcher().fetch,now:r.next_at});
+ assert.equal(fresh.discovery_limit,'URL_BUDGET');assert.equal(fresh.unqueued_link_observations,0);
+ assert.equal(fresh.completed_scans,0);assert.equal(fresh.limited_scans,1);assert.equal(fresh.queue_remaining,4998);
+ assert.deepEqual(ntaLinks(await kv.get(old.raw_key),old.url),[a]);
+});
+await test('unknown, invalid or protected states cannot reopen as a discovery overflow',async()=>{
+ const guards=[{schema:2},{queue:[]},{known:[doc,doc]},{known:[doc,base]},{bytes:-1},
+   {next_at:100001},{rate_limit_until:100001},...['UPSTREAM_ACCESS_DENIED','ROBOTS_DISALLOW','RETRY_AFTER_UNREPRESENTABLE','STORAGE_BUDGET','other'].map(blocked=>({blocked}))];
+ for(const guard of guards){
+   const kv=await budgetFixture({known:2,patch:{blocked:'URL_BUDGET',...guard}}),fx=fetcher();
+   const r=await ntaTick({TAX:kv},{fetcher:fx.fetch,now:100000});
+   assert.equal(r.state,'blocked');assert.equal(r.checked,0);assert.equal(fx.calls.length,0);assert.equal(kv.writes.length,0);
+ }
+});
+await test('URL_BUDGET migration keeps individual deadlines and later access/storage stops',async()=>{
+ const future={url:doc,due:200000,attempts:4};
+ const kv=await budgetFixture({queue:[future,circular],patch:{blocked:'URL_BUDGET'}});
+ const fx=fetcher();const r=await ntaTick({TAX:kv},{fetcher:fx.fetch,now:100000});
+ assert.deepEqual(fx.calls.slice(1),[circular]);assert.equal(r.state,'retry_wait');assert.equal(r.next_retry_at,200000);
+ assert.deepEqual((await kv.get('nta:state','json')).queue,[future]);
+ const denied=await ntaTick({TAX:kv},{fetcher:fetcher(()=>new Response('',{status:403})).fetch,now:200000});
+ assert.equal(denied.blocked,'UPSTREAM_ACCESS_DENIED');assert.equal(denied.discovery_limit,'URL_BUDGET');
+ const full=await budgetFixture({patch:{blocked:'URL_BUDGET',bytes:64*1024*1024}});
+ const stop=await ntaTick({TAX:full},{fetcher:fx.fetch,now:100000});
+ assert.equal(stop.blocked,'STORAGE_BUDGET');assert.equal(stop.checked,1);assert.equal(stop.saved,0);
+});
+await test('metadata failure at discovery cap neither admits links nor claims verified overflow',async()=>{
+ const kv=await budgetFixture({known:4999,queue:[doc]}),put=kv.put.bind(kv);
+ kv.put=async(k,v)=>{if(k.startsWith('nta:page:'))throw Error('synthetic failure');return put(k,v);};
+ const a=indexed(9000),b=indexed(9001),fx=fetcher(()=>response(html('資料',anchors(a,b))));
+ const r=await ntaTick({TAX:kv},{fetcher:fx.fetch,now:100000});
+ assert.equal(r.failed.length,1);assert.equal(r.saved,0);assert.equal(r.known,4999);
+ assert.equal(r.unqueued_link_observations,0);assert.equal(r.queue_remaining,1);
+ assert.equal(r.state,'retry_wait');assert.equal(r.completed_scans,0);
+ kv.put=put;
+ const retry=await ntaTick({TAX:kv},{fetcher:fx.fetch,now:r.next_retry_at});
+ assert.equal(retry.known,5000);assert.equal(retry.unqueued_link_observations,2);
+ assert.equal(retry.pages_saved,5000);assert.equal(retry.state,'scan_limited');
+ assert.deepEqual(fx.calls.slice(1),[doc,doc,a]);
+});
+
+
+await test('lost state write after one or two page saves recovers counters once across repeated retries',async()=>{
+ for(const count of [1,2]){
+   const kv=await budgetFixture({known:count,queue:[doc,circular].slice(0,count),patch:{blocked:'URL_BUDGET'}});
+   const put=kv.put.bind(kv),fx=fetcher(()=>response(html('保存')));
+   kv.put=async(k,v)=>{if(k==='nta:state')throw Error('lost snapshot');return put(k,v);};
+   const run=now=>ntaTick({TAX:kv},{fetcher:fx.fetch,now});
+   await assert.rejects(run(100000),/lost snapshot/);
+   await assert.rejects(run(200000),/lost snapshot/);
+   assert.equal(await kv.get('nta:status'),null);
+   kv.put=put;
+   const r=await run(300000);
+   assert.equal(r.saved,0);assert.equal(r.pages_saved,count);assert.equal(r.state,'scan_limited');
+   assert.equal(r.stored_version_bytes,count*Buffer.byteLength(html('保存')));
+   assert.equal(kv.writes.filter(k=>k.startsWith('nta:raw:')).length,count);
+   const next=await run(r.next_at);
+   assert.equal(next.pages_saved,count);assert.equal(next.stored_version_bytes,r.stored_version_bytes);
+   assert.equal(next.limited_scans,2);assert.equal(next.completed_scans,0);
+ }
+});
+await test('page readback failure reserves bytes before retry but counts the verified page only once',async()=>{
+ const kv=await oldQueue([doc,circular]),get=kv.get.bind(kv);
+ const fx=fetcher(()=>response(html('照合')));
+ let fail=true;
+ kv.get=async(k,t)=>{
+   if(fail&&k.startsWith('nta:page:')&&t==='arrayBuffer'){fail=false;throw Error('readback failure');}
+   return get(k,t);
+ };
+ const r=await ntaTick({TAX:kv},{fetcher:fx.fetch,now:100000});
+ assert.equal(r.pages_saved,1);assert.equal(r.queue_remaining,1);assert.equal(r.failed.length,1);
+ const retry=await ntaTick({TAX:kv},{fetcher:fx.fetch,now:r.next_retry_at});
+ assert.equal(retry.pages_saved,2);assert.equal(retry.stored_version_bytes,2*Buffer.byteLength(html('照合')));
+ assert.equal(retry.stored_version_bytes,r.stored_version_bytes);assert.equal(retry.completed_scans,1);
+});
+await test('uncommitted version change or invalid receipt is held without replacing evidence',async()=>{
+ for(const damage of [false,true]){
+   const kv=await oldQueue([doc]),put=kv.put.bind(kv);
+   kv.put=async(k,v)=>{if(k==='nta:state')throw Error('lost snapshot');return put(k,v);};
+   const run=(now,title)=>ntaTick({TAX:kv},{fetcher:fetcher(()=>response(html(title))).fetch,now});
+   await assert.rejects(run(100000,'A'),/lost snapshot/);kv.put=put;
+   const key=kv.writes.find(k=>k.startsWith('nta:page:'));
+   if(damage){
+     const meta=await kv.get(key,'json');meta.receipt.pass++;
+     await put(key,JSON.stringify(meta));
+   }
+   const previous=await kv.get(key);
+   const r=await run(200000,damage?'A':'B');
+   assert.equal(r.blocked,'ACCOUNTING_REVIEW');assert.equal(r.failed[0].code,'ACCOUNTING_REVIEW');
+   assert.equal(r.queue_remaining,1);assert.equal(r.saved,0);assert.equal(r.completed_scans,0);
+   assert.equal(await kv.get(key),previous);assert.equal(kv.writes.filter(k=>k.startsWith('nta:raw:')).length,1);
+   assert.equal((await run(300000,'A')).checked,0);
+ }
+});
+await test('interrupted later scan restores a changed version without re-counting the original page',async()=>{
+ const kv=await oldQueue([doc]),put=kv.put.bind(kv);
+ const run=(now,title)=>ntaTick({TAX:kv},{fetcher:fetcher(()=>response(html(title))).fetch,now});
+ const first=await run(100000,'A');
+ kv.put=async(k,v)=>{if(k==='nta:state')throw Error('lost snapshot');return put(k,v);};
+ await assert.rejects(run(first.next_at,'B'),/lost snapshot/);kv.put=put;
+ const last=await run(first.next_at+100000,'B');
+ assert.equal(last.pages_saved,1);assert.equal(last.completed_scans,2);
+ assert.equal(last.stored_version_bytes,Buffer.byteLength(html('A'))+Buffer.byteLength(html('B')));
+});
+
 console.log('T20 NTA: '+cases+' isolated cases passed; no live requests or production writes.');
 

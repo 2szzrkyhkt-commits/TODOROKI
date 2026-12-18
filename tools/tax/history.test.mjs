@@ -70,6 +70,45 @@ response=await worker.fetch(make('/history?law_id='+law,{...auth,Accept:'text/ht
 assert.ok(response.headers.get('Content-Security-Policy').includes("frame-ancestors 'none'"));checks++;
 response=await worker.fetch(make('/history?law_id=bad',auth),env);eq(response.status,400);
 response=await worker.fetch(make('/history?law_id=340AC0000000033',auth),env);eq(response.status,404);
+const historyAt=async (day,headers=auth)=>worker.fetch(make('/history?law_id='+law+'&as_of='+day,headers),env);
+response=await historyAt('2018-03-31');eq(response.status,200);
+const dated=await response.json();eq(dated.as_of,'2018-03-31');eq(dated.revision_id,old);eq(dated.state,'verified');eq(dated.xml,xmls.get(old));
+response=await historyAt('2018-04-01');eq((await response.json()).state,'inactive');
+response=await historyAt('2027-01-01');eq((await response.json()).reason,'outside_verified_date_range');
+response=await historyAt('2026-02-30');eq(response.status,400);
+response=await historyAt('2018-03-31&as_of=2018-04-01');eq(response.status,400);
+response=await historyAt('2018-03-31',{});eq(response.status,401);
+response=await historyAt('2018-03-31',{...auth,Accept:'text/html'});eq(response.status,200);
+assert.ok((await response.text()).includes('&lt;Article&gt;旧条文'));checks++;
+const oldBody=kv.map.get('history:body:'+old);
+kv.map.delete('history:body:'+old);
+response=await historyAt('2018-03-31');eq((await response.json()).reason,'body_not_verified');
+kv.map.set('history:body:'+old,oldBody);
+const indexKey='history:index:'+law;
+kv.map.set(indexKey,JSON.stringify({...snapshot,revisions:[...snapshot.revisions,{...snapshot.revisions[1],revision_id:old+'X'}]}));
+response=await historyAt('2018-03-31');eq((await response.json()).reason,'ambiguous_revision');
+kv.map.set(indexKey,JSON.stringify(snapshot));
+eq(html.includes('href='),false);
+eq(Object.hasOwn(dated,'source_url'),false);
+kv.map.set('history:body:'+old,raw);
+eq((await (await historyAt('2018-03-31')).json()).reason,'body_not_verified');
+kv.map.set('history:body:'+old,oldBody);
+for(const patch of [{law_id:'340AC0000000033'}, {official_revision_count:501},
+ {checked_at:'2099-01-01T00:00:00Z',as_of:'2099-01-01'},
+ {checked_at:'2026-02-31T00:00:00Z',as_of:'2026-03-03'},
+ {body_checks:[]}, {revisions:[snapshot.revisions[1]],official_revision_count:1},
+ ...[{state:'unverified'},{bytes:3},{sha256:'c'.repeat(64)}].map(change=>({
+    body_checks:snapshot.body_checks.map(p=>p.revision_id===old?{...p,...change}:p)})),
+ {revisions:[snapshot.revisions[0],{...snapshot.revisions[1],repeal_status:'Repeal'}]},
+ {revisions:[{...snapshot.revisions[0],enforcement_date:null},snapshot.revisions[1]]}]){
+ kv.map.set(indexKey,JSON.stringify({...snapshot,...patch}));
+ eq((await (await historyAt('2018-03-31')).json()).state,'unverified');
+}
+kv.map.set(indexKey,JSON.stringify(snapshot));
+kv.map.set('status',JSON.stringify({total_saved:243,nta_public_links:[meta.source_url],nta:{verified:[meta],pages_saved:3}}));
+const sanitized=await (await worker.fetch(make('/status'),env)).json();
+eq(sanitized,{total_saved:243,phase:'unknown',nta:{pages_saved:3}});
+kv.map.set('status',original.get('status'));
 response=await worker.fetch(make('/status'),env);eq((await response.json()).total_saved,243);
 eq(classify('地方税法'),['住民税','事業税','固定資産税']);
 const report=await collectTax(env);eq(report.phase,'idle');eq(kv.map.get('state'),original.get('state'));

@@ -162,5 +162,9 @@ def snapshot(folder, document):
     if history.exists() or history.is_symlink():
         from history import reconcile
         data["history"] = reconcile(load(history), data["slots"], data["as_of"])
+    tax = folder / "tax-progress.json"
+    if tax.exists() or tax.is_symlink():
+        from tax_department import validate
+        data["tax"] = validate(load(tax), data["as_of"])
     require(len(data["revenue"]) <= 10000)
     return data
