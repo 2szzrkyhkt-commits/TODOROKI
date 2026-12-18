@@ -100,3 +100,31 @@ test('official Board holidays, announced closure, DST and unknown calendar year'
 test('fresh provider metadata cannot mask lagging observations',()=>{
  assert.equal(readCanonicalTreasury({...sample,points:[point('2026-12-02',4.7)]},clock()).status,'freshness_unverified');
 });
+
+// Captured public observations and timestamps from the economy series on 2026-12-18.
+// Replay only; the collector state below is a local fixture.
+test('replay of the latest saved observations preserves the observed dates and rate',async()=>{
+ const retrieved='2026-12-18T12:18:04.584Z', published='2026-12-17 15:16:41-06';
+ const captured={id:'FRED-DGS10',unit:'percent',job:'source:FRED-DGS10',
+  lastSuccessAt:retrieved,lastAttemptAt:'2026-12-18T12:18:03.333Z',failures:0,
+  points:[
+   {period:'2026-12-15',value:4.84,status:'available',retrievedAt:retrieved,
+    updatedAt:'2026-12-17T11:20:03.194Z',sourceUpdatedAt:published},
+   {period:'2026-12-16',value:4.90,status:'available',retrievedAt:retrieved,
+    updatedAt:retrieved,sourceUpdatedAt:published}
+  ]};
+ const now=()=>new Date('2026-12-18T13:00:00Z');
+ const rate=readCanonicalTreasury(captured,now());
+ assert.equal(rate.status,'current');
+ assert.equal(rate.observationDate,'2026-12-16');
+ assert.equal(rate.annualDecimal,0.049);
+ assert.equal(rate.previous.observationDate,'2026-12-15');
+ assert.equal(rate.sourceUpdatedAt,'2026-12-17T21:16:41.000Z');
+ const t=setup();try{
+  const response=await t.send(captured,now);
+  assert.equal(response.percent,4.90);
+  assert.equal(response.valuationEligible,true);
+  assert.equal(t.sql.prepare('SELECT observation_date FROM treasury_dgs10_state').get().observation_date,'2026-12-16');
+ }finally{t.sql.close();}
+ assert.equal(readCanonicalTreasury(captured,new Date('2026-12-19T00:00:00Z')).status,'freshness_unverified');
+});
