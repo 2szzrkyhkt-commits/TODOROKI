@@ -116,6 +116,19 @@ for(const lang of locales){
   }
 }
 console.log('Verified shared desktop and mobile navigation on '+headers+' pages.');
+// Every built language and page type needs just one visible entry before scripts run.
+const supportPages=new Set([...paths,'/login','/pdf-viewer',...locales.flatMap(l=>['/'+l+'/login','/'+l+'/pdf-viewer'])]);
+for(const route of supportPages){
+  const nodes=entries(read(route));
+  const buttons=nodes.filter(n=>n.tagName==='a' && ['/#todoroki-support','https://ofuse.me/todoroki_gold'].includes(attr(n,'href')));
+  assert.equal(buttons.length,1,route+' support entry');
+  const [link]=buttons;
+  assert(['header-support','ofuse-header-button','article-ofuse-link','td-support-link'].some(c=>byClass([link],c).length),route+' shared support style');
+  assert(!entries(link).some(n=>n.tagName==='img'),route+' old image in support entry');
+  assert(nodes.some(n=>n.tagName==='link' && /^\/assets\/(site-header|support-button)\.css(\?|$)/.test(attr(n,'href')||'')),route+' missing shared button CSS');
+  assert(!nodes.some(n=>n.attrs?.some(a=>['src','href','poster'].includes(a.name) && /(?:bull-mobile\.mp4|todoroki-hero-clean\.mp4|market-open\.webp|site-motion\.js|todoroki-ofuse-button-3\.png)(?:\?|$)/i.test(a.value))),route+' retired bull asset');
+}
+console.log('Verified OFUSE controls and retired media on '+supportPages.size+' HTML pages.');
 verifyCompanies({paths,entries,read,attr,canonical,alternates,origin,locales});
 
 // The three entry lessons once shared most of their text in one language.

@@ -118,10 +118,29 @@ function home() {
       meeting = key;
       next.replaceWith(meetingNotes());
     }), el('ul', '', ...state.meetings[meeting].map(note => el('li', '', note))));
+    if (meeting === 'week') next.append(learning());
     return next;
   }
   content.append(heading('経営概況', stopped ? '全体停止中' : state.stops.length ? '一部停止中' : 'ローカル検証環境', control('ALL')),
     div('split', revenue, ops), div('split', top, checks), meetingNotes());
+}
+function learning() {
+  const c = state.continuity, w = c.week;
+  const value = (v, suffix) => v == null ? '未計測' : v.toLocaleString('ja-JP') + suffix;
+  return div('',
+    el('h2', '', '組織の振り返り'),
+    hint(w.start + ' ～ ' + w.end + ' とその前週。基準日までに完了した週の確認標本のみ。'),
+    hint('最終取込 ' + jst(c.observed) + ' ／ 検証記録 ' + c.reviewed + '件。本人性・根拠は別途照合。採点や承認には使いません。'),
+    fold('担当・部門の指標', hint('対象週の未計測項目　' + display(w.unmeasured)),
+      hint('同じ業務・職務の標本構成が揃った場合だけ差を表示。実施条件は別途確認。'),
+      paged(w.metrics, r => fold(r.group + '　' + r.metric + '　' + value(r.after, r.unit),
+        pairs({'前週':value(r.before,r.unit), '対象週':value(r.after,r.unit),
+          '差':value(r.delta,r.unit ? 'ポイント' : ''), '標本数（前週／対象週）':r.counts})))),
+    fold('再発防止・改善の記録　' + c.lessons.length + '件',
+      paged(c.lessons, r => fold(r.date + '　' + r.job + '　' + r.lesson.topic,
+        pairs({'原因':r.lesson.cause, '影響':r.lesson.impact, '対処':r.lesson.fix,
+          '予防・再利用':r.lesson.prevention, '検証結果':r.lesson.test,
+          '担当と照合役': [r.by,r.check], '資料と検証記録':[r.ref,r.proof]})))));
 }
 function paged(records, render) {
   if (!records.length) return hint('該当する記録はありません。');
@@ -146,15 +165,132 @@ function eventList(records) {
 function person(p) {
   const stateTag = deptStopped(p) ? '停止中' : p.status;
   return fold(row(p.name, el('span', 'tag', stateTag)),
-    pairs({'社員ID':p.id, '役職':p.title, '上司':p.boss,'担当業務':p.duty,'目標':p.goal,'KPI':p.kpi,'実行予定':p.schedule,'連携枠':p.slot,
+    pairs({'職務ID':p.id, '役職':p.title, '上司':p.boss,'担当業務':p.duty,'目標':p.goal,'KPI':p.kpi,'実行予定':p.schedule,'連携枠':p.slot,
       '手段':p.tools,'参照範囲':p.data,'権限':p.permissions,'禁止事項':p.forbidden,'承認事項':p.approvals,
+      '成果物':p.product,'完了条件':p.acceptance,'引き継ぎ':p.transfer,
       'プロンプト版':p.version,'指示':p.prompt,'実行回数':p.runs,'失敗':p.failures,'費用':yen(p.cost),
       '評価':p.score == null ? '評価保留' : p.grade + '　' + p.score + '点'}),
     p.reason ? hint(p.reason) : null,
     control(p.id),
     fold('業務・教育履歴', eventList(state.events.filter(e => e.actor === p.id || e.target === p.id))));
 }
+let organizationPage = 'roles';
+function organizationHeader(title) {
+  const o = state.organization;
+  content.append(heading(title, '候補判定は参照専用です。配属・職位・操作権限は変わりません。'),
+    div('notice', state.mode + (state.mode === '模擬' ? ' ｜ 架空の判定。実績には算入しません。' : ' ｜ 本人性と原本は別途照合。'),
+      o.current ? '　資料日 ' + o.day : '　人事資料は未確認。過去の記録は参考表示です。'));
+}
+function business() {
+  const o = state.organization;
+  organizationHeader('6事業部の状況');
+  const lines = panel('全社組織図', el('b','kicker','CEO　人間・最終決裁'),
+    div('tree', row('独立AI監査室', el('span','tag','CEO直轄')),
+      hint('AUDIT・CHECK・CONTROL ／ 投資独立検証 AUDITOR は AUDIT に報告'),
+      el('h3','','経営統括 COO'),
+      hint('技術 CTO　財務 CFO　集客 CMO　投資 CIO（LEADER）　人事 CHRO　戦略 CSO'),
+      hint('機能別部門が6事業部を横断支援。職務の指揮系統は「職務」で確認できます。')));
+  const summary = panel('事業部別の比較', hint('直近の完了月と完了週を同じ期間の前回と比較します。'));
+  const label = o.cards[0].finance;
+  summary.append(hint('月間 ' + label.month.start + ' ～ ' + label.month.end +
+    '　週間 ' + label.week.start + ' ～ ' + label.week.end));
+  const ledger = el('table','division-table',
+    el('thead','',el('tr','', ...['事業部','月間の確定利益','前月差','前週差','完了率','人材需要'].map(x => el('th','',x)))));
+  const body = el('tbody');
+  const cards = div('department-cards');
+  const moneyDetails = f => pairs({'売上':yen(f.sales), '確定収益':yen(f.confirmed), '未確定収益':yen(f.pending),
+    '経費':yen(f.cost), '確定利益':yen(f.profit), '利益率':pct(f.margin), '前期との差':yen(f.delta)});
+  const demand = d => div('line', row(el('b','',d.role), el('span','tag',d.kind)),
+    pairs({'業務':d.task, '収益改善見込':yen(d.gain), '品質':d.quality, '費用削減見込':yen(d.saving), '現職への影響':d.impact}));
+  for (const c of o.cards) {
+    const f = c.finance, p = c.plan, q = p.quality;
+    const gaps = p.needs ? p.needs.length + '件' : unknown;
+    body.append(el('tr','', el('th','',c.id + '　' + c.name),
+      ...[yen(f.month.profit), yen(f.month.delta), yen(f.week.delta), pct(c.completion),gaps].map(v => el('td','',v))));
+    const members = o.people.filter(x => c.members.includes(x.uid)).map(x => x.uid + ' ' + x.role +
+      (x.division === c.id ? '' : ' 兼務') + ' ／ ' + (x.latest.score == null ? '評価保留' : x.latest.grade));
+    cards.append(panel(row(c.name, el('span','tag','第' + c.id.slice(1) + '事業部')), hint(c.purpose),
+      pairs({'確定利益（月）':yen(f.month.profit),'人材需要':gaps,'完了率':pct(c.completion),'改善採用':c.improved},'stats'),
+      fold('担当と人材需要', pairs({'担当':c.duty,'所属・兼務':o.current ? members : null,
+        '責任者候補':o.current ? c.leaders : null, '課題':p.issue, '開発・準備':p.progress,
+        [c.kpi]:q ? q[0] + ' / ' + q[1] : null, '次の計画':p.plan}), ...(p.needs || []).map(demand)),
+      fold('月次・週次の内訳', el('h3','','月間'), moneyDetails(f.month), el('h3','','週間'), moneyDetails(f.week))));
+  }
+  ledger.append(body);
+  summary.append(ledger, hint('完了率は所属時点の確認標本、改善採用は同じ台帳の累計です。未計測の事業は進捗と課題を確認します。'));
+  content.append(summary,cards,panel('共通・未配賦',
+    hint('全社明細を一度だけ使います。配賦が未確定なら、該当する事業部の金額を保留します。'),
+    ...Object.entries(o.other).map(([k,f]) => fold(k === 'HQ' ? '全社共通' : k,
+      el('h3','','月間'), moneyDetails(f.month), el('h3','','週間'), moneyDetails(f.week)))), lines);
+}
+function talent() {
+  const o = state.organization;
+  organizationHeader('人事候補と個体別評価');
+  const tally = p => p.score == null ? '保留' : p.grade + '　' + p.score + '点';
+  const wait = panel('審査とCEO判断',hint('異動案はCHRO審査、COO調整、独立監査を経てCEOが決裁します。昇進の決裁もCEOが行います。'));
+  const matters = [];
+  for (const p of o.people) {
+    if (p.support.length) matters.push(div('line warn',p.uid + '　' + display(p.support)));
+    if (p.promotion) matters.push(div('line', p.uid + '　昇進候補　' + p.level + ' → ' + p.promotion + '（' + p.track + '）'));
+    for (const d of p.moves) matters.push(div('line', p.uid + '　' + d.kind + '候補　' + p.division + ' → ' + d.target +
+      '　適性差 +' + d.difference + '点', hint(d.task + ' ／ ' + d.impact),
+      pairs({'収益改善見込':yen(d.gain), '品質':d.quality, '費用削減見込':yen(d.saving)})));
+  }
+  wait.append(...(matters.length ? matters : [hint(o.current ? '既存個体の該当候補なし' : '資料不足のため未確認')]),
+    hint('制度の正式採用とSLOTの追加範囲はCEO確認事項です。'));
+  const people = panel('AI社員一覧　' + (o.day ? o.people.length + '個体' : unknown),
+    hint('36職務は論理上の役割です。個体の記録は常時稼働を意味しません。業務評価は直近の完了4週間、適性は別の模擬試験です。'));
+  const record = r => fold(r.date + '　' + r.job + '　' + r.division,
+    pairs({'個体版':r.seat, '対象版':r.version, '実行':r.run, '証拠':r.ref, '監査証拠':r.proof,
+      '評価・監査':[r.evaluator,r.auditor], '重大違反':r.serious, '指標':r.metrics,
+      '採点内訳':r.points ? Object.fromEntries(o.axes.map((a,i) => [a,r.points[i]])) : '保留',
+      '難度':r.context.difficulty, '規模':r.context.scale, '観測期間':r.context.window,
+      '担当範囲':r.context.scope, '外部要因':r.context.external, '原因':r.lesson?.cause, '影響':r.lesson?.impact,
+      '対処':r.lesson?.fix,'予防':r.lesson?.prevention,'再検査':r.lesson?.test}));
+  people.append(paged(o.people,p => {
+    const chart = div('aptitude', hint('模擬適性　0 ～ 100点 ／ 合否は規則・異常・引き継ぎも確認'));
+    for (const d of o.cards) {
+      const t = p.tests[d.id], name = d.id + '　' + d.name;
+      chart.append(row(name, el('b',t?.passed ? 'ok' : 'tag',t ? t.score + '点　' + (t.passed ? '合格' : '不合格') : unknown)));
+      if (t) chart.append(progress(t.score,100,name),hint('専門・遂行・正確性・改善・遵守　' + t.parts.join(' / ')));
+    }
+    return fold(row(div('',el('small','',p.division + '　' + p.level + '　' + p.track), p.uid + '　' + p.role),
+      el('b','badge', (state.mode === '模擬' ? '模擬業務 ' : '実業務 ') + tally(p.latest))),
+      pairs({'職位':o.levels[p.level], '兼務':p.joint, '専門能力':p.skills, '構成版':p.seat,
+        '独立監査':p.audit ? (p.audit.clear ? '重大指摘なし' : '要確認') + ' ／ ' + p.audit.auditor + ' ／ ' + p.audit.proof : null,
+        '次の判断':p.gate, '引継確認待ち':p.pending, '適性検査日':p.exam_date}), chart,
+      fold('所属・職位と構成の履歴',...p.history.map(x => div('line',x.since + '　' + x.seat,
+        pairs({'職務':x.role, '所属':x.division, '兼務':x.joint, '職位':[x.level,x.track],
+          'モデル':x.model,'環境':x.environment,'指示版':x.prompt,
+          ...(x.previous_audit ? {'当時の監査':x.previous_audit, '旧評価':x.archived.map(b => b.end + ' ' + tally(b))} : {})})))),
+      fold('4週間ごとの評価',paged(p.blocks,b => div('line',b.start + ' ～ ' + b.end,
+        pairs({'対象件数':b.count,'判定':tally(b),'項目平均':b.averages,'所見':b.reason})))),
+      fold('業務・改善・監査履歴',paged(p.work,record)),
+      fold('教育履歴',paged(p.training,t => div('line',t.date + '　' + t.ref,
+        pairs({'条件':t.condition,'教育前':t.before,'教育後':t.after,'効果確認':t.effective})))));
+  }));
+  for (const t of o.trials) {
+    wait.append(fold('新規職務の検証　' + t.uid + ' ／ ' + t.role,
+      pairs({'既存職務の不足':t.gap, '模擬適性':Object.entries(t.tests).map(([k,v]) => k + ' ' + v.score + '点'),
+        '監査証拠':t.proof, '配属案':t.targets.length ? t.targets : '保留', '決裁':'CEO承認が必要'})));
+  }
+  content.append(wait, people, panel('他の事業部で試せる教育候補',paged(o.lessons,t => fold(t.date + '　' + t.lesson.topic,
+    pairs({'原因':t.lesson.cause,'予防':t.lesson.prevention,'条件':t.condition,'改善前':t.before,
+      '改善後':t.after,'検証':t.lesson.test,'証拠':t.proof})))),
+    panel('評価基準　' + o.policy, hint('各項目は配点 × 適合数 ÷ 確認母数の整数部分。未計測、独立確認3件未満は保留。'),
+      fold('36職務の採点表',paged(o.rubric,r => fold(r.role + '　' + r.title,
+        pairs({'成果物':r.product,'完了条件':r.acceptance,'指標':r.kpi}),
+        pairs(Object.fromEntries(o.axes.map((k,i) => [k + ' ' + o.weights[i],r.checks[k]])))))),
+      fold('6事業部の模擬課題',...o.cards.map(c => fold(c.name,
+        pairs(Object.fromEntries(o.types.map((k,i) => [k,o.tasks[c.id][i]]))))))));
+}
 function org() {
+  content.append(choices({roles:'職務', business:'事業部', talent:'人事'}, organizationPage, key => {
+    organizationPage = key;
+    show('org');
+  }));
+  if (organizationPage === 'business') return business();
+  if (organizationPage === 'talent') return talent();
   const proposals = panel('配属と教育', hint('配属先は検証環境に限ります。本番権限は付与されません。'));
   if (!state.candidates.length) proposals.append(hint('候補はありません。'));
   for (const c of state.candidates) {
@@ -199,6 +335,10 @@ function jobs() {
       list.append(fold(row(div('', el('small', '', j.priority + '　' + j.id + '　担当 ' + j.owner), j.title),
         el('span', j.priority === 'P0' ? 'tag high' : 'tag', j.status)),
         pairs({'次の作業':j.next, '期限':j.due, '進捗':j.stage,'完了条件':j.criterion,'司令塔の参考順位':j.triage,'先行業務':j.dependencies, '証拠・成果物':j.evidence, '台帳':j.source, '連携枠':j.slot}),
+        j.status === '完了' ? null : div('', el('h3', '', '引き継ぎ'),
+          pairs({'次担当候補':j.recipient, '制約':j.gate}),
+          j.handover ? pairs({'確認済み':j.handover.done, '残件':j.handover.remaining,
+            '関連記録':j.handover.ref, '課題':j.handover.issue, '承認待ち':j.handover.pending}) : null),
         eventList(state.events.filter(e => e.target === j.id))));
     }
     count.textContent = list.childElementCount + '件を表示 ／ 業務台帳 ' + items.length + '件';
@@ -212,7 +352,9 @@ function jobs() {
     panel('正本TODO', pairs({'対象':todo.total, '完了':todo.done,
       '未完了': todo.total == null || todo.done == null ? null : todo.total - todo.done}, 'stats'),
     hint('正本と業務台帳には同じ案件が含まれるため、合算しません。')),
-    panel('優先順位と工程', div('filters', search, filter), count, list));
+    panel('優先順位と工程',
+      hint('引き継ぎ補足なし　' + display(state.continuity.missing) + '。記録は参照用です。実行前に承認範囲を照合してください。'),
+      div('filters', search, filter), count, list));
 }
 function money() {
   const f = state.finance, p = f[period];
@@ -247,15 +389,32 @@ function money() {
 function audit() {
   const stopped = state.stops.filter(target => target !== 'ALL');
   const audits = state.events.filter(e => e.action === '監査' || e.result === '失敗');
-  const slots = state.slots.map(s => fold(row(s.slot + '　' + s.name, el('span','tag',
-    s.enabled == null ? unknown : s.enabled ? '有効' : '無効')),
-    pairs({'予定':s.schedule,'直近の実行':jst(s.last),'記録上の状態':runStatus[s.status] || unknown})));
+  const history = state.history;
+  const precise = value => value.replace('T', ' ').replace(/[+]09:00$/, '');
+  const windowNote = history
+    ? precise(history.since) + ' 〜 ' + precise(history.observed_at) + '（日本時間）。記録のない予約は未確認です。'
+    : '予約ごとの履歴は未取得です。';
+  const slots = state.slots.map(s => {
+    const c = history?.counts.find(x => x.slot === s.slot);
+    const title = c ? c.expected ? '記録 ' + (c.expected - c.missing) + ' / ' + c.expected
+      : '期間内の予約なし' : '履歴未取得';
+    return fold(row(s.slot + '　' + s.name, el('span','tag',
+      (s.enabled ? '有効' : '無効') + '・' + title)),
+      pairs({'予定':s.schedule, '取得時の直近予約':jst(s.last),
+        '記録上の状態':(runStatus[s.status] || unknown) + (c && s.last && !c.last ? '（期間外・集計対象外）' : '')}),
+      c?.expected ? pairs({'期間内の予約':c.expected,'実行完了':c.completed,'更新なし':c.no_update,
+        '実行中':c.in_progress,'失敗':c.failed,'未確認':c.unknown}) : null,
+      c?.early ? hint('15分を超える早発 ' + c.early + '件。失敗以外は未確認として集計しました。') : null,
+      c?.recent.length ? hint('失敗・実行中・未確認の予約（直近5件まで）') : null,
+      ...(c?.recent || []).map(r => div('line', jst(r.time) + '　' + runStatus[r.status])));
+  });
   content.append(heading('監査と安全管理', '停止・再開の対象はローカル検証のみです。', control('ALL')),
     panel('停止状況', hint('対象　' + display(state.stops.map(label))),
       div('actions', ...stopped.map(control))),
     panel('警告と未解決の問題', ...(state.alerts.length
       ? state.alerts.map(a => div('line warn', a)) : [hint('警告の記録はありません。')])),
-    panel('既存の定期タスク', hint('取得時の記録です。設定の有効化と業務の成功は別に確認します。'), ...slots),
+    panel('既存の定期タスク', hint(windowNote),
+      hint('予約の実行完了と、業務の成果や公開状況は別に確認します。'), ...slots),
     panel('監査と失敗の記録', eventList(audits)),
     panel('操作履歴', eventList(state.events)));
 }

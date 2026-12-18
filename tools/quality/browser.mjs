@@ -24,6 +24,20 @@ for(const [name,engine] of Object.entries(weekly?{chromium,firefox,webkit}:{chro
    await page.screenshot({path:`${out}/${name}-${width}-${path.replaceAll('/','_')}.png`,fullPage:true});
    add(28,ui.headers!==1?[{path,name,width,headerCount:ui.headers}]:[],{path,name,width});
    add(29,ui.nav===0?[{path,name,width,missingNavigation:true}]:[],{path,name,width});
+   if(width===390){
+    const mobile=await page.evaluate(()=>{
+     const controls=[...document.querySelectorAll('a[href="https://ofuse.me/todoroki_gold"],a[href="/#todoroki-support"]')].filter(a=>a.offsetWidth);
+     const button=controls[0],r=button?.getBoundingClientRect();
+     return {count:controls.length,tab:!!button&&getComputedStyle(button,'::before').content.includes('OFUSE'),
+      fits:!!r&&r.x>=-1&&r.right<=innerWidth+1&&r.height>=44&&button.scrollWidth<=button.clientWidth+1,
+      media:document.querySelectorAll('.hero video,#about video,.hero img,#about img,.end-video,.todoroki-support img,.ofuse-header-button img').length,
+      retired:performance.getEntriesByType('resource').filter(x=>/\/(bull-mobile\.mp4|todoroki-hero-clean\.mp4|market-open\.webp|site-motion\.js|todoroki-ofuse-button-3\.png)$/.test(new URL(x.name).pathname)).length};
+    });
+    console.log('OFUSE live',JSON.stringify({path,name,width,overflow:ui.overflow,...mobile}));
+    if(process.env.GITHUB_EVENT_NAME!=='pull_request'){
+     add(29,mobile.count!==1||!mobile.tab||!mobile.fits||mobile.media||mobile.retired?[{path,name,width,mobile}]:[],{path,name,width,mobile});
+    }
+   }
    // Check the real current page before language-picker navigation changes its URL.
    const footerAxe=await new AxeBuilder({page}).include('footer').withRules(['color-contrast']).analyze();
    add(52,footerAxe.violations.map(x=>({path,name,width,id:x.id,scope:'footer',nodes:x.nodes.map(n=>n.target)})),{path,name,width,scope:'footer contrast only; full ARIA/focus audit remains separate',incomplete:footerAxe.incomplete.map(x=>x.id)});
@@ -42,13 +56,13 @@ for(const [name,engine] of Object.entries(weekly?{chromium,firefox,webkit}:{chro
     // Check the one responsive control without opening the external destination.
     const support=await page.evaluate(()=>{
      const links=[...document.querySelectorAll('header.site-header a.ofuse-header-button')];
-     const [link]=links, image=link?.querySelector('img'), box=link?.getBoundingClientRect();
+     const [link]=links, box=link?.getBoundingClientRect();
      return {count:links.length, label:link?.getAttribute('aria-label')||'',
-      imageLoaded:Boolean(image?.complete&&image.naturalWidth>0),
+      hasContent:Boolean(link?.innerText.trim()) && !link.querySelector('img'),
       visible:Boolean(link&&getComputedStyle(link).visibility==='visible'&&box?.width&&box.height),
       fitsViewport:Boolean(box&&box.left>=0&&box.right<=document.documentElement.clientWidth+1)};
     });
-    add(29,support.count!==1||!support.label||!support.imageLoaded||!support.visible||!support.fitsViewport
+    add(29,support.count!==1||!support.label||!support.hasContent||!support.visible||!support.fitsViewport
      ?[{path,name,width,support}]:[],{path,name,width,support});
     // Use a fresh page so prior mouse/search/axe interactions cannot mask the starting tab order.
     const keyboardPage=await context.newPage();

@@ -2,8 +2,10 @@
 from datetime import date, datetime
 
 import check
+import continuity
 import finance
 import hr
+import hr_evidence
 import investment
 from intake import JST, canonical, compare, digest, now, require, safe
 
@@ -85,6 +87,17 @@ def execute(data, state, log):
         if not s["enabled"] or s["status"] in ("failed", "unknown") or s["schedule"] == "時刻要確認":
             alerts.append(f"枠{s['slot']} 設定・履歴を確認")
     log("CONTROL", "監査", "実行枠", "確認", f"有効 {sum(s['enabled'] for s in slots.values())}／5。実行成功と業務完了は別判定")
+    if "history" in data:
+        history = summary["history"] = data["history"]
+        for c in history["counts"]:
+            if c["unknown"] or c["failed"]:
+                alerts.append(f"枠{c['slot']} 予約履歴の未確認 {c['unknown']}件・失敗 {c['failed']}件・早発 {c['early']}件")
+        expected = sum(c["expected"] for c in history["counts"])
+        missing = sum(c["missing"] for c in history["counts"])
+        failed = sum(c["failed"] for c in history["counts"])
+        unknown = sum(c["unknown"] for c in history["counts"])
+        log("CONTROL", "監査", "予約履歴", "要確認" if unknown or failed else "照合",
+            f"予約 {expected}件・記録 {expected-missing}件・未確認 {unknown}件・失敗 {failed}件／" + history["evidence"])
     active = {j["id"] for j in queue if j["stage"] == "割当済み・未実行"}
     books_id = "T38" if "T38" in active else "財務月次"
     search_id = "T06" if "T06" in active else "集客週次"
@@ -153,11 +166,22 @@ def run(ledger, data, revision=None):
         if not state:
             state.update(roles=hr.roster(), stops=[], candidates=[], marks=[], attempts={})
         require(not stopped(state, "COO", "AUDIT", "CHECK", "CONTROL"))
+        if "continuity" in data:
+            notes, memory = continuity.prepare(data, state)
+            key = digest([VERSION, dict(data, revenue=normalized, continuity=memory)])
+        if "personnel" in data:
+            learning = memory if "continuity" in data else state.get("learning", {})
+            personnel = hr_evidence.prepare(data, state, learning.get("reviews", {}), history)
         prior = state.get("report")
         if prior:
             require(data["mode"] == prior["mode"] and data["as_of"] >= prior["as_of"])
             require({j["id"] for j in prior["jobs"]} <= {j["id"] for j in data["jobs"]})
             require(set(state["live_ids"]) <= set(data["tasks"]))
+        if "history" in data and "last_observed" in state:
+            require(datetime.fromisoformat(data["history"]["observed_at"]) >=
+                    datetime.fromisoformat(state["last_observed"]))
+            if data["history"]["observed_at"] == state["last_observed"]:
+                require(digest(data["history"]) == state["last_observed_digest"])
         token = digest([key, state["stops"], state["roles"]])
         if token == state.get("successful"):
             return False
@@ -172,7 +196,22 @@ def run(ledger, data, revision=None):
             state["stops"] = sorted(set(state["stops"]) | {"ALL"})
             log("CONTROL", "監査", "ALL", "失敗", f"隔離／{type(exc).__name__}。入力と監査差を修正後、CEOが再開")
             return False
+        if "continuity" in data:
+            for job in summary["jobs"]:
+                if job["id"] in notes:
+                    job["handover"] = notes[job["id"]]
+            state["learning"] = memory
+            log("COO", "引継照合", data["version"], "記録",
+                f"補足 {len(notes)}件・検証記録累計 {len(memory['reviews'])}件／" + memory["signature"])
+        if "personnel" in data:
+            state["personnel"] = personnel
+            log("CHRO", "人事資料照合", data["version"], "参照のみ", digest(personnel))
+        if "personnel" in state:
+            state["personnel_current"] = "personnel" in data
         state["attempts"].pop(token, None)
+        if "history" in data:
+            state["last_observed"] = data["history"]["observed_at"]
+            state["last_observed_digest"] = digest(data["history"])
         state.update(report=summary, updated=now(), successful=token, live_ids=list(data["tasks"]))
         log("COO", "報告", data["version"], "照合済", digest(summary))
         return True
@@ -265,7 +304,7 @@ def view(ledger):
         result = hr.evaluate(rid, [m for m in s["marks"] if m["employee"] == rid], "CEO")
         if result["stop"] and not stopped(s, rid):
             result["reason"] = "重大違反歴あり。再開後の評価は保留"
-        staff.append(dict(role, score=result["score"], grade=result["grade"], reason=result["reason"], runs=len({
+        staff.append(dict(role, **hr.contract(role), score=result["score"], grade=result["grade"], reason=result["reason"], runs=len({
             e["run"] for e in events if e["actor"] == rid}), cost=0,
             failures=sum(e["actor"] == rid and e["result"] == "失敗" for e in events),
             status="停止中" if stopped(s, rid) else role["status"]))
@@ -273,6 +312,8 @@ def view(ledger):
                        version=c["role"]["version"], training=c["role"]["simulation"], status=c["status"])
                   for c in s["candidates"]]
     summary = s["report"]
+    summary["continuity"] = continuity.project(s, summary)
+    summary["organization"] = hr_evidence.project(s, summary, events)
     if s["stops"]:
         summary["alerts"].insert(0, "停止中 " + "・".join(s["stops"]) + "。表示は直近の照合結果")
     if summary["as_of"] < now()[:10]:
