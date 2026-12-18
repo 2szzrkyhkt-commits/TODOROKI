@@ -1,19 +1,19 @@
 {
   "execution": {
     "event": "pull_request",
-    "run_id": "50263027219",
-    "run_attempt": "1"
+    "run_id": "50259516880",
+    "run_attempt": "2"
   },
   "last_scheduled_audit": null,
   "completed_modes": {
-    "daily": "2026-12-18T09:13:39.788926+00:00"
+    "daily": "2026-12-18T09:23:29.317503+00:00"
   },
   "schema": 1,
   "criteria_status": "provisional-original-missing",
-  "at": "2026-12-18T09:13:39.788926+00:00",
+  "at": "2026-12-18T09:23:29.317503+00:00",
   "timezone": "Asia/Tokyo",
   "mode": "daily",
-  "source_commit": "32bf49830dfbb78bbedbdf47e81b7e8067f50bef",
+  "source_commit": "8aa783c318ed329d34e8b00fb5e587cfb50ed3e3",
   "items": [
     {
       "id": "TQ01",
@@ -143,7 +143,7 @@
       "automatic_method": "HTMLParser across every repository HTML; source existence/structure only, deployed behavior remains partial",
       "implementation": "partial",
       "result": "一部完了",
-      "last_run": "2026-12-18T09:13:39.788926+00:00",
+      "last_run": "2026-12-18T09:23:29.317503+00:00",
       "errors": [],
       "evidence": [
         {
@@ -155,7 +155,7 @@
       "repair_status": "未着手",
       "retest": {
         "previous": "未確認",
-        "at": "2026-12-18T09:13:39.788926+00:00"
+        "at": "2026-12-18T09:23:29.317503+00:00"
       },
       "classification": "未完了",
       "manual_method": null
@@ -169,7 +169,7 @@
       "automatic_method": "HTMLParser across every repository HTML; source existence/structure only, deployed behavior remains partial",
       "implementation": "partial",
       "result": "一部完了",
-      "last_run": "2026-12-18T09:13:39.788926+00:00",
+      "last_run": "2026-12-18T09:23:29.317503+00:00",
       "errors": [],
       "evidence": [
         {
@@ -181,7 +181,7 @@
       "repair_status": "未着手",
       "retest": {
         "previous": "未確認",
-        "at": "2026-12-18T09:13:39.788926+00:00"
+        "at": "2026-12-18T09:23:29.317503+00:00"
       },
       "classification": "未完了",
       "manual_method": null
@@ -195,7 +195,7 @@
       "automatic_method": "HTMLParser across every repository HTML; source existence/structure only, deployed behavior remains partial",
       "implementation": "partial",
       "result": "一部完了",
-      "last_run": "2026-12-18T09:13:39.788926+00:00",
+      "last_run": "2026-12-18T09:23:29.317503+00:00",
       "errors": [],
       "evidence": [
         {
@@ -207,7 +207,7 @@
       "repair_status": "未着手",
       "retest": {
         "previous": "未確認",
-        "at": "2026-12-18T09:13:39.788926+00:00"
+        "at": "2026-12-18T09:23:29.317503+00:00"
       },
       "classification": "未完了",
       "manual_method": null
@@ -221,7 +221,7 @@
       "automatic_method": "HTMLParser across every repository HTML; source existence/structure only, deployed behavior remains partial",
       "implementation": "partial",
       "result": "一部完了",
-      "last_run": "2026-12-18T09:13:39.788926+00:00",
+      "last_run": "2026-12-18T09:23:29.317503+00:00",
       "errors": [],
       "evidence": [
         {
@@ -233,7 +233,7 @@
       "repair_status": "未着手",
       "retest": {
         "previous": "未確認",
-        "at": "2026-12-18T09:13:39.788926+00:00"
+        "at": "2026-12-18T09:23:29.317503+00:00"
       },
       "classification": "手動確認が必要",
       "manual_method": "管理者が実機・本番設定・内容を確認し、日時と証跡を記録。原典照合、認証メール受信、広告配信、D1復元は自動成功扱いにしない"
@@ -247,7 +247,7 @@
       "automatic_method": "Parse robots or XML sitemap; compare referenced paths to source tree",
       "implementation": "partial",
       "result": "一部完了",
-      "last_run": "2026-12-18T09:13:39.788926+00:00",
+      "last_run": "2026-12-18T09:23:29.317503+00:00",
       "errors": [],
       "evidence": [
         "robots.txt"
@@ -255,7 +255,7 @@
       "repair_status": "未着手",
       "retest": {
         "previous": "未確認",
-        "at": "2026-12-18T09:13:39.788926+00:00"
+        "at": "2026-12-18T09:23:29.317503+00:00"
       },
       "classification": "未完了",
       "manual_method": null
@@ -269,7 +269,7 @@
       "automatic_method": "Parse robots or XML sitemap; compare referenced paths to source tree",
       "implementation": "partial",
       "result": "一部完了",
-      "last_run": "2026-12-18T09:13:39.788926+00:00",
+      "last_run": "2026-12-18T09:23:29.317503+00:00",
       "errors": [],
       "evidence": [
         "sitemap.xml"
@@ -277,7 +277,7 @@
       "repair_status": "未着手",
       "retest": {
         "previous": "未確認",
-        "at": "2026-12-18T09:13:39.788926+00:00"
+        "at": "2026-12-18T09:23:29.317503+00:00"
       },
       "classification": "未完了",
       "manual_method": null
@@ -291,7 +291,7 @@
       "automatic_method": "Parse robots or XML sitemap; compare referenced paths to source tree",
       "implementation": "partial",
       "result": "一部完了",
-      "last_run": "2026-12-18T09:13:39.788926+00:00",
+      "last_run": "2026-12-18T09:23:29.317503+00:00",
       "errors": [],
       "evidence": [
         "sitemap-pdfs.xml"
@@ -299,7 +299,7 @@
       "repair_status": "未着手",
       "retest": {
         "previous": "未確認",
-        "at": "2026-12-18T09:13:39.788926+00:00"
+        "at": "2026-12-18T09:23:29.317503+00:00"
       },
       "classification": "未完了",
       "manual_method": null
@@ -313,7 +313,7 @@
       "automatic_method": "未実装または手動検証が必要。実行成功扱いにしない",
       "implementation": "pending",
       "result": "一部完了",
-      "last_run": "2026-12-18T09:13:39.788926+00:00",
+      "last_run": "2026-12-18T09:23:29.317503+00:00",
       "errors": [],
       "evidence": [
         {
@@ -338,7 +338,7 @@
       "repair_status": "未着手",
       "retest": {
         "previous": "未確認",
-        "at": "2026-12-18T09:13:39.788926+00:00"
+        "at": "2026-12-18T09:23:29.317503+00:00"
       },
       "classification": "未完了",
       "manual_method": null
@@ -352,7 +352,7 @@
       "automatic_method": "HTMLParser across every repository HTML; source existence/structure only, deployed behavior remains partial",
       "implementation": "partial",
       "result": "一部完了",
-      "last_run": "2026-12-18T09:13:39.788926+00:00",
+      "last_run": "2026-12-18T09:23:29.317503+00:00",
       "errors": [],
       "evidence": [
         {
@@ -364,7 +364,7 @@
       "repair_status": "未着手",
       "retest": {
         "previous": "未確認",
-        "at": "2026-12-18T09:13:39.788926+00:00"
+        "at": "2026-12-18T09:23:29.317503+00:00"
       },
       "classification": "未完了",
       "manual_method": null
@@ -378,7 +378,7 @@
       "automatic_method": "HTMLParser across every repository HTML; source existence/structure only, deployed behavior remains partial",
       "implementation": "partial",
       "result": "一部完了",
-      "last_run": "2026-12-18T09:13:39.788926+00:00",
+      "last_run": "2026-12-18T09:23:29.317503+00:00",
       "errors": [],
       "evidence": [
         {
@@ -390,7 +390,7 @@
       "repair_status": "未着手",
       "retest": {
         "previous": "未確認",
-        "at": "2026-12-18T09:13:39.788926+00:00"
+        "at": "2026-12-18T09:23:29.317503+00:00"
       },
       "classification": "未完了",
       "manual_method": null
@@ -404,7 +404,7 @@
       "automatic_method": "HTMLParser across every repository HTML; source existence/structure only, deployed behavior remains partial",
       "implementation": "partial",
       "result": "未完了",
-      "last_run": "2026-12-18T09:13:39.788926+00:00",
+      "last_run": "2026-12-18T09:23:29.317503+00:00",
       "errors": [
         [
           "tools/tacs/dashboard.html",
@@ -425,7 +425,7 @@
       "repair_status": "未着手",
       "retest": {
         "previous": "未確認",
-        "at": "2026-12-18T09:13:39.788926+00:00"
+        "at": "2026-12-18T09:23:29.317503+00:00"
       },
       "classification": "未完了",
       "manual_method": null
@@ -439,7 +439,7 @@
       "automatic_method": "Parse every application/ld+json block; schema semantics require further verification",
       "implementation": "partial",
       "result": "一部完了",
-      "last_run": "2026-12-18T09:13:39.788926+00:00",
+      "last_run": "2026-12-18T09:23:29.317503+00:00",
       "errors": [],
       "evidence": [
         {
@@ -451,7 +451,7 @@
       "repair_status": "未着手",
       "retest": {
         "previous": "未確認",
-        "at": "2026-12-18T09:13:39.788926+00:00"
+        "at": "2026-12-18T09:23:29.317503+00:00"
       },
       "classification": "手動確認が必要",
       "manual_method": "管理者が実機・本番設定・内容を確認し、日時と証跡を記録。原典照合、認証メール受信、広告配信、D1復元は自動成功扱いにしない"
@@ -482,7 +482,7 @@
       "automatic_method": "HTMLParser across every repository HTML; source existence/structure only, deployed behavior remains partial",
       "implementation": "partial",
       "result": "一部完了",
-      "last_run": "2026-12-18T09:13:39.788926+00:00",
+      "last_run": "2026-12-18T09:23:29.317503+00:00",
       "errors": [],
       "evidence": [
         {
@@ -494,7 +494,7 @@
       "repair_status": "未着手",
       "retest": {
         "previous": "未確認",
-        "at": "2026-12-18T09:13:39.788926+00:00"
+        "at": "2026-12-18T09:23:29.317503+00:00"
       },
       "classification": "未完了",
       "manual_method": null
@@ -508,7 +508,7 @@
       "automatic_method": "Inspect PDF magic bytes; content rendering remains unverified",
       "implementation": "partial",
       "result": "一部完了",
-      "last_run": "2026-12-18T09:13:39.788926+00:00",
+      "last_run": "2026-12-18T09:23:29.317503+00:00",
       "errors": [],
       "evidence": [
         {
@@ -518,7 +518,7 @@
       "repair_status": "未着手",
       "retest": {
         "previous": "未確認",
-        "at": "2026-12-18T09:13:39.788926+00:00"
+        "at": "2026-12-18T09:23:29.317503+00:00"
       },
       "classification": "手動確認が必要",
       "manual_method": "管理者が実機・本番設定・内容を確認し、日時と証跡を記録。原典照合、認証メール受信、広告配信、D1復元は自動成功扱いにしない"
@@ -532,7 +532,7 @@
       "automatic_method": "Compare PDF catalog paths with source tree, including Unicode normalization",
       "implementation": "partial",
       "result": "一部完了",
-      "last_run": "2026-12-18T09:13:39.788926+00:00",
+      "last_run": "2026-12-18T09:23:29.317503+00:00",
       "errors": [],
       "evidence": [
         {
@@ -552,7 +552,7 @@
       "repair_status": "未着手",
       "retest": {
         "previous": "未確認",
-        "at": "2026-12-18T09:13:39.788926+00:00"
+        "at": "2026-12-18T09:23:29.317503+00:00"
       },
       "classification": "未完了",
       "manual_method": null
@@ -583,7 +583,7 @@
       "automatic_method": "Group PDF SHA256 hashes; duplicates are evidence for review, not automatic deletions",
       "implementation": "partial",
       "result": "一部完了",
-      "last_run": "2026-12-18T09:13:39.788926+00:00",
+      "last_run": "2026-12-18T09:23:29.317503+00:00",
       "errors": [],
       "evidence": [
         {
@@ -603,7 +603,7 @@
       "repair_status": "未着手",
       "retest": {
         "previous": "未確認",
-        "at": "2026-12-18T09:13:39.788926+00:00"
+        "at": "2026-12-18T09:23:29.317503+00:00"
       },
       "classification": "手動確認が必要",
       "manual_method": "管理者が実機・本番設定・内容を確認し、日時と証跡を記録。原典照合、認証メール受信、広告配信、D1復元は自動成功扱いにしない"
@@ -617,7 +617,7 @@
       "automatic_method": "Playwright read-only browser smoke check; per-page/browser evidence in browser.json",
       "implementation": "partial",
       "result": "一部完了",
-      "last_run": "2026-12-18T09:13:39.788926+00:00",
+      "last_run": "2026-12-18T09:23:29.317503+00:00",
       "errors": [],
       "evidence": [
         {
@@ -754,7 +754,7 @@
       "repair_status": "未着手",
       "retest": {
         "previous": "未確認",
-        "at": "2026-12-18T09:13:39.788926+00:00"
+        "at": "2026-12-18T09:23:29.317503+00:00"
       },
       "classification": "未完了",
       "manual_method": null
@@ -768,7 +768,7 @@
       "automatic_method": "HTMLParser across every repository HTML; source existence/structure only, deployed behavior remains partial",
       "implementation": "partial",
       "result": "一部完了",
-      "last_run": "2026-12-18T09:13:39.788926+00:00",
+      "last_run": "2026-12-18T09:23:29.317503+00:00",
       "errors": [],
       "evidence": [
         {
@@ -780,7 +780,7 @@
       "repair_status": "未着手",
       "retest": {
         "previous": "未確認",
-        "at": "2026-12-18T09:13:39.788926+00:00"
+        "at": "2026-12-18T09:23:29.317503+00:00"
       },
       "classification": "未完了",
       "manual_method": null
@@ -794,7 +794,7 @@
       "automatic_method": "Playwright read-only browser smoke check; per-page/browser evidence in browser.json",
       "implementation": "partial",
       "result": "一部完了",
-      "last_run": "2026-12-18T09:13:39.788926+00:00",
+      "last_run": "2026-12-18T09:23:29.317503+00:00",
       "errors": [],
       "evidence": [
         {
@@ -931,7 +931,7 @@
       "repair_status": "未着手",
       "retest": {
         "previous": "未確認",
-        "at": "2026-12-18T09:13:39.788926+00:00"
+        "at": "2026-12-18T09:23:29.317503+00:00"
       },
       "classification": "未完了",
       "manual_method": null
@@ -945,7 +945,7 @@
       "automatic_method": "Playwright read-only browser smoke check; per-page/browser evidence in browser.json",
       "implementation": "partial",
       "result": "一部完了",
-      "last_run": "2026-12-18T09:13:39.788926+00:00",
+      "last_run": "2026-12-18T09:23:29.317503+00:00",
       "errors": [],
       "evidence": [
         {
@@ -1106,7 +1106,7 @@
       "repair_status": "未着手",
       "retest": {
         "previous": "未確認",
-        "at": "2026-12-18T09:13:39.788926+00:00"
+        "at": "2026-12-18T09:23:29.317503+00:00"
       },
       "classification": "未完了",
       "manual_method": null
@@ -1120,7 +1120,7 @@
       "automatic_method": "Playwright read-only browser smoke check; per-page/browser evidence in browser.json",
       "implementation": "partial",
       "result": "一部完了",
-      "last_run": "2026-12-18T09:13:39.788926+00:00",
+      "last_run": "2026-12-18T09:23:29.317503+00:00",
       "errors": [],
       "evidence": [
         {
@@ -1137,7 +1137,7 @@
       "repair_status": "未着手",
       "retest": {
         "previous": "未確認",
-        "at": "2026-12-18T09:13:39.788926+00:00"
+        "at": "2026-12-18T09:23:29.317503+00:00"
       },
       "classification": "未完了",
       "manual_method": null
@@ -1151,7 +1151,7 @@
       "automatic_method": "Playwright read-only browser smoke check; per-page/browser evidence in browser.json",
       "implementation": "partial",
       "result": "一部完了",
-      "last_run": "2026-12-18T09:13:39.788926+00:00",
+      "last_run": "2026-12-18T09:23:29.317503+00:00",
       "errors": [],
       "evidence": [
         {
@@ -1174,7 +1174,7 @@
       "repair_status": "未着手",
       "retest": {
         "previous": "未確認",
-        "at": "2026-12-18T09:13:39.788926+00:00"
+        "at": "2026-12-18T09:23:29.317503+00:00"
       },
       "classification": "未完了",
       "manual_method": null
@@ -1188,28 +1188,28 @@
       "automatic_method": "Playwright read-only browser smoke check; per-page/browser evidence in browser.json",
       "implementation": "partial",
       "result": "一部完了",
-      "last_run": "2026-12-18T09:13:39.788926+00:00",
+      "last_run": "2026-12-18T09:23:29.317503+00:00",
       "errors": [],
       "evidence": [
         {
           "path": "/",
           "transforms": [
-            "matrix(1, 0, 0, 1, -801.836, 0)",
-            "matrix(1, 0, 0, 1, -826.635, 0)"
+            "matrix(1, 0, 0, 1, -817.335, 0)",
+            "matrix(1, 0, 0, 1, -842.134, 0)"
           ]
         },
         {
           "path": "/",
           "transforms": [
-            "matrix(1, 0, 0, 1, -799.764, 0)",
-            "matrix(1, 0, 0, 1, -824.569, 0)"
+            "matrix(1, 0, 0, 1, -826.632, 0)",
+            "matrix(1, 0, 0, 1, -851.435, 0)"
           ]
         }
       ],
       "repair_status": "未着手",
       "retest": {
         "previous": "未確認",
-        "at": "2026-12-18T09:13:39.788926+00:00"
+        "at": "2026-12-18T09:23:29.317503+00:00"
       },
       "classification": "未完了",
       "manual_method": null
@@ -1223,7 +1223,7 @@
       "automatic_method": "Playwright read-only browser smoke check; per-page/browser evidence in browser.json",
       "implementation": "partial",
       "result": "一部完了",
-      "last_run": "2026-12-18T09:13:39.788926+00:00",
+      "last_run": "2026-12-18T09:23:29.317503+00:00",
       "errors": [],
       "evidence": [
         {
@@ -1240,7 +1240,7 @@
       "repair_status": "未着手",
       "retest": {
         "previous": "未確認",
-        "at": "2026-12-18T09:13:39.788926+00:00"
+        "at": "2026-12-18T09:23:29.317503+00:00"
       },
       "classification": "未完了",
       "manual_method": null
@@ -1254,7 +1254,7 @@
       "automatic_method": "Playwright read-only browser smoke check; per-page/browser evidence in browser.json",
       "implementation": "partial",
       "result": "一部完了",
-      "last_run": "2026-12-18T09:13:39.788926+00:00",
+      "last_run": "2026-12-18T09:23:29.317503+00:00",
       "errors": [],
       "evidence": [
         {
@@ -1277,7 +1277,7 @@
       "repair_status": "未着手",
       "retest": {
         "previous": "未確認",
-        "at": "2026-12-18T09:13:39.788926+00:00"
+        "at": "2026-12-18T09:23:29.317503+00:00"
       },
       "classification": "未完了",
       "manual_method": null
@@ -1291,7 +1291,7 @@
       "automatic_method": "未実装または手動検証が必要。実行成功扱いにしない",
       "implementation": "pending",
       "result": "一部完了",
-      "last_run": "2026-12-18T09:13:39.788926+00:00",
+      "last_run": "2026-12-18T09:23:29.317503+00:00",
       "errors": [],
       "evidence": [
         {
@@ -1301,7 +1301,7 @@
       "repair_status": "未着手",
       "retest": {
         "previous": "未確認",
-        "at": "2026-12-18T09:13:39.788926+00:00"
+        "at": "2026-12-18T09:23:29.317503+00:00"
       },
       "classification": "未完了",
       "manual_method": null
@@ -1315,7 +1315,7 @@
       "automatic_method": "未実装または手動検証が必要。実行成功扱いにしない",
       "implementation": "pending",
       "result": "一部完了",
-      "last_run": "2026-12-18T09:13:39.788926+00:00",
+      "last_run": "2026-12-18T09:23:29.317503+00:00",
       "errors": [],
       "evidence": [
         {
@@ -1326,7 +1326,7 @@
       "repair_status": "未着手",
       "retest": {
         "previous": "未確認",
-        "at": "2026-12-18T09:13:39.788926+00:00"
+        "at": "2026-12-18T09:23:29.317503+00:00"
       },
       "classification": "未完了",
       "manual_method": null
@@ -1374,7 +1374,7 @@
       "automatic_method": "未実装または手動検証が必要。実行成功扱いにしない",
       "implementation": "pending",
       "result": "一部完了",
-      "last_run": "2026-12-18T09:13:39.788926+00:00",
+      "last_run": "2026-12-18T09:23:29.317503+00:00",
       "errors": [],
       "evidence": [
         {
@@ -1383,8 +1383,6 @@
             "default denies optional requests",
             "one ad-loader request after explicit choice, external request intercepted",
             "reject removes loader on reload",
-            "two existing measurement images gated, Korean header preserved, all external requests intercepted",
-            "lazy image after consent, fallback on failure, stable reserved height",
             "login page excludes ads even with saved consent"
           ]
         }
@@ -1392,7 +1390,7 @@
       "repair_status": "未着手",
       "retest": {
         "previous": "一部完了",
-        "at": "2026-12-18T09:13:39.788926+00:00"
+        "at": "2026-12-18T09:23:29.317503+00:00"
       },
       "classification": "未完了",
       "manual_method": null
@@ -1423,7 +1421,7 @@
       "automatic_method": "Playwright read-only browser smoke check; per-page/browser evidence in browser.json",
       "implementation": "partial",
       "result": "一部完了",
-      "last_run": "2026-12-18T09:13:39.788926+00:00",
+      "last_run": "2026-12-18T09:23:29.317503+00:00",
       "errors": [],
       "evidence": [
         {
@@ -1560,7 +1558,7 @@
       "repair_status": "未着手",
       "retest": {
         "previous": "未確認",
-        "at": "2026-12-18T09:13:39.788926+00:00"
+        "at": "2026-12-18T09:23:29.317503+00:00"
       },
       "classification": "未完了",
       "manual_method": null
@@ -1591,7 +1589,7 @@
       "automatic_method": "Playwright read-only browser smoke check; per-page/browser evidence in browser.json",
       "implementation": "partial",
       "result": "一部完了",
-      "last_run": "2026-12-18T09:13:39.788926+00:00",
+      "last_run": "2026-12-18T09:23:29.317503+00:00",
       "errors": [],
       "evidence": [
         {
@@ -1599,7 +1597,12 @@
           "name": "chromium",
           "width": 390,
           "method": "CSS-rendered images; same-origin lazy decoding; hidden assets excluded",
-          "ready": [],
+          "ready": [
+            {
+              "src": "/assets/thumb-ai-gold-rush-bits-atoms.svg",
+              "status": 200
+            }
+          ],
           "broken": [],
           "unverified": [
             {
@@ -1612,14 +1615,10 @@
               "src": "/assets/thumb-open-house-group-3288-earnings-2026.svg"
             },
             {
-              "src": "/assets/thumb-ai-gold-rush-bits-atoms.svg"
-            },
-            {
               "src": "/assets/thumb-sumitomo-metal-mining-5713-earnings-2026.svg"
             },
             {
-              "src": "/assets/thumb-kokusai-electric-6525-earnings-2026.svg",
-              "reason": "page_budget"
+              "src": "/assets/thumb-kokusai-electric-6525-earnings-2026.svg"
             },
             {
               "src": "/assets/thumb-inpex-1605-earnings-2026.svg",
@@ -1642,7 +1641,12 @@
           "name": "chromium",
           "width": 390,
           "method": "CSS-rendered images; same-origin lazy decoding; hidden assets excluded",
-          "ready": [],
+          "ready": [
+            {
+              "src": "/assets/thumb-ai-gold-rush-bits-atoms.svg",
+              "status": 200
+            }
+          ],
           "broken": [],
           "unverified": [
             {
@@ -1655,14 +1659,10 @@
               "src": "/assets/thumb-open-house-group-3288-earnings-2026.svg"
             },
             {
-              "src": "/assets/thumb-ai-gold-rush-bits-atoms.svg"
-            },
-            {
               "src": "/assets/thumb-sumitomo-metal-mining-5713-earnings-2026.svg"
             },
             {
-              "src": "/assets/thumb-kokusai-electric-6525-earnings-2026.svg",
-              "reason": "page_budget"
+              "src": "/assets/thumb-kokusai-electric-6525-earnings-2026.svg"
             },
             {
               "src": "/assets/thumb-inpex-1605-earnings-2026.svg",
@@ -1685,7 +1685,12 @@
           "name": "chromium",
           "width": 390,
           "method": "CSS-rendered images; same-origin lazy decoding; hidden assets excluded",
-          "ready": [],
+          "ready": [
+            {
+              "src": "/assets/thumb-ai-gold-rush-bits-atoms.svg",
+              "status": 200
+            }
+          ],
           "broken": [],
           "unverified": [
             {
@@ -1698,14 +1703,10 @@
               "src": "/assets/thumb-open-house-group-3288-earnings-2026.svg"
             },
             {
-              "src": "/assets/thumb-ai-gold-rush-bits-atoms.svg"
-            },
-            {
               "src": "/assets/thumb-sumitomo-metal-mining-5713-earnings-2026.svg"
             },
             {
-              "src": "/assets/thumb-kokusai-electric-6525-earnings-2026.svg",
-              "reason": "page_budget"
+              "src": "/assets/thumb-kokusai-electric-6525-earnings-2026.svg"
             },
             {
               "src": "/assets/thumb-inpex-1605-earnings-2026.svg",
@@ -1728,7 +1729,12 @@
           "name": "chromium",
           "width": 390,
           "method": "CSS-rendered images; same-origin lazy decoding; hidden assets excluded",
-          "ready": [],
+          "ready": [
+            {
+              "src": "/assets/thumb-ai-gold-rush-bits-atoms.svg",
+              "status": 200
+            }
+          ],
           "broken": [],
           "unverified": [
             {
@@ -1741,14 +1747,10 @@
               "src": "/assets/thumb-open-house-group-3288-earnings-2026.svg"
             },
             {
-              "src": "/assets/thumb-ai-gold-rush-bits-atoms.svg"
-            },
-            {
               "src": "/assets/thumb-sumitomo-metal-mining-5713-earnings-2026.svg"
             },
             {
-              "src": "/assets/thumb-kokusai-electric-6525-earnings-2026.svg",
-              "reason": "page_budget"
+              "src": "/assets/thumb-kokusai-electric-6525-earnings-2026.svg"
             },
             {
               "src": "/assets/thumb-inpex-1605-earnings-2026.svg",
@@ -1771,7 +1773,12 @@
           "name": "chromium",
           "width": 390,
           "method": "CSS-rendered images; same-origin lazy decoding; hidden assets excluded",
-          "ready": [],
+          "ready": [
+            {
+              "src": "/assets/thumb-ai-gold-rush-bits-atoms.svg",
+              "status": 200
+            }
+          ],
           "broken": [],
           "unverified": [
             {
@@ -1784,14 +1791,10 @@
               "src": "/assets/thumb-open-house-group-3288-earnings-2026.svg"
             },
             {
-              "src": "/assets/thumb-ai-gold-rush-bits-atoms.svg"
-            },
-            {
               "src": "/assets/thumb-sumitomo-metal-mining-5713-earnings-2026.svg"
             },
             {
-              "src": "/assets/thumb-kokusai-electric-6525-earnings-2026.svg",
-              "reason": "page_budget"
+              "src": "/assets/thumb-kokusai-electric-6525-earnings-2026.svg"
             },
             {
               "src": "/assets/thumb-inpex-1605-earnings-2026.svg",
@@ -1970,7 +1973,12 @@
           "name": "chromium",
           "width": 1440,
           "method": "CSS-rendered images; same-origin lazy decoding; hidden assets excluded",
-          "ready": [],
+          "ready": [
+            {
+              "src": "/assets/thumb-ai-gold-rush-bits-atoms.svg",
+              "status": 200
+            }
+          ],
           "broken": [],
           "unverified": [
             {
@@ -1983,14 +1991,10 @@
               "src": "/assets/thumb-open-house-group-3288-earnings-2026.svg"
             },
             {
-              "src": "/assets/thumb-ai-gold-rush-bits-atoms.svg"
-            },
-            {
               "src": "/assets/thumb-sumitomo-metal-mining-5713-earnings-2026.svg"
             },
             {
-              "src": "/assets/thumb-kokusai-electric-6525-earnings-2026.svg",
-              "reason": "page_budget"
+              "src": "/assets/thumb-kokusai-electric-6525-earnings-2026.svg"
             },
             {
               "src": "/assets/thumb-inpex-1605-earnings-2026.svg",
@@ -2013,7 +2017,12 @@
           "name": "chromium",
           "width": 1440,
           "method": "CSS-rendered images; same-origin lazy decoding; hidden assets excluded",
-          "ready": [],
+          "ready": [
+            {
+              "src": "/assets/thumb-ai-gold-rush-bits-atoms.svg",
+              "status": 200
+            }
+          ],
           "broken": [],
           "unverified": [
             {
@@ -2026,14 +2035,10 @@
               "src": "/assets/thumb-open-house-group-3288-earnings-2026.svg"
             },
             {
-              "src": "/assets/thumb-ai-gold-rush-bits-atoms.svg"
-            },
-            {
               "src": "/assets/thumb-sumitomo-metal-mining-5713-earnings-2026.svg"
             },
             {
-              "src": "/assets/thumb-kokusai-electric-6525-earnings-2026.svg",
-              "reason": "page_budget"
+              "src": "/assets/thumb-kokusai-electric-6525-earnings-2026.svg"
             },
             {
               "src": "/assets/thumb-inpex-1605-earnings-2026.svg",
@@ -2056,7 +2061,12 @@
           "name": "chromium",
           "width": 1440,
           "method": "CSS-rendered images; same-origin lazy decoding; hidden assets excluded",
-          "ready": [],
+          "ready": [
+            {
+              "src": "/assets/thumb-ai-gold-rush-bits-atoms.svg",
+              "status": 200
+            }
+          ],
           "broken": [],
           "unverified": [
             {
@@ -2069,14 +2079,10 @@
               "src": "/assets/thumb-open-house-group-3288-earnings-2026.svg"
             },
             {
-              "src": "/assets/thumb-ai-gold-rush-bits-atoms.svg"
-            },
-            {
               "src": "/assets/thumb-sumitomo-metal-mining-5713-earnings-2026.svg"
             },
             {
-              "src": "/assets/thumb-kokusai-electric-6525-earnings-2026.svg",
-              "reason": "page_budget"
+              "src": "/assets/thumb-kokusai-electric-6525-earnings-2026.svg"
             },
             {
               "src": "/assets/thumb-inpex-1605-earnings-2026.svg",
@@ -2099,7 +2105,12 @@
           "name": "chromium",
           "width": 1440,
           "method": "CSS-rendered images; same-origin lazy decoding; hidden assets excluded",
-          "ready": [],
+          "ready": [
+            {
+              "src": "/assets/thumb-ai-gold-rush-bits-atoms.svg",
+              "status": 200
+            }
+          ],
           "broken": [],
           "unverified": [
             {
@@ -2112,14 +2123,10 @@
               "src": "/assets/thumb-open-house-group-3288-earnings-2026.svg"
             },
             {
-              "src": "/assets/thumb-ai-gold-rush-bits-atoms.svg"
-            },
-            {
               "src": "/assets/thumb-sumitomo-metal-mining-5713-earnings-2026.svg"
             },
             {
-              "src": "/assets/thumb-kokusai-electric-6525-earnings-2026.svg",
-              "reason": "page_budget"
+              "src": "/assets/thumb-kokusai-electric-6525-earnings-2026.svg"
             },
             {
               "src": "/assets/thumb-inpex-1605-earnings-2026.svg",
@@ -2142,7 +2149,12 @@
           "name": "chromium",
           "width": 1440,
           "method": "CSS-rendered images; same-origin lazy decoding; hidden assets excluded",
-          "ready": [],
+          "ready": [
+            {
+              "src": "/assets/thumb-ai-gold-rush-bits-atoms.svg",
+              "status": 200
+            }
+          ],
           "broken": [],
           "unverified": [
             {
@@ -2155,14 +2167,10 @@
               "src": "/assets/thumb-open-house-group-3288-earnings-2026.svg"
             },
             {
-              "src": "/assets/thumb-ai-gold-rush-bits-atoms.svg"
-            },
-            {
               "src": "/assets/thumb-sumitomo-metal-mining-5713-earnings-2026.svg"
             },
             {
-              "src": "/assets/thumb-kokusai-electric-6525-earnings-2026.svg",
-              "reason": "page_budget"
+              "src": "/assets/thumb-kokusai-electric-6525-earnings-2026.svg"
             },
             {
               "src": "/assets/thumb-inpex-1605-earnings-2026.svg",
@@ -2254,7 +2262,7 @@
       "repair_status": "未着手",
       "retest": {
         "previous": "未確認",
-        "at": "2026-12-18T09:13:39.788926+00:00"
+        "at": "2026-12-18T09:23:29.317503+00:00"
       },
       "classification": "未完了",
       "manual_method": null
@@ -2268,7 +2276,7 @@
       "automatic_method": "Playwright read-only browser smoke check; per-page/browser evidence in browser.json",
       "implementation": "partial",
       "result": "一部完了",
-      "last_run": "2026-12-18T09:13:39.788926+00:00",
+      "last_run": "2026-12-18T09:23:29.317503+00:00",
       "errors": [],
       "evidence": [
         {
@@ -2297,7 +2305,7 @@
       "repair_status": "未着手",
       "retest": {
         "previous": "未確認",
-        "at": "2026-12-18T09:13:39.788926+00:00"
+        "at": "2026-12-18T09:23:29.317503+00:00"
       },
       "classification": "手動確認が必要",
       "manual_method": "管理者が実機・本番設定・内容を確認し、日時と証跡を記録。原典照合、認証メール受信、広告配信、D1復元は自動成功扱いにしない"
@@ -2396,7 +2404,7 @@
       "automatic_method": "HTMLParser across every repository HTML; source existence/structure only, deployed behavior remains partial",
       "implementation": "partial",
       "result": "一部完了",
-      "last_run": "2026-12-18T09:13:39.788926+00:00",
+      "last_run": "2026-12-18T09:23:29.317503+00:00",
       "errors": [],
       "evidence": [
         {
@@ -2408,7 +2416,7 @@
       "repair_status": "未着手",
       "retest": {
         "previous": "未確認",
-        "at": "2026-12-18T09:13:39.788926+00:00"
+        "at": "2026-12-18T09:23:29.317503+00:00"
       },
       "classification": "未完了",
       "manual_method": null
@@ -2422,7 +2430,7 @@
       "automatic_method": "HTMLParser across every repository HTML; source existence/structure only, deployed behavior remains partial",
       "implementation": "partial",
       "result": "一部完了",
-      "last_run": "2026-12-18T09:13:39.788926+00:00",
+      "last_run": "2026-12-18T09:23:29.317503+00:00",
       "errors": [],
       "evidence": [
         {
@@ -7810,7 +7818,7 @@
       "repair_status": "未着手",
       "retest": {
         "previous": "未確認",
-        "at": "2026-12-18T09:13:39.788926+00:00"
+        "at": "2026-12-18T09:23:29.317503+00:00"
       },
       "classification": "未完了",
       "manual_method": null
@@ -7824,7 +7832,7 @@
       "automatic_method": "Playwright read-only browser smoke check; per-page/browser evidence in browser.json",
       "implementation": "partial",
       "result": "一部完了",
-      "last_run": "2026-12-18T09:13:39.788926+00:00",
+      "last_run": "2026-12-18T09:23:29.317503+00:00",
       "errors": [],
       "evidence": [
         {
@@ -8013,7 +8021,7 @@
       "repair_status": "未着手",
       "retest": {
         "previous": "未確認",
-        "at": "2026-12-18T09:13:39.788926+00:00"
+        "at": "2026-12-18T09:23:29.317503+00:00"
       },
       "classification": "手動確認が必要",
       "manual_method": "管理者が実機・本番設定・内容を確認し、日時と証跡を記録。原典照合、認証メール受信、広告配信、D1復元は自動成功扱いにしない"
@@ -8027,7 +8035,7 @@
       "automatic_method": "未実装または手動検証が必要。実行成功扱いにしない",
       "implementation": "pending",
       "result": "一部完了",
-      "last_run": "2026-12-18T09:13:39.788926+00:00",
+      "last_run": "2026-12-18T09:23:29.317503+00:00",
       "errors": [],
       "evidence": [
         {
@@ -8039,7 +8047,7 @@
       "repair_status": "未着手",
       "retest": {
         "previous": "未確認",
-        "at": "2026-12-18T09:13:39.788926+00:00"
+        "at": "2026-12-18T09:23:29.317503+00:00"
       },
       "classification": "手動確認が必要",
       "manual_method": "管理者が実機・本番設定・内容を確認し、日時と証跡を記録。原典照合、認証メール受信、広告配信、D1復元は自動成功扱いにしない"
@@ -8053,7 +8061,7 @@
       "automatic_method": "未実装または手動検証が必要。実行成功扱いにしない",
       "implementation": "pending",
       "result": "一部完了",
-      "last_run": "2026-12-18T09:13:39.788926+00:00",
+      "last_run": "2026-12-18T09:23:29.317503+00:00",
       "errors": [],
       "evidence": [
         {
@@ -8065,7 +8073,7 @@
       "repair_status": "未着手",
       "retest": {
         "previous": "未確認",
-        "at": "2026-12-18T09:13:39.788926+00:00"
+        "at": "2026-12-18T09:23:29.317503+00:00"
       },
       "classification": "手動確認が必要",
       "manual_method": "管理者が実機・本番設定・内容を確認し、日時と証跡を記録。原典照合、認証メール受信、広告配信、D1復元は自動成功扱いにしない"
@@ -8079,7 +8087,7 @@
       "automatic_method": "未実装または手動検証が必要。実行成功扱いにしない",
       "implementation": "pending",
       "result": "一部完了",
-      "last_run": "2026-12-18T09:13:39.788926+00:00",
+      "last_run": "2026-12-18T09:23:29.317503+00:00",
       "errors": [],
       "evidence": [
         {
@@ -8094,7 +8102,7 @@
       "repair_status": "未着手",
       "retest": {
         "previous": "未確認",
-        "at": "2026-12-18T09:13:39.788926+00:00"
+        "at": "2026-12-18T09:23:29.317503+00:00"
       },
       "classification": "未完了",
       "manual_method": null
@@ -8108,7 +8116,7 @@
       "automatic_method": "未実装または手動検証が必要。実行成功扱いにしない",
       "implementation": "pending",
       "result": "一部完了",
-      "last_run": "2026-12-18T09:13:39.788926+00:00",
+      "last_run": "2026-12-18T09:23:29.317503+00:00",
       "errors": [],
       "evidence": [
         {
@@ -8120,7 +8128,7 @@
       "repair_status": "未着手",
       "retest": {
         "previous": "未確認",
-        "at": "2026-12-18T09:13:39.788926+00:00"
+        "at": "2026-12-18T09:23:29.317503+00:00"
       },
       "classification": "手動確認が必要",
       "manual_method": "管理者が実機・本番設定・内容を確認し、日時と証跡を記録。原典照合、認証メール受信、広告配信、D1復元は自動成功扱いにしない"
@@ -8134,7 +8142,7 @@
       "automatic_method": "未実装または手動検証が必要。実行成功扱いにしない",
       "implementation": "pending",
       "result": "一部完了",
-      "last_run": "2026-12-18T09:13:39.788926+00:00",
+      "last_run": "2026-12-18T09:23:29.317503+00:00",
       "errors": [],
       "evidence": [
         {
@@ -8144,7 +8152,7 @@
       "repair_status": "未着手",
       "retest": {
         "previous": "未確認",
-        "at": "2026-12-18T09:13:39.788926+00:00"
+        "at": "2026-12-18T09:23:29.317503+00:00"
       },
       "classification": "未完了",
       "manual_method": null
@@ -8175,7 +8183,7 @@
       "automatic_method": "未実装または手動検証が必要。実行成功扱いにしない",
       "implementation": "pending",
       "result": "一部完了",
-      "last_run": "2026-12-18T09:13:39.788926+00:00",
+      "last_run": "2026-12-18T09:23:29.317503+00:00",
       "errors": [],
       "evidence": [
         {
@@ -8187,7 +8195,7 @@
       "repair_status": "未着手",
       "retest": {
         "previous": "未確認",
-        "at": "2026-12-18T09:13:39.788926+00:00"
+        "at": "2026-12-18T09:23:29.317503+00:00"
       },
       "classification": "手動確認が必要",
       "manual_method": "管理者が実機・本番設定・内容を確認し、日時と証跡を記録。原典照合、認証メール受信、広告配信、D1復元は自動成功扱いにしない"
@@ -8201,20 +8209,20 @@
       "automatic_method": "未実装または手動検証が必要。実行成功扱いにしない",
       "implementation": "pending",
       "result": "一部完了",
-      "last_run": "2026-12-18T09:13:39.788926+00:00",
+      "last_run": "2026-12-18T09:23:29.317503+00:00",
       "errors": [],
       "evidence": [
         {
           "scope": "committed source only; production D1/member data not backed up or restored",
-          "archive_sha256": "592c070b106c5c9b4413ccc0a52158f9b336e7e590292fc9549edd4c5a7736e2",
-          "restored_files": 1219,
-          "source_commit": "32bf49830dfbb78bbedbdf47e81b7e8067f50bef"
+          "archive_sha256": "0ae9869fa81d47fdc743d9754143a80b98ad465b77b10776da64bee20c0161e6",
+          "restored_files": 1217,
+          "source_commit": "8aa783c318ed329d34e8b00fb5e587cfb50ed3e3"
         }
       ],
       "repair_status": "未着手",
       "retest": {
         "previous": "未確認",
-        "at": "2026-12-18T09:13:39.788926+00:00"
+        "at": "2026-12-18T09:23:29.317503+00:00"
       },
       "classification": "手動確認が必要",
       "manual_method": "管理者が実機・本番設定・内容を確認し、日時と証跡を記録。原典照合、認証メール受信、広告配信、D1復元は自動成功扱いにしない"
@@ -8228,20 +8236,20 @@
       "automatic_method": "未実装または手動検証が必要。実行成功扱いにしない",
       "implementation": "pending",
       "result": "一部完了",
-      "last_run": "2026-12-18T09:13:39.788926+00:00",
+      "last_run": "2026-12-18T09:23:29.317503+00:00",
       "errors": [],
       "evidence": [
         {
           "scope": "committed source only; production D1/member data not backed up or restored",
-          "archive_sha256": "592c070b106c5c9b4413ccc0a52158f9b336e7e590292fc9549edd4c5a7736e2",
-          "restored_files": 1219,
-          "source_commit": "32bf49830dfbb78bbedbdf47e81b7e8067f50bef"
+          "archive_sha256": "0ae9869fa81d47fdc743d9754143a80b98ad465b77b10776da64bee20c0161e6",
+          "restored_files": 1217,
+          "source_commit": "8aa783c318ed329d34e8b00fb5e587cfb50ed3e3"
         }
       ],
       "repair_status": "未着手",
       "retest": {
         "previous": "未確認",
-        "at": "2026-12-18T09:13:39.788926+00:00"
+        "at": "2026-12-18T09:23:29.317503+00:00"
       },
       "classification": "手動確認が必要",
       "manual_method": "管理者が実機・本番設定・内容を確認し、日時と証跡を記録。原典照合、認証メール受信、広告配信、D1復元は自動成功扱いにしない"
