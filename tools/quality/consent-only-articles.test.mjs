@@ -76,7 +76,9 @@ test('existing unmarked pages still apply current consent and regional behavior'
   assert.notEqual(allowed.header.outerHTML,'original');
   assert.equal(allowed.header.children.length,1);
   const [link]=allowed.header.children[0].children;
-  assert.equal(link.children[0].tag,'img');
+  assert.equal(link.tag,'a');
+  assert.equal(link.textContent,'とどろきを応援する');
+  assert.equal(link.children.length,0);
   const refusal=await execute('/generic',false,false);
   assert.deepEqual(refusal.scriptUrls,[]);
   const regional=await execute('/generic',false,true,false);

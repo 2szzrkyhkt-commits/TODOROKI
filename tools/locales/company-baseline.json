@@ -1,24 +1,24 @@
 {
   "gmo-cyberattack-2026": {
     "links": {
-      "ja": "98cc62a09d5cf5dc99e23dec",
-      "en": "b7b0411a6b53ba2a49059a13",
-      "es": "fed5d2ee8841b30517479125",
-      "pt": "a1a8ba543d2bb3479336fcb6",
-      "zh-Hans": "67f3c6791faf4ed2d51c0823",
-      "zh-Hant": "d0c915adf3d875d14c9ed214",
+      "ja": "40debeb9c9462ae09c07361e",
+      "en": "f571f1e3cd5753972aab29c4",
+      "es": "96b0a94b8c40f2b2a8c369bb",
+      "pt": "406cd423acfbbec4e040f043",
+      "zh-Hans": "aca9f02abbd564e2882eaa12",
+      "zh-Hant": "78a758104952bec98f9a1d93",
       "ko": "c253d00c20adafb55bec49e1"
     },
     "tables": {}
   },
   "gmo-internet-4784-valuation-2026-nov": {
     "links": {
-      "ja": "092f73c2659ef1733ca9415d",
-      "en": "4bcf2daf5e06f359b94b4d0c",
-      "es": "cf611a68688156b93df629d2",
-      "pt": "742091e9cefac05a6179ed46",
-      "zh-Hans": "231f5a74fe0156550cc4d77b",
-      "zh-Hant": "fe61647baeffe3127bca29ec",
+      "ja": "9fd869917a17f17499c7ddcb",
+      "en": "9673863f6fc5ca92bfa125d0",
+      "es": "1e7e32a2528ceab2a9cfd54b",
+      "pt": "9746e7c7ae9dd71bfa91bbf6",
+      "zh-Hans": "c1ec5e6aedc46f285f89f1ea",
+      "zh-Hant": "ee28d51602c324bd581a0ece",
       "ko": "e30bfffb5c83989b6b9fec06"
     },
     "tables": {
@@ -33,12 +33,12 @@
   },
   "gmo-payment-gateway-3769-valuation-2026-nov": {
     "links": {
-      "ja": "a01a14fb4b7faac5958841da",
-      "en": "4bcf2daf5e06f359b94b4d0c",
-      "es": "cf611a68688156b93df629d2",
-      "pt": "742091e9cefac05a6179ed46",
-      "zh-Hans": "231f5a74fe0156550cc4d77b",
-      "zh-Hant": "fe61647baeffe3127bca29ec",
+      "ja": "0e43e0693f1c673d7c3bc0d0",
+      "en": "9673863f6fc5ca92bfa125d0",
+      "es": "1e7e32a2528ceab2a9cfd54b",
+      "pt": "9746e7c7ae9dd71bfa91bbf6",
+      "zh-Hans": "c1ec5e6aedc46f285f89f1ea",
+      "zh-Hant": "ee28d51602c324bd581a0ece",
       "ko": "2531f9a98b8d9326d5f550cf"
     },
     "tables": {
@@ -53,12 +53,12 @@
   },
   "gmo-stock-recovery-data-breach": {
     "links": {
-      "ja": "026c0056048d12ab2893fe96",
-      "en": "6c606adfdd32ffedf8a4ca44",
-      "es": "923f21fd8ccb2ff9ebddcf00",
-      "pt": "044939fcf16cef31a029f841",
-      "zh-Hans": "567fe280efba1bd497e57048",
-      "zh-Hant": "54f8715aebb6d09ffc217392",
+      "ja": "26f5c7ed03c3c0a656379b70",
+      "en": "268984bfc866c107d807d3f4",
+      "es": "ca320c2cd0f0d007ef11b8c6",
+      "pt": "906ab3866ac97b719fdc720e",
+      "zh-Hans": "cd3d5a0092facdc42ef1f501",
+      "zh-Hant": "0b8f624ac96a0e61d76184c1",
       "ko": "0d0f25498617f1807e812114"
     },
     "tables": {

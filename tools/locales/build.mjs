@@ -5,10 +5,11 @@ import path from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {parse, parseFragment, serialize} from 'parse5';
 import {parse as parseScript} from 'acorn';
-import {prepareReferencePage,referenceHref} from './references.mjs';
+import {prepareReferencePage,referenceHref,withJapaneseRegister,withoutJapaneseRegister} from './references.mjs';
 import {localizeLoginErrors} from './login.mjs';
 import {renderContactInstructions} from './contact.mjs';
 import {withLocalizedHeader} from './header.mjs';
+import {supportEntry} from './support.mjs';
 import {keepBookkeepingAnswerKeys} from './bookkeeping.mjs';
 
 const root = fileURLToPath(new URL('../../', import.meta.url));
@@ -32,7 +33,7 @@ function write(file,text){
   if(inventory)return;
   const lang=file.split('/')[0];
   const result=locales.includes(lang) && file.endsWith('.html') ? withLocalizedHeader(text,lang,file) : text;
-  outputs.set(file,result);
+  outputs.set(file,file.endsWith('.html') && !locales.includes(lang) ? supportEntry(result,file) : result);
 }
 function flush(){
   for(const [file,text] of outputs){
@@ -226,7 +227,7 @@ function localDocument(route,locale) {
       if(['description','og:title','og:description','twitter:title','twitter:description'].includes(attr(node,'name')||attr(node,'property')))
         set(node,'content',translate(attr(node,'content')||'',locale));
     }
-    if(tag==='aside'&&(attr(node,'aria-label')||'').includes('広告') || attr(node,'class')?.split(/\s+/).some(c=>['ofuse-header-slot','article-ofuse','affiliate-ad'].includes(c))){remove(node);return false;}
+    if(tag==='aside'&&(attr(node,'aria-label')||'').includes('広告') || attr(node,'class')?.split(/\s+/).some(c=>['ofuse-header-slot','article-ofuse','affiliate-ad','td-support-fallback','todoroki-support'].includes(c))){remove(node);return false;}
     if(tag==='a'){
       const href=attr(node,'href');
       if(attr(node,'data-edinet-connect')!==undefined){remove(node);return false;}
@@ -234,6 +235,11 @@ function localDocument(route,locale) {
         if(node.parentNode && attr(node.parentNode,'id')==='home-article-catalog')set(node,'data-article-path',href);
         let target=localUrl(href,route,locale);
         if(target===null && route==='/us-equity' && attr(node,'id')==='us-equity-launch')target='/us-equity#us-equity-launch';
+        // An unavailable sharing action must not look like a live button.
+        if(target===null&&node.childNodes?.some(n=>n.value?.trim()==='LINEで送る')){
+          remove(node);
+          return false;
+        }
         if(target===null){
           node.nodeName=node.tagName='span';
           node.attrs=node.attrs.filter(a=>!['href','target','rel','download','onclick'].includes(a.name));
@@ -308,6 +314,7 @@ function localDocument(route,locale) {
   if(['en','es','pt'].includes(locale))separateInlineWords(doc);
   return serialize(doc);
 }
+normalizedSources.set('sources.html',withoutJapaneseRegister(read('sources.html')));
 for(const route of routes){
   const file=filename(route);
   const source=japaneseAlternates(route);
@@ -320,6 +327,8 @@ for(const locale of inventory?['en']:locales){
   }
   for(const route of routes)write(locale+'/'+filename(route),localDocument(route,locale));
 }
+// This non-indexed Japanese viewer is also reached from the PDF library.
+if(!inventory && !outputs.has('pdf-viewer.html'))write('pdf-viewer.html',read('pdf-viewer.html'));
 // Retain foreign-language articles that have no individual Japanese HTML equivalent.
 if(!inventory){
   for(const route of publishedRoutes){
@@ -330,6 +339,7 @@ if(!inventory){
 if(inventory)process.stdout.write(JSON.stringify([...units].sort()));
 else if(missing.size)throw Error('Missing translations for '+missing.size+' strings: '+JSON.stringify([...missing].sort()));
 else {
+  write('sources.html',withJapaneseRegister(read('sources.html')));
   flush();
   console.log('Built '+routes.size+' pages in each of '+locales.length+' languages.');
 }

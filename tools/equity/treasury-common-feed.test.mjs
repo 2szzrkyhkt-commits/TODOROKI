@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import {test} from 'node:test';
 import {DatabaseSync} from 'node:sqlite';
-import {readCanonicalTreasury} from '../../equity/treasury-common-feed.js';
+import {readCanonicalTreasury,expectedRelease} from '../../equity/treasury-common-feed.js';
 import {treasuryYieldApi} from '../../equity/treasury-10y-api.js';
 import {ownerEarningsCapitalizedByTreasuryYield,earningsYieldVsTreasury} from '../../equity/treasury-10y.js';
 // Synthetic fixture. No remote requests; no production database.
@@ -12,8 +12,8 @@ const sample={id:'FRED-DGS10',unit:'percent',job:'source:FRED-DGS10',lastSuccess
 const r=()=>new Request('https://example.test/api/treasury-10y');
 function setup(){
  const sql=new DatabaseSync(':memory:');let fail=false;const DB={prepare(query){const stmt=sql.prepare(query);let params=[];
- return {bind(...p){params=p;return this;},async run(){return{meta:stmt.run(...params)};},async first(){return stmt.get(...params);}};
- },async batch(stmts){sql.exec('BEGIN');try{const result=[await stmts[0].run()];if(fail)throw Error('simulated failure');result.push(await stmts[1].run());sql.exec('COMMIT');return result;}catch(e){sql.exec('ROLLBACK');throw e;}}};
+ return {bind(...p){params=p;return this;},async run(){return /^\s*SELECT\b/i.test(query)?{success:true,results:stmt.all(...params),meta:{changes:0}}:{meta:stmt.run(...params)};},async first(){return stmt.get(...params);}};
+ },async batch(stmts){sql.exec('BEGIN');try{const result=[];for(let i=0;i<stmts.length;i++){if(i===1&&fail)throw Error('simulated failure');result.push(await stmts[i].run());}sql.exec('COMMIT');return result;}catch(e){sql.exec('ROLLBACK');throw e;}}};
  const send=async(data=sample,now=clock)=> (await treasuryYieldApi(r(),{DB,TREASURY_DGS10_CANONICAL:'economy-v1'},async()=>{
   if(data instanceof Error)throw data;if(data instanceof Response)return data;return Response.json(data);
  },now)).json();
@@ -57,10 +57,10 @@ test('atomic storage failure preserves prior rate and recovery succeeds',async()
 });
 test('same timestamp conflicting correction rejected and no conflicting history committed',async()=>{
  const t=setup();try{await t.send();let d=await t.send({...sample,points:[point('2026-12-03',4.9)]});
- assert.equal(d.failureCode,'older_observation');assert.equal(d.lastKnown.percent,4.8);assert.equal(d.percent,null);
+ assert.equal(d.failureCode,'source_conflict');assert.equal(d.lastKnown.percent,4.8);assert.equal(d.percent,null);
  assert.equal(t.sql.prepare('SELECT COUNT(*) n FROM treasury_dgs10_history').get().n,1);
  const stamp2='2026-12-05T00:02:00.000Z',now=()=>new Date('2026-12-05T00:03:00Z');
- d=await t.send({...sample,lastSuccessAt:stamp2,lastAttemptAt:stamp2,points:[point('2026-12-03',4.9,{retrievedAt:stamp2,updatedAt:stamp2})]},now);
+ d=await t.send({...sample,lastSuccessAt:stamp2,lastAttemptAt:stamp2,points:[point('2026-12-03',4.9,{retrievedAt:stamp2,updatedAt:stamp2,sourceUpdatedAt:'2026-12-04 15:20:00-06'})]},now);
  assert.equal(d.percent,4.9);assert.equal(t.sql.prepare('SELECT COUNT(*) n FROM treasury_dgs10_history').get().n,2);
  }finally{t.sql.close();}
 });
@@ -78,12 +78,25 @@ test('independent arithmetic, no formula changes',()=>{
  assert.ok(Math.abs(result.spreadPercentagePoints-0.2)<1e-10);assert.equal(result.passes,true);
 });
 
-test('independent audit: old release after next US weekday starts is unverified',()=>{
- assert.equal(readCanonicalTreasury(sample,new Date('2026-12-07T07:00:00Z')).status,'freshness_unverified');
+test('prior release is valid before scheduled cutoff, never beyond it',()=>{
+ assert.equal(readCanonicalTreasury(sample,new Date('2026-12-07T07:00:00Z')).status,'current');
+ assert.equal(readCanonicalTreasury(sample,new Date('2026-12-07T21:15:00Z')).status,'freshness_unverified');
 });
 test('independent audit: conflicting previous publishedAt or future local observation fails closed',()=>{
  assert.throws(()=>readCanonicalTreasury({...sample,points:[point('2026-12-02',4.7,{sourceUpdatedAt:'2026-12-06 15:16:00-06'}),sample.points[1]]},clock()),/canonical_invalid/);
  const late='2026-12-05T00:40:00.000Z';
  const fake={...sample,lastSuccessAt:late,lastAttemptAt:late,points:[point('2026-12-05',4.7,{retrievedAt:late,updatedAt:late,sourceUpdatedAt:'2026-12-04 18:30:00-06'})]};
  assert.throws(()=>readCanonicalTreasury(fake,new Date('2026-12-05T01:00:00Z')),/canonical_invalid/);
+});
+
+test('official Board holidays, announced closure, DST and unknown calendar year',()=>{
+ const checks=[
+ ['2026-12-24T22:00:00Z','2026-12-23'],['2026-12-25T22:00:00Z','2026-12-23'],
+ ['2026-12-28T21:14:00Z','2026-12-23'],['2026-12-28T21:15:00Z','2026-12-28'],
+ ['2027-07-05T21:00:00Z','2027-07-02'],['2027-07-06T20:14:00Z','2027-07-02'],
+ ['2027-07-06T20:15:00Z','2027-07-06'],['2028-01-03T22:00:00Z',null]];
+ for(const [ts,date] of checks)assert.equal(expectedRelease(new Date(ts)),date,ts);
+});
+test('fresh provider metadata cannot mask lagging observations',()=>{
+ assert.equal(readCanonicalTreasury({...sample,points:[point('2026-12-02',4.7)]},clock()).status,'freshness_unverified');
 });

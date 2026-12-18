@@ -1,0 +1,48 @@
+/* OFUSE • a single two-tone ticket for the home, articles, tools and translations.
+   The left tab is decorative. The anchor text supplies its accessible name. */
+.site-header .brand-row > .todoroki-support {
+  display:flex; justify-content:center; flex:0 0 220px; min-width:0; max-width:100%;
+}
+.site-header > .todoroki-support, .td-support-fallback {
+  display:flex; justify-content:center; box-sizing:border-box; padding:5px 12px;
+}
+.td-support-fallback { margin:24px auto; width:100%; clear:both; }
+@media(max-width:1200px) {
+  .site-header .brand-row > .todoroki-support {
+    order:1; flex:0 0 100%; grid-column:1/-1; grid-row:2;
+  }
+}
+:is(.site-header a.ofuse-header-button,.site-header .todoroki-support > a,
+  .localized-site-header a.header-support,.article-ofuse a.article-ofuse-link,.td-support-fallback a.td-support-link) {
+  --td-ticket-tab:70px;
+  display:inline-flex; box-sizing:border-box; align-items:center; justify-content:center;
+  position:relative; isolation:isolate; flex-shrink:0;
+  width:min(220px,100%); min-width:0; min-height:44px; max-width:100%;
+  margin:0; padding:6px 10px 6px calc(var(--td-ticket-tab) + 8px);
+  border:1px solid #c9a055; border-radius:8px;
+  background:linear-gradient(110deg,#282219,#131417 74%); color:#ffe4a1;
+  font:700 13px/1.4 system-ui,-apple-system,"Hiragino Sans","Noto Sans JP",sans-serif;
+  letter-spacing:.015em; text-align:center; white-space:normal; overflow-wrap:anywhere;
+  text-decoration:none; text-transform:none; text-shadow:none;
+  box-shadow:inset 0 1px 0 #fff1b814; touch-action:manipulation;
+}
+:is(.site-header a.ofuse-header-button,.site-header .todoroki-support > a,
+  .localized-site-header a.header-support,.article-ofuse a.article-ofuse-link,.td-support-fallback a.td-support-link)::before {
+  content:"OFUSE" / "";
+  display:grid; place-items:center; position:absolute; inset:0 auto 0 0;
+  width:var(--td-ticket-tab); padding-right:6px; box-sizing:border-box; pointer-events:none;
+  clip-path:polygon(0 0,100% 0,calc(100% - 10px) 100%,0 100%);
+  border-radius:7px 0 0 7px; background:linear-gradient(125deg,#ffe7a6,#e2ba69 68%,#c69a48);
+  color:#19150e; font:800 12px/1 system-ui,sans-serif; letter-spacing:.09em;
+}
+:is(.site-header,.article-ofuse,.td-support-fallback) a:is(.ofuse-header-button,.header-support,.article-ofuse-link,.td-support-link,.todoroki-support > a):is(:hover,:active,:target) {
+  color:#fff6da; border-color:#ffe1a0; background:#302616; text-decoration:none;
+}
+:is(.site-header,.article-ofuse,.td-support-fallback) a:is(.ofuse-header-button,.header-support,.article-ofuse-link,.td-support-link,.todoroki-support > a):is(:focus-visible,:target) {
+  outline:2px solid #ffe6a3; outline-offset:2px;
+}
+@media(forced-colors:active) {
+  :is(.site-header,.article-ofuse,.td-support-fallback) a:is(.ofuse-header-button,.header-support,.article-ofuse-link,.td-support-link,.todoroki-support > a)::before {
+    clip-path:none; border-right:1px solid LinkText; color:LinkText;
+  }
+}

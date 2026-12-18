@@ -16,31 +16,53 @@ function providerTime(value, now) {
   const m = typeof value === 'string' && value.match(/^(\d{4}-\d{2}-\d{2}) (\d{2}:\d{2}:\d{2})([+-]\d{2})(?::?(\d{2}))?$/);
   if (!m || !validObservationDate(m[1], now.toISOString().slice(0, 10))) return null;
   const ms = Date.parse(m[1]+'T'+m[2]+m[3]+':'+(m[4]||'00'));
-  return Number.isFinite(ms) && ms <= now.getTime() ? ms : null;
+  if(!Number.isFinite(ms)||ms>now.getTime())return null;
+  const local=chicagoParts(new Date(ms));
+  return local.year+'-'+local.month+'-'+local.day===m[1]&&local.hour+':'+local.minute+':'+local.second===m[2]?ms:null;
 }
-// Weekends don't advance the release-age clock. Holidays are not guessed: if
-// the provider explicitly reports non-availability, distinguish it from I/O,
-// but hold valuation until the release is verified. This is a conservative
-// freshness gate, not a promise of a particular official publication schedule.
-function chicagoDate(date) {
-  const values = Object.fromEntries(new Intl.DateTimeFormat('en-US',{
-    timeZone:'America/Chicago',year:'numeric',month:'2-digit',day:'2-digit'
-  }).formatToParts(date).map(p=>[p.type,p.value]));
-  return values.year+'-'+values.month+'-'+values.day;
+// H.15 Board observed holidays (K.8, July 8 2026) plus the December
+// 24 2026 closure announced on the Board calendar. FRED calendar times
+// are US Central. Scheduled dates are not proof of actual publication.
+// Calendar deliberately bounded; unavailable years fail closed for review.
+const closed=new Set([
+  '2026-01-01','2026-01-19','2026-02-16','2026-05-25','2026-06-19','2026-07-03',
+  '2026-09-07','2026-10-12','2026-11-11','2026-11-26','2026-12-24','2026-12-25',
+  '2027-01-01','2027-01-18','2027-02-15','2027-05-31','2027-06-18','2027-07-05',
+  '2027-09-06','2027-10-11','2027-11-11','2027-11-25','2027-12-24','2027-12-31'
+]);
+const chicagoParts=date=>Object.fromEntries(new Intl.DateTimeFormat('en-CA',{
+ timeZone:'America/Chicago',year:'numeric',month:'2-digit',day:'2-digit',
+ hour:'2-digit',minute:'2-digit',second:'2-digit',hourCycle:'h23'
+}).formatToParts(date).map(p=>[p.type,p.value]));
+const chicagoDate=date=>{const p=chicagoParts(date);return p.year+'-'+p.month+'-'+p.day;};
+const priorDay=day=>new Date(Date.parse(day+'T00:00:00Z')-86400000).toISOString().slice(0,10);
+const knownDay=day=>day>='2026-01-01'&&day<='2027-12-31';
+function isReleaseDay(day) {
+ return knownDay(day)&&![0,6].includes(new Date(day+'T00:00:00Z').getUTCDay())&&!closed.has(day);
 }
-function latestWeekday(date) {
-  const d=new Date(chicagoDate(date)+'T00:00:00Z');
-  while([0,6].includes(d.getUTCDay()))d.setUTCDate(d.getUTCDate()-1);
-  return d.toISOString().slice(0,10);
+function onOrBefore(day) {
+ for(let i=0;i<8&&knownDay(day);i++,day=priorDay(day))if(isReleaseDay(day))return day;
+ return null;
 }
-function businessHours(from, to) {
-  let ms=0;
-  for (let t=from; t<to;) {
-    const d=new Date(t), next=Math.min(to, Date.UTC(d.getUTCFullYear(),d.getUTCMonth(),d.getUTCDate()+1));
-    if (![0,6].includes(d.getUTCDay())) ms+=next-t;
-    t=next;
+export function expectedRelease(now) {
+ const p=chicagoParts(now), today=chicagoDate(now);
+ if(!knownDay(today))return null;
+ // H.15 expected 15:15 Central. At the cutoff hold until actual
+ // provider publication metadata for that date exists, rather than guessing.
+ return onOrBefore(Number(p.hour)*60+Number(p.minute)>=915?today:priorDay(today));
+}
+function nextReleaseCutoff(now) {
+ const today=chicagoDate(now);
+ for(let i=0;i<8;i++){
+  const day=new Date(Date.parse(today+'T00:00:00Z')+i*86400000).toISOString().slice(0,10);
+  if(!knownDay(day))return Date.parse(day+'T06:00:00Z'); // calendar expiry (winter year-end)
+  if(!isReleaseDay(day))continue;
+  for(const hour of [20,21]){
+   const ms=Date.parse(day+'T'+hour+':15:00Z'),p=chicagoParts(new Date(ms));
+   if(p.year+'-'+p.month+'-'+p.day===day&&p.hour==='15'&&p.minute==='15'&&ms>now.getTime())return ms;
   }
-  return ms/3600000;
+ }
+ return now.getTime(); // unknown schedule: fail closed
 }
 export function readCanonicalTreasury(data, now = new Date()) {
   if (data?.id !== 'FRED-DGS10' || data?.unit !== 'percent' || data?.job !== 'source:FRED-DGS10' ||
@@ -49,14 +71,12 @@ export function readCanonicalTreasury(data, now = new Date()) {
   const checked = iso(data.lastAttemptAt, now);
   if (last===null || checked===null || !Number.isInteger(data.failures) || data.failures<0 || (data.failures>0 && checked<last)) reject('canonical_invalid');
   const csv=['observation_date,DGS10'];
-  let latestMissing=null;
   const byDate=new Map();
   for (const p of data.points) {
-    if (!validObservationDate(p?.period, data.lastSuccessAt.slice(0,10))) reject('canonical_invalid');
+    if (!validObservationDate(p?.period, chicagoDate(new Date(last)))) reject('canonical_invalid');
     if (p.status==='not_available' || p.status==='missing') {
       if (p.value!==null || byDate.has(p.period)) reject('canonical_invalid');
       byDate.set(p.period,p);
-      if (!latestMissing || p.period>latestMissing) latestMissing=p.period;
       csv.push(p.period+',.');
       continue;
     }
@@ -75,16 +95,19 @@ export function readCanonicalTreasury(data, now = new Date()) {
     if (published===null || published>last || published!==publication ||
       selected.observationDate>chicagoDate(new Date(published)) || p.sourceUpdatedAt.slice(0,10)!==chicagoDate(new Date(published))) reject('canonical_invalid');
   }
-  // Bound age before iterating; old data is automatically unverified.
-  // Conservative pre-release hold: on a US weekday require source metadata
-  // for that local date, even before the next publication is expected. Until
-  // an authoritative calendar/verification is connected, do not assert latest.
-  const fresh = chicagoDate(new Date(publication))>=latestWeekday(now) && (now-last)<7*86400000 && (now-publication)<7*86400000 &&
-     businessHours(last,now)<30 && businessHours(publication,now)<30 &&
-     businessHours(Date.parse(result.observationDate+'T00:00:00Z'),now)<72;
-  const status=data.failures>0?'collector_failed':latestMissing>result.observationDate?'nonpublication_unverified':fresh?'current':'freshness_unverified';
+  const expected=expectedRelease(now), expectedObservation=expected&&onOrBefore(priorDay(expected));
+  // A valid new publication should include at least the preceding known
+  // Board business day's observation. Explicit missing open days are not
+  // treated as normal closures. Exceptional closures need calendar review.
+  const unknownMissing=[...byDate.values()].some(p=>p.value===null&&p.period>result.observationDate&&
+    (!knownDay(p.period)||isReleaseDay(p.period)));
+  const validUntil=Math.min(nextReleaseCutoff(now),last+96*3600000,publication+7*86400000);
+  const fresh=Boolean(validUntil>now.getTime()&&expected&&expectedObservation&&
+    chicagoDate(new Date(publication))>=expected&&result.observationDate>=expectedObservation&&
+    now-last<96*3600000&&now-publication<7*86400000);
+  const status=data.failures>0?'collector_failed':unknownMissing?'nonpublication_unverified':fresh?'current':'freshness_unverified';
   return {...result, fetchedAt:data.lastSuccessAt, sourceUpdatedAt:new Date(publication).toISOString(),
-    sourceCheckedAt:data.lastAttemptAt, sourceFailures:data.failures, rateUpdatedAt:row.updatedAt, status};
+    sourceCheckedAt:data.lastAttemptAt, sourceFailures:data.failures, rateUpdatedAt:row.updatedAt, validUntil:new Date(validUntil).toISOString(), status};
 }
 export async function fetchCanonicalTreasury(fetchImpl=fetch, now=()=>new Date()) {
   let response;

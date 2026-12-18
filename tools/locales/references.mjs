@@ -227,3 +227,21 @@ export function prepareReferencePage(doc,route,locale,{translate,write}) {
   if(route==='/glossary')setupGlossary(doc,locale);
   if(route==='/sources')return setupSources(doc,locale,translate);
 }
+
+// The Japanese register normally enhances itself with search and source notes.
+// Keep its local document list available when JS or the JSON request fails.
+// Do not expose sourceUrls, withheld files or third-party destinations here.
+export function withJapaneseRegister(html) {
+  const marker='<div id="source-items"></div>';
+  if(html.split(marker).length!==2)throw Error('Expected one source register');
+  const rows=register.map(row=>{
+    const path=row.withheld ? (notices.has(row.replacement) ? row.replacement : null) : realFile(row.file);
+    const target=path ? '<p><a href="'+esc(encodeURI(path))+'">'+(row.withheld?'公開見合わせの案内':'PDF')+'</a></p>' : '';
+    return '<details data-keywords="'+esc(row.withheld?'':row.file)+'"><summary>'+esc(row.title)+' ('+esc(row.lang)+')</summary><p>'+esc(row.status)+'</p>'+target+'</details>';
+  });
+  return html.replace(marker,()=>'<div id="source-items"><!--register:start-->'+rows.join('\n')+'<!--register:end--></div>');
+}
+
+export function withoutJapaneseRegister(html) {
+  return html.replace(/<!--register:start-->[\s\S]*?<!--register:end-->/,'');
+}

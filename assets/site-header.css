@@ -1,3 +1,4 @@
+@import url("/assets/support-button.css");
 /* Shared TODOROKI header, based on the homepage. */
 .site-header{box-sizing:border-box;display:block;position:sticky;top:0;z-index:100;width:100%;max-width:none;min-height:0;margin:0;padding:0;background:rgba(8,8,8,.96);border:0;border-bottom:1px solid rgba(212,175,55,.28);border-radius:0;box-shadow:none;backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);font-family:-apple-system,BlinkMacSystemFont,"Noto Sans JP",sans-serif;line-height:1.5}
 .site-header::before{content:"";position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,transparent,#d4af37 30%,#f4d77b 50%,#d4af37 70%,transparent)}

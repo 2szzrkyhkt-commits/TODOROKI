@@ -131,7 +131,16 @@ html{scroll-behavior:smooth}
 @media(max-width:600px){.basics-related{padding:20px}}
 </style>
 <link rel="stylesheet" href="/assets/navigation.css"><link rel="stylesheet" href="/assets/language-picker.css"><link rel="stylesheet" href="/assets/site-header.css"><script src="/assets/language-picker.js" defer></script>
-<link rel="stylesheet" href="/assets/site-quality.css"></head>
+<link rel="stylesheet" href="/assets/site-quality.css"><style id="reading-case-style">
+.reading-case{box-sizing:border-box;max-width:46rem;margin:1.5rem auto 2rem;padding:1.1rem clamp(1rem,3vw,1.6rem);border-left:3px solid #c1a15d;background:#181713;color:#f4f0e6;text-align:left;overflow-wrap:anywhere}
+.reading-case h3{margin:0 0 .6rem;font-size:1.15rem;line-height:1.55;color:#ffdfa0}
+.reading-case p{font:inherit;line-height:1.85;color:#e2e0d7;margin:.55rem 0}
+.reading-case a,.reading-case summary{color:#f1cf86;text-decoration:underline;text-underline-offset:.22em}
+.reading-case summary{padding:.6rem 0;line-height:1.6;cursor:pointer}
+.reading-case :is(a,summary):focus-visible{outline:2px solid #f5d481;outline-offset:3px}
+@media print{.reading-case,.reading-case *{background:white;color:black}}
+</style>
+</head>
 <body><a class="skip-link" href="#article-top">本文へ移動</a>
   <header class="site-header">
   <div class="wrap brand-row">
@@ -224,6 +233,7 @@ html{scroll-behavior:smooth}
       利益や元本を保証するものではない。
     </p>
 
+<section id="case-margin" class="reading-case" aria-labelledby="case-margin-title"><h3 id="case-margin-title">同じ株価で、価値の見積もりを変えたら？</h3><p>株価を1,200円に固定し、安全域を（推定価値−株価）÷推定価値で計算します。推定価値が1,500円なら20%、1,200円なら0%、1,000円なら−20%です。最後のケースでは、株価が推定価値を20%上回ります。</p><details><summary>40%割安なら、元の価値に戻ると40%上がる？</summary><p>1,200円から2,000円への上昇率は800÷1,200で約66.7%。安全域の分母は推定価値、上昇率の分母は購入価格です。これは計算上の比較で、実際にその価格へ戻る保証はありません。</p></details></section>
     <h2>05. 安い株と割安な株は違う</h2>
     <p>
       株価が500円だから安い、1万円だから高い、

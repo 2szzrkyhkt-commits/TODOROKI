@@ -2,8 +2,12 @@
 from datetime import date, datetime
 
 import check
+import continuity
 import finance
 import hr
+import hr_evidence
+import review5
+from copy import deepcopy
 import investment
 from intake import JST, canonical, compare, digest, now, require, safe
 
@@ -164,6 +168,12 @@ def run(ledger, data, revision=None):
         if not state:
             state.update(roles=hr.roster(), stops=[], candidates=[], marks=[], attempts={})
         require(not stopped(state, "COO", "AUDIT", "CHECK", "CONTROL"))
+        if "continuity" in data:
+            notes, memory = continuity.prepare(data, state)
+            key = digest([VERSION, dict(data, revenue=normalized, continuity=memory)])
+        if "personnel" in data:
+            learning = memory if "continuity" in data else state.get("learning", {})
+            personnel = hr_evidence.prepare(data, state, learning.get("reviews", {}), history)
         prior = state.get("report")
         if prior:
             require(data["mode"] == prior["mode"] and data["as_of"] >= prior["as_of"])
@@ -181,18 +191,35 @@ def run(ledger, data, revision=None):
         require(sum(e["action"] == "受付" and e["time"][:10] == now()[:10]
                     for e in history) < LIMIT)
         state["attempts"][token] = state["attempts"].get(token, 0) + 1
-        log("COO", "受付", data["version"], "開始", key)
+        log("COO", "受付", data["version"], "開始", ("HR5:" if "five" in data else "") + key)
         try:
             summary = execute(data, state, log)
         except (ValueError, KeyError, TypeError, IndexError, OverflowError, AttributeError) as exc:
             state["stops"] = sorted(set(state["stops"]) | {"ALL"})
             log("CONTROL", "監査", "ALL", "失敗", f"隔離／{type(exc).__name__}。入力と監査差を修正後、CEOが再開")
             return False
+        if "continuity" in data:
+            for job in summary["jobs"]:
+                if job["id"] in notes:
+                    job["handover"] = notes[job["id"]]
+            state["learning"] = memory
+            log("COO", "引継照合", data["version"], "記録",
+                f"補足 {len(notes)}件・検証記録累計 {len(memory['reviews'])}件／" + memory["signature"])
+        if "personnel" in data:
+            state["personnel"] = personnel
+            log("CHRO", "人事資料照合", data["version"], "参照のみ", digest(personnel))
+        if "personnel" in state:
+            state["personnel_current"] = "personnel" in data
         state["attempts"].pop(token, None)
         if "history" in data:
             state["last_observed"] = data["history"]["observed_at"]
             state["last_observed_digest"] = digest(data["history"])
         state.update(report=summary, updated=now(), successful=token, live_ids=list(data["tasks"]))
+        if "five" in data or "five" in state:
+            preview = deepcopy(summary)
+            continuity.project(state, preview)
+            organization = hr_evidence.project(state, preview, history)
+            review5.attach(state, data, organization)
         log("COO", "報告", data["version"], "照合済", digest(summary))
         return True
 
@@ -217,12 +244,38 @@ def propose(ledger, gap):
                                 "expires": date.fromisoformat(now()[:10]).toordinal()+7})
 
 
+def committee_ready(state, events, organization=None):
+    """Return CEO-reviewable test allocations, never an approval or execution.
+    Legacy isolated mock ledgers may still demonstrate the pre-HR5 lifecycle.
+    Actual records or a ledger that has enrolled in HR5 require committee clearance.
+    """
+    report = state.get("report", {})
+    if state["stops"] or report.get("mode") not in ("模擬", "実資料"):
+        return set()
+    pending = {c["role"]["id"] for c in state["candidates"] if c["status"] == "承認待ち"
+               and c["expires"] >= date.fromisoformat(now()[:10]).toordinal()}
+    if report["mode"] == "模擬" and "five" not in state:
+        return pending
+    if report["mode"] == "実資料" and report["as_of"] != now()[:10]:
+        return set()
+    if organization is None:
+        summary = deepcopy(report)
+        continuity.project(state, summary)
+        organization = hr_evidence.project(state, summary, events)
+        review5.project(state, organization)
+    panel = organization.get("five", {})
+    if panel.get("version") != review5.VERSION:
+        return set()
+    return pending & {row["role"] for row in panel["committees"]
+                      if row["decision"] == "採用候補・承認待ち" and row["targets"]}
+
+
 def control(ledger, command):
     require(set(command) == {"action", "target", "reason", "revision"})
     action, target = command["action"], command["target"]
     reason = safe(command["reason"], 80)
     require(type(command["revision"]) is int)
-    with ledger.change(command["revision"]) as (s, _, log):
+    with ledger.change(command["revision"]) as (s, events, log):
         if action in ("stop", "resume"):
             require(target in {"ALL", *[p[k] for p in s["roles"] for k in ("id", "dept")]})
             require((action == "resume") == (target in s["stops"]))
@@ -237,6 +290,7 @@ def control(ledger, command):
             require(len(match) == 1 and match[0]["status"] == "承認待ち")
             c = match[0]
             if action == "accept":
+                require(target in committee_ready(s, events))
                 require(c["expires"] >= date.fromisoformat(now()[:10]).toordinal())
                 require(digest(c["role"]) == c["hash"])
                 hr.validate_candidate(c["role"], s["roles"])
@@ -284,7 +338,7 @@ def view(ledger):
         result = hr.evaluate(rid, [m for m in s["marks"] if m["employee"] == rid], "CEO")
         if result["stop"] and not stopped(s, rid):
             result["reason"] = "重大違反歴あり。再開後の評価は保留"
-        staff.append(dict(role, score=result["score"], grade=result["grade"], reason=result["reason"], runs=len({
+        staff.append(dict(role, **hr.contract(role), score=result["score"], grade=result["grade"], reason=result["reason"], runs=len({
             e["run"] for e in events if e["actor"] == rid}), cost=0,
             failures=sum(e["actor"] == rid and e["result"] == "失敗" for e in events),
             status="停止中" if stopped(s, rid) else role["status"]))
@@ -292,9 +346,19 @@ def view(ledger):
                        version=c["role"]["version"], training=c["role"]["simulation"], status=c["status"])
                   for c in s["candidates"]]
     summary = s["report"]
+    summary["continuity"] = continuity.project(s, summary)
+    summary["organization"] = hr_evidence.project(s, summary, events)
+    review5.project(s, summary["organization"])
+    ready = committee_ready(s, events, summary["organization"])
+    for c in candidates:
+        c["accept_ready"] = c["id"] in ready
     if s["stops"]:
         summary["alerts"].insert(0, "停止中 " + "・".join(s["stops"]) + "。表示は直近の照合結果")
     if summary["as_of"] < now()[:10]:
         summary["alerts"].insert(0, "過去の資料です。最新状況は未確認")
+    # A digest of one small set of ballots can itself disclose a vote by comparison.
+    for event in events:
+        if event["action"] == "受付" and ("five" in s or event["detail"].startswith("HR5:")):
+            event["detail"] = "受付記録・非公開"
     return dict(summary, staff=staff, stops=s["stops"], events=events[::-1],
                 revision=revision, updated=s["updated"], candidates=candidates)

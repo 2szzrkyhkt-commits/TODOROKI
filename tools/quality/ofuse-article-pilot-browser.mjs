@@ -47,10 +47,8 @@ try {
     assert.equal(await page.locator('a[href="'+destination+'"]').count(),1);
     if(javascript){
       assert.equal(await page.locator('main .article-ofuse').count(),0);
-      const image=button.getByRole('img',{name:'とどろきを応援する',exact:true});
-      assert.equal(await image.getAttribute('src'),'/assets/todoroki-ofuse-button-3.png');
-      await image.evaluate(i=>i.decode());
-      assert.ok(await image.evaluate(i=>i.naturalWidth>0));
+      assert.equal(await button.locator('img').count(),0);
+      assert.equal(await button.innerText(),'とどろきを応援する');
     }else{
       assert.equal(await support.getByText('記事やツールが役に立ったら、任意で応援できます。',{exact:true}).isVisible(),true);
       assert.equal(await support.getByText('OFUSEが開きます',{exact:true}).isVisible(),true);
