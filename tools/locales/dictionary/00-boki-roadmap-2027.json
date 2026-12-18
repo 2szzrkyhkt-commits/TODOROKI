@@ -573,13 +573,6 @@
   "60周",
   "60週"
  ],
- "各級の時間は、下の級の内容を習得済みとして置いた計画用の参考値です。合格者平均や合格保証ではありません。まず2週間、実際に机に向かえた時間を記録して週平均で割り直してください。": [
-  "These planning assumptions start after mastering the preceding grade. They are neither averages nor guarantees. Recalculate with your actual weekly average after two weeks.",
-  "Son supuestos tras dominar el nivel previo, sin promedios ni garantías. Recalcula con tu media real tras dos semanas.",
-  "São hipóteses após dominar o nível anterior, sem médias ou garantias. Recalcule com sua média real após duas semanas.",
-  "假设已掌握上一级基础，仅供计划参考，并非平均值或合格保证。记录两周后按实际周均时间重算。",
-  "假設已掌握前一級基礎，僅供計畫參考，並非平均值或合格保證。記錄兩週後按實際週均時間重算。"
- ],
  "2027年の年間学習ロードマップ": [
   "Your 2027 study plan",
   "Plan de estudio 2027",
@@ -782,5 +775,96 @@
   "Dados verificados com a JCCI e o operador em 18 de dezembro de 2026. Confira as regras ao reservar.",
   "考试信息于2026年12月18日核对日本商工会议所及报名机构公告。报名前请确认最新要求。",
   "考試資訊於2026年12月18日核對日本商工會議所及報名機構公告。報名前請確認最新要求。"
+ ],
+ "簿記とは？ 社会人が学ぶメリット": [
+  "What is bookkeeping, and why learn it at work?",
+  "¿Qué es la contabilidad y por qué aprenderla?",
+  "O que é contabilidade e por que aprendê-la?",
+  "什么是簿记？职场人士学习的益处",
+  "什麼是簿記？職場人士學習的益處"
+ ],
+ "簿記は、事業の取引を記録し、資産・負債・純資産と収益・費用を整理する仕組みです。記録を決算書につなげることで、売上だけでなく利益、資金繰り、事業の状態を理解できます。経理・財務への転職準備、営業や経営企画、企業分析にも役立ちますが、資格だけで採用や投資成果が決まるわけではありません。": [
+  "Bookkeeping records business transactions and organizes assets, liabilities, equity, revenue and expenses. Connecting records to financial statements helps you understand profit, cash flow and business conditions, not just revenue. It is useful for accounting and finance careers, sales, planning and company analysis, but a qualification alone does not determine hiring or investment outcomes.",
+  "La contabilidad registra operaciones y organiza activos, pasivos, patrimonio, ingresos y gastos. Vincular registros y estados financieros permite entender beneficios, tesorería y situación empresarial. Ayuda en finanzas, ventas, planificación y análisis, pero el título no garantiza contratación ni resultados de inversión.",
+  "A contabilidade registra transações e organiza ativos, passivos, patrimônio líquido, receitas e despesas. Ligar registros às demonstrações ajuda a entender lucro, caixa e situação do negócio. É útil em finanças, vendas, planejamento e análise, mas a certificação não garante emprego nem resultados de investimento.",
+  "簿记记录交易并整理资产、负债、净资产、收入与费用。将记录连接到财务报表，可理解利润、现金流和经营状况。它有助于财会求职、销售、经营规划和企业分析，但资格本身不保证就业或投资成果。",
+  "簿記記錄交易並整理資產、負債、淨資產、收入與費用。將記錄連接到財務報表，可理解利潤、現金流和經營狀況。它有助於財會求職、銷售、經營規劃和企業分析，但資格本身不保證就業或投資成果。"
+ ],
+ "級別に学ぶ順番": [
+  "What to study at each grade",
+  "Orden de estudio por nivel",
+  "Ordem de estudo por nível",
+  "分级学习顺序",
+  "分級學習順序"
+ ],
+ "3級｜取引から決算書まで": [
+  "Grade 3: transactions to financial statements",
+  "Nivel 3: de las operaciones a los estados financieros",
+  "Nível 3: das transações às demonstrações",
+  "3级｜从交易到财务报表",
+  "3級｜從交易到財務報表"
+ ],
+ "基本原理と貸借対照表・損益計算書 → 勘定科目と仕訳 → 仕訳帳・元帳・補助簿 → 試算表 → 棚卸し・減価償却などの決算整理 → 財務諸表 → 総合問題・模擬試験。2027年4月以降は販売時の売上原価振替、固定資産の除却・廃棄、簡易な定率法も学びます。": [
+  "Principles and financial statements → accounts and journal entries → journals, ledgers and subsidiary books → trial balance → closing adjustments such as inventory and depreciation → statements → comprehensive problems and mock exams. From April 2027, also study cost-of-sales entries at each sale, asset retirement/disposal and basic declining-balance depreciation.",
+  "Principios y estados financieros → cuentas y asientos → diarios, mayores y auxiliares → balance de comprobación → ajustes de cierre, inventarios y depreciación → estados → ejercicios integrales y simulacros. Desde abril de 2027, estudia también el coste de ventas en cada venta, bajas de activos y depreciación decreciente básica.",
+  "Princípios e demonstrações → contas e lançamentos → diário, razão e auxiliares → balancete → ajustes de encerramento, estoques e depreciação → demonstrações → exercícios completos e simulados. A partir de abril de 2027, inclua custo das vendas a cada venda, baixa de ativos e depreciação básica por saldo decrescente.",
+  "基本原理与资产负债表、损益表 → 科目与分录 → 日记账、总账、辅助账 → 试算表 → 存货盘点、折旧等结账调整 → 财务报表 → 综合题和模拟考试。2027年4月起增加每笔销售结转成本、固定资产报废及简易余额递减折旧。",
+  "基本原理與資產負債表、損益表 → 科目與分錄 → 日記帳、總帳、輔助帳 → 試算表 → 存貨盤點、折舊等結帳調整 → 財務報表 → 綜合題和模擬考試。2027年4月起增加每筆銷售結轉成本、固定資產報廢及簡易餘額遞減折舊。"
+ ],
+ "2級｜商業簿記と工業簿記を並行": [
+  "Grade 2: commercial and industrial bookkeeping in parallel",
+  "Nivel 2: contabilidad comercial e industrial en paralelo",
+  "Nível 2: contabilidade comercial e industrial em paralelo",
+  "2级｜商业与工业簿记并行",
+  "2級｜商業與工業簿記並行"
+ ],
+ "商業簿記は株式会社の会計 → 固定資産・有価証券 → 税効果会計・決算 → 連結会計へ。工業簿記は材料費・労務費・経費と製造間接費 → 個別原価計算 → 総合原価計算 → 標準原価計算 → 直接原価計算へ進め、最後に90分の総合問題で両科目をつなぎます。": [
+  "Commercial: company accounting → fixed assets and securities → tax-effect accounting and closing → consolidation. Industrial: materials, labor, expenses and overhead → job costing → process costing → standard costing → direct costing. Finish with 90-minute integrated practice.",
+  "Comercial: contabilidad societaria → activos fijos y valores → impuestos diferidos y cierre → consolidación. Industrial: materiales, mano de obra, gastos e indirectos → costes por órdenes → por procesos → estándar → directos. Termina con ejercicios integrados de 90 minutos.",
+  "Comercial: contabilidade societária → ativos fixos e títulos → tributos diferidos e encerramento → consolidação. Industrial: materiais, mão de obra, despesas e indiretos → custeio por ordem → por processo → padrão → direto. Finalize com exercícios integrados de 90 minutos.",
+  "商业簿记：公司会计 → 固定资产和有价证券 → 递延所得税及结账 → 合并会计。工业簿记：材料、人工、费用和制造间接费 → 分批成本 → 分步成本 → 标准成本 → 直接成本。最后做90分钟综合题。",
+  "商業簿記：公司會計 → 固定資產和有價證券 → 遞延所得稅及結帳 → 合併會計。工業簿記：材料、人工、費用和製造間接費 → 分批成本 → 分步成本 → 標準成本 → 直接成本。最後做90分鐘綜合題。"
+ ],
+ "1級｜会計基準と意思決定を結び付ける": [
+  "Grade 1: connect accounting standards and business decisions",
+  "Nivel 1: conecta normas contables y decisiones",
+  "Nível 1: conecte normas contábeis e decisões",
+  "1级｜连接会计准则与决策",
+  "1級｜連接會計準則與決策"
+ ],
+ "商業簿記・会計学は会計基準と個別決算 → 企業結合・高度な連結 → キャッシュ・フロー計算書へ。工業簿記・原価計算は原価集計・配賦と差異分析 → 管理会計・意思決定会計 → 設備投資の意思決定へ。4科目を並行し、90分ずつの総合問題・模擬試験で弱点を確認します。学習順序の例であり、全出題細目の列挙ではありません。": [
+  "Commercial bookkeeping and accounting: standards and individual closing → business combinations and advanced consolidation → cash flow statements. Industrial bookkeeping and costing: cost accumulation, allocation and variance analysis → managerial and decision accounting → capital investment decisions. Study all four subjects in parallel and identify weaknesses with two 90-minute practice sessions. This is a study sequence, not an exhaustive syllabus.",
+  "Comercial y teoría: normas y cierre individual → combinaciones de negocios y consolidación avanzada → flujo de efectivo. Industrial y costes: acumulación, reparto y desviaciones → contabilidad de gestión y decisiones → inversión de capital. Estudia las cuatro materias en paralelo y practica dos bloques de 90 minutos. Es un orden, no un temario exhaustivo.",
+  "Comercial e teoria: normas e encerramento individual → combinações de negócios e consolidação avançada → fluxos de caixa. Industrial e custos: acumulação, rateio e variações → contabilidade gerencial e decisões → investimentos de capital. Estude as quatro matérias em paralelo e pratique dois blocos de 90 minutos. É uma sequência, não um programa completo.",
+  "商业簿记与会计学：会计准则、个别结账 → 企业合并及高级合并会计 → 现金流量表。工业簿记与成本计算：成本归集、分配及差异分析 → 管理会计、决策会计 → 资本投资决策。四科并行，做两段各90分钟的模拟题，识别弱项。这是学习顺序，并非完整考纲。",
+  "商業簿記與會計學：會計準則、個別結帳 → 企業合併及高階合併會計 → 現金流量表。工業簿記與成本計算：成本歸集、分配及差異分析 → 管理會計、決策會計 → 資本投資決策。四科並行，做兩段各90分鐘的模擬題，識別弱項。這是學習順序，並非完整考綱。"
+ ],
+ "つまずきやすい論点と復習法": [
+  "Difficult topics and how to revise",
+  "Temas difíciles y cómo repasar",
+  "Tópicos difíceis e como revisar",
+  "常见难点与复习方法",
+  "常見難點與複習方法"
+ ],
+ "3級の仕訳は資産・負債など何が増減したかを言葉にしてから借方・貸方を書く。2級の連結は個別決算と連結修正を分け、原価計算は数量と金額を別々に検算する。1級の会計基準は適用年度・処理理由を確認し、意思決定では過去の支出と将来の差額を区別する。誤答は知識不足、条件の読み落とし、計算ミス、時間不足に分類し、翌日と週末に解き直します。": [
+  "For Grade 3 entries, state what changes before writing debit and credit. In Grade 2 consolidation, separate individual statements from adjustments; check units and amounts separately in costing. In Grade 1, verify the applicable year and rationale of standards; distinguish past spending from future incremental amounts in decisions. Categorize errors as knowledge, missed conditions, calculation or time, then retry the next day and at the weekend.",
+  "En nivel 3, indica qué cambia antes de anotar debe y haber. En nivel 2, separa cuentas individuales y ajustes de consolidación; comprueba unidades e importes por separado. En nivel 1, verifica año y razón de las normas y distingue gastos pasados de diferencias futuras. Clasifica errores por conocimiento, condiciones, cálculo o tiempo y repite al día siguiente y el fin de semana.",
+  "No nível 3, diga o que mudou antes de lançar débito e crédito. No nível 2, separe contas individuais de ajustes de consolidação e confira quantidades e valores separadamente. No nível 1, verifique ano e fundamento das normas e distinga gastos passados de diferenças futuras. Classifique erros por conhecimento, condições, cálculo ou tempo e refaça no dia seguinte e no fim de semana.",
+  "3级先说明资产负债等如何变动，再写借贷。2级区分个别报表与合并抵销，成本计算分别核对数量和金额。1级确认准则适用年份与理由，决策时区分过去支出与未来增量。将错题分为知识、漏读条件、计算或时间问题，次日及周末重做。",
+  "3級先說明資產負債等如何變動，再寫借貸。2級區分個別報表與合併沖銷，成本計算分別核對數量和金額。1級確認準則適用年份與理由，決策時區分過去支出與未來增量。將錯題分為知識、漏讀條件、計算或時間問題，次日及週末重做。"
+ ],
+ "独学は費用と時間の自由度が高い一方、質問先や進捗管理を自分で用意します。通信講座は講義・添削・質問対応がある場合に学習を進めやすくなりますが、費用、利用期間、追加料金は講座ごとに異なります。まず無料教材で試し、必要な支援だけを選びましょう。": [
+  "Self-study offers flexibility in cost and time but requires you to organize questions and progress. Online courses may help through lessons, feedback and support; price, access period and added charges vary. Try free resources first and choose only the support you need.",
+  "El autoestudio ofrece flexibilidad en coste y horario, pero exige gestionar dudas y progreso. Un curso puede ayudar con clases, correcciones y consultas; precio, plazo y extras varían. Prueba primero recursos gratuitos y elige solo el apoyo necesario.",
+  "O estudo independente oferece flexibilidade de custo e horário, mas exige gerir dúvidas e progresso. Cursos podem ajudar com aulas, correções e suporte; preço, prazo e extras variam. Experimente recursos gratuitos primeiro e escolha só o apoio necessário.",
+  "自学在费用和时间上灵活，但需自行处理问题和管理进度。网课若提供讲解、批改和答疑，可帮助学习；价格、期限和附加费用各异。先试免费教材，仅选择所需支持。",
+  "自學在費用和時間上靈活，但需自行處理問題和管理進度。網課若提供講解、批改和答疑，可幫助學習；價格、期限和附加費用各異。先試免費教材，僅選擇所需支援。"
+ ],
+ "各級の時間は、下の級の内容を習得済みとして置いた計画用の参考値です。合格者平均や合格保証ではありません。特に1級は600時間を超える場合もあり、900時間なら週10時間で90週、1,200時間なら120週です。まず2週間、実際に机に向かえた時間を記録して週平均で割り直してください。": [
+  "These are planning assumptions for learners who already know the preceding grade, not averages or pass guarantees. Grade 1 may take more than 600 hours; 900 hours at 10 per week takes 90 weeks and 1,200 takes 120. Track your actual study time for two weeks and recalculate.",
+  "Son supuestos de planificación con el nivel anterior dominado, no promedios ni garantías. El nivel 1 puede superar 600 horas: 900 a 10 por semana son 90 semanas, y 1.200 son 120. Registra dos semanas reales y recalcula.",
+  "São hipóteses de planejamento com o nível anterior dominado, não médias nem garantias. O nível 1 pode exigir mais de 600 horas: 900 a 10 por semana são 90 semanas, e 1.200 são 120. Registre duas semanas reais e recalcule.",
+  "这些是假设前一级已掌握的计划值，并非平均值或合格保证。1级可能超过600小时；每周10小时，900小时需90周，1200小时需120周。记录两周实际时间后重新计算。",
+  "這些是假設前一級已掌握的計畫值，並非平均值或合格保證。1級可能超過600小時；每週10小時，900小時需90週，1200小時需120週。記錄兩週實際時間後重新計算。"
  ]
 }
