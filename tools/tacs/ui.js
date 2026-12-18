@@ -460,7 +460,7 @@ function audit() {
     panel('操作履歴', eventList(state.events)));
 }
 function show(next = page) {
-  if (!state || busy || state.protected) return;
+  if (!state || busy) return;
   page = next;
   for (const tab of document.querySelectorAll('nav button')) {
     if (tab.dataset.page === page) tab.setAttribute('aria-current', 'page');
