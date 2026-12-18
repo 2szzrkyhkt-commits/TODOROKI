@@ -135,9 +135,15 @@ test('SQLite keeps a newer saved date through an older feed and a subsequent out
     }
     assert.equal(db.prepare('SELECT error_code FROM treasury_dgs10_fetch_failures').get().error_code,
       'older_observation');
-    const replacement = await get(['2026-11-19,5.01']);
+    const conflict = await get(['2026-11-19,5.01']);
+    assert.equal(conflict.status, 'stale');
+    assert.equal(conflict.percent, 5.04);
+    const replacement = await (await treasuryYieldApi(request, {DB},
+      async()=>new Response(series(['2026-11-19,5.01'])),()=>new Date('2026-11-22T00:01:00.000Z'))).json();
     assert.equal(replacement.percent, 5.01);
     assert.equal(replacement.status, 'current');
+    db.prepare('UPDATE treasury_dgs10_state SET last_successful_fetch_at=?,last_attempt_at=?')
+      .run(now().toISOString(),now().toISOString());
     const futureStamp = '9999-01-01T02:00:00.000Z';
     for (const invalid of ['9999-01-01', '2026-11-19']) {
       db.prepare('UPDATE treasury_dgs10_state SET observation_date=?,last_successful_fetch_at=?')

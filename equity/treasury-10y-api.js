@@ -1,5 +1,7 @@
 import { fetchTreasury10YYield, validObservationDate } from './treasury-10y.js';
 
+import { fetchCanonicalTreasury, TreasuryFeedError } from './treasury-common-feed.js';
+
 const allowedOrigins = new Set([
   'https://todoroki-equity-lab.easysquid66.chatgpt.site',
   'https://todoroki-us-equity-lab.easysquid66.chatgpt.site'
@@ -54,30 +56,46 @@ async function ensureHistory(db) {
   await pending;
 }
 
-async function saveObservation(db, current) {
+async function saveObservation(db, current, canonical = false, attemptedAt = current.fetchedAt) {
   if (!db) return false;
   await ensureHistory(db);
-  await db.prepare(`INSERT OR IGNORE INTO treasury_dgs10_history
+  const history = db.prepare(`INSERT OR IGNORE INTO treasury_dgs10_history
     (observation_date, annual_percent, fetched_at) VALUES (?, ?, ?)`)
-    .bind(current.observationDate, current.annualPercent, current.fetchedAt).run();
+    .bind(current.observationDate, current.annualPercent, current.fetchedAt);
+  if (!canonical) await history.run();
   // Use one conditional state write. A late response must not roll back a newer
   // observation. A persisted future/invalid observation must not block recovery.
-  const result = await db.prepare(`INSERT INTO treasury_dgs10_state
+  const state = db.prepare(`INSERT INTO treasury_dgs10_state
     (id, observation_date, annual_percent, last_successful_fetch_at, last_attempt_at, status)
     VALUES (1, ?, ?, ?, ?, 'current')
     ON CONFLICT(id) DO UPDATE SET observation_date=excluded.observation_date,
       annual_percent=excluded.annual_percent, last_successful_fetch_at=excluded.last_successful_fetch_at,
-      last_attempt_at=excluded.last_attempt_at, status='current'
+      last_attempt_at=MAX(treasury_dgs10_state.last_attempt_at,excluded.last_attempt_at), status='current'
     WHERE excluded.observation_date > treasury_dgs10_state.observation_date
        OR (excluded.observation_date = treasury_dgs10_state.observation_date
-           AND excluded.last_successful_fetch_at >= treasury_dgs10_state.last_successful_fetch_at)
+           AND (excluded.last_successful_fetch_at > treasury_dgs10_state.last_successful_fetch_at
+             OR (excluded.last_successful_fetch_at = treasury_dgs10_state.last_successful_fetch_at
+                 AND excluded.annual_percent = treasury_dgs10_state.annual_percent)))
        OR treasury_dgs10_state.observation_date > substr(treasury_dgs10_state.last_successful_fetch_at,1,10)
        OR substr(treasury_dgs10_state.last_successful_fetch_at,1,10) > date('now')
        OR date(treasury_dgs10_state.observation_date,'+0 days') IS NOT treasury_dgs10_state.observation_date
        OR strftime('%Y-%m-%dT%H:%M:%fZ',treasury_dgs10_state.last_successful_fetch_at,'+0 days')
           IS NOT treasury_dgs10_state.last_successful_fetch_at`)
-    .bind(current.observationDate, current.annualPercent, current.fetchedAt, current.fetchedAt).run();
+    .bind(current.observationDate, current.annualPercent, current.fetchedAt, attemptedAt);
+  // D1 batch is transactional. Gate the history insert on the accepted state;
+  // never archive rejected competing values as an accepted history row.
+  let result;
+  if (canonical) {
+    const acceptedHistory = db.prepare(`INSERT OR IGNORE INTO treasury_dgs10_history
+      (observation_date, annual_percent, fetched_at)
+      SELECT ?, ?, ? WHERE EXISTS (SELECT 1 FROM treasury_dgs10_state WHERE id=1
+        AND observation_date=? AND annual_percent=? AND last_successful_fetch_at=?)`)
+      .bind(current.observationDate,current.annualPercent,current.fetchedAt,
+        current.observationDate,current.annualPercent,current.fetchedAt);
+    [result] = await db.batch([state,acceptedHistory]);
+  } else result = await state.run();
   if (result?.meta?.changes === 0) return 'older';
+  if (canonical && !(result?.meta?.changes > 0)) return false;
   return true;
 }
 
@@ -95,14 +113,27 @@ export async function treasuryYieldApi(request, env, fetchImpl = fetch, now = ()
   if (request.method !== 'GET') return json({ error: 'Method not allowed' }, 405, origin);
 
   const fetchedAt = now().toISOString();
+  const canonical = env.TREASURY_DGS10_CANONICAL === 'economy-v1';
   let failureCode = 'upstream_unavailable';
+  let candidate = null;
   try {
-    const current = await fetchTreasury10YYield(fetchImpl, now);
+    const current = canonical ? await fetchCanonicalTreasury(fetchImpl, now) : await fetchTreasury10YYield(fetchImpl, now);
+    if (canonical) {
+      candidate = current;
+      if (current.status !== 'current') {
+        failureCode = current.status;
+        throw new Error('Source freshness not verified');
+      }
+    }
     let historySaved = false;
-    try { historySaved = await saveObservation(env.DB, current); } catch { /* current data remains usable if the history store is unavailable */ }
+    try { historySaved = await saveObservation(env.DB, current, canonical, fetchedAt); } catch { /* canonical mode requires confirmed persistence */ }
     if (historySaved === 'older') {
       failureCode = 'older_observation';
       throw new Error('DGS10 response predates last observation');
+    }
+    if (canonical && historySaved !== true) {
+      failureCode = 'storage_unavailable';
+      throw new Error('Canonical rate has not been persisted');
     }
     const previous = current.previous ? {
       date: current.previous.observationDate,
@@ -117,9 +148,13 @@ export async function treasuryYieldApi(request, env, fetchImpl = fetch, now = ()
       status: 'current',
       fallback: false,
       historySaved,
-      sourceName: 'FRED DGS10'
+      sourceName: 'FRED DGS10',
+      ...(canonical ? {seriesId:'DGS10',unit:'percent',sourceCheckedAt:current.sourceCheckedAt,
+        sourceUpdatedAt:current.sourceUpdatedAt,sourceFailures:current.sourceFailures,
+        lastSuccessfulFetchAt:current.fetchedAt,valuationEligible:true} : {})
     }, 200, origin);
-  } catch {
+  } catch (error) {
+    if (error instanceof TreasuryFeedError) failureCode=error.code;
     try {
       if (env.DB) {
         await ensureHistory(env.DB);
@@ -140,8 +175,12 @@ export async function treasuryYieldApi(request, env, fetchImpl = fetch, now = ()
           Number.isFinite(stored.annual_percent) && stored.annual_percent > 0 && stored.annual_percent < 100) {
         return json({
           date: stored.observation_date,
-          percent: stored.annual_percent,
-          annualDecimal: stored.annual_percent / 100,
+          percent: canonical ? null : stored.annual_percent,
+          annualDecimal: canonical ? null : stored.annual_percent / 100,
+          ...(canonical ? {seriesId:'DGS10', unit:'percent',valuationEligible:false,failureCode,
+            lastKnown:{date:stored.observation_date,percent:stored.annual_percent},
+            candidate:candidate?{date:candidate.observationDate,percent:candidate.annualPercent,
+              sourceUpdatedAt:candidate.sourceUpdatedAt,sourceCheckedAt:candidate.sourceCheckedAt}:null} : {}),
           fetchedAt,
           lastSuccessfulFetchAt: stored.last_successful_fetch_at,
           previous: null,
@@ -161,7 +200,10 @@ export async function treasuryYieldApi(request, env, fetchImpl = fetch, now = ()
       status: 'unavailable',
       fallback: false,
       historySaved: false,
-      sourceName: 'FRED DGS10'
+      sourceName: 'FRED DGS10',
+      ...(canonical ? {seriesId:'DGS10',unit:'percent',valuationEligible:false,failureCode,
+        candidate:candidate?{date:candidate.observationDate,percent:candidate.annualPercent,
+          sourceUpdatedAt:candidate.sourceUpdatedAt,sourceCheckedAt:candidate.sourceCheckedAt}:null}: {})
     }, 503, origin);
   }
 }

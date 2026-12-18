@@ -1,0 +1,89 @@
+import assert from 'node:assert/strict';
+import {test} from 'node:test';
+import {DatabaseSync} from 'node:sqlite';
+import {readCanonicalTreasury} from '../../equity/treasury-common-feed.js';
+import {treasuryYieldApi} from '../../equity/treasury-10y-api.js';
+import {ownerEarningsCapitalizedByTreasuryYield,earningsYieldVsTreasury} from '../../equity/treasury-10y.js';
+// Synthetic fixture. No remote requests; no production database.
+const stamp='2026-12-04T23:10:00.000Z', attempt='2026-12-04T23:09:00.000Z', clock=()=>new Date('2026-12-05T00:00:00Z');
+const point=(period,value,extra={})=>({period,value,status:value===null?'not_available':'available',retrievedAt:stamp,updatedAt:stamp,sourceUpdatedAt:'2026-12-04 15:16:00-06',...extra});
+const sample={id:'FRED-DGS10',unit:'percent',job:'source:FRED-DGS10',lastSuccessAt:stamp,lastAttemptAt:attempt,failures:0,
+ points:[point('2026-12-02',4.7),point('2026-12-03',4.8)]};
+const r=()=>new Request('https://example.test/api/treasury-10y');
+function setup(){
+ const sql=new DatabaseSync(':memory:');let fail=false;const DB={prepare(query){const stmt=sql.prepare(query);let params=[];
+ return {bind(...p){params=p;return this;},async run(){return{meta:stmt.run(...params)};},async first(){return stmt.get(...params);}};
+ },async batch(stmts){sql.exec('BEGIN');try{const result=[await stmts[0].run()];if(fail)throw Error('simulated failure');result.push(await stmts[1].run());sql.exec('COMMIT');return result;}catch(e){sql.exec('ROLLBACK');throw e;}}};
+ const send=async(data=sample,now=clock)=> (await treasuryYieldApi(r(),{DB,TREASURY_DGS10_CANONICAL:'economy-v1'},async()=>{
+  if(data instanceof Error)throw data;if(data instanceof Response)return data;return Response.json(data);
+ },now)).json();
+ return {sql,send,fail:()=>{fail=true;},recover:()=>{fail=false;}};
+}
+test('canonical metadata, unit, previous date and weekend release-age gate',()=>{
+ const d=readCanonicalTreasury(sample,clock());assert.equal(d.status,'current');assert.equal(d.annualDecimal,.048);assert.equal(d.previous.annualPercent,4.7);
+ assert.equal(d.fetchedAt,stamp);assert.equal(d.sourceUpdatedAt,'2026-12-04T21:16:00.000Z');
+ assert.equal(readCanonicalTreasury(sample,new Date('2026-12-06T23:00:00Z')).status,'current');
+ assert.equal(readCanonicalTreasury(sample,new Date('2026-12-09T00:00:00Z')).status,'freshness_unverified');
+});
+test('collector failure and explicit non-publication are not network errors',()=>{
+ assert.equal(readCanonicalTreasury({...sample,failures:1,lastAttemptAt:'2026-12-05T00:00:00.000Z'},clock()).status,'collector_failed');
+ assert.equal(readCanonicalTreasury({...sample,points:[...sample.points,point('2026-12-04',null)]},clock()).status,'nonpublication_unverified');
+});
+test('schema, unit, invalid date and conflict rejection',()=>{
+ for(const d of [{...sample,unit:'ratio'},{...sample,id:'UST10Y'},{...sample,points:[point('2026-11-31',4)]},
+ {...sample,points:[point('2026-12-06',4)]},{...sample,points:[point('2026-12-03','4.8')]},{...sample,points:[point('2026-12-03',4.8),point('2026-12-03',4.9)]},
+ {...sample,points:[point('2026-12-03',4.9,{sourceUpdatedAt:'unparseable'})]}])
+ assert.throws(()=>readCanonicalTreasury(d,clock()),/canonical_invalid/);
+});
+test('shared endpoint obtains source once, keeps dates, and fails closed during network and stale responses',async()=>{
+ const t=setup();try{
+ let d=await t.send();assert.equal(d.status,'current');assert.equal(d.valuationEligible,true);assert.equal(d.percent,4.8);assert.equal(d.previous.percent,4.7);
+ assert.equal(t.sql.prepare('SELECT annual_percent FROM treasury_dgs10_state').get().annual_percent,4.8);
+ for(const [data,now,reason] of [[Error('offline'),clock,'canonical_transport'],[new Response('bad',{status:429}),clock,'canonical_http_429'],
+ [sample,()=>new Date('2026-12-09T00:00:00Z'),'freshness_unverified'],[new Response('{',{status:200}),clock,'canonical_invalid']]){
+   d=await t.send(data,now);assert.equal(d.status,'stale');assert.equal(d.percent,null);assert.equal(d.valuationEligible,false);
+   assert.equal(d.lastKnown.percent,4.8);assert.equal(d.failureCode,reason);
+ }
+ assert.equal(t.sql.prepare('SELECT COUNT(*) n FROM treasury_dgs10_history').get().n,1);
+ }finally{t.sql.close();}
+});
+test('atomic storage failure preserves prior rate and recovery succeeds',async()=>{
+ const t=setup();try{await t.send();t.fail();const updated={...sample,points:[point('2026-12-04',4.9)]};
+ const d=await t.send(updated);assert.equal(d.failureCode,'storage_unavailable');assert.equal(d.percent,null);
+ assert.equal(t.sql.prepare('SELECT annual_percent FROM treasury_dgs10_state').get().annual_percent,4.8);
+ assert.equal(t.sql.prepare('SELECT COUNT(*) n FROM treasury_dgs10_history').get().n,1);
+ t.recover();const recovered=await t.send(updated);assert.equal(recovered.percent,4.9);
+ }finally{t.sql.close();}
+});
+test('same timestamp conflicting correction rejected and no conflicting history committed',async()=>{
+ const t=setup();try{await t.send();let d=await t.send({...sample,points:[point('2026-12-03',4.9)]});
+ assert.equal(d.failureCode,'older_observation');assert.equal(d.lastKnown.percent,4.8);assert.equal(d.percent,null);
+ assert.equal(t.sql.prepare('SELECT COUNT(*) n FROM treasury_dgs10_history').get().n,1);
+ const stamp2='2026-12-05T00:02:00.000Z',now=()=>new Date('2026-12-05T00:03:00Z');
+ d=await t.send({...sample,lastSuccessAt:stamp2,lastAttemptAt:stamp2,points:[point('2026-12-03',4.9,{retrievedAt:stamp2,updatedAt:stamp2})]},now);
+ assert.equal(d.percent,4.9);assert.equal(t.sql.prepare('SELECT COUNT(*) n FROM treasury_dgs10_history').get().n,2);
+ }finally{t.sql.close();}
+});
+test('late out-of-order response preserves latest state',async()=>{
+ const t=setup();try{
+ await t.send({...sample,points:[point('2026-12-04',4.9)]});
+ const old=await t.send(sample);assert.equal(old.percent,null);assert.equal(old.lastKnown.percent,4.9);
+ assert.equal(t.sql.prepare('SELECT observation_date FROM treasury_dgs10_state').get().observation_date,'2026-12-04');
+ }finally{t.sql.close();}
+});
+test('independent arithmetic, no formula changes',()=>{
+ const x=readCanonicalTreasury(sample,clock());const owner=1200000;
+ assert.equal(ownerEarningsCapitalizedByTreasuryYield(owner,x.annualDecimal),25000000);
+ const result=earningsYieldVsTreasury(5,100,x.annualPercent);
+ assert.ok(Math.abs(result.spreadPercentagePoints-0.2)<1e-10);assert.equal(result.passes,true);
+});
+
+test('independent audit: old release after next US weekday starts is unverified',()=>{
+ assert.equal(readCanonicalTreasury(sample,new Date('2026-12-07T07:00:00Z')).status,'freshness_unverified');
+});
+test('independent audit: conflicting previous publishedAt or future local observation fails closed',()=>{
+ assert.throws(()=>readCanonicalTreasury({...sample,points:[point('2026-12-02',4.7,{sourceUpdatedAt:'2026-12-06 15:16:00-06'}),sample.points[1]]},clock()),/canonical_invalid/);
+ const late='2026-12-05T00:40:00.000Z';
+ const fake={...sample,lastSuccessAt:late,lastAttemptAt:late,points:[point('2026-12-05',4.7,{retrievedAt:late,updatedAt:late,sourceUpdatedAt:'2026-12-04 18:30:00-06'})]};
+ assert.throws(()=>readCanonicalTreasury(fake,new Date('2026-12-05T01:00:00Z')),/canonical_invalid/);
+});
