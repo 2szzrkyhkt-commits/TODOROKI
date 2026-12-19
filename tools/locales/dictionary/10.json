@@ -1,4 +1,5 @@
 {
+"毎月の積立を増やしたら、増えた分はすべて利益？": ["If you contribute more each month, is the entire increase a gain?","Si aportas más cada mes, ¿todo el aumento es ganancia?","Se você aumentar o aporte mensal, todo o aumento será lucro?","每月增加投入，账户增加的部分全是收益吗？","每月增加投入，帳戶增加的部分全是收益嗎？"],
 "0.8ポイントの手数料差を20年間の円額に直す": ["What a 0.8-percentage-point fee difference costs over 20 years, in yen", "Cuánto supone en yenes una diferencia de 0,8 puntos en comisiones durante 20 años", "Quanto custa em ienes uma diferença de 0,8 ponto percentual nas taxas ao longo de 20 anos", "将0.8个百分点的费率差换算为20年后的日元金额", "將0.8個百分點的費率差換算為20年後的日圓金額"],
 "01 過去の株価より、現在の企業価値": ["01 Current corporate value from past stock prices", "01 Valor corporativo actual de los precios de las acciones pasadas", "01 Valor corporativo atual dos preços das ações anteriores", "01 过去股票价格的当前企业价值", "01 過去股價的企業現值"],
 "02 値下がり率だけでは割安といえない": ["02 The price drop rate alone is not cheap", "02 La tasa de caída de precios por sí sola no es barata", "02 A taxa de queda de preço por si só não é barata", "02 单靠降价并不便宜", "02 單是降價率並不便宜"],
