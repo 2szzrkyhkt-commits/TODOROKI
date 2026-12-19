@@ -1,13 +1,13 @@
 {
   "execution": {
     "event": "schedule",
-    "run_id": "50418783465",
+    "run_id": "50453376309",
     "run_attempt": "1"
   },
   "last_scheduled_audit": {
-    "at": "2026-12-19T00:33:31.945402+00:00",
+    "at": "2026-12-19T06:18:01.006999+00:00",
     "event": "schedule",
-    "run_id": "50418783465",
+    "run_id": "50453376309",
     "run_attempt": "1"
   },
   "completed_modes": {
@@ -17,10 +17,10 @@
   },
   "schema": 1,
   "criteria_status": "provisional-original-missing",
-  "at": "2026-12-19T00:33:31.945402+00:00",
+  "at": "2026-12-19T06:18:01.006999+00:00",
   "timezone": "Asia/Tokyo",
   "mode": "hourly",
-  "source_commit": "342a754db717a53e16627d96efa47a5b7d6a5ba6",
+  "source_commit": "0566fa3235c9ca5fe6054c57029a45d861137de5",
   "items": [
     {
       "id": "TQ01",
@@ -31,20 +31,20 @@
       "automatic_method": "urllib GET; follow redirects; maximum three attempts; record status, final URL and elapsed time",
       "implementation": "partial",
       "result": "完了",
-      "last_run": "2026-12-19T00:33:31.945402+00:00",
+      "last_run": "2026-12-19T06:18:01.006999+00:00",
       "errors": [],
       "evidence": [
         {
           "url": "https://todoroki-gold.com/",
           "final_url": "https://todoroki-gold.com/",
           "status": 200,
-          "seconds": 0.166,
+          "seconds": 0.227,
           "headers": {
             "Content-Type": "text/html",
             "Cache-Control": "public, max-age=0, must-revalidate",
             "x-content-type-options": "nosniff"
           },
-          "sha256": "9cec292d22caee69af102331ea802e53545ad33ba77d0e7c5d0ed39bffd954a1",
+          "sha256": "ac5aa78944138347447ec314105cb6d144bce9118a14f8400667e6cafe9fb156",
           "pdf": false,
           "attempts": []
         }
@@ -52,7 +52,7 @@
       "repair_status": "未着手",
       "retest": {
         "previous": "完了",
-        "at": "2026-12-19T00:33:31.945402+00:00"
+        "at": "2026-12-19T06:18:01.006999+00:00"
       },
       "classification": "完了",
       "manual_method": null
@@ -66,14 +66,14 @@
       "automatic_method": "urllib GET; follow redirects; maximum three attempts; record status, final URL and elapsed time",
       "implementation": "partial",
       "result": "完了",
-      "last_run": "2026-12-19T00:33:31.945402+00:00",
+      "last_run": "2026-12-19T06:18:01.006999+00:00",
       "errors": [],
       "evidence": [
         {
           "url": "https://todoroki-gold.com/boki1",
           "final_url": "https://todoroki-gold.com/boki1",
           "status": 200,
-          "seconds": 0.084,
+          "seconds": 0.094,
           "headers": {
             "Content-Type": "text/html",
             "Cache-Control": "public, max-age=0, must-revalidate",
@@ -87,7 +87,7 @@
           "url": "https://todoroki-gold.com/pdf-library",
           "final_url": "https://todoroki-gold.com/pdf-library",
           "status": 200,
-          "seconds": 0.068,
+          "seconds": 0.059,
           "headers": {
             "Content-Type": "text/html",
             "Cache-Control": "public, max-age=0, must-revalidate",
@@ -101,13 +101,13 @@
           "url": "https://todoroki-gold.com/en/",
           "final_url": "https://todoroki-gold.com/en/",
           "status": 200,
-          "seconds": 0.166,
+          "seconds": 0.058,
           "headers": {
             "Content-Type": "text/html",
             "Cache-Control": "public, max-age=0, must-revalidate",
             "x-content-type-options": "nosniff"
           },
-          "sha256": "b6e499eebbb232e9e87b9cac26184cf94a52571818c98cabe47bae21e3fcbed6",
+          "sha256": "26b0ea406237eb0a8761f39ccae3c64d4ef06b1fb0c18052074c62d42fbe19e7",
           "pdf": false,
           "attempts": []
         },
@@ -115,13 +115,13 @@
           "url": "https://todoroki-gold.com/es/",
           "final_url": "https://todoroki-gold.com/es/",
           "status": 200,
-          "seconds": 0.137,
+          "seconds": 0.095,
           "headers": {
             "Content-Type": "text/html",
             "Cache-Control": "public, max-age=0, must-revalidate",
             "x-content-type-options": "nosniff"
           },
-          "sha256": "11266675ade1f9500c4d3cb2c76d17ecbeebe15c439c4aa76fe499ef76d3e85c",
+          "sha256": "b2d06d22837374d207bd2d75df320b7560a84c386b2695b247f9a3a9f275618f",
           "pdf": false,
           "attempts": []
         },
@@ -129,13 +129,13 @@
           "url": "https://todoroki-gold.com/pt/",
           "final_url": "https://todoroki-gold.com/pt/",
           "status": 200,
-          "seconds": 0.134,
+          "seconds": 0.089,
           "headers": {
             "Content-Type": "text/html",
             "Cache-Control": "public, max-age=0, must-revalidate",
             "x-content-type-options": "nosniff"
           },
-          "sha256": "f142b009abd28ecf6a3d5fd3a51ec2b82e8a74b30793a4dbb8f723aa75b8dcda",
+          "sha256": "258a278743b27e70612b248c8618ad8b44f1acb0fb70f90726fe28c104a99729",
           "pdf": false,
           "attempts": []
         },
@@ -143,13 +143,13 @@
           "url": "https://todoroki-gold.com/zh-Hans/",
           "final_url": "https://todoroki-gold.com/zh-Hans/",
           "status": 200,
-          "seconds": 0.144,
+          "seconds": 0.191,
           "headers": {
             "Content-Type": "text/html",
             "Cache-Control": "public, max-age=0, must-revalidate",
             "x-content-type-options": "nosniff"
           },
-          "sha256": "b518080624a6ff7e9e256967d15485de9e04891f7d9bb96b3de7e09fc6ea3de2",
+          "sha256": "7f086e6059781e292d9e1e8c032ad52b910c17ec1d0310d776407255234a94d1",
           "pdf": false,
           "attempts": []
         },
@@ -157,13 +157,13 @@
           "url": "https://todoroki-gold.com/zh-Hant/",
           "final_url": "https://todoroki-gold.com/zh-Hant/",
           "status": 200,
-          "seconds": 0.118,
+          "seconds": 0.205,
           "headers": {
             "Content-Type": "text/html",
             "Cache-Control": "public, max-age=0, must-revalidate",
             "x-content-type-options": "nosniff"
           },
-          "sha256": "8640c1e16052ed4a59470909e10374853bc6cc98e80178e83e8f5ae4e05b0867",
+          "sha256": "e662f2aebc9f5c7ef83266a1c261f4de520f900f1415626fa75c985ae72ef74e",
           "pdf": false,
           "attempts": []
         }
@@ -171,7 +171,7 @@
       "repair_status": "未着手",
       "retest": {
         "previous": "完了",
-        "at": "2026-12-19T00:33:31.945402+00:00"
+        "at": "2026-12-19T06:18:01.006999+00:00"
       },
       "classification": "完了",
       "manual_method": null
@@ -185,20 +185,20 @@
       "automatic_method": "urllib GET; follow redirects; maximum three attempts; record status, final URL and elapsed time",
       "implementation": "partial",
       "result": "完了",
-      "last_run": "2026-12-19T00:33:31.945402+00:00",
+      "last_run": "2026-12-19T06:18:01.006999+00:00",
       "errors": [],
       "evidence": [
         {
           "url": "https://todoroki-gold.com/",
           "final_url": "https://todoroki-gold.com/",
           "status": 200,
-          "seconds": 0.166,
+          "seconds": 0.227,
           "headers": {
             "Content-Type": "text/html",
             "Cache-Control": "public, max-age=0, must-revalidate",
             "x-content-type-options": "nosniff"
           },
-          "sha256": "9cec292d22caee69af102331ea802e53545ad33ba77d0e7c5d0ed39bffd954a1",
+          "sha256": "ac5aa78944138347447ec314105cb6d144bce9118a14f8400667e6cafe9fb156",
           "pdf": false,
           "attempts": []
         },
@@ -206,7 +206,7 @@
           "url": "https://todoroki-gold.com/boki1",
           "final_url": "https://todoroki-gold.com/boki1",
           "status": 200,
-          "seconds": 0.084,
+          "seconds": 0.094,
           "headers": {
             "Content-Type": "text/html",
             "Cache-Control": "public, max-age=0, must-revalidate",
@@ -220,7 +220,7 @@
           "url": "https://todoroki-gold.com/pdf-library",
           "final_url": "https://todoroki-gold.com/pdf-library",
           "status": 200,
-          "seconds": 0.068,
+          "seconds": 0.059,
           "headers": {
             "Content-Type": "text/html",
             "Cache-Control": "public, max-age=0, must-revalidate",
@@ -234,13 +234,13 @@
           "url": "https://todoroki-gold.com/en/",
           "final_url": "https://todoroki-gold.com/en/",
           "status": 200,
-          "seconds": 0.166,
+          "seconds": 0.058,
           "headers": {
             "Content-Type": "text/html",
             "Cache-Control": "public, max-age=0, must-revalidate",
             "x-content-type-options": "nosniff"
           },
-          "sha256": "b6e499eebbb232e9e87b9cac26184cf94a52571818c98cabe47bae21e3fcbed6",
+          "sha256": "26b0ea406237eb0a8761f39ccae3c64d4ef06b1fb0c18052074c62d42fbe19e7",
           "pdf": false,
           "attempts": []
         },
@@ -248,13 +248,13 @@
           "url": "https://todoroki-gold.com/es/",
           "final_url": "https://todoroki-gold.com/es/",
           "status": 200,
-          "seconds": 0.137,
+          "seconds": 0.095,
           "headers": {
             "Content-Type": "text/html",
             "Cache-Control": "public, max-age=0, must-revalidate",
             "x-content-type-options": "nosniff"
           },
-          "sha256": "11266675ade1f9500c4d3cb2c76d17ecbeebe15c439c4aa76fe499ef76d3e85c",
+          "sha256": "b2d06d22837374d207bd2d75df320b7560a84c386b2695b247f9a3a9f275618f",
           "pdf": false,
           "attempts": []
         },
@@ -262,13 +262,13 @@
           "url": "https://todoroki-gold.com/pt/",
           "final_url": "https://todoroki-gold.com/pt/",
           "status": 200,
-          "seconds": 0.134,
+          "seconds": 0.089,
           "headers": {
             "Content-Type": "text/html",
             "Cache-Control": "public, max-age=0, must-revalidate",
             "x-content-type-options": "nosniff"
           },
-          "sha256": "f142b009abd28ecf6a3d5fd3a51ec2b82e8a74b30793a4dbb8f723aa75b8dcda",
+          "sha256": "258a278743b27e70612b248c8618ad8b44f1acb0fb70f90726fe28c104a99729",
           "pdf": false,
           "attempts": []
         },
@@ -276,13 +276,13 @@
           "url": "https://todoroki-gold.com/zh-Hans/",
           "final_url": "https://todoroki-gold.com/zh-Hans/",
           "status": 200,
-          "seconds": 0.144,
+          "seconds": 0.191,
           "headers": {
             "Content-Type": "text/html",
             "Cache-Control": "public, max-age=0, must-revalidate",
             "x-content-type-options": "nosniff"
           },
-          "sha256": "b518080624a6ff7e9e256967d15485de9e04891f7d9bb96b3de7e09fc6ea3de2",
+          "sha256": "7f086e6059781e292d9e1e8c032ad52b910c17ec1d0310d776407255234a94d1",
           "pdf": false,
           "attempts": []
         },
@@ -290,13 +290,13 @@
           "url": "https://todoroki-gold.com/zh-Hant/",
           "final_url": "https://todoroki-gold.com/zh-Hant/",
           "status": 200,
-          "seconds": 0.118,
+          "seconds": 0.205,
           "headers": {
             "Content-Type": "text/html",
             "Cache-Control": "public, max-age=0, must-revalidate",
             "x-content-type-options": "nosniff"
           },
-          "sha256": "8640c1e16052ed4a59470909e10374853bc6cc98e80178e83e8f5ae4e05b0867",
+          "sha256": "e662f2aebc9f5c7ef83266a1c261f4de520f900f1415626fa75c985ae72ef74e",
           "pdf": false,
           "attempts": []
         },
@@ -304,7 +304,7 @@
           "url": "https://todoroki-gold.com/api/privacy/region",
           "final_url": "https://todoroki-gold.com/api/privacy/region",
           "status": 200,
-          "seconds": 0.078,
+          "seconds": 0.068,
           "headers": {
             "Content-Type": "application/json; charset=utf-8",
             "Cache-Control": "no-store",
@@ -318,7 +318,7 @@
       "repair_status": "未着手",
       "retest": {
         "previous": "完了",
-        "at": "2026-12-19T00:33:31.945402+00:00"
+        "at": "2026-12-19T06:18:01.006999+00:00"
       },
       "classification": "完了",
       "manual_method": null
@@ -332,20 +332,20 @@
       "automatic_method": "urllib GET; follow redirects; maximum three attempts; record status, final URL and elapsed time",
       "implementation": "partial",
       "result": "完了",
-      "last_run": "2026-12-19T00:33:31.945402+00:00",
+      "last_run": "2026-12-19T06:18:01.006999+00:00",
       "errors": [],
       "evidence": [
         {
           "url": "https://todoroki-gold.com/",
           "final_url": "https://todoroki-gold.com/",
           "status": 200,
-          "seconds": 0.166,
+          "seconds": 0.227,
           "headers": {
             "Content-Type": "text/html",
             "Cache-Control": "public, max-age=0, must-revalidate",
             "x-content-type-options": "nosniff"
           },
-          "sha256": "9cec292d22caee69af102331ea802e53545ad33ba77d0e7c5d0ed39bffd954a1",
+          "sha256": "ac5aa78944138347447ec314105cb6d144bce9118a14f8400667e6cafe9fb156",
           "pdf": false,
           "attempts": []
         },
@@ -353,7 +353,7 @@
           "url": "https://todoroki-gold.com/boki1",
           "final_url": "https://todoroki-gold.com/boki1",
           "status": 200,
-          "seconds": 0.084,
+          "seconds": 0.094,
           "headers": {
             "Content-Type": "text/html",
             "Cache-Control": "public, max-age=0, must-revalidate",
@@ -367,7 +367,7 @@
           "url": "https://todoroki-gold.com/pdf-library",
           "final_url": "https://todoroki-gold.com/pdf-library",
           "status": 200,
-          "seconds": 0.068,
+          "seconds": 0.059,
           "headers": {
             "Content-Type": "text/html",
             "Cache-Control": "public, max-age=0, must-revalidate",
@@ -381,13 +381,13 @@
           "url": "https://todoroki-gold.com/en/",
           "final_url": "https://todoroki-gold.com/en/",
           "status": 200,
-          "seconds": 0.166,
+          "seconds": 0.058,
           "headers": {
             "Content-Type": "text/html",
             "Cache-Control": "public, max-age=0, must-revalidate",
             "x-content-type-options": "nosniff"
           },
-          "sha256": "b6e499eebbb232e9e87b9cac26184cf94a52571818c98cabe47bae21e3fcbed6",
+          "sha256": "26b0ea406237eb0a8761f39ccae3c64d4ef06b1fb0c18052074c62d42fbe19e7",
           "pdf": false,
           "attempts": []
         },
@@ -395,13 +395,13 @@
           "url": "https://todoroki-gold.com/es/",
           "final_url": "https://todoroki-gold.com/es/",
           "status": 200,
-          "seconds": 0.137,
+          "seconds": 0.095,
           "headers": {
             "Content-Type": "text/html",
             "Cache-Control": "public, max-age=0, must-revalidate",
             "x-content-type-options": "nosniff"
           },
-          "sha256": "11266675ade1f9500c4d3cb2c76d17ecbeebe15c439c4aa76fe499ef76d3e85c",
+          "sha256": "b2d06d22837374d207bd2d75df320b7560a84c386b2695b247f9a3a9f275618f",
           "pdf": false,
           "attempts": []
         },
@@ -409,13 +409,13 @@
           "url": "https://todoroki-gold.com/pt/",
           "final_url": "https://todoroki-gold.com/pt/",
           "status": 200,
-          "seconds": 0.134,
+          "seconds": 0.089,
           "headers": {
             "Content-Type": "text/html",
             "Cache-Control": "public, max-age=0, must-revalidate",
             "x-content-type-options": "nosniff"
           },
-          "sha256": "f142b009abd28ecf6a3d5fd3a51ec2b82e8a74b30793a4dbb8f723aa75b8dcda",
+          "sha256": "258a278743b27e70612b248c8618ad8b44f1acb0fb70f90726fe28c104a99729",
           "pdf": false,
           "attempts": []
         },
@@ -423,13 +423,13 @@
           "url": "https://todoroki-gold.com/zh-Hans/",
           "final_url": "https://todoroki-gold.com/zh-Hans/",
           "status": 200,
-          "seconds": 0.144,
+          "seconds": 0.191,
           "headers": {
             "Content-Type": "text/html",
             "Cache-Control": "public, max-age=0, must-revalidate",
             "x-content-type-options": "nosniff"
           },
-          "sha256": "b518080624a6ff7e9e256967d15485de9e04891f7d9bb96b3de7e09fc6ea3de2",
+          "sha256": "7f086e6059781e292d9e1e8c032ad52b910c17ec1d0310d776407255234a94d1",
           "pdf": false,
           "attempts": []
         },
@@ -437,13 +437,13 @@
           "url": "https://todoroki-gold.com/zh-Hant/",
           "final_url": "https://todoroki-gold.com/zh-Hant/",
           "status": 200,
-          "seconds": 0.118,
+          "seconds": 0.205,
           "headers": {
             "Content-Type": "text/html",
             "Cache-Control": "public, max-age=0, must-revalidate",
             "x-content-type-options": "nosniff"
           },
-          "sha256": "8640c1e16052ed4a59470909e10374853bc6cc98e80178e83e8f5ae4e05b0867",
+          "sha256": "e662f2aebc9f5c7ef83266a1c261f4de520f900f1415626fa75c985ae72ef74e",
           "pdf": false,
           "attempts": []
         },
@@ -451,7 +451,7 @@
           "url": "https://todoroki-gold.com/api/privacy/region",
           "final_url": "https://todoroki-gold.com/api/privacy/region",
           "status": 200,
-          "seconds": 0.078,
+          "seconds": 0.068,
           "headers": {
             "Content-Type": "application/json; charset=utf-8",
             "Cache-Control": "no-store",
@@ -465,7 +465,7 @@
       "repair_status": "未着手",
       "retest": {
         "previous": "完了",
-        "at": "2026-12-19T00:33:31.945402+00:00"
+        "at": "2026-12-19T06:18:01.006999+00:00"
       },
       "classification": "完了",
       "manual_method": null
@@ -496,14 +496,14 @@
       "automatic_method": "urllib GET; follow redirects; maximum three attempts; record status, final URL and elapsed time",
       "implementation": "partial",
       "result": "完了",
-      "last_run": "2026-12-19T00:33:31.945402+00:00",
+      "last_run": "2026-12-19T06:18:01.006999+00:00",
       "errors": [],
       "evidence": [
         {
           "url": "https://todoroki-gold.com/api/privacy/region",
           "final_url": "https://todoroki-gold.com/api/privacy/region",
           "status": 200,
-          "seconds": 0.078,
+          "seconds": 0.068,
           "headers": {
             "Content-Type": "application/json; charset=utf-8",
             "Cache-Control": "no-store",
@@ -517,7 +517,7 @@
       "repair_status": "未着手",
       "retest": {
         "previous": "完了",
-        "at": "2026-12-19T00:33:31.945402+00:00"
+        "at": "2026-12-19T06:18:01.006999+00:00"
       },
       "classification": "完了",
       "manual_method": null
@@ -531,20 +531,20 @@
       "automatic_method": "urllib GET; follow redirects; maximum three attempts; record status, final URL and elapsed time",
       "implementation": "partial",
       "result": "完了",
-      "last_run": "2026-12-19T00:33:31.945402+00:00",
+      "last_run": "2026-12-19T06:18:01.006999+00:00",
       "errors": [],
       "evidence": [
         {
           "url": "https://todoroki-gold.com/",
           "final_url": "https://todoroki-gold.com/",
           "status": 200,
-          "seconds": 0.166,
+          "seconds": 0.227,
           "headers": {
             "Content-Type": "text/html",
             "Cache-Control": "public, max-age=0, must-revalidate",
             "x-content-type-options": "nosniff"
           },
-          "sha256": "9cec292d22caee69af102331ea802e53545ad33ba77d0e7c5d0ed39bffd954a1",
+          "sha256": "ac5aa78944138347447ec314105cb6d144bce9118a14f8400667e6cafe9fb156",
           "pdf": false,
           "attempts": []
         },
@@ -552,7 +552,7 @@
           "url": "https://todoroki-gold.com/boki1",
           "final_url": "https://todoroki-gold.com/boki1",
           "status": 200,
-          "seconds": 0.084,
+          "seconds": 0.094,
           "headers": {
             "Content-Type": "text/html",
             "Cache-Control": "public, max-age=0, must-revalidate",
@@ -566,7 +566,7 @@
           "url": "https://todoroki-gold.com/pdf-library",
           "final_url": "https://todoroki-gold.com/pdf-library",
           "status": 200,
-          "seconds": 0.068,
+          "seconds": 0.059,
           "headers": {
             "Content-Type": "text/html",
             "Cache-Control": "public, max-age=0, must-revalidate",
@@ -580,13 +580,13 @@
           "url": "https://todoroki-gold.com/en/",
           "final_url": "https://todoroki-gold.com/en/",
           "status": 200,
-          "seconds": 0.166,
+          "seconds": 0.058,
           "headers": {
             "Content-Type": "text/html",
             "Cache-Control": "public, max-age=0, must-revalidate",
             "x-content-type-options": "nosniff"
           },
-          "sha256": "b6e499eebbb232e9e87b9cac26184cf94a52571818c98cabe47bae21e3fcbed6",
+          "sha256": "26b0ea406237eb0a8761f39ccae3c64d4ef06b1fb0c18052074c62d42fbe19e7",
           "pdf": false,
           "attempts": []
         },
@@ -594,13 +594,13 @@
           "url": "https://todoroki-gold.com/es/",
           "final_url": "https://todoroki-gold.com/es/",
           "status": 200,
-          "seconds": 0.137,
+          "seconds": 0.095,
           "headers": {
             "Content-Type": "text/html",
             "Cache-Control": "public, max-age=0, must-revalidate",
             "x-content-type-options": "nosniff"
           },
-          "sha256": "11266675ade1f9500c4d3cb2c76d17ecbeebe15c439c4aa76fe499ef76d3e85c",
+          "sha256": "b2d06d22837374d207bd2d75df320b7560a84c386b2695b247f9a3a9f275618f",
           "pdf": false,
           "attempts": []
         },
@@ -608,13 +608,13 @@
           "url": "https://todoroki-gold.com/pt/",
           "final_url": "https://todoroki-gold.com/pt/",
           "status": 200,
-          "seconds": 0.134,
+          "seconds": 0.089,
           "headers": {
             "Content-Type": "text/html",
             "Cache-Control": "public, max-age=0, must-revalidate",
             "x-content-type-options": "nosniff"
           },
-          "sha256": "f142b009abd28ecf6a3d5fd3a51ec2b82e8a74b30793a4dbb8f723aa75b8dcda",
+          "sha256": "258a278743b27e70612b248c8618ad8b44f1acb0fb70f90726fe28c104a99729",
           "pdf": false,
           "attempts": []
         },
@@ -622,13 +622,13 @@
           "url": "https://todoroki-gold.com/zh-Hans/",
           "final_url": "https://todoroki-gold.com/zh-Hans/",
           "status": 200,
-          "seconds": 0.144,
+          "seconds": 0.191,
           "headers": {
             "Content-Type": "text/html",
             "Cache-Control": "public, max-age=0, must-revalidate",
             "x-content-type-options": "nosniff"
           },
-          "sha256": "b518080624a6ff7e9e256967d15485de9e04891f7d9bb96b3de7e09fc6ea3de2",
+          "sha256": "7f086e6059781e292d9e1e8c032ad52b910c17ec1d0310d776407255234a94d1",
           "pdf": false,
           "attempts": []
         },
@@ -636,13 +636,13 @@
           "url": "https://todoroki-gold.com/zh-Hant/",
           "final_url": "https://todoroki-gold.com/zh-Hant/",
           "status": 200,
-          "seconds": 0.118,
+          "seconds": 0.205,
           "headers": {
             "Content-Type": "text/html",
             "Cache-Control": "public, max-age=0, must-revalidate",
             "x-content-type-options": "nosniff"
           },
-          "sha256": "8640c1e16052ed4a59470909e10374853bc6cc98e80178e83e8f5ae4e05b0867",
+          "sha256": "e662f2aebc9f5c7ef83266a1c261f4de520f900f1415626fa75c985ae72ef74e",
           "pdf": false,
           "attempts": []
         },
@@ -650,7 +650,7 @@
           "url": "https://todoroki-gold.com/api/privacy/region",
           "final_url": "https://todoroki-gold.com/api/privacy/region",
           "status": 200,
-          "seconds": 0.078,
+          "seconds": 0.068,
           "headers": {
             "Content-Type": "application/json; charset=utf-8",
             "Cache-Control": "no-store",
@@ -664,7 +664,7 @@
       "repair_status": "未着手",
       "retest": {
         "previous": "完了",
-        "at": "2026-12-19T00:33:31.945402+00:00"
+        "at": "2026-12-19T06:18:01.006999+00:00"
       },
       "classification": "完了",
       "manual_method": null
@@ -52038,7 +52038,7 @@
       "automatic_method": "未実装または手動検証が必要。実行成功扱いにしない",
       "implementation": "pending",
       "result": "一部完了",
-      "last_run": "2026-12-19T00:33:31.945402+00:00",
+      "last_run": "2026-12-19T06:18:01.006999+00:00",
       "errors": [],
       "evidence": [
         {
@@ -52050,7 +52050,7 @@
       "repair_status": "未着手",
       "retest": {
         "previous": "一部完了",
-        "at": "2026-12-19T00:33:31.945402+00:00"
+        "at": "2026-12-19T06:18:01.006999+00:00"
       },
       "classification": "手動確認が必要",
       "manual_method": "管理者が実機・本番設定・内容を確認し、日時と証跡を記録。原典照合、認証メール受信、広告配信、D1復元は自動成功扱いにしない"
@@ -52064,7 +52064,7 @@
       "automatic_method": "未実装または手動検証が必要。実行成功扱いにしない",
       "implementation": "pending",
       "result": "一部完了",
-      "last_run": "2026-12-19T00:33:31.945402+00:00",
+      "last_run": "2026-12-19T06:18:01.006999+00:00",
       "errors": [],
       "evidence": [
         {
@@ -52076,7 +52076,7 @@
       "repair_status": "未着手",
       "retest": {
         "previous": "一部完了",
-        "at": "2026-12-19T00:33:31.945402+00:00"
+        "at": "2026-12-19T06:18:01.006999+00:00"
       },
       "classification": "手動確認が必要",
       "manual_method": "管理者が実機・本番設定・内容を確認し、日時と証跡を記録。原典照合、認証メール受信、広告配信、D1復元は自動成功扱いにしない"
@@ -52119,7 +52119,7 @@
       "automatic_method": "未実装または手動検証が必要。実行成功扱いにしない",
       "implementation": "pending",
       "result": "一部完了",
-      "last_run": "2026-12-19T00:33:31.945402+00:00",
+      "last_run": "2026-12-19T06:18:01.006999+00:00",
       "errors": [],
       "evidence": [
         {
@@ -52131,7 +52131,7 @@
       "repair_status": "未着手",
       "retest": {
         "previous": "一部完了",
-        "at": "2026-12-19T00:33:31.945402+00:00"
+        "at": "2026-12-19T06:18:01.006999+00:00"
       },
       "classification": "手動確認が必要",
       "manual_method": "管理者が実機・本番設定・内容を確認し、日時と証跡を記録。原典照合、認証メール受信、広告配信、D1復元は自動成功扱いにしない"
@@ -52186,7 +52186,7 @@
       "automatic_method": "未実装または手動検証が必要。実行成功扱いにしない",
       "implementation": "pending",
       "result": "一部完了",
-      "last_run": "2026-12-19T00:33:31.945402+00:00",
+      "last_run": "2026-12-19T06:18:01.006999+00:00",
       "errors": [],
       "evidence": [
         {
@@ -52198,7 +52198,7 @@
       "repair_status": "未着手",
       "retest": {
         "previous": "一部完了",
-        "at": "2026-12-19T00:33:31.945402+00:00"
+        "at": "2026-12-19T06:18:01.006999+00:00"
       },
       "classification": "手動確認が必要",
       "manual_method": "管理者が実機・本番設定・内容を確認し、日時と証跡を記録。原典照合、認証メール受信、広告配信、D1復元は自動成功扱いにしない"
@@ -52212,20 +52212,20 @@
       "automatic_method": "未実装または手動検証が必要。実行成功扱いにしない",
       "implementation": "pending",
       "result": "一部完了",
-      "last_run": "2026-12-19T00:33:31.945402+00:00",
+      "last_run": "2026-12-19T06:18:01.006999+00:00",
       "errors": [],
       "evidence": [
         {
           "scope": "committed source only; production D1/member data not backed up or restored",
-          "archive_sha256": "3db22adef5d2e131c75f320de23c02068e88c567e22d7a650133393f6c011c79",
+          "archive_sha256": "1440b098a21feb516d05a1ad39c37f7ae655307c3822a0c60726bfd4e580f900",
           "restored_files": 1223,
-          "source_commit": "342a754db717a53e16627d96efa47a5b7d6a5ba6"
+          "source_commit": "0566fa3235c9ca5fe6054c57029a45d861137de5"
         }
       ],
       "repair_status": "未着手",
       "retest": {
         "previous": "一部完了",
-        "at": "2026-12-19T00:33:31.945402+00:00"
+        "at": "2026-12-19T06:18:01.006999+00:00"
       },
       "classification": "手動確認が必要",
       "manual_method": "管理者が実機・本番設定・内容を確認し、日時と証跡を記録。原典照合、認証メール受信、広告配信、D1復元は自動成功扱いにしない"
@@ -52239,20 +52239,20 @@
       "automatic_method": "未実装または手動検証が必要。実行成功扱いにしない",
       "implementation": "pending",
       "result": "一部完了",
-      "last_run": "2026-12-19T00:33:31.945402+00:00",
+      "last_run": "2026-12-19T06:18:01.006999+00:00",
       "errors": [],
       "evidence": [
         {
           "scope": "committed source only; production D1/member data not backed up or restored",
-          "archive_sha256": "3db22adef5d2e131c75f320de23c02068e88c567e22d7a650133393f6c011c79",
+          "archive_sha256": "1440b098a21feb516d05a1ad39c37f7ae655307c3822a0c60726bfd4e580f900",
           "restored_files": 1223,
-          "source_commit": "342a754db717a53e16627d96efa47a5b7d6a5ba6"
+          "source_commit": "0566fa3235c9ca5fe6054c57029a45d861137de5"
         }
       ],
       "repair_status": "未着手",
       "retest": {
         "previous": "一部完了",
-        "at": "2026-12-19T00:33:31.945402+00:00"
+        "at": "2026-12-19T06:18:01.006999+00:00"
       },
       "classification": "手動確認が必要",
       "manual_method": "管理者が実機・本番設定・内容を確認し、日時と証跡を記録。原典照合、認証メール受信、広告配信、D1復元は自動成功扱いにしない"
