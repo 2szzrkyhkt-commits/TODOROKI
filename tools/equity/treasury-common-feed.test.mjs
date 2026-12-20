@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import {test} from 'node:test';
 import {DatabaseSync} from 'node:sqlite';
-import {readCanonicalTreasury,expectedRelease} from '../../equity/treasury-common-feed.js';
+import {fetchCanonicalTreasury,readCanonicalTreasury,expectedRelease} from '../../equity/treasury-common-feed.js';
 import {treasuryYieldApi} from '../../equity/treasury-10y-api.js';
 import {ownerEarningsCapitalizedByTreasuryYield,earningsYieldVsTreasury} from '../../equity/treasury-10y.js';
 // Synthetic fixture. No remote requests; no production database.
@@ -127,4 +127,14 @@ test('replay of the latest saved observations preserves the observed dates and r
   assert.equal(t.sql.prepare('SELECT observation_date FROM treasury_dgs10_state').get().observation_date,'2026-12-16');
  }finally{t.sql.close();}
  assert.equal(readCanonicalTreasury(captured,new Date('2026-12-19T00:00:00Z')).status,'freshness_unverified');
+});
+
+test('Workers accepts manual mode and a redirect never reaches the parser',async()=>{
+ let calls=0;
+ await assert.rejects(fetchCanonicalTreasury(async (url,options)=>{
+   calls++;
+   assert.equal(options.redirect,'manual');
+   return new Response(JSON.stringify(sample),{status:302,headers:{Location:'/elsewhere'}});
+ },clock),e=>e.code==='canonical_http_302');
+ assert.equal(calls,1);
 });
