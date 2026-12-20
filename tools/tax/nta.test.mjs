@@ -458,5 +458,16 @@ await test('interrupted later scan restores a changed version without re-countin
  assert.equal(last.stored_version_bytes,Buffer.byteLength(html('A'))+Buffer.byteLength(html('B')));
 });
 
+await test('H2-only basic circular requires matching NTA identity and a numbered body',async()=>{
+ const page='<html><title>架空通達｜国税庁</title><div class="imp-cnt-tsutatsu" id="bodyArea"><h2>架空通達<a id="a-1"></a></h2><p class="indent1"><strong>1－1　</strong>架空の本文</p></div></html>';
+ const parse=(s,url=circular)=>ntaHTML(new TextEncoder().encode(s),'text/html',url);
+ assert.equal(parse(page),page);
+ assert.throws(()=>parse(page,doc),/INVALID_HTML/);
+ for(const invalid of [page.replace('架空通達','別題'),page.replace('bodyArea','other'),page.replace('1－1','X'),page.replace('</html>',''),page.replace('<div','<!--<div').replace('</div>','</div>-->'),page.replaceAll('架空通達','403 denied')])
+   assert.throws(()=>parse(invalid),/INVALID_HTML/);
+ const kv=await oldQueue([circular]);
+ const result=await ntaTick({TAX:kv},{now:100000,fetcher:async u=>u.endsWith('robots.txt')?new Response('User-agent: *\nAllow: /'):new Response(page,{headers:{'Content-Type':'text/html'}})});
+ assert.equal(result.verified[0].title,'架空通達');assert.equal(result.verified[0].readback,true);
+});
 console.log('T20 NTA: '+cases+' isolated cases passed; no live requests or production writes.');
 
