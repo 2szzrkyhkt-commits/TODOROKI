@@ -14,7 +14,12 @@ const data=JSON.parse(vm.runInContext('JSON.stringify({lessons,qs})',ctx));
 const addedL=data.lessons.filter(x=>x.id?.startsWith('fx-20261114-')),addedQ=data.qs.filter(x=>x.id?.startsWith('fx-q-20261114-'));
 assert.equal(addedL.length,8);assert.equal(addedQ.length,8);
 for(const all of [data.lessons,data.qs]){const rows=all.filter(x=>x.id);assert.equal(new Set(rows.map(x=>x.id)).size,rows.length,'duplicate ID');}
-for(const x of [...addedL,...addedQ]){assert.ok(x.sourceUrl.startsWith('https://www.asb-j.jp/'));assert.ok(x.years.includes(2026));}
+for(const x of [...addedL,...addedQ]){assert.ok(x.sourceLabel.includes('外貨建取引等会計処理基準'));assert.ok(x.years.includes(2026));}
+for (const item of [...data.lessons,...data.qs]) {
+  assert.ok(item.sourceLabel?.trim(), 'missing source name');
+  for (const field of ['sourceUrl','verificationUrl','rightsUrl','licenseUrl'])
+    assert.ok(!item[field], 'public lesson contains a reference URL');
+}
 const answers=['取得時の相場','435,000円','552,000円','評価額引下げの規則を別途検討する','差損4,000円','差益9,000円','差益5,600円','借：買掛金174,000・為替差損4,800／貸：現金預金178,800'];
 for(let i=0;i<8;i++){assert.equal(addedQ[i].a[addedQ[i].correct],answers[i]);assert.equal(data.qs.filter(x=>x.q===addedQ[i].q).length,1);}
 assert.equal(3000*145,435000);assert.equal(4000*138,552000);assert.equal(2000*(148-150),-4000);assert.equal(3000*(150-147),9000);assert.equal(800*(142-135),5600);assert.equal(1200*(149-145),4800);
