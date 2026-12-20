@@ -119,7 +119,7 @@ export function readCanonicalTreasury(data, now = new Date()) {
 }
 export async function fetchCanonicalTreasury(fetchImpl=fetch, now=()=>new Date()) {
   let response;
-  try { response=await fetchImpl(endpoint,{signal:AbortSignal.timeout(8000),redirect:'error',cache:'no-store'}); }
+  try { response=await fetchImpl(endpoint,{signal:AbortSignal.timeout(8000),redirect:'manual',cache:'no-store'}); }
   catch { reject('canonical_transport'); }
   if (!response.ok) reject('canonical_http_'+response.status);
   try {
