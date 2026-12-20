@@ -37,3 +37,17 @@ test('only one policy link, localized or Japanese fallback',()=>{
     assert.equal(output.replace(/<p data-reader-policy.*<\/p>/,''),source);
   }
 });
+
+test('reviewed copy changes text only, once, including the full TODOROQUIT spelling',()=>{
+  const head='<title>TODOROQUIT US Equity Lab</title>';
+  const tail='<script>const old="TODOROCI"</script><a href="/pt/privacy">Privacy</a></body>';
+  const raw=head+'<body><main><a href="/TODOROCI">A&amp;B | TODOROCI</a></main>'+tail;
+  const fixed=readerPage('/pt/us-equity',raw);
+  assert.equal(fixed,'<title>TODOROKI US Equity Lab</title><body><main><a href="/TODOROCI">A&amp;B | TODOROKI</a></main>'+tail);
+  assert.equal(readerPage('/pt/us-equity',fixed),fixed);
+  assert.equal(readerPage('/pt/other',raw),raw);
+});
+test('candle glossary text is replaced without changing other text',()=>{
+  const raw='<body><main>Read the price movement from the opening price, closing price, and beard.</main></body>';
+  assert.match(readerPage('/en/technical-analysis',raw),/candle wicks/);
+});

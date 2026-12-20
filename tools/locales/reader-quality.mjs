@@ -1,3 +1,4 @@
+import {reviewedRoute,applyReviewedText} from './reviewed-text.mjs';
 import {parse} from 'parse5';
 
 const labels = new Map(Object.entries({
@@ -59,7 +60,10 @@ export function readerPage(route,source) {
     if(el.tagName==='meta'&&/description|title/.test(attr('property')||attr('name')))text.push(attr('content'));
     el.childNodes?.forEach(walk);
   }
-  walk(parse(source));
+  const reviewed=reviewedRoute(route);
+  const doc=parse(source,{sourceCodeLocationInfo:reviewed});
+  walk(doc);
+  if(reviewed)source=applyReviewedText(doc,source);
   const visible=text.join(' ').normalize('NFKC');
   for(const rule of bad){
     const hit=visible.match(rule);
