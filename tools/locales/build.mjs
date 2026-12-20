@@ -1,4 +1,5 @@
 // Build static localized pages from the Japanese publication, without a translation service.
+import {readerPage,checkTranslation} from './reader-quality.mjs';
 import {checkNames,loadDictionary,protectNames} from './company-names.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -85,6 +86,7 @@ function translate(value,locale) {
   const result=Object.hasOwn(strings,key) && strings[key][locales.indexOf(locale)];
   if(!result) {missing.add(key);return value;}
   checkNames(rule,result,locale);
+  checkTranslation(key,result,locale);
   return value.replace(/\S[\s\S]*\S|\S/u,()=>result);
 }
 function filename(route) {return route.endsWith('/')? route.slice(1)+'index.html':route.slice(1)+'.html';}
@@ -198,10 +200,12 @@ function localDocument(route,locale) {
   const doc=parse(read(filename(route)),{scriptingEnabled:false});
   const finishReferences=prepareReferencePage(doc,route,locale,{read,translate,write});
   const metaPath='/'+locale+route;
+  const nativeTitles=new WeakSet();
   let head,header,hasPicker=false,hasLanguageScript=false;
   nodes(doc,node=>{
     const tag=node.tagName;
     if(node.nodeName==='#text'){
+      if(nativeTitles.has(node.parentNode))return;
       if(node.parentNode.tagName!=='style' && node.parentNode.tagName!=='script' &&
         !(node.parentNode.tagName==='option' && ['ja',...locales].includes(attr(node.parentNode,'value'))))
         node.value=translate(node.value,locale);
@@ -230,6 +234,12 @@ function localDocument(route,locale) {
     if(tag==='aside'&&(attr(node,'aria-label')||'').includes('広告') || attr(node,'class')?.split(/\s+/).some(c=>['ofuse-header-slot','article-ofuse','affiliate-ad','td-support-fallback','todoroki-support'].includes(c))){remove(node);return false;}
     if(tag==='a'){
       const href=attr(node,'href');
+      // Foreign catalogue entries already use their destination's original title.
+      // Identify them before rewriting Japanese article paths to the target locale.
+      if(route==='/site-map' && href?.startsWith('/') && localePrefixes.includes(href.split('/')[1])){
+        nativeTitles.add(node);
+        set(node,'lang',href.split('/')[1]);
+      }
       if(attr(node,'data-edinet-connect')!==undefined){remove(node);return false;}
       if(href){
         if(node.parentNode && attr(node.parentNode,'id')==='home-article-catalog')set(node,'data-article-path',href);
@@ -340,6 +350,15 @@ if(inventory)process.stdout.write(JSON.stringify([...units].sort()));
 else if(missing.size)throw Error('Missing translations for '+missing.size+' strings: '+JSON.stringify([...missing].sort()));
 else {
   write('sources.html',withJapaneseRegister(read('sources.html')));
+  // The final XML is regenerated after this build. Include new localized pages now.
+  const readerRoutes=new Set(publishedRoutes);
+  for(const route of routes)if(route!=='/login'){
+    for(const lang of locales)readerRoutes.add('/'+lang+route);
+  }
+  for(const route of readerRoutes){
+    const file=filename(route);
+    outputs.set(file,readerPage(route,outputs.get(file)??read(file)));
+  }
   flush();
   console.log('Built '+routes.size+' pages in each of '+locales.length+' languages.');
 }
