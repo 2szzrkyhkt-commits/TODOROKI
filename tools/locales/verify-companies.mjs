@@ -40,6 +40,9 @@ export function verifyCompanies({paths,entries,read,attr,canonical,alternates,or
       assert.deepEqual(fallback.map(n=>attr(n,'href')),
         lang==='ja'||lang==='ko'?['/#todoroki-support']:[],route+' support link');
       const links=tag('a').filter(n=>!fallback.includes(n)).map(n=>attr(n,'href')).filter(Boolean);
+      // All 28 company pages append one internal policy destination.
+      // Check it exactly, preserving the original link digest and order.
+      assert.equal(links.pop(),url(lang==='ko'?'ja':lang,'privacy'),route+' policy link');
       assert.equal(digest(links),baseline[slug].links[lang],route+' link destinations');
       const cells=nodes.filter(n=>['th','td'].includes(n.tagName))
         .map(n=>text(n).normalize('NFKC').match(/[+−-]?\d+(?:[.,]\d+)*%?/g)||[]);
