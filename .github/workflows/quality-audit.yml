@@ -101,7 +101,7 @@ jobs:
           node tools/locales/build.mjs
           node tools/sync-page-discovery.mjs --xml-only
           node tools/locales/verify.mjs
-          node --test tools/locales/company-names.test.mjs
+          node --test tools/locales/company-names.test.mjs tools/locales/reader-quality.test.mjs
           if [ "$GITHUB_EVENT_NAME" = pull_request ]; then node tools/locales/company-browser.mjs; fi
       - name: Traffic page source UI regressions
         if: github.event_name == 'pull_request'

@@ -1,4 +1,5 @@
 // Build static localized pages from the Japanese publication, without a translation service.
+import {readerPage,checkTranslation} from './reader-quality.mjs';
 import {checkNames,loadDictionary,protectNames} from './company-names.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -85,6 +86,7 @@ function translate(value,locale) {
   const result=Object.hasOwn(strings,key) && strings[key][locales.indexOf(locale)];
   if(!result) {missing.add(key);return value;}
   checkNames(rule,result,locale);
+  checkTranslation(key,result,locale);
   return value.replace(/\S[\s\S]*\S|\S/u,()=>result);
 }
 function filename(route) {return route.endsWith('/')? route.slice(1)+'index.html':route.slice(1)+'.html';}
@@ -340,6 +342,10 @@ if(inventory)process.stdout.write(JSON.stringify([...units].sort()));
 else if(missing.size)throw Error('Missing translations for '+missing.size+' strings: '+JSON.stringify([...missing].sort()));
 else {
   write('sources.html',withJapaneseRegister(read('sources.html')));
+  for(const route of publishedRoutes){
+    const file=filename(route);
+    outputs.set(file,readerPage(route,outputs.get(file)??read(file)));
+  }
   flush();
   console.log('Built '+routes.size+' pages in each of '+locales.length+' languages.');
 }
