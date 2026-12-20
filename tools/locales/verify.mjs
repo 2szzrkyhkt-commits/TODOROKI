@@ -120,6 +120,13 @@ console.log('Verified shared desktop and mobile navigation on '+headers+' pages.
 const supportPages=new Set([...paths,'/login','/pdf-viewer',...locales.flatMap(l=>['/'+l+'/login','/'+l+'/pdf-viewer'])]);
 for(const route of supportPages){
   const nodes=entries(read(route));
+  if(paths.has(route)){
+    const lang=route.split('/')[1];
+    const policy=(locales.includes(lang)?'/'+lang:'')+'/privacy';
+    assert(paths.has(policy),route+' policy destination missing in final sitemap');
+    assert(nodes.some(n=>n.tagName==='a' && [policy,origin+policy].includes(attr(n,'href'))),
+      route+' missing policy link after final sitemap generation');
+  }
   const buttons=nodes.filter(n=>n.tagName==='a' && ['/#todoroki-support','https://ofuse.me/todoroki_gold'].includes(attr(n,'href')));
   assert.equal(buttons.length,1,route+' support entry');
   const [link]=buttons;
