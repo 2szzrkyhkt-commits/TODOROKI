@@ -1,0 +1,156 @@
+{
+  "180人なら売上18万円、営業損失8,000円。": [
+    "180 customers generate ¥180,000 in sales and an operating loss of ¥8,000.",
+    "Con 180 clientes, las ventas son de 180.000 yenes y la pérdida operativa es de 8.000 yenes.",
+    "Com 180 clientes, as vendas somam 180.000 ienes e o prejuízo operacional é de 8.000 ienes.",
+    "180位顾客带来18万日元销售额，营业亏损8,000日元。",
+    "180位顧客帶來18萬日圓營收，營業虧損8,000日圓。"
+  ],
+  "1人増えると、固定費の回収に使える金額は400円。8万円を400円で割ると、損益分岐点は": [
+    "Each additional customer contributes ¥400 toward fixed costs. Divide ¥80,000 by ¥400 to find the break-even point of",
+    "Cada cliente aporta 400 yenes para cubrir los costes fijos. Al dividir 80.000 entre 400, el punto de equilibrio es de",
+    "Cada cliente contribui com 400 ienes para cobrir os custos fixos. Dividindo 80.000 por 400, chegamos ao ponto de equilíbrio de",
+    "每增加一位顾客，就有400日元可用于分摊固定成本。用8万日元除以400日元，得出盈亏平衡点为",
+    "每增加一位顧客，就有400日圓可分攤固定成本。用8萬日圓除以400日圓，得到損益兩平點為"
+  ],
+  "1日200人": [
+    " 200 customers per day",
+    " 200 clientes al día",
+    " 200 clientes por dia",
+    "每天200位顾客",
+    "每天200位顧客"
+  ],
+  "220人なら売上22万円、営業利益8,000円。": [
+    "220 customers generate ¥220,000 in sales and an operating profit of ¥8,000.",
+    "Con 220 clientes, las ventas son de 220.000 yenes y el beneficio operativo es de 8.000 yenes.",
+    "Com 220 clientes, as vendas somam 220.000 ienes e o lucro operacional é de 8.000 ienes.",
+    "220位顾客带来22万日元销售额，营业利润为8,000日元。",
+    "220位顧客帶來22萬日圓營收，營業利益為8,000日圓。"
+  ],
+  "220人のまま、変動費が1人50円上がったら？": [
+    "What if variable costs rise by ¥50 per customer and 220 people still visit?",
+    "¿Qué pasa si siguen viniendo 220 clientes pero el coste variable por cliente sube 50 yenes?",
+    "E se os mesmos 220 clientes vierem, mas o custo variável por cliente subir 50 ienes?",
+    "客流量仍为220人，每位顾客的变动成本增加50日元会怎样？",
+    "來客數仍為220人，每位顧客的變動成本增加50日圓會怎樣？"
+  ],
+  "350円 × 220人 − 8万円 ＝ 3,000円の赤字です。売上は22万円のままでも、利益は1万1,000円減りました。店舗運営会社の決算を読むときは、客数と一緒に原価率も確かめてください。権利者の取り分を計算するには別途、契約条件が必要です。": [
+    "¥350 × 220 − ¥80,000 gives a loss of ¥3,000. Sales stay at ¥220,000, yet profit falls by ¥11,000. Check the store operator’s cost of sales as a share of revenue alongside customer numbers. The rights holder’s share depends on the contract.",
+    "350 × 220 − 80.000 da una pérdida de 3.000 yenes. Las ventas siguen en 220.000 yenes, pero el beneficio cae 11.000 yenes. Al leer las cuentas del operador, compare el coste de ventas sobre ingresos y el número de clientes. La parte del titular de los derechos depende del contrato.",
+    "350 × 220 − 80.000 resulta em prejuízo de 3.000 ienes. As vendas continuam em 220.000 ienes, mas o lucro cai 11.000 ienes. Ao analisar a operadora, confira o custo das vendas como proporção da receita e o número de clientes. A parcela do titular dos direitos depende do contrato.",
+    "350日元 × 220人 − 8万日元，亏损3,000日元。销售额仍为22万日元，利润却减少了11,000日元。看门店运营商的财报时，要结合客流量和销售成本率。权利人能分得多少取决于合同。",
+    "350日圓 × 220人 − 8萬日圓，虧損3,000日圓。營收仍為22萬日圓，利益卻減少了11,000日圓。閱讀門市營運商的財報時，要一併查看來客數和銷貨成本率。權利人能分得多少取決於合約。"
+  ],
+  "80個では固定費を回収できない理由を見る": [
+    "Why don’t 80 units cover fixed costs?",
+    "¿Por qué 80 unidades no cubren los costes fijos?",
+    "Por que 80 unidades não cobrem os custos fixos?",
+    "为什么卖80件还无法收回固定成本？",
+    "為什麼賣80件還無法回收固定成本？"
+  ],
+  "80個の売上は8万円ですが、変動費が4万8,000円かかります。固定費を回収するには8万円 ÷（1,000円 − 600円）＝ 200個が必要です。式の意味で迷ったら例解の詳しい基本書、式は立てられても時間が足りなければ手持ちの問題を時間を測って反復。新しい問題集を選ぶ際は出題範囲と版を確認しましょう。": [
+    "Selling 80 units brings in ¥80,000 but costs ¥48,000 in variable expenses. To break even, sell ¥80,000 ÷ (¥1,000 − ¥600) = 200 units. If the formula is unclear, look for worked examples. If time runs out, practice with your own exercises and a timer. Check the syllabus and edition before buying a workbook.",
+    "Vender 80 unidades genera 80.000 yenes, con 48.000 de costes variables. Para cubrir los costes fijos hacen falta 80.000 ÷ (1.000 − 600) = 200 unidades. Si la fórmula no está clara, busque ejemplos resueltos. Si le falta tiempo, repita los ejercicios que ya tiene con cronómetro. Revise el temario y la edición antes de comprar.",
+    "A venda de 80 unidades gera 80.000 ienes, com 48.000 de custos variáveis. Para cobrir os custos fixos, são necessárias 80.000 ÷ (1.000 − 600) = 200 unidades. Se tiver dúvidas sobre a fórmula, procure exemplos resolvidos. Se faltar tempo, refaça seus exercícios com um cronômetro. Confira o programa da prova e a edição antes de comprar.",
+    "卖80件收入8万日元，但变动成本为4.8万日元。要收回固定成本，需要卖出8万 ÷（1,000 − 600）＝ 200件。不理解公式可选例题详尽的教材，做题慢则先用现有习题计时练习。买新题集前核对考试范围和版本。",
+    "賣80件收入8萬日圓，但變動成本為4.8萬日圓。要回收固定成本，須賣出8萬 ÷（1,000 − 600）＝ 200件。看不懂公式可選例題詳盡的教材，解題慢則先用現有習題計時練習。買新題本前核對考試範圍和版本。"
+  ],
+  "「原価率とは何か」を調べるなら、まず無料資料で計算方法を確認します。ある業界の特集だけを読みたいなら、目次で対象企業と取材時期を確認して、その号だけを選ぶ方法があります。": [
+    "Start with free material to learn how to calculate the cost of sales ratio. For a specific industry feature, check which companies it covers and when the reporting took place before buying that issue alone.",
+    "Para aprender a calcular la proporción del coste de ventas, empiece con recursos gratuitos. Si solo le interesa un reportaje sectorial, consulte el índice, las empresas y la fecha del reportaje antes de comprar ese número.",
+    "Para calcular a proporção do custo das vendas, comece pelo material gratuito. Se quiser apenas uma reportagem setorial, confira o sumário, as empresas e a data da apuração antes de comprar a edição avulsa.",
+    "想知道如何计算销售成本率，可先查免费资料。只想读某个行业的专题，可先看目录，确认涉及的公司和采访时间，再考虑单买该期。",
+    "想知道如何計算銷貨成本率，可先查免費資料。只想讀某個產業的專題，可先看目錄，確認涵蓋的公司及採訪時間，再考慮單買該期。"
+  ],
+  "たとえば「売価1,000円、単位変動費600円、固定費8万円。損益分岐点の販売数量は？」という問題で、8万円を1,000円で割ってしまったとします。": [
+    "Suppose a unit sells for ¥1,000, variable cost is ¥600 per unit and fixed costs are ¥80,000. Asked how many units break even, you divide ¥80,000 by ¥1,000. What did you miss?",
+    "Precio unitario de 1.000 yenes, coste variable de 600 por unidad y costes fijos de 80.000. Al calcular las unidades necesarias para cubrir costes, divide 80.000 entre 1.000. ¿Qué falta?",
+    "O preço unitário é de 1.000 ienes, o custo variável é de 600 por unidade e os custos fixos são de 80.000. Ao calcular o ponto de equilíbrio, você divide 80.000 por 1.000. O que faltou?",
+    "售价1,000日元，单位变动成本600日元，固定成本8万日元。求盈亏平衡销量时，假如直接用8万除以1,000，漏算了什么？",
+    "售價1,000日圓，單位變動成本600日圓，固定成本8萬日圓。求損益兩平銷量時，假如直接用8萬除以1,000，漏算了什麼？"
+  ],
+  "です。": [
+    ".",
+    ".",
+    ".",
+    "。",
+    "。"
+  ],
+  "仕事の本を残すか、手放すか": [
+    "Which professional books should you keep?",
+    "¿Qué libros profesionales conviene conservar?",
+    "Quais livros profissionais vale a pena guardar?",
+    "工作用书，哪些值得留下？",
+    "工作用書，哪些值得留下？"
+  ],
+  "年に何冊読めば定期購読が安くなる？": [
+    "How many issues make an annual subscription cheaper?",
+    "¿A partir de cuántos números al año sale más barata la suscripción?",
+    "A partir de quantas edições por ano a assinatura sai mais barata?",
+    "一年读多少期，订阅更便宜？",
+    "一年讀多少期，訂閱更划算？"
+  ],
+  "手放す候補は、書き込みや付属品の有無を確認。付箋や名刺を抜き、買取対象と申込可能な点数を確かめてから箱に詰めましょう。": [
+    "Check for annotations and missing supplements. Remove sticky notes and business cards. Before packing, check which books qualify and the minimum quantity.",
+    "Revise las anotaciones y los anexos. Retire notas adhesivas y tarjetas de visita. Antes de embalar, consulte qué libros se aceptan y la cantidad mínima.",
+    "Verifique se há anotações e se os suplementos estão completos. Retire notas adesivas e cartões de visita. Confira os livros aceitos e a quantidade mínima antes de embalar.",
+    "检查书上的批注和附件，取出便签和名片，确认收购范围和最低数量后再装箱。",
+    "檢查書上的註記和附件，取出便條和名片，確認收購範圍及最低數量再裝箱。"
+  ],
+  "教材を買い足す前に、間違えた問題を1問だけ解き直す": [
+    "Retry one missed question before buying another book",
+    "Antes de comprar otro manual, repita un ejercicio que le salió mal",
+    "Antes de comprar outro livro, refaça uma questão que errou",
+    "添置教材前，先重做一道错题",
+    "添購教材前，先重做一道錯題"
+  ],
+  "本棚から5冊だけ選び、最近仕事で開いた本、改訂で内容が変わった本、読み終えた本に分けます。よく使う図表がある本は、買い直す手間も考えて残します。": [
+    "Pick five books. Sort them into those you recently used at work, those superseded by new editions and those you have finished. Keep frequently used reference charts handy to avoid buying the book again.",
+    "Elija cinco libros. Separe los consultados hace poco en el trabajo, los que han cambiado con las nuevas ediciones y los ya leídos. Conserve los que tengan tablas de consulta frecuente para evitar comprarlos de nuevo.",
+    "Separe cinco livros entre os consultados recentemente no trabalho, os que mudaram em novas edições e os que já terminou de ler. Guarde os que têm tabelas de uso frequente para evitar recomprá-los.",
+    "先挑5本，按工作中最近查过的、修订后内容有变化的和已读完的分类。常用图表所在的书可以留下，省去重新购买的麻烦。",
+    "先挑5本，分成工作中最近查過的、改版後內容有變動的和已讀完的。留著有常用圖表的書，可以省去重新購買的麻煩。"
+  ],
+  "架空の例で送料込みの単号が900円、年間購読が9,600円なら、10冊で9,000円、11冊で9,900円。11冊読むと年間購読が300円安くなります。実際に比べるときは、紙版か電子版か、送料、次回の更新条件をそろえましょう。": [
+    "Suppose one issue costs ¥900 delivered and a year costs ¥9,600. Ten issues cost ¥9,000 and eleven cost ¥9,900. At eleven issues the subscription saves ¥300. Compare the same format, delivery fees and renewal terms.",
+    "Suponga que cada número cuesta 900 yenes con envío y la suscripción anual 9.600. Diez números cuestan 9.000 y once, 9.900. Con once se ahorran 300 yenes al suscribirse. Compare el formato impreso o digital, el envío y la renovación.",
+    "Imagine que cada edição custe 900 ienes com frete e a assinatura anual, 9.600. Dez edições custam 9.000 e onze, 9.900. Com onze, a assinatura economiza 300 ienes. Compare o formato impresso ou digital, o frete e a renovação.",
+    "假设每期含运费900日元，年订9,600日元。单买10期要9,000日元，11期要9,900日元。读11期时年订省300日元。比较时要核对纸质版或电子版、运费和续订条件。",
+    "假設每期含運費900日圓，年訂9,600日圓。單買10期要9,000日圓，11期要9,900日圓。讀11期時年訂省300日圓。比較時要核對紙本或電子版、運費和續訂條件。"
+  ],
+  "架空の店で、客単価を1,000円、原材料や包装などの変動費を1人600円、1日の固定費を8万円とします。実在する店舗の推計ではありません。": [
+    "Consider a fictional shop where customers spend ¥1,000 each. Ingredients, packaging and other variable costs total ¥600 per customer. Daily fixed costs are ¥80,000. These figures do not estimate any real shop’s results.",
+    "En una tienda ficticia, cada cliente gasta 1.000 yenes. Los ingredientes, el embalaje y otros costes variables suman 600 yenes por cliente. Los costes fijos diarios son de 80.000 yenes. Son cifras ilustrativas.",
+    "Em uma loja fictícia, cada cliente gasta 1.000 ienes. Ingredientes, embalagens e outros custos variáveis somam 600 ienes por cliente. Os custos fixos diários são de 80.000 ienes. Os valores são ilustrativos.",
+    "假设一家虚构门店的客单价为1,000日元，原料、包装等变动成本为每人600日元，每天固定成本8万日元。以上并非实际门店的业绩估算。",
+    "假設一家虛構門市的客單價為1,000日圓，原料、包裝等變動成本為每人600日圓，每天固定成本8萬日圓。以上並非實際門市的業績估算。"
+  ],
+  "査定額を見てから決めたいときは？": [
+    "Want to decide after seeing the offer?",
+    "¿Quiere decidir después de conocer la oferta?",
+    "Quer decidir depois de conhecer a oferta?",
+    "想看完估价再决定？",
+    "想看完估價再決定？"
+  ],
+  "無料資料、雑誌の単号、定期購読を使い分ける": [
+    "When to use free resources, single issues or a subscription",
+    "Cuándo elegir recursos gratuitos, números sueltos o una suscripción",
+    "Quando usar material gratuito, edições avulsas ou uma assinatura",
+    "如何选择免费资料、单期杂志和订阅",
+    "如何選擇免費資料、單期雜誌和訂閱"
+  ],
+  "申込時に自動で売却が決まる設定になっていないか、値段がつかない本を返してもらえるか、返送料を誰が負担するかを確認します。条件が合わなければ、手元に残す選択もあります。": [
+    "Check whether the sale goes through automatically, whether books with no offer can be returned and who pays return shipping. You can keep the books if the terms do not suit you.",
+    "Compruebe si la venta se acepta automáticamente, si puede recuperar los libros sin oferta y quién paga la devolución. Si las condiciones no le convienen, puede conservarlos.",
+    "Confira se a venda é aprovada automaticamente, se os livros sem oferta podem ser devolvidos e quem paga o frete de retorno. Se as condições não servirem, você pode ficar com os livros.",
+    "先看申请时是否默认自动成交、没有报价的书能否退回、退运费由谁承担。条件不合适也可以留着。",
+    "先看申請時是否預設自動成交、沒有報價的書能否退回、退運費由誰負擔。條件不合適也可以留著。"
+  ],
+  "行列ができても赤字になるのはどんな店？": [
+    "How can a shop with a queue lose money?",
+    "¿Cómo puede perder dinero una tienda con cola?",
+    "Como uma loja com fila pode ter prejuízo?",
+    "为什么门口排着队，店铺却可能亏损？",
+    "為什麼門口排著隊，店家卻可能虧損？"
+  ]
+}
