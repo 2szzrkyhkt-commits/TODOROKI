@@ -1,4 +1,4 @@
-// Only reviewed, rendered text is edited. Keep markup, scripts and URLs byte-for-byte.
+// Only reviewed text and matching brand labels in sharing titles are edited. Keep markup, scripts and URLs byte-for-byte.
 const routes = new Set([
   "/en/ichimoku-basics",
   "/en/technical-analysis",
@@ -142,6 +142,15 @@ export function applyReviewedText(doc, source) {
   function visit(node, active=false){
     if(['script','style','template','noscript','svg'].includes(node.tagName))return;
     if(node.tagName==='title'||node.tagName==='main')active=true;
+    if(node.tagName==='meta' && node.attrs.some(a=>a.name==='property' && a.value==='og:title')){
+      const location=node.sourceCodeLocation?.attrs?.content;
+      if(location){
+        const {startOffset,endOffset}=location;
+        const raw=source.slice(startOffset,endOffset);
+        const next=raw.replace(brand,'TODOROKI');
+        if(next!==raw)edits.push({startOffset,endOffset,next});
+      }
+    }
     if(active && node.nodeName==='#text'){
       const {startOffset,endOffset}=node.sourceCodeLocation;
       const raw=source.slice(startOffset,endOffset);

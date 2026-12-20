@@ -51,3 +51,9 @@ test('candle glossary text is replaced without changing other text',()=>{
   const raw='<body><main>Read the price movement from the opening price, closing price, and beard.</main></body>';
   assert.match(readerPage('/en/technical-analysis',raw),/candle wicks/);
 });
+test('sharing title uses the brand and leaves URL metadata intact',()=>{
+  const url='<meta property="og:url" content="/pt/TODOROCI">';
+  const body='<body><a href="/pt/privacy">Privacy</a></body>';
+  const before='<meta property="og:title" content="Test | TODOROCI">'+url+body;
+  assert.equal(readerPage('/pt/inflation',before),'<meta property="og:title" content="Test | TODOROKI">'+url+body);
+});
