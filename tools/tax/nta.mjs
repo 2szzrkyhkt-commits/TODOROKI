@@ -52,10 +52,21 @@ export function ntaEncoding(bytes,contentType='') {
   const prefix=new TextDecoder().decode(bytes.slice(0,4096));
   return (contentType.match(/charset\s*=\s*["']?([\w-]+)/i)?.[1]||prefix.match(/charset\s*=\s*["']?([\w-]+)/i)?.[1]||'utf-8').toLowerCase();
 }
-export function ntaHTML(bytes,contentType='') {
+// Some basic circulars use a template logo and start the document at H2.
+// Accept only a matching NTA title, circular container and numbered paragraph.
+function circularHeading(html,url) {
+  if(!url||!ntaURL(url)||!new URL(url).pathname.startsWith('/law/tsutatsu/kihon/'))return '';
+  const clean=html.replace(/<!--[\s\S]*?-->|<(script|style)\b[^>]*>[\s\S]*?<\/\1\s*>/gi,'');
+  const title=clean.match(/<title\b[^>]*>\s*([^<]{1,300})｜国税庁\s*<\/title>/i)?.[1].trim();
+  if(!title)return '';
+  const body=clean.match(/<div\s+class=["']imp-cnt-tsutatsu["']\s+id=["']bodyArea["']\s*>([\s\S]*?)<\/div\s*>/i)?.[1];
+  const h=body?.match(/<h2>\s*([^<]{1,300})\s*(?:<a\b[^>]*><\/a>)?\s*<\/h2>\s*<p\s+class=["']indent1["']>\s*<strong>\s*[0-9０-９][^<]{0,40}<\/strong>\s*[^<\s]/i)?.[1].trim();
+  return h===title?h:'';
+}
+export function ntaHTML(bytes,contentType='',url='') {
   const charset=ntaEncoding(bytes,contentType);
   const html=new TextDecoder(charset,{fatal:true}).decode(bytes);
-  if(!/<html\b/i.test(html)||!/<\/html\s*>/i.test(html)||!/<h1\b/i.test(html)||/<title[^>]*>\s*(?:403|404|Access Denied|Error)/i.test(html))throw Error('INVALID_HTML');
+  if(!/<html\b/i.test(html)||!/<\/html\s*>/i.test(html)||(!/<h1\b/i.test(html)&&!circularHeading(html,url))||/<title[^>]*>\s*(?:403|404|Access Denied|Error)/i.test(html))throw Error('INVALID_HTML');
   return html;
 }
 const sha=async raw=>Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',raw)),b=>b.toString(16).padStart(2,'0')).join('');
@@ -290,7 +301,7 @@ export async function ntaTick(env,{fetcher=fetch,now,clock,checkpoint=false,prio
       const raw=await bounded(r,pdf?4*1024*1024:1024*1024);
       let html=null;
       if(pdf){if(new TextDecoder().decode(raw.slice(0,5))!=='%PDF-'||!new TextDecoder().decode(raw.slice(-1024)).includes('%%EOF'))throw Error('INVALID_PDF');}
-      else html=ntaHTML(raw,type);
+      else html=ntaHTML(raw,type,item.url);
       const links=html?ntaLinks(html,item.url):[];
       // Cap queue admission, not verification of an already admitted page.
       // Keep ALL links in private metadata. For later reconciliation subtract
@@ -316,7 +327,7 @@ export async function ntaTick(env,{fetcher=fetch,now,clock,checkpoint=false,prio
       // Queue-local reservations survive failed metadata saves. Never reduce legacy totals.
       const reserved=Array.isArray(item.reserved_raw_keys)&&item.reserved_raw_keys.includes(key);
       if(debit&&!reserved&&state.bytes+raw.length>MAX_BYTES){state.blocked='STORAGE_BUDGET';throw Error('STORAGE_BUDGET');}
-      const title=html?html.match(/<h1\b[^>]*>([\s\S]*?)<\/h1\s*>/i)?.[1].replace(/<[^>]*>/g,'').replace(/\s+/g,' ').trim():null;
+      const title=html?circularHeading(html,item.url)||html.match(/<h1\b[^>]*>([\s\S]*?)<\/h1\s*>/i)?.[1].replace(/<[^>]*>/g,'').replace(/\s+/g,' ').trim():null;
       const encoding=pdf?null:ntaEncoding(raw,type);
       const meta={url:item.url,source:'国税庁',source_url:item.url,checked_at:report.at,sha256:hash,bytes:raw.length,raw_key:key,content_type:type,encoding,title:title||'国税庁公式資料',links,license_url:'https://www.nta.go.jp/chuijiko/copy.htm',notice:NOTICE};
       meta.receipt=receipt;
