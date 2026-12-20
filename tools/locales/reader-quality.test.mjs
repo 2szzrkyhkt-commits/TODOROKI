@@ -14,7 +14,7 @@ test('reject changes in digits, units and names',()=>{
   for(const [keyPart,from,to] of [
     ['1億923万','109,231,384','1109,231,384'],['1億923万','shares','yen'],
     ['1億923万','JPY 6,485','USD 6,485'],['初期ATR','53.33','533.3'],
-    ['陰線で実体','108','180'],['ジェンスン・フアン','Jensen Huang','J. Hong']
+    ['コレット・クレス','Colette Kress','Collette Cress'],['陰線で実体','108','180'],['ジェンスン・フアン','Jensen Huang','J. Hong']
   ]){
     const key=Object.keys(data).find(k=>k.includes(keyPart));
     assert.throws(()=>checkTranslation(key,data[key][0].replace(from,to),'en'));

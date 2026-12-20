@@ -17,6 +17,7 @@ export function checkTranslation(key,value,lang){
   const cn=lang.startsWith('zh-');
   const yen=cn?(lang==='zh-Hant'?'日圓':'日元'):'JPY';
   const amount=(s)=>value.includes(s) && !/\d/.test(value[value.indexOf(s)-1]??'');
+  if(key.includes('コレット・クレス')&&!value.includes('Colette Kress'))fail('CFO');
   const money=n=>amount(cn?n+yen:lang==='en'?yen+' '+n:n+' '+yen);
   const western=lang==='pt'||lang==='es';
   const group=n=>western?n.replaceAll(',','.'):n;

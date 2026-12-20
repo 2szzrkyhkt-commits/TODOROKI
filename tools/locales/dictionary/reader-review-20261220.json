@@ -243,5 +243,82 @@
     "Jensen Huang deixa a NVIDIA. Alegações de espionagem seguem sem comprovação",
     "英伟达黄仁勋辞职：间谍指控尚未获证实",
     "輝達黃仁勳辭職：間諜指控尚未獲證實"
+  ],
+  "11月12日の辞任発表後、取締役会は11月22日に復職を決議し、翌23日に公表した。SECのForm 8-Kによれば社長、CEO、取締役に復帰した。暫定CEOを務めたコレット・クレス氏はCFOを継続する。": [
+    "Following the November 12 resignation announcement, the board voted on November 22 to reinstate Huang and announced the decision on November 23. According to the SEC Form 8-K, he returned as president, CEO and director. Interim CEO Colette Kress continued as CFO.",
+    "Tras el anuncio de la dimisión el 12 de noviembre, el consejo aprobó la reincorporación de Huang el 22 de noviembre y la anunció el día 23. Según el formulario 8-K presentado ante la SEC, volvió como presidente, director ejecutivo y consejero. Colette Kress, directora ejecutiva interina, continuó como directora financiera.",
+    "Após o anúncio da renúncia em 12 de novembro, o conselho aprovou o retorno de Huang em 22 de novembro e divulgou a decisão no dia 23. Segundo o formulário 8-K entregue à SEC, ele voltou como presidente, CEO e conselheiro. Colette Kress, que havia sido CEO interina, continuou como diretora financeira.",
+    "11月12日宣布辞职后，董事会于11月22日通过复职决议，次日公布。根据提交给SEC的8-K表格，黄仁勋重新担任总裁、首席执行官和董事。曾任临时首席执行官的Colette Kress继续担任首席财务官。",
+    "11月12日宣布辭職後，董事會於11月22日通過復職決議，次日公布。根據提交給SEC的8-K表格，黃仁勳重新擔任總裁、執行長及董事。曾任臨時執行長的Colette Kress繼續擔任財務長。"
+  ],
+  "｜2026年11月17日追記：公式開示の照合・読み方と関連記事": [
+    " | Updated November 17, 2026: comparing official disclosures and reading related articles",
+    " | Actualización del 17 de noviembre de 2026: cómo contrastar los comunicados oficiales y artículos relacionados",
+    " | Atualização de 17 de novembro de 2026: como comparar divulgações oficiais e artigos relacionados",
+    "｜2026年11月17日补充：如何核对和解读官方披露及相关文章",
+    "｜2026年11月17日補充：如何核對與解讀官方揭露及相關文章"
+  ],
+  "一目均衡表とは？": [
+    "What is the Ichimoku Cloud?",
+    "¿Qué es la nube de Ichimoku?",
+    "O que é a nuvem de Ichimoku?",
+    "什么是一目均衡表？",
+    "什麼是一目均衡表？"
+  ],
+  "一目均衡表とは？5本の線と雲・三役好転の見方": [
+    "Ichimoku Cloud: five lines, the cloud and three bullish signals",
+    "Ichimoku: las cinco líneas, la nube y las tres señales alcistas",
+    "Ichimoku: as cinco linhas, a nuvem e os três sinais de alta",
+    "一目均衡表：五条线、云层与三大看涨信号",
+    "一目均衡表：五條線、雲層與三大看漲訊號"
+  ],
+  "一目均衡表とは？5本の線と雲・三役好転の見方 →": [
+    "Ichimoku Cloud: five lines, the cloud and three bullish signals →",
+    "Ichimoku: las cinco líneas, la nube y las tres señales alcistas →",
+    "Ichimoku: as cinco linhas, a nuvem e os três sinais de alta →",
+    "一目均衡表：五条线、云层与三大看涨信号 →",
+    "一目均衡表：五條線、雲層與三大看漲訊號 →"
+  ],
+  "一目均衡表とは？5本の線と雲・三役好転の見方｜TODOROKI": [
+    "Ichimoku Cloud: five lines, the cloud and three bullish signals | TODOROKI",
+    "Ichimoku: las cinco líneas, la nube y las tres señales alcistas | TODOROKI",
+    "Ichimoku: as cinco linhas, a nuvem e os três sinais de alta | TODOROKI",
+    "一目均衡表：五条线、云层与三大看涨信号 | TODOROKI",
+    "一目均衡表：五條線、雲層與三大看漲訊號 | TODOROKI"
+  ],
+  "確認問題：始値100円、高値108円、安値95円、終値98円の実体とヒゲは？": [
+    "Exercise: with an open of JPY 100, high of 108, low of 95 and close of 98, how large are the candle body and wicks?",
+    "Ejercicio: si la apertura es de 100 yenes, el máximo de 108, el mínimo de 95 y el cierre de 98, ¿cuánto miden el cuerpo y las mechas?",
+    "Exercício: com abertura de 100 ienes, máxima de 108, mínima de 95 e fechamento de 98, quanto medem o corpo e as sombras?",
+    "练习：开盘价100日元，最高价108日元，最低价95日元，收盘价98日元。实体和上下影线各有多长？",
+    "練習：開盤價100日圓，最高價108日圓，最低價95日圓，收盤價98日圓。實體與上下影線各有多長？"
+  ],
+  "上ヒゲ／下ヒゲ": [
+    "Upper wick / lower wick",
+    "Mecha superior / inferior",
+    "Sombra superior / inferior",
+    "上影线／下影线",
+    "上影線／下影線"
+  ],
+  "ヒゲをどう見るか": [
+    "How to interpret wicks",
+    "Cómo interpretar las mechas",
+    "Como interpretar as sombras",
+    "如何解读影线",
+    "如何解讀影線"
+  ],
+  "ローソク足は、一定期間の始値・高値・安値・終値を示します。日足なら1日、5分足なら5分の値動きです。始値と終値の間が実体、実体の外側がヒゲです。": [
+    "A candlestick shows the open, high, low and close over a period, such as one day or five minutes. The body spans the open and close. The wicks extend beyond it.",
+    "Una vela muestra la apertura, el máximo, el mínimo y el cierre de un período, por ejemplo un día o cinco minutos. El cuerpo une apertura y cierre. Las mechas sobresalen del cuerpo.",
+    "Um candle mostra abertura, máxima, mínima e fechamento em um período, como um dia ou cinco minutos. O corpo liga a abertura ao fechamento. As sombras vão além do corpo.",
+    "K线显示一段时间内的开盘价、最高价、最低价和收盘价。日K线对应一天，5分钟K线对应5分钟。开盘价和收盘价之间是实体，实体外是影线。",
+    "K線顯示一段時間內的開盤價、最高價、最低價與收盤價。日K線對應一天，5分鐘K線對應5分鐘。開盤價與收盤價之間是實體，實體外是影線。"
+  ],
+  "実体＝｜終値−始値｜。上ヒゲ＝高値−始値と終値の大きい方。下ヒゲ＝始値と終値の小さい方−安値。例Aなら30＋10＋10＝50円となり、高値1,040−安値990＝50円と一致します。": [
+    "Body = |close − open|. Upper wick = high − max(open, close). Lower wick = min(open, close) − low. In example A, 30 + 10 + 10 = JPY 50, matching 1,040 − 990 = JPY 50.",
+    "Cuerpo = |cierre − apertura|. Mecha superior = máximo − mayor de apertura y cierre. Mecha inferior = menor de apertura y cierre − mínimo. En A, 30 + 10 + 10 = 50 yenes, igual a 1.040 − 990 = 50 yenes.",
+    "Corpo = |fechamento − abertura|. Sombra superior = máxima − maior valor entre abertura e fechamento. Sombra inferior = menor valor entre abertura e fechamento − mínima. Em A, 30 + 10 + 10 = 50 ienes, igual a 1.040 − 990 = 50 ienes.",
+    "实体＝｜收盘价−开盘价｜。上影线＝最高价−开盘价与收盘价中的较高者。下影线＝开盘价与收盘价中的较低者−最低价。例A中30＋10＋10＝50日元，与1,040−990＝50日元一致。",
+    "實體＝｜收盤價−開盤價｜。上影線＝最高價−開盤價與收盤價中的較高者。下影線＝開盤價與收盤價中的較低者−最低價。例A中30＋10＋10＝50日圓，與1,040−990＝50日圓一致。"
   ]
 }

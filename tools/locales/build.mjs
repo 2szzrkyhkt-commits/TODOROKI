@@ -342,7 +342,12 @@ if(inventory)process.stdout.write(JSON.stringify([...units].sort()));
 else if(missing.size)throw Error('Missing translations for '+missing.size+' strings: '+JSON.stringify([...missing].sort()));
 else {
   write('sources.html',withJapaneseRegister(read('sources.html')));
-  for(const route of publishedRoutes){
+  // The final XML is regenerated after this build. Include new localized pages now.
+  const readerRoutes=new Set(publishedRoutes);
+  for(const route of routes)if(route!=='/login'){
+    for(const lang of locales)readerRoutes.add('/'+lang+route);
+  }
+  for(const route of readerRoutes){
     const file=filename(route);
     outputs.set(file,readerPage(route,outputs.get(file)??read(file)));
   }
