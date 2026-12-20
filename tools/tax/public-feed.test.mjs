@@ -23,8 +23,10 @@ test('RPC reader fixed key strips all other fields no writes',async()=>{const m=
 test('RPC reader malformed/missing/oversized safe empty',async()=>{for(const raw of [null,'bad','x'.repeat(256*1024+1),JSON.stringify({nta_public_links:Array(31).fill(link(1))})])assert.deepEqual(await readPublicLinks({TAX:{get:async()=>raw}}),[]);assert.deepEqual(await readPublicLinks({TAX:{get:async()=>{throw Error('mock');}}}),[]);});
 test('named wrapper exposes only the fixed catalog read', async () => {
   const source = readFileSync(new URL('./entrypoint.mjs', import.meta.url), 'utf8')
-    .replace("import {WorkerEntrypoint} from 'cloudflare:workers';", 'class WorkerEntrypoint { constructor(env) { this.env = env; } }')
-    .replace("import taxWorker from './worker.mjs';", 'const taxWorker = {existing: true};')
+    .replace("import {WorkerEntrypoint,DurableObject} from 'cloudflare:workers';", 'class WorkerEntrypoint { constructor(env) { this.env = env; } } class DurableObject {}')
+    .replace("import taxWorker,{tick} from './worker.mjs';", 'const taxWorker = {existing: true}; const tick=()=>{};')
+    .replace("'./nta.mjs'", JSON.stringify(new URL('./nta.mjs', import.meta.url).href))
+    .replace("'./coordinator.mjs'", JSON.stringify(new URL('./coordinator.mjs', import.meta.url).href))
     .replace("'./public-catalog.mjs'", JSON.stringify(new URL('./public-catalog.mjs', import.meta.url).href));
   const module = await import('data:text/javascript,' + encodeURIComponent(source));
   const m = memory({rows: []});
