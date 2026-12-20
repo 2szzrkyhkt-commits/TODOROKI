@@ -2,7 +2,8 @@ import {advancePublicCatalog} from './public-catalog.mjs';
 import {persistCombinedStatus} from './public-feed.mjs';
 import {isLawXml} from './xml.mjs';
 import {historyTick,getHistory,renderHistory,createEgovFetcher} from './history.mjs';
-import {ntaTick,ntaURL} from './nta.mjs';
+import {guardedNtaTick,ntaURL} from './nta.mjs';
+import {dispatchTaxTick} from './coordinator.mjs';
 const BASE = 'https://laws.e-gov.go.jp/api/2';
 const CATEGORIES = ['013', '036'];
 export const SUBJECTS = ['所得税法','法人税法','相続税法','消費税法','酒税法','住民税','事業税','固定資産税','国税徴収法'];
@@ -144,10 +145,10 @@ export async function listNtaCatalog(env,{cursor}={}) {
 }
 const ntaEscape=value=>String(value).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 export function renderNtaCatalog(data){
-  return '<!doctype html><html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>国税庁 保存資料一覧</title><h1>国税庁 保存資料一覧</h1><p>'+ntaEscape(data.notice)+'</p><p>今回確認 '+data.page_scanned+'件／未確認 '+data.unverified+'件</p><ul>'+data.pages.map(m=>'<li><a rel="noreferrer" href="'+ntaEscape(m.source_url)+'">'+ntaEscape(m.title)+'</a> <time>'+ntaEscape(m.checked_at)+'</time> '+m.bytes+' bytes <code>'+ntaEscape(m.sha256)+'</code></li>').join('')+'</ul>'+(data.next_cursor?'<a href="/nta-catalog?cursor='+ntaEscape(encodeURIComponent(data.next_cursor))+'">次の保存資料</a>':'<p>この一覧の末尾です。</p>')+'</html>';
+  return '<!doctype html><html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>国税庁 保存資料一覧</title><h1>国税庁 保存資料一覧</h1><p>'+ntaEscape(data.notice)+'</p><p>今回確認 '+data.page_scanned+'件／未確認 '+data.unverified+'件</p><ul>'+data.pages.map(m=>'<li>'+ntaEscape(m.title)+' <time>'+ntaEscape(m.checked_at)+'</time> '+m.bytes+' bytes <code>'+ntaEscape(m.sha256)+'</code></li>').join('')+'</ul>'+(data.next_cursor?'<a href="/nta-catalog?cursor='+ntaEscape(encodeURIComponent(data.next_cursor))+'">次の保存資料</a>':'<p>この一覧の末尾です。</p>')+'</html>';
 }
 
-export async function tick(env) {
+export async function tick(env,{ntaRunner=guardedNtaTick}={}) {
  let report={},collectionFailure;
  const egovFetch=createEgovFetcher(env);
  try{report=await collectTax(env,{persistStatus:false,egovFetch});}catch(e){report=e.collectionReport||{phase:'failed',collection_error:'COLLECTION_TICK_FAILED'};collectionFailure=e;}
@@ -162,7 +163,7 @@ export async function tick(env) {
  }});}
  catch(e){report.history={state:e.egovGate?.state||'failed',error:String(e).slice(0,160)};if(e.egovStop)report.egov=e.egovGate;console.error(JSON.stringify({event:'tax_history_failed',error:report.history.error}));}
  // Independent source family: an e-Gov failure must not masquerade as an NTA failure.
- try{report.nta=await ntaTick(env);}
+ try{report.nta=await ntaRunner(env);}
  catch{report.nta={state:'failed',at:new Date().toISOString(),code:'NTA_STORAGE_OR_STATE_FAILED'};}
  try {
   const catalog = await advancePublicCatalog(env.TAX);
@@ -181,11 +182,27 @@ async function authorized(request,env) {
   const [a,b]=await Promise.all([crypto.subtle.digest('SHA-256',enc.encode(request.headers.get('Authorization')||'')),crypto.subtle.digest('SHA-256',enc.encode('Bearer '+env.SETUP_TOKEN))]);
   const aa=new Uint8Array(a),bb=new Uint8Array(b);let mismatch=0;for(let i=0;i<aa.length;i++)mismatch|=aa[i]^bb[i];return mismatch===0;
 }
+// Keep provenance and upstream error text in private storage, including on old snapshots.
+function statusSummary(value){
+  const result={};
+  for(const name of ['saved','total_saved','completed_scans','skipped','queue_remaining','catalog_total'])
+    if(Number.isSafeInteger(value?.[name]))result[name]=value[name];
+  result.phase=['collect','idle','failed','blocked','rate_limited'].includes(value?.phase)?value.phase:value?'unknown':'not_started';
+  if(typeof value?.at==='string'&&Number.isFinite(Date.parse(value.at)))result.at=new Date(value.at).toISOString();
+  if(value?.nta){
+    result.nta={};
+    for(const name of ['known','pages_saved','unsaved_known','queue_remaining','priority_pending','completed_scans','limited_scans','unqueued_link_observations'])
+      if(Number.isSafeInteger(value.nta[name]))result.nta[name]=value.nta[name];
+    for(const name of ['state','blocked','discovery_limit'])
+      if(typeof value.nta[name]==='string'&&/^[a-zA-Z_]{1,50}$/.test(value.nta[name]))result.nta[name]=value.nta[name];
+  }
+  return result;
+}
 const taxWorker = {
-  async scheduled(controller,env,ctx) {ctx.waitUntil(tick(env));},
+  async scheduled(controller,env,ctx) {ctx.waitUntil(dispatchTaxTick(env));},
   async fetch(request,env) {
     const path=new URL(request.url).pathname;
-    if(request.method==='GET'&&path==='/status')return Response.json(await env.TAX.get('status','json')||{phase:'not_started'}, {headers:{'Cache-Control':'no-store','X-Robots-Tag':'noindex'}});
+    if(request.method==='GET'&&path==='/status')return Response.json(statusSummary(await env.TAX.get('status','json')), {headers:{'Cache-Control':'no-store','X-Robots-Tag':'noindex'}});
     if(request.method==='GET'&&path==='/history') {
       if(!await authorized(request,env))return Response.json({error:'Unauthorized'},{status:401,headers:{'Cache-Control':'no-store','X-Robots-Tag':'noindex'}});
       try{
@@ -211,7 +228,7 @@ const taxWorker = {
       catch(e){return Response.json({error:'Catalog unavailable or invalid parameters'},{status:400});}
     }
     if(request.method==='POST'&&path==='/setup-run'&&await authorized(request,env)) {
-      try{return Response.json(await tick(env));}catch(e){return Response.json({error:String(e)}, {status:502});}
+      try{return Response.json(await dispatchTaxTick(env));}catch(e){return Response.json({error:String(e)}, {status:502});}
     }
     return new Response('Not found',{status:404});
   }
