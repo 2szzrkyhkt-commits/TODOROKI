@@ -11,6 +11,7 @@ test('reviewed translations pass in all five languages',()=>{
   }
 });
 test('reject changes in digits, units and names',()=>{
+  assert.throws(()=>readerPage('/en/test','<body>JPY JPY 300</body>'),/duplicate currency/);
   for(const [keyPart,from,to] of [
     ['1億923万','109,231,384','1109,231,384'],['1億923万','shares','yen'],
     ['1億923万','JPY 6,485','USD 6,485'],['初期ATR','53.33','533.3'],

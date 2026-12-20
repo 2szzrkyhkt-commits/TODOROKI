@@ -320,5 +320,54 @@
     "Corpo = |fechamento − abertura|. Sombra superior = máxima − maior valor entre abertura e fechamento. Sombra inferior = menor valor entre abertura e fechamento − mínima. Em A, 30 + 10 + 10 = 50 ienes, igual a 1.040 − 990 = 50 ienes.",
     "实体＝｜收盘价−开盘价｜。上影线＝最高价−开盘价与收盘价中的较高者。下影线＝开盘价与收盘价中的较低者−最低价。例A中30＋10＋10＝50日元，与1,040−990＝50日元一致。",
     "實體＝｜收盤價−開盤價｜。上影線＝最高價−開盤價與收盤價中的較高者。下影線＝開盤價與收盤價中的較低者−最低價。例A中30＋10＋10＝50日圓，與1,040−990＝50日圓一致。"
+  ],
+  "終値が始値より高ければ陽線、低ければ陰線です。たとえば始値1,000円、終値1,030円、高値1,040円、安値990円なら、実体は1,000〜1,030円、上下にそれぞれ10円のヒゲがあります。色は証券会社の設定で異なります。": [
+    "A close above the open makes a bullish candle, and a close below it makes a bearish one. With an open of JPY 1,000, close of JPY 1,030, high of JPY 1,040 and low of JPY 990, the body runs from JPY 1,000 to JPY 1,030. Both wicks measure JPY 10. Colors depend on chart settings.",
+    "La vela es alcista si cierra por encima de la apertura y bajista si cierra por debajo. Con apertura de 1.000 yenes, cierre de 1.030, máximo de 1.040 y mínimo de 990, el cuerpo va de 1.000 a 1.030 yenes y cada mecha mide 10 yenes. El color depende de la configuración.",
+    "O candle é de alta se fecha acima da abertura e de baixa se fecha abaixo. Com abertura de 1.000 ienes, fechamento de 1.030, máxima de 1.040 e mínima de 990, o corpo vai de 1.000 a 1.030 ienes e cada sombra mede 10 ienes. A cor depende da configuração.",
+    "收盘价高于开盘价为阳线，低于开盘价为阴线。若开盘价1,000日元，收盘价1,030日元，最高价1,040日元，最低价990日元，实体从1,000到1,030日元，上下影线各10日元。颜色取决于券商设置。",
+    "收盤價高於開盤價為陽線，低於開盤價為陰線。若開盤價1,000日圓，收盤價1,030日圓，最高價1,040日圓，最低價990日圓，實體從1,000到1,030日圓，上下影線各10日圓。顏色取決於券商設定。"
+  ],
+  "ローソク足は、一定期間の始値・高値・安値・終値を示します。実体は始値と終値の差、上下のヒゲはその期間に付けた高値と安値を表します。1本だけで判断せず、前後の流れも見ます。": [
+    "A candlestick shows the open, high, low and close. The body spans the open and close, and the tips of the upper and lower wicks mark the high and low. Read each candle in context.",
+    "Una vela muestra apertura, máximo, mínimo y cierre. El cuerpo une la apertura y el cierre. Los extremos de las mechas marcan el máximo y el mínimo. Conviene observar también las velas cercanas.",
+    "O candle mostra abertura, máxima, mínima e fechamento. O corpo liga abertura e fechamento. As pontas das sombras indicam a máxima e a mínima. Observe também os candles próximos.",
+    "K线显示开盘价、最高价、最低价和收盘价。实体表示开盘价与收盘价之差，上下影线的末端分别对应最高价和最低价。还要结合前后走势判断。",
+    "K線顯示開盤價、最高價、最低價與收盤價。實體表示開盤價與收盤價之差，上下影線的末端分別對應最高價及最低價。還須結合前後走勢判斷。"
+  ],
+  "長い下ヒゲは、その期間に下げた後、終値までに価格が戻ったことを示します。ただし買いが続く保証ではありません。長い上ヒゲも同様に、上昇後に押し戻された事実を示すだけです。": [
+    "A long lower wick shows that the price recovered from its low before the close. It cannot guarantee continued buying. A long upper wick shows that the price retreated from its high.",
+    "Una mecha inferior larga indica una recuperación desde el mínimo antes del cierre. No garantiza que continúen las compras. Una mecha superior larga muestra un retroceso desde el máximo.",
+    "Uma sombra inferior longa indica recuperação após a queda até o fechamento. Não garante novas compras. Uma sombra superior longa indica recuo após a alta.",
+    "长下影线表示价格下跌后在收盘前回升，并不保证买盘持续。长上影线只说明价格上涨后回落。",
+    "長下影線表示價格下跌後在收盤前回升，並不保證買盤持續。長上影線只代表價格上漲後回落。"
+  ],
+  "一目均衡表（いちもくきんこうひょう）は、価格と時間の関係から相場の状態を整理する分析手法です。線を一度に覚えるより、まず「株価は雲の上か下か」から読み進めましょう。": [
+    "The Ichimoku Cloud relates price to time to describe market conditions. Start by checking whether the price is above or below the cloud before learning all five lines.",
+    "La nube de Ichimoku relaciona precio y tiempo para describir el mercado. Antes de estudiar las cinco líneas, comprueba si el precio está por encima o por debajo de la nube.",
+    "A nuvem de Ichimoku relaciona preço e tempo para descrever o mercado. Antes de estudar as cinco linhas, veja se o preço está acima ou abaixo da nuvem.",
+    "一目均衡表通过价格与时间的关系分析行情。学习五条线之前，先看股价在云层上方还是下方。",
+    "一目均衡表透過價格與時間的關係分析行情。學習五條線之前，先看股價在雲層上方還是下方。"
+  ],
+  "一目均衡表で分かるのは、価格と時間の関係から見た相場の状態です。雲の下にあることは企業価値に対して割安である証明にはならず、雲の上にあることも上昇の保証にはなりません。": [
+    "The Ichimoku Cloud describes how price relates to time. A price below the cloud does not establish undervaluation, and a price above it does not guarantee a rise.",
+    "Ichimoku describe la relación entre precio y tiempo. Estar por debajo de la nube no demuestra infravaloración y estar por encima no garantiza una subida.",
+    "Ichimoku descreve a relação entre preço e tempo. Estar abaixo da nuvem não comprova subavaliação e estar acima não garante alta.",
+    "一目均衡表反映价格和时间的关系。股价在云层下方并不能证明公司被低估，在云层上方也不保证上涨。",
+    "一目均衡表反映價格與時間的關係。股價在雲層下方並不能證明公司被低估，在雲層上方也不保證上漲。"
+  ],
+  "本記事独自の仮定である調整後PER12倍では2,355円。安全域10%で2,120円、15%で2,002円、20%で1,884円、30%で1,649円。グレアム式 √(22.5×196.29×1,353.6) は約2,445円、20%控除で1,956円。調整後予想EPSを使う参考値であり、会社の目標株価ではない。": [
+    "This article is a unique assumption of adjusted PER12 times, which is JPY 2,355 . Safety range 10% JPY 2,120 , 15% JPY 2,002 , 20% JPY 1,884 , 30% JPY 1,649 . Graham type √ (22.5×196.29×1,353.6) is about JPY 2,445, JPY 1,956 with 20% deduction. It is a reference value using adjusted forecast EPS, not the target share price of the company.",
+    "Este artículo es una suposición única de PER12 veces ajustadas, que es JPY 2.355 . Rango de seguridad 10% JPY 2.120 , 15% JPY 2.002 , 20% JPY 1.884 , 30% JPY 1.649 . El tipo Graham √ (22.5x.196.29×1.353.6) es aproximadamente JPY 2.445, JPY 1.956 con deducción del 20%. Es un valor de referencia utilizando el EPS de pronóstico ajustado, no el precio objetivo de las acciones de la empresa.",
+    "Este artigo é uma suposição única de PER12 tempos ajustados, que é JPY 2.355 . Faixa de segurança 10% JPY 2.120 , 15% JPY 2.002 , 20% JPY 1.884 , 30% JPY 1.649 . Graham tipo √ (22.5×196.29×1.353,6) é de cerca de JPY 2.445, JPY 1.956 com dedução de 20%. É um valor de referência usando EPS de previsão ajustado, não o preço da ação alvo da empresa.",
+    "本文是调整后PER12次的唯一假设,即JPY 2,355。安全范围 10% JPY 2,120 ,15% JPY 2,002 ,20% JPY 1,884 ,30% JPY 1,649 。Graham 类型 √ (22.5×196.29×1,353.6) 约 JPY 2,445 日元 1,956 日元,扣除 20%。它是使用调整后预测EPS的参考值,而不是公司的目标股价。",
+    "本文是經調整後的PER12次(即日圓2,355)的獨特假設。安全範圍:10% JPY 2,120 日圓、15% JPY 2,002、20% JPY 1,884 及 30% JPY 1,649 。格雷厄姆類型 √ ( 22.5 × 196.29 × 1,353.6 ) 是關於日圓 2,445 ,日圓 1,956  20 扣除百分比。採用調整後的每股收益(EPS)作為參考值,而非公司目標股價。"
+  ],
+  "厚生年金は基礎年金に上乗せされ、保険料率18.3％を原則労使折半する。標準報酬月額30万円、賞与なしなら会社負担月27,450円、年間329,400円。健康保険も原則労使で負担する。専業の個人事業主は一般に国民年金・国民健康保険の保険料を自ら負担する。法人は代表者だけでも適用対象となり、加入要件を満たす代表者の会社負担分は自社資金から出る。会社負担は自由に使える現金とは異なり、年金・保障の価値も同額とは限らない。": [
+    "The welfare pension is added to the basic pension, and the insurance premium rate of 18.3% is divided by labor and management in principle. Standard monthly compensation JPY 300,000 , company-paying month without bonuses JPY 27,450 , JPY 329,400 per year . Health insurance is also covered by labor and management in principle. Individual business owners generally pay their own national pension and national health insurance premiums. The corporation is subject to the application only by the representative, and the company burden of the representative who meets the requirements for joining is from the company funds. Unlike free cash, the company's burden is not the same amount of pensions and security.",
+    "La pensión de bienestar se añade a la pensión básica, y la tasa de la prima de seguro del 18,3% se divide por el trabajo y la gestión en principio. Compensación mensual estándar JPY 300.000 , mes de pago de la compañía sin bonos JPY 27.450 , JPY 329.400 por año. El seguro de salud también está cubierto por la mano de obra y la administración en principio. Los propietarios de negocios individuales generalmente pagan su propia pensión nacional y las primas nacionales de seguro de salud. La corporación está sujeta a la solicitud solo por parte del representante, y la carga de la empresa del representante que cumple con los requisitos para la unión es de los fondos de la empresa. A diferencia del efectivo gratuito, la carga de la empresa no es la misma cantidad de pensiones y seguridad.",
+    "A pensão de bem-estar social é adicionada à pensão de base, e a taxa de prêmio de seguro de 18,3% é dividida pelo trabalho e pela gestão em princípio. Compensação mensal padrão JPY 300.000 , mês de pagamento da empresa sem bônus JPY 27.450 , JPY 329.400 por ano. O seguro de saúde também é coberto pelo trabalho e pela gestão em princípio. Os proprietários individuais de empresas geralmente pagam sua própria pensão nacional e prêmios nacionais de seguro de saúde. A corporação está sujeita ao pedido apenas pelo representante, e o ônus da empresa do representante que atende aos requisitos para ingressar é dos fundos da empresa. Ao contrário do dinheiro livre, o ônus da empresa não é a mesma quantidade de pensões e segurança.",
+    "福利养老金加入基本养老金,18.3%的保险费率原则上按劳动管理划分。标准月度薪酬 JPY 300,000 , 公司支付月无奖金 JPY 27,450 , JPY 329,400 每年 。健康保险原则上也由劳动和管理覆盖。个体企业主一般自己缴纳国民养老金和国民医疗保险费。公司仅由代表提出申请,符合加入要求的代表的公司负担来自公司资金。与自由现金不同,公司的负担与养老金和保障金额不同。",
+    "福利養老金已納入基本養老金中,保險費率為18.3%,原則上按勞動與管理除以。標準月度補償 JPY 300,000,公司支付月免贈金 JPY 27,450,每年JPY 329,400。健康保險原則上也由勞工與管理部門負責。個人企業主通常需自行支付國家養老金和國家健康保險保費。公司僅受代表申請,且符合加入要求之代表之公司負擔,係由公司資金承擔。與自由現金不同,該公司的退休金和擔保負擔並不相同。"
   ]
 }

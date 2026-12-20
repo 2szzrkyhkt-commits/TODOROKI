@@ -50,7 +50,10 @@ export function readerPage(route,source) {
   let linked=false;
   function walk(el){
     if(['script','style','template'].includes(el.tagName))return;
-    if(el.nodeName==='#text')text.push(el.value);
+    if(el.nodeName==='#text'){
+      if(/\b(JPY|USD|EUR)\s+\1\b/.test(el.value))throw Error(route+' duplicate currency');
+      text.push(el.value);
+    }
     const attr=k=>el.attrs?.find(a=>a.name===k)?.value;
     if(el.tagName==='a'&&[href,'https://todoroki-gold.com'+href].includes(attr('href')))linked=true;
     if(el.tagName==='meta'&&/description|title/.test(attr('property')||attr('name')))text.push(attr('content'));
