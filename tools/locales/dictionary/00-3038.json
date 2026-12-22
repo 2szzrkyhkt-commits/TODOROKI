@@ -244,12 +244,12 @@
     "预期股息率",
     "預估殖利率"
   ],
-  "グレアム型の判定ではPER15倍以下、PBR1.5倍以下、利回り3%以上、自己資本比率50%以上、FCF黒字の5条件が未達。10年でEPS赤字は0回、財務CF黒字は上限の2回。ROE、ROA、流動比率、営業CF、時価総額は基準を満たします。": [
-    "Five Graham-style tests fail. P/E exceeds 15, P/B exceeds 1.5, yield is below 3%, equity below 50% and FCF negative. No EPS losses and two positive financing years in ten, the limit. ROE, ROA, liquidity, operating CF and size pass.",
-    "Fallan cinco filtros. PER superior a 15, precio/valor contable superior a 1,5, rendimiento inferior al 3%, patrimonio inferior al 50% y FCF negativo. En diez años no hubo pérdidas y dos flujos financieros positivos, el límite. ROE, ROA, liquidez, flujo operativo y tamaño cumplen.",
-    "Cinco filtros falham. P/L acima de 15, P/VP acima de 1,5, rendimento abaixo de 3%, patrimônio abaixo de 50% e FCF negativo. Em dez anos não houve prejuízo e houve dois fluxos de financiamento positivos, o limite. ROE, ROA, liquidez, caixa operacional e porte passam.",
-    "五项未达标。市盈率高于15倍、市净率高于1.5倍、股息率低于3%、自有资本比率低于50%、FCF为负。十年无亏损，筹资现金流为正2次，达到上限。ROE、ROA、流动比率、经营现金流及市值达标。",
-    "五項未達標。本益比高於15倍、股價淨值比高於1.5倍、殖利率低於3%、自有資本比率低於50%、FCF為負。十年無虧損，籌資現金流為正2次，達到上限。ROE、ROA、流動比率、營業現金流及市值達標。"
+  "グレアム型の基準で未達は6項目。予想PER15倍以下、PBR1.5倍以下、配当利回り3%以上、自己資本比率50%以上、FCF黒字に届かず、財務CFも10年で3回（2017・2023・2026年）黒字となり上限2回を超えました。EPS赤字は0回。ROE、ROA、流動比率、営業CF、時価総額は基準を満たします。": [
+    "Six Graham-style tests fail. P/E exceeds 15, P/B exceeds 1.5, yield is below 3%, equity below 50% and FCF negative. Financing CF was positive three times (2017, 2023, 2026), above the ten-year limit of two. No EPS losses. ROE, ROA, liquidity, operating CF and size pass.",
+    "Fallan seis filtros. PER superior a 15, precio/valor contable superior a 1,5, rendimiento inferior al 3%, patrimonio inferior al 50% y FCF negativo. Flujo financiero positivo tres veces (2017, 2023, 2026), por encima del límite de dos en diez años. Sin pérdidas. ROE, ROA, liquidez, flujo operativo y tamaño cumplen.",
+    "Seis filtros falham. P/L acima de 15, P/VP acima de 1,5, rendimento abaixo de 3%, patrimônio abaixo de 50% e FCF negativo. Fluxo de financiamento positivo três vezes (2017, 2023, 2026), acima do limite de duas em dez anos. Sem prejuízos. ROE, ROA, liquidez, caixa operacional e porte passam.",
+    "六项未达标。市盈率高于15倍、市净率高于1.5倍、股息率低于3%、自有资本比率低于50%、FCF为负、十年筹资现金流为正3次（2017、2023、2026年），超过2次上限。无亏损。ROE、ROA、流动比率、经营现金流及市值达标。",
+    "六項未達標。本益比高於15倍、股價淨值比高於1.5倍、殖利率低於3%、自有資本比率低於50%、FCF為負、十年籌資現金流為正3次（2017、2023、2026年），超過2次上限。無虧損。ROE、ROA、流動比率、營業現金流及市值達標。"
   ],
   "資料と留意点": [
     "Sources and limits",
