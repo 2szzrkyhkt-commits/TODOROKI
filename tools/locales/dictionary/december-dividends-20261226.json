@@ -299,5 +299,6 @@
   "Empresa",
   "公司",
   "公司"
- ]
+ ],
+ "銘柄コード": ["Stock code","Código bursátil","Código da ação","股票代码","股票代號"]
 }
