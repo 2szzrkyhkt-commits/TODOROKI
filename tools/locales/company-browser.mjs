@@ -54,6 +54,11 @@ try{
             if(!t.offsetWidth || !w || (dx>1 && Math.abs(el.scrollLeft-dx)>2))seen.push('table scroll');
             el.scrollLeft=0;
           }
+          const text=article.innerText;
+          const comma=['es','pt'].includes(document.documentElement.lang);
+          const pe=location.pathname.includes('5105')?'8.76':'15.24';
+          const price=location.pathname.includes('5105')?'4,195':'2,290';
+          if(!text.includes(comma?price.replace(',','.'):price)||!text.includes(comma?pe.replace('.',','):pe))seen.push('price or P/E');
           return {errors:seen,count:article.querySelectorAll('table').length,
             paragraphs:article.querySelectorAll(':scope > p').length,
             locale:document.documentElement.lang,canonical:document.querySelector('link[rel=canonical]').href,
