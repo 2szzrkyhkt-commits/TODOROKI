@@ -135,7 +135,7 @@
  // eligible just because it shares this script with an editorial page.
  const narrative=new Set([
   '/accounting-postulates','/us-pce-october-2026',
-  '/company-data-leak-prevention','/ceo-profiles-by-industry'
+  '/company-data-leak-prevention','/ceo-profiles-by-industry','/password-copy-paste-security'
  ]);
  const articlePath=path.replace(/\/$/,'').replace(/\.html$/,'') || '/';
  const banners=document.querySelectorAll('a[href*="trafficgate.net"] img[data-consent-src]');
@@ -221,7 +221,7 @@
 
 /* All pages use the homepage header and the same navigation targets. */
 (()=>{'use strict';
-if(document.currentScript?.hasAttribute?.('data-todoroki-consent-only')===true || document.documentElement?.hasAttribute?.('data-localized-content'))return;
+if(document.currentScript?.hasAttribute?.('data-preserve-article-header')===true || document.currentScript?.hasAttribute?.('data-todoroki-consent-only')===true || document.documentElement?.hasAttribute?.('data-localized-content'))return;
 const markup="<header class=\"site-header\">\n  <div class=\"wrap brand-row\">\n    <a class=\"logo\" href=\"/\" aria-label=\"TODOROKI トップページ\">TODOROKI</a>\n    <nav class=\"desktop-links\" aria-label=\"メインメニュー\">\n      <a href=\"/#latest-articles\">新着記事</a>\n      <a href=\"/#articles\">基礎</a>\n      <a href=\"/#themes\">テーマ</a>\n      <a href=\"/#pdf-library\">用語・PDF</a>\n      <a href=\"/#study\">学ぶ</a>\n      <a href=\"/#company-analysis\">ツール</a>\n    </nav>\n    <label class=\"todoroki-language-picker\">🌐 <select data-todoroki-language aria-label=\"表示言語 / Language\"><option value=\"ja\" selected>日本語</option><option value=\"en\">English</option><option value=\"es\">Español</option><option value=\"pt\">Português</option><option value=\"zh-Hant\">繁體中文</option><option value=\"zh-Hans\">简体中文</option><option value=\"ko\">한국어</option></select></label>\n    <a class=\"account-link\" href=\"/login\">\n      <svg viewBox=\"0 0 20 20\" aria-hidden=\"true\"><circle cx=\"10\" cy=\"6\" r=\"3\"/><path d=\"M4 18v-2a6 6 0 0 1 12 0v2\"/></svg>\n      ログイン\n    </a>\n  </div>\n  <nav class=\"mobile-links\" aria-label=\"メインメニュー\">\n    <a href=\"/#latest-articles\">新着記事</a>\n    <a href=\"/#articles\">基礎</a>\n    <a href=\"/#themes\">テーマ</a>\n      <a href=\"/#pdf-library\">用語・PDF</a>\n    <a href=\"/#study\">学ぶ</a>\n    <a href=\"/#company-analysis\">ツール</a>\n  </nav>\n</header>";
 function update(){
  const header=document.querySelector('header.site-header')||document.querySelector('body > header');
