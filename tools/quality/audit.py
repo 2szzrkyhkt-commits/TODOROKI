@@ -8,7 +8,7 @@ from collections import Counter
 from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime,timezone
 from functools import partial
-import unicodedata,re
+import ast,unicodedata,re
 import argparse,hashlib,json,time,ssl,socket,subprocess,os,xml.etree.ElementTree as ET
 from criteria import CRITERIA
 from notification_policy import eligible
@@ -133,6 +133,47 @@ def resolve(page,url):
   key=unicodedata.normalize('NFC',str(path))
   path=next((x for x in ROOT.rglob('*') if unicodedata.normalize('NFC',str(x))==key),path)
  return path,u
+# The command centre is served by its own loopback handler. Only the two
+# asset tags on that exact page use its root; public links keep their origin.
+DASHBOARD = 'tools/tacs/dashboard.html'
+DASHBOARD_ASSETS = {
+ '/ui.css': ('link', 'href', 'ui.css', 'text/css'),
+ '/ui.js': ('script', 'src', 'ui.js', 'text/javascript'),
+}
+
+def dashboard_asset(tag,attrs):
+ for route,(kind,attr,_,_) in DASHBOARD_ASSETS.items():
+  if tag==kind and attrs.get(attr)==route:
+   if tag=='link' and 'stylesheet' not in (attrs.get('rel') or '').lower().split():continue
+   return route
+ return None
+
+def check_dashboard(page,tags,errors):
+ # Read the literal table without importing the private server or running it.
+ try:
+  module=ast.parse(page.with_name('server.py').read_text(encoding='utf-8'))
+  assignment,=[n for n in module.body if isinstance(n,ast.Assign)
+               and any(isinstance(t,ast.Name) and t.id=='ASSETS' for t in n.targets)]
+  routes=ast.literal_eval(assignment.value)
+  if not isinstance(routes,dict):raise ValueError
+ except (OSError,SyntaxError,ValueError,TypeError):
+  routes={}
+  errors.append([DASHBOARD,'unreadable local asset map'])
+ counts=Counter(dashboard_asset(t,a) for t,a in tags)
+ evidence=[]
+ for route,(_,_,name,mime) in DASHBOARD_ASSETS.items():
+  asset=page.with_name(name)
+  valid_map=(routes.get('/')==(page.name,'text/html') and routes.get(route)==(name,mime))
+  try:
+   valid_file=not asset.is_symlink() and asset.is_file() and asset.stat().st_size>0
+  except OSError:
+   valid_file=False
+  evidence.append({'scope':'TACS local source','route':route,'references':counts[route],
+                   'mapped':valid_map,'nonempty_file':valid_file})
+  if counts[route]!=1 or not valid_map or not valid_file:
+   errors.append([DASHBOARD,route,'local asset mismatch'])
+ return evidence
+
 def run(mode,out,previous=None,live=True):
  now=datetime.now(timezone.utc).isoformat(); rows={c['id']:{**c,'result':'未確認','last_run':None,'errors':[],'evidence':[],'repair_status':'未着手','retest':None} for c in CRITERIA}
  prior=json.loads(Path(previous).read_text()) if previous and Path(previous).exists() else None
@@ -144,9 +185,11 @@ def run(mode,out,previous=None,live=True):
  pages={p:HTML(p.read_text()) for p in ROOT.rglob('*.html') if not any(s in p.parts for s in ('.git','node_modules','quality-results'))}
  if mode!='hourly':
   problems={i:[] for i in (8,9,10,11,15,16,17,18,19,21,22,23,24,27,35,50,51)}
+  local_evidence=[]
   titles={};canonical={};links=set();ext=set();excluded_ads=set();excluded_jpx=set();tagged_sources=set();pdfs={};counts=Counter()
   for p,d in pages.items():
    rel=p.relative_to(ROOT).as_posix();text=p.read_text();tags=d.tags
+   if rel==DASHBOARD:local_evidence=check_dashboard(p,tags,problems[18])
    noindex=any(t=='meta' and a.get('name')=='robots' and 'noindex' in a.get('content','') for t,a in tags)
    if not __import__('re').search(r'<title[^>]*>\s*[^<\s]',text,__import__('re').I):problems[8].append([rel,'empty title'])
    for block in __import__('re').findall(r'<script[^>]*type=[\"\']application/ld\+json[\"\'][^>]*>(.*?)</script>',text,__import__('re').S|__import__('re').I):
@@ -169,6 +212,7 @@ def run(mode,out,previous=None,live=True):
     if tag=='img' and 'alt' not in a:problems[50].append([rel,a.get('src')])
     if tag in ('input','select','textarea') and a.get('type') not in ('hidden','submit','button'):
      if not (a.get('aria-label') or a.get('aria-labelledby') or any(t=='label' and z.get('for')==a.get('id') and a.get('id') for t,z in tags)):problems[51].append([rel,a.get('id'),'requires browser verification of wrapping label'])
+    if rel==DASHBOARD and dashboard_asset(tag,a):continue
     url=a.get('href') or a.get('src')
     if not url or urlsplit(url).scheme in ('mailto','tel','javascript','data'):continue
     target,u=resolve(p,url)
@@ -232,6 +276,7 @@ def run(mode,out,previous=None,live=True):
    issuer_evidence={'excluded_issuer_source_count':len(excluded_issuer),'method':'no requests to excluded issuer sources; other third-party destinations not classified for source rights'}
    if excluded_issuer:issuer_evidence['kind']='inconclusive'
    rows['TQ20']['evidence'].append(issuer_evidence)
+  rows['TQ18']['evidence'].extend(local_evidence)
  if live:
   urls=[BASE,BASE+'boki1',BASE+'pdf-library',BASE+'en/',BASE+'es/',BASE+'pt/',BASE+'zh-Hans/',BASE+'zh-Hant/',BASE+'api/privacy/region']
   network=[request(u) for u in urls]
