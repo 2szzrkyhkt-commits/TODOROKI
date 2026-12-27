@@ -65,9 +65,17 @@ html[data-localized-content] { scroll-padding-top: 7rem; }
   .localized-site-header { display: none; }
 }
 
-/* Some lesson templates constrain the body itself to a reading column. */
+/* Full bleed in centered reading columns. The root content box excludes
+   classic scrollbars. Fall back to the body's width on older engines. */
 .site-header.localized-site-header {
-  width: 100vw;
+  width: 100%;
   max-width: none;
-  margin-inline: calc(50% - 50vw);
+  margin-inline: 0;
+}
+@supports (width: 1cqi) {
+  html[data-localized-content] { container-type: inline-size; }
+  html[data-localized-content] .site-header.localized-site-header {
+    width: 100cqi;
+    margin-inline: calc(50% - 50cqi);
+  }
 }
