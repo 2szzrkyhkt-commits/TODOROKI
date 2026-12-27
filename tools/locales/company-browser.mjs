@@ -23,6 +23,69 @@ try{
     if(!file.startsWith(root)||!fs.existsSync(file))return route.fulfill({status:404});
     return route.fulfill({path:file,contentType:file.endsWith('.mjs')?'application/javascript':undefined});
   });
+// Exercise the generated article pages in the existing offline Chromium context.
+{
+  const issues=[];
+  let total=0, tables=0;
+  const cases=[['toyo-tire-5105-2026-q3',14,22],['odawara-engineering-6149-2026-q3',8,27]];
+  for (const width of [320,375,390,430,1280]) {
+    const view=await ctx.newPage();
+    view.on('pageerror',e=>issues.push(e.message));
+    await view.setViewportSize({width,height:844});
+    for(const [slug,n,p] of cases){
+      await view.goto(base+'/'+slug);
+      for(const [i,lang] of langs.entries()){
+        const expected=base+prefix(lang)+'/'+slug;
+        await view.waitForURL(expected,{timeout:10000});
+        await view.waitForLoadState('load');
+        const result=await view.evaluate(async()=>{
+          await document.fonts.ready;
+          const article=document.querySelector('main article');
+          const h=article.querySelector('h1');
+          const rect=h.getBoundingClientRect();
+          const seen=[];
+          article.querySelectorAll('details').forEach(el=>el.open=true);
+          for(const t of article.querySelectorAll('table')){
+            let el=t.parentElement;
+            while(el!==article && !/(auto|scroll)/.test(getComputedStyle(el).overflowX))el=el.parentElement;
+            const w=el.clientWidth;
+            const dx=el.scrollWidth-w;
+            el.scrollLeft=dx;
+            if(!t.offsetWidth || !w || (dx>1 && Math.abs(el.scrollLeft-dx)>2))seen.push('table scroll');
+            el.scrollLeft=0;
+          }
+          const text=article.innerText;
+          const comma=['es','pt'].includes(document.documentElement.lang);
+          const pe=location.pathname.includes('5105')?'8.76':'15.24';
+          const price=location.pathname.includes('5105')?'4,195':'2,290';
+          if(!text.includes(comma?price.replace(',','.'):price)||!text.includes(comma?pe.replace('.',','):pe))seen.push('price or P/E');
+          return {errors:seen,count:article.querySelectorAll('table').length,
+            paragraphs:article.querySelectorAll(':scope > p').length,
+            locale:document.documentElement.lang,canonical:document.querySelector('link[rel=canonical]').href,
+            heading:rect.width>0 && rect.left>=-1 && rect.right<=innerWidth+1 && h.scrollWidth<=h.clientWidth+1,
+            excess:document.documentElement.scrollWidth-document.documentElement.clientWidth,
+            draft:/DRAFT|非公開原稿/.test(article.innerText)||!!document.querySelector('meta[name=robots][content*=noindex]'),
+            foreign:[...article.querySelectorAll('a[href]')].some(a=>a.origin!==location.origin)};
+        });
+        const msg=slug+' '+lang+' '+width+'px '+JSON.stringify(result);
+        assert.equal(result.canonical,expected,msg);
+        assert.equal(result.locale,lang,msg);
+        assert.equal(result.count,n,msg);
+        assert.equal(result.paragraphs,p,msg);
+        assert.ok(result.heading && result.excess<=1 && !result.draft && !result.foreign && !result.errors.length,msg);
+        total++;tables+=result.count;
+        const picker=view.locator('select[data-todoroki-language]:visible').first();
+        assert.equal(await picker.inputValue(),lang,msg);
+        const next=langs[(i+1)%langs.length];
+        await picker.selectOption(next);
+        await view.waitForURL(base+prefix(next)+'/'+slug,{timeout:10000});
+      }
+    }
+    await view.close();
+  }
+  assert.deepEqual(issues,[]);
+  console.log('Q3 5105/6149: '+total+' views and switches, '+tables+' tables passed at 320/375/390/430/1280');
+}
   const errors=[];
   for(const width of [320,390,1280]){
     const page=await ctx.newPage();
