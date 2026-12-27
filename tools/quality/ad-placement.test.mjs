@@ -5,7 +5,7 @@ import vm from 'node:vm';
 import {setImmediate} from 'node:timers/promises';
 
 const source = fs.readFileSync(new URL('../../assets/privacy-controls.js', import.meta.url), 'utf8');
-const articles = ['accounting-postulates', 'us-pce-october-2026', 'company-data-leak-prevention', 'ceo-profiles-by-industry'];
+const articles = ['accounting-postulates', 'us-pce-october-2026', 'company-data-leak-prevention', 'ceo-profiles-by-industry', 'password-copy-paste-security'];
 // No network or outbound visits. Exercise all three closures, including the
 // shared header, with the same stored choices used on a return visit.
 async function visit(pathname, {lang='ja', consentOnly=false, region=true, gpc=false,

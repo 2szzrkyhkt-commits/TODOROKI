@@ -135,7 +135,7 @@
  // eligible just because it shares this script with an editorial page.
  const narrative=new Set([
   '/accounting-postulates','/us-pce-october-2026',
-  '/company-data-leak-prevention','/ceo-profiles-by-industry'
+  '/company-data-leak-prevention','/ceo-profiles-by-industry','/password-copy-paste-security'
  ]);
  const articlePath=path.replace(/\/$/,'').replace(/\.html$/,'') || '/';
  const banners=document.querySelectorAll('a[href*="trafficgate.net"] img[data-consent-src]');
