@@ -13,7 +13,7 @@ const prefix=l=>l==='ja'?'':'/'+l;
 const browser=await chromium.launch();
 try{
   const ctx=await browser.newContext({serviceWorkers:'block'});
-  await ctx.route('**/*',route=>{
+  const serveLocal=route=>{
     const url=new URL(route.request().url());
     if(url.origin!==base)return route.abort();
     if(url.pathname.startsWith('/api/'))return route.fulfill({json:{optionalAllowed:false}});
@@ -22,12 +22,50 @@ try{
     if(!path.extname(file))file+='.html';
     if(!file.startsWith(root)||!fs.existsSync(file))return route.fulfill({status:404});
     return route.fulfill({path:file,contentType:file.endsWith('.mjs')?'application/javascript':undefined});
-  });
+  };
+  await ctx.route('**/*',serveLocal);
 // Exercise the generated article pages in the existing offline Chromium context.
 {
   const issues=[];
   let total=0, tables=0;
   const cases=[['toyo-tire-5105-2026-q3',14,22],['odawara-engineering-6149-2026-q3',8,27]];
+  // Headless Chromium normally hides the vertical scrollbar. Reproduce the
+  // desktop gutter separately, without changing the mobile test environment.
+  const desktop=await chromium.launch({ignoreDefaultArgs:['--hide-scrollbars']});
+  try {
+    const pc=await desktop.newContext({serviceWorkers:'block'});
+    await pc.route('**/*',serveLocal);
+    const page=await pc.newPage();
+    const gutters=new Set();
+    let checked=0;
+    for (const lang of ['en','es','pt','zh-Hans','zh-Hant']) {
+      for (const [slug] of cases) {
+        await page.goto(base+prefix(lang)+'/'+slug);
+        await page.addStyleTag({content:'html { overflow-y:scroll } html::-webkit-scrollbar {width:15px}'});
+        for (const width of [1280,1363,1440]) {
+          await page.setViewportSize({width,height:800});
+          const metrics=await page.evaluate(async()=>{
+            await document.fonts.ready;
+            const root=document.documentElement;
+            const header=document.querySelector('[data-localized-header]');
+            const rect=header.getBoundingClientRect();
+            const w=root.clientWidth;
+            const picker=header.querySelector('select[data-todoroki-language]').getBoundingClientRect();
+            return {left:rect.left,right:rect.right,w,gutter:innerWidth-w,
+              excess:root.scrollWidth-w,picker:picker.width>0 && picker.left>=0 && picker.right<=w};
+          });
+          const {left,right,w,gutter,excess,picker}=metrics;
+          assert.ok(gutter>0 && Math.abs(left)<=1 && Math.abs(right-w)<=1 && excess===0 && picker,
+            lang+' '+slug+' '+width+' '+JSON.stringify(metrics));
+          gutters.add(gutter);
+          checked++;
+        }
+      }
+    }
+    console.log('Localized desktop header: '+checked+' views passed, gutter px: '+[...gutters].join(','));
+  } finally {
+    await desktop.close();
+  }
   for (const width of [320,375,390,430,1280]) {
     const view=await ctx.newPage();
     view.on('pageerror',e=>issues.push(e.message));
