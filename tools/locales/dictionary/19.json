@@ -2736,5 +2736,25 @@
     "重要的是要确定高利润率是由于技术,客户群和高效资本投资等竞争优势,还是由于不可持续的因素。如果非法卡特尔获得认证,附加费、损害赔偿、信用损失和利润率正常化可能会影响企业价值。在评估公司利益时,分别分析价格决定权和竞争法律风险。",
     "確定高利潤是否歸因於技術、客戶群和高效資本投資等競爭優勢,還是因不可持續的因素,是否具有高利潤至關重要。如果非法卡特爾獲得認證,則附加費、損害、信用損失以及利潤餘額的正常化可能會影響企業價值。在評估公司利益時,分別分析價格決定力與競爭性法律風險。"
   ],
-"石油資源開発（1662）の決算分析｜仮定株価1,500円でみる利益の質とリスク": ["Japan Petroleum Exploration (1662) earnings analysis | Earnings quality and risk at an assumed share price of ¥1,500", "Análisis de los resultados de Japan Petroleum Exploration (1662) | Calidad de los beneficios y riesgos a un precio hipotético de 1.500 yenes por acción", "Análise dos resultados da Japan Petroleum Exploration (1662) | Qualidade dos lucros e riscos a um preço hipotético de 1.500 ienes por ação", "日本石油资源开发（1662）财报分析｜假设股价为1,500日元，如何看待盈利质量和风险？", "日本石油資源開發（1662）財報分析｜假設股價為1,500日圓，如何看待獲利品質與風險？"]
+  "石油資源開発（1662）の決算分析｜仮定株価1,500円でみる利益の質とリスク": [
+    "Japan Petroleum Exploration (1662) earnings analysis | Earnings quality and risk at an assumed share price of ¥1,500",
+    "Análisis de los resultados de Japan Petroleum Exploration (1662) | Calidad de los beneficios y riesgos a un precio hipotético de 1.500 yenes por acción",
+    "Análise dos resultados da Japan Petroleum Exploration (1662) | Qualidade dos lucros e riscos a um preço hipotético de 1.500 ienes por ação",
+    "日本石油资源开发（1662）财报分析｜假设股价为1,500日元，如何看待盈利质量和风险？",
+    "日本石油資源開發（1662）財報分析｜假設股價為1,500日圓，如何看待獲利品質與風險？"
+  ],
+  "+250円": [
+    "¥+250",
+    "+250 yenes",
+    "+250 ienes",
+    "+250日元",
+    "+250日圓"
+  ],
+  "この分析には2026年11月30日より後の開示を反映していません。現在の企業価値や株価水準の判断には使えません。": [
+    "This analysis excludes disclosures after November 30, 2026. It cannot be used to assess the company’s current value or share price.",
+    "Este análisis excluye la información divulgada después del 30 de noviembre de 2026. No sirve para evaluar el valor actual de la empresa ni la cotización actual de sus acciones.",
+    "Esta análise exclui as informações divulgadas após 30 de novembro de 2026. Não serve para avaliar o valor atual da empresa nem a cotação atual das ações.",
+    "本分析未纳入2026年11月30日之后披露的信息，不能用于判断公司当前的价值或股价水平。",
+    "本分析未納入2026年11月30日之後揭露的資訊，不能用於判斷公司目前的價值或股價水準。"
+  ]
 }

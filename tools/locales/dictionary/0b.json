@@ -2441,5 +2441,12 @@
     "Seja um excedente ou não, ou se é um lucro proporcional ao capital",
     "是否为盈余,或者是否与资本相称的利润",
     "是否為盈餘,或是否為與資本相稱之利潤"
+  ],
+  "同じ二つの約定価格でも、取引された株数に偏りがあると、単純平均とVWAPはどれだけ違うでしょうか。": [
+    "For the same two trade prices, how much can the simple average and VWAP differ when more shares trade at one price than the other?",
+    "Con dos precios de ejecución fijos, ¿cuánto difieren la media simple y el VWAP si se negocian más acciones a un precio que al otro?",
+    "Dados dois preços de negociação, quanto a média simples e o VWAP podem diferir se mais ações forem negociadas a um preço do que ao outro?",
+    "同样是两个成交价，如果其中一个价格的成交股数更多，简单平均价和VWAP会相差多少？",
+    "同樣是兩個成交價，如果其中一個價格的成交股數較多，簡單平均價和VWAP會相差多少？"
   ]
 }

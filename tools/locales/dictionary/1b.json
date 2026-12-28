@@ -2442,5 +2442,25 @@
     "了解扩大与客户交易并管理整个集团风险的能力。",
     "了解如何擴大與客戶交易以及管理整個集團的風險。"
   ],
-"年末に買った株の損益は、いつ買い、いつまで持つかで変わります。まず日米の休場日を比べ、東京市場が休む間に為替が動くと円換算の損益がどう変わるかを見てみましょう。30年分の集計対象はドル円と米10年債利回りです。株価が上がった年の割合は集計していません。": ["The gain or loss on shares bought at year-end depends on when you buy and how long you hold them. First, compare market holidays in Japan and the US. Then see how exchange rate movements while the Tokyo market is closed affect your gain or loss in yen. The 30-year data cover USD/JPY and the yield on 10-year US Treasury notes. We did not calculate the percentage of years in which stock prices rose.", "Las ganancias o pérdidas de las acciones compradas a fin de año dependen de cuándo las compres y de cuánto tiempo las mantengas. Primero, compara los días en que cierran las bolsas de Japón y Estados Unidos. Después, observa cómo varía el resultado en yenes si el tipo de cambio se mueve mientras la bolsa de Tokio está cerrada. Los datos de 30 años abarcan el USD/JPY y el rendimiento del bono del Tesoro estadounidense a 10 años. No hemos calculado el porcentaje de años en que subieron las acciones.", "O lucro ou prejuízo com ações compradas no fim do ano depende de quando você compra e de quanto tempo mantém as ações. Primeiro, compare os feriados em que as bolsas do Japão e dos Estados Unidos ficam fechadas. Depois, veja como as oscilações do câmbio durante o recesso da bolsa de Tóquio afetam o resultado em ienes. Os dados de 30 anos abrangem o USD/JPY e a taxa de rendimento dos títulos do Tesouro dos EUA de 10 anos. Não calculamos a porcentagem de anos em que as ações subiram.", "年底买入的股票是赚是亏，与买入时间和持有期限有关。先比较日本和美国股市的休市日，再看看东京股市休市期间汇率发生变动时，折算成日元的盈亏会如何变化。这里统计的是30年来美元兑日元汇率和美国10年期国债收益率的数据，没有统计股价上涨的年份占比。", "年底買進的股票是賺是賠，取決於買進時間和持有多久。先比較日本與美國股市的休市日，再看看東京股市休市期間匯率變動時，換算成日圓的損益會怎麼變化。這裡統計的是30年來美元兌日圓匯率和美國10年期公債殖利率的資料，並未統計股價上漲的年度占比。"]
+  "年末に買った株の損益は、いつ買い、いつまで持つかで変わります。まず日米の休場日を比べ、東京市場が休む間に為替が動くと円換算の損益がどう変わるかを見てみましょう。30年分の集計対象はドル円と米10年債利回りです。株価が上がった年の割合は集計していません。": [
+    "The gain or loss on shares bought at year-end depends on when you buy and how long you hold them. First, compare market holidays in Japan and the US. Then see how exchange rate movements while the Tokyo market is closed affect your gain or loss in yen. The 30-year data cover USD/JPY and the yield on 10-year US Treasury notes. We did not calculate the percentage of years in which stock prices rose.",
+    "Las ganancias o pérdidas de las acciones compradas a fin de año dependen de cuándo las compres y de cuánto tiempo las mantengas. Primero, compara los días en que cierran las bolsas de Japón y Estados Unidos. Después, observa cómo varía el resultado en yenes si el tipo de cambio se mueve mientras la bolsa de Tokio está cerrada. Los datos de 30 años abarcan el USD/JPY y el rendimiento del bono del Tesoro estadounidense a 10 años. No hemos calculado el porcentaje de años en que subieron las acciones.",
+    "O lucro ou prejuízo com ações compradas no fim do ano depende de quando você compra e de quanto tempo mantém as ações. Primeiro, compare os feriados em que as bolsas do Japão e dos Estados Unidos ficam fechadas. Depois, veja como as oscilações do câmbio durante o recesso da bolsa de Tóquio afetam o resultado em ienes. Os dados de 30 anos abrangem o USD/JPY e a taxa de rendimento dos títulos do Tesouro dos EUA de 10 anos. Não calculamos a porcentagem de anos em que as ações subiram.",
+    "年底买入的股票是赚是亏，与买入时间和持有期限有关。先比较日本和美国股市的休市日，再看看东京股市休市期间汇率发生变动时，折算成日元的盈亏会如何变化。这里统计的是30年来美元兑日元汇率和美国10年期国债收益率的数据，没有统计股价上涨的年份占比。",
+    "年底買進的股票是賺是賠，取決於買進時間和持有多久。先比較日本與美國股市的休市日，再看看東京股市休市期間匯率變動時，換算成日圓的損益會怎麼變化。這裡統計的是30年來美元兌日圓匯率和美國10年期公債殖利率的資料，並未統計股價上漲的年度占比。"
+  ],
+  "2026年12月25日時点の予想を使い、4社の年間配当と期末配当を100株当たりで比べます。": [
+    "Compare annual and year-end dividends per 100 shares for four companies using forecasts as of December 25, 2026.",
+    "Comparamos los dividendos anuales y de cierre del ejercicio por cada 100 acciones de cuatro empresas según las previsiones del 25 de diciembre de 2026.",
+    "Comparamos os dividendos anuais e de fim de exercício por 100 ações de quatro empresas com base nas previsões de 25 de dezembro de 2026.",
+    "按2026年12月25日的预测，比较四家公司每100股的全年股息和期末股息。",
+    "依據2026年12月25日的預測，比較四家公司每100股的全年股息與期末股息。"
+  ],
+  "石油資源開発（1662）の決算分析｜仮定株価1,500円・2026年11月30日時点｜TODOROKI": [
+    "Japan Petroleum Exploration (1662) earnings at an assumed share price of ¥1,500 | November 30, 2026 | TODOROKI",
+    "Resultados de Japan Petroleum Exploration (1662) con un precio supuesto de 1.500 yenes por acción | 30 de noviembre de 2026 | TODOROKI",
+    "Resultados da Japan Petroleum Exploration (1662) com preço hipotético de 1.500 ienes por ação | 30 de novembro de 2026 | TODOROKI",
+    "日本石油资源开发（1662）财报分析｜假设股价为1,500日元，截至2026年11月30日 | TODOROKI",
+    "日本石油資源開發（1662）財報分析｜假設股價為1,500日圓，截至2026年11月30日 | TODOROKI"
+  ]
 }
