@@ -2616,5 +2616,7 @@
     "Alguns artigos em japonês só carregam anúncios e pixels de rastreamento da A8.net se você permitir publicidade.",
     "部分日语文章仅在您允许广告后加载 A8.net 广告和跟踪像素。",
     "部分日文文章僅在您允許廣告後載入 A8.net 廣告與追蹤像素。"
-  ]
+  ],
+"1株の価値を仮に2,000円と見積もり、購入価格が1,200円なら、差は800円。これが価値の見積もりに対して40％の「安全域」です。価値の見積もりが変われば、この余裕も変わります。損失を防げる保証はありません。": ["Suppose you estimate a share’s value at ¥2,000 and buy it for ¥1,200. The ¥800 difference gives you a margin of safety of 40% relative to your estimated value. The margin changes if you revise your estimate. It does not guarantee protection against losses.", "Si estimas que una acción vale 2.000 yenes y la compras por 1.200, la diferencia de 800 yenes supone un margen de seguridad del 40 % respecto al valor estimado. Si cambia tu estimación, también cambia el margen. No hay garantía de evitar pérdidas.", "Suponha que você estime o valor de uma ação em 2.000 ienes e a compre por 1.200 ienes. A diferença de 800 ienes representa uma margem de segurança de 40% em relação ao valor estimado. Se a estimativa mudar, a margem também muda. Não há garantia de que você evitará prejuízos.", "假设你估计每股价值为2,000日元，买入价为1,200日元，两者相差800日元。相对于估算价值，这就相当于40%的“安全边际”。如果对价值的估计发生变化，安全边际也会改变。它不能保证你不会亏损。", "假設你估計每股價值為2,000日圓，買進價格為1,200日圓，兩者相差800日圓。相對於估計價值，這就是40%的「安全邊際」。如果對價值的估計改變，安全邊際也會跟著變。這並不能保證你不會虧損。"],
+"仮定株価別の予想配当利回り": ["Forecast dividend yields at different assumed share prices", "Rentabilidad por dividendo prevista para distintos precios hipotéticos de la acción", "Rendimento previsto dos dividendos para diferentes preços hipotéticos da ação", "不同假设股价下的预期股息率", "不同假設股價下的預估股利殖利率"]
 }
