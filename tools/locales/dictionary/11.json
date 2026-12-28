@@ -2666,5 +2666,18 @@
     "为什么盈利了，现金却没增加？用数字分解",
     "為什麼盈利了，現金卻沒增加？用數字分解"
   ],
-"当時の年間配当予想45円を各株価で割った試算です。": ["The estimates divide the annual dividend forecast at the time, ¥45 per share, by each assumed share price.", "Las estimaciones se obtienen dividiendo el dividendo anual previsto en aquel momento, de 45 yenes por acción, entre cada precio hipotético.", "Para obter as estimativas, dividimos o dividendo anual previsto na época, de 45 ienes por ação, por cada preço hipotético.", "用当时预计的全年每股股息45日元，分别除以各个假设股价，得到以下估算结果。", "將當時預估的全年每股股利45日圓分別除以各個假設股價，即可算出以下結果。"]
+  "当時の年間配当予想45円を各株価で割った試算です。": [
+    "The estimates divide the annual dividend forecast at the time, ¥45 per share, by each assumed share price.",
+    "Las estimaciones se obtienen dividiendo el dividendo anual previsto en aquel momento, de 45 yenes por acción, entre cada precio hipotético.",
+    "Para obter as estimativas, dividimos o dividendo anual previsto na época, de 45 ienes por ação, por cada preço hipotético.",
+    "用当时预计的全年每股股息45日元，分别除以各个假设股价，得到以下估算结果。",
+    "將當時預估的全年每股股利45日圓分別除以各個假設股價，即可算出以下結果。"
+  ],
+  "年末年始の株取引はいつ？ 2026年の大納会・2027年の大発会と為替・米金利の30年 | TODOROKI": [
+    "When can you trade stocks over the New Year? Japan’s last trading day of 2026, its first of 2027 and 30 years of USD/JPY and 10-year US Treasury yields | TODOROKI",
+    "¿Cuándo se negocian acciones en torno al Año Nuevo? Última sesión de 2026 y primera de 2027 en Japón y 30 años de datos del USD/JPY y del rendimiento del bono del Tesoro de EE. UU. a 10 años | TODOROKI",
+    "Quando negociar ações na virada do ano? O último pregão de 2026 e o primeiro de 2027 no Japão e 30 anos de dados do USD/JPY e da taxa dos títulos do Tesouro dos EUA de 10 anos | TODOROKI",
+    "跨年期间哪几天能交易股票？日本股市2026年最后一个交易日、2027年首个交易日，以及美元兑日元汇率和美国10年期国债收益率的30年走势 | TODOROKI",
+    "跨年期間哪幾天可以交易股票？日本股市2026年封關日、2027年開紅盤日，以及美元兌日圓匯率與美國10年期公債殖利率的30年走勢 | TODOROKI"
+  ]
 }
