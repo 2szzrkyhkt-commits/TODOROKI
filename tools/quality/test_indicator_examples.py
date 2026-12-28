@@ -97,8 +97,26 @@ class IndicatorExamples(unittest.TestCase):
             text = (ROOT/(slug+'.html')).read_text()
             text = re.sub(r'<section id="worked-reading".*?</section>', '', text, flags=re.S)
             text = re.sub(r'<style id="indicator-worked-style">.*?</style>', '', text, flags=re.S)
+            # Only the exact revised lead may differ from the original article.
+            # Preserve the original blob check for every other byte.
+            if slug in REVISED_LEADS:
+                original, revised = REVISED_LEADS[slug]
+                self.assertEqual(text.count(revised), 1)
+                text = text.replace(revised, original, 1)
             raw = text.encode()
             self.assertEqual(hashlib.sha1(b'blob '+str(len(raw)).encode()+b'\0'+raw).hexdigest(), expected)
+
+
+REVISED_LEADS = {
+    'rsi-basics': (
+        '上昇幅と下落幅から、値動きの勢いを0〜100で整理する指標です。',
+        'RSIが60のとき、何を表す数字でしょうか。平均の上昇幅が6円、下落幅が4円の例で、値動きの勢いを0～100で表す仕組みを確かめます。70や30を目安にするときの注意点も見ていきましょう。',
+    ),
+    'atr-basics': (
+        'ATR（平均真の値幅）は、上昇・下落の方向ではなく変動幅を表します。14期間が代表的です。株価が上がる場合も下がる場合も、値幅が広がればATRは上昇し得ます。',
+        '当日の高値と安値の差が30円でも、前日の終値から高値までは80円ある。こんなとき、どの値幅を使うのでしょう。まず1日分の値幅（TR）を求め、そこから複数期間の平均真の値幅（ATR）を計算する手順を追います。',
+    ),
+}
 
 
 ORIGINAL_BLOBS = {'rsi-basics': '58d10c58873d49e260ec07c263f7261555ad7772',
