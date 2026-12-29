@@ -5,8 +5,13 @@ function attribute(node, name) {
 }
 
 const skipped = new Set(['script', 'style', 'template', 'noscript'])
+function isHidden(node) {
+  return skipped.has(node.tagName) || attribute(node, 'hidden') !== undefined
+    || attribute(node, 'aria-hidden')?.trim().toLowerCase() === 'true'
+}
+
 function visible(node) {
-  if (skipped.has(node.tagName) || attribute(node, 'hidden') !== undefined) return ''
+  if (isHidden(node)) return ''
   if (node.nodeName === '#text') return node.value
   return (node.childNodes || []).map(visible).join('')
 }
@@ -24,18 +29,21 @@ function plainFragment(node) {
 export function reviewPage(route, doc) {
   const managed = []
   const leads = []
+  let hasLead = false
   let heading = ''
   function visit(node) {
-    if (skipped.has(node.tagName)) return
+    if (isHidden(node)) return
     if (node.tagName === 'h1' && !heading) heading = visible(node)
+    const lead = node.tagName === 'p' && attribute(node, 'class')?.split(/\s+/).includes('lead')
+    if (lead) hasLead = true
     if (attribute(node, 'data-reader-check') !== undefined) managed.push(node)
-    else if (node.tagName === 'p' && attribute(node, 'class')?.split(/\s+/).includes('lead')) leads.push(node)
+    else if (lead) leads.push(node)
     node.childNodes?.forEach(visit)
   }
   visit(doc)
   const findings = new Set()
   const pilot = route === '/toyo-tire-5105-2026-q3'
-  if (pilot && (!heading.trim() || leads.length + managed.length === 0)) {
+  if (pilot && (!heading.trim() || !hasLead)) {
     throw Error(route + ' missing heading or comparison lead')
   }
   function inspect(node, channel, required) {

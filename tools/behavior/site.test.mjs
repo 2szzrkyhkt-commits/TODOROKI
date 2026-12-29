@@ -19,6 +19,15 @@ test('existing article lead is reviewed in the normal page tree', () => {
 test('promotional wording split over emphasis is stopped', () => {
   assert.throws(()=>reviewPage('/test',page(node('p',managed,'広告を',node('b',{},'クリック')))))
 })
+test('unrelated or hidden text cannot stand in for a visible lead', () => {
+  const route = '/toyo-tire-5105-2026-q3'
+  const lead = node('p',{class:'lead',...managed},'判断材料')
+  assert.equal(reviewPage(route,page(lead)).checked,1)
+  assert.throws(()=>reviewPage(route,page(node('p',managed,'別の段落'))))
+  for (const hidden of [{hidden:''},{'aria-hidden':'true'}]) {
+    assert.throws(()=>reviewPage(route,page(node('section',hidden,lead))))
+  }
+})
 test('the final reviewed fragment cannot introduce links or handlers', () => {
   assert.throws(()=>reviewPage('/test',page(node('p',managed,node('a',{href:'/next'},'次')))))
   assert.throws(()=>reviewPage('/test',page(node('p',{...managed,onclick:'x'},'本文'))))
