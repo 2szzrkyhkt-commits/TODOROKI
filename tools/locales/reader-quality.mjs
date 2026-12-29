@@ -1,3 +1,4 @@
+import { reviewPage } from '../behavior/site.mjs';
 import {reviewedRoute,applyReviewedText} from './reviewed-text.mjs';
 import {parse} from 'parse5';
 
@@ -64,6 +65,7 @@ export function readerPage(route,source) {
   const doc=parse(source,{sourceCodeLocationInfo:reviewed});
   walk(doc);
   if(reviewed)source=applyReviewedText(doc,source);
+  reviewPage(route, reviewed ? parse(source) : doc);
   const visible=text.join(' ').normalize('NFKC');
   for(const rule of bad){
     const hit=visible.match(rule);
